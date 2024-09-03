@@ -1,6 +1,6 @@
 ## Table of Contents
 
-1. [Meet the Team](#JioTogether-team)
+1. [Meet the Team](#jiotogether-team)
 2. [Overview](#overview)
 3. [System Architecture](#system-architecture)
 4. [Features](#features)
