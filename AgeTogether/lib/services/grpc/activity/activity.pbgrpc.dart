@@ -16,7 +16,7 @@ import 'package:grpc/service_api.dart' as $grpc;
 import 'package:protobuf/protobuf.dart' as $pb;
 
 import 'activity.pb.dart' as $0;
-import 'google/protobuf/empty.pb.dart' as $1;
+import '../protobuf/empty.pb.dart' as $1;
 
 export 'activity.pb.dart';
 

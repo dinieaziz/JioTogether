@@ -13,8 +13,8 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import 'google/protobuf/struct.pb.dart' as $3;
-import 'google/protobuf/timestamp.pb.dart' as $2;
+import '../protobuf/struct.pb.dart' as $3;
+import '../protobuf/timestamp.pb.dart' as $2;
 
 class User extends $pb.GeneratedMessage {
   factory User({

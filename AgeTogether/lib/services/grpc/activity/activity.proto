@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package activity;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+service ActivityService {
+    rpc CreateActivity (Activity) returns (ProtoActivity);
+    rpc FindAllActivities (google.protobuf.Empty) returns (Activities);
+    rpc FindOneActivity (OneActivity) returns (ProtoActivity);
+    rpc UpdateActivity (UpdateOneActivity) returns (ProtoActivity);
+    rpc DeleteActivity (OneActivity) returns (google.protobuf.Empty);
+    rpc AttendActivity (AttendOneActivity) returns (UserActivity);
+}
+
+message Activity {
+    int32 OrganiserID = 1;
+    string Name = 2;
+    string Description = 3;
+    string RegisterCode = 4;
+    int32 NoParticipants = 5;
+    int32 NoVolunteers = 6;
+    google.protobuf.Struct DateInfo = 7;
+    google.protobuf.Struct Location = 8;
+    google.protobuf.Struct Media = 9;
+    google.protobuf.Struct Tags = 10;
+}
+
+message ProtoActivity {
+    int32 ActivityID = 1;
+    int32 OrganiserID = 2;
+    string Name = 3;
+    string Description = 4;
+    string RegisterCode = 5;
+    int32 NoParticipants = 6;
+    int32 NoVolunteers = 7;
+    google.protobuf.Struct DateInfo = 8;
+    google.protobuf.Struct Location = 9;
+    google.protobuf.Struct Media = 10;
+    google.protobuf.Struct Tags = 11;
+}
+
+message Activities {
+    repeated ProtoActivity activities = 1;
+}
+
+message OneActivity {
+    int32 ActivityID = 1;
+}
+
+message UpdateOneActivity {
+    int32 ActivityID = 1;
+    int32 OrganiserID = 2;
+    optional string Name = 3;
+    optional string Description = 4;
+    optional string RegisterCode = 5;
+    optional int32 NoParticipants = 6;
+    optional int32 NoVolunteers = 7;
+    optional google.protobuf.Struct DateInfo = 8;
+    optional google.protobuf.Struct Location = 9;
+    optional google.protobuf.Struct Media = 10;
+    optional google.protobuf.Struct Tags = 11;
+}
+
+message AttendOneActivity {
+    int32 UserID = 1;
+    int32 ActivityID = 2;
+    google.protobuf.Timestamp Datetime = 3;
+    int32 Status = 4;
+    int32 Rating = 5;
+}
+
+message UserActivity {
+    int32 UserActivityID = 1;
+    int32 UserID = 2;
+    int32 ActivityID = 3;
+    google.protobuf.Timestamp Datetime = 4;
+    int32 Status = 5;
+    int32 Rating = 6;
+}
