@@ -152,7 +152,7 @@ jobs:
         # ./AgeTogether-Services/activity-service/Dockerfile
         # ./AgeTogether-Services/user-service/Dockerfile
         dockerfiles: |
-          ./AgeTogether-Services/Dockerfile
+          AgeTogether-Services/Dockerfile
 
     # https://github.com/redhat-actions/push-to-registry#readme
     - name: Push to registry
