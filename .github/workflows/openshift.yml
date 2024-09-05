@@ -46,7 +46,7 @@ env:
   # 🖊️ EDIT to change the image registry settings.
   # Registries such as GHCR, Quay.io, and Docker Hub are supported.
   IMAGE_REGISTRY: ${{ secrets.REGISTRY_SERVER }}
-  IMAGE_REGISTRY_USER: 2837273P
+  IMAGE_REGISTRY_USER: "2837273p"
   IMAGE_REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
 
   # 🖊️ EDIT to specify custom tags for the container image, or default tags will be generated below.
@@ -161,9 +161,9 @@ jobs:
       with:
         image: ${{ steps.build-image.outputs.image }}
         tags: ${{ steps.build-image.outputs.tags }}
-        registry: "ihl-harbor.apps.hackathon.cnasg.dellcsc.com/sit"
-        username: "2837273p"
-        password: "78eNaTkhVIjydO4m17zKExakgloFG7Ur"
+        registry: ${{ env.IMAGE_REGISTRY }}
+        username: ${{ env.IMAGE_REGISTRY_USER }}
+        password: ${{ env.IMAGE_REGISTRY_PASSWORD }}
 
     # The path the image was pushed to is now stored in ${{ steps.push-image.outputs.registry-path }}
 
