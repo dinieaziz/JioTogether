@@ -3,7 +3,7 @@ name: Build and Push Docker Images to Harbor
 on:
   push:
     paths:
-      - 'AgeTogether-Services/**'
+      - 'JioTogether-Services/**'
 
 jobs:
   build-and-push-images:
