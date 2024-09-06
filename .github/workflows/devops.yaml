@@ -1,0 +1,18 @@
+name: Build and Push Docker Images to Harbor
+
+on:
+  push:
+    paths:
+      - 'AgeTogether-Services/**'
+
+jobs:
+  build-and-push-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      
+      - name: Run Docker build script
+        run: |
+          chmod +x ./AgeTogether-Services/build.sh
+          ./AgeTogether-Services/build.sh
