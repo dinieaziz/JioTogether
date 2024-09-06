@@ -2,4 +2,4 @@
 FROM alpine:latest
 
 # Run the command
-CMD ["echo", "Hello, Activity2!"]
+CMD ["echo", "Hello, Activity3!"]
