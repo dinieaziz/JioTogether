@@ -1,4 +1,4 @@
-import 'package:age_together/pages/onboarding.dart';
+import 'package:age_together/pages/splash_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'package:google_fonts/google_fonts.dart';
@@ -46,7 +46,7 @@ class MainApp extends StatelessWidget {
               fontWeight: FontWeight.w400,
               color: const Color(0xFF202020)),
           bodySmall: GoogleFonts.montserrat(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w400,
               color: const Color(0xFF202020)),
           titleLarge: GoogleFonts.montserrat(
