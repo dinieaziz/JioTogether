@@ -1,6 +1,7 @@
 import 'package:age_together/pages/register_interests.dart';
 import 'package:flutter/material.dart';
 
+// TODO: Validation for email and password
 class RegisterPage extends StatefulWidget {
   const RegisterPage({Key key = const Key('defaultKey')}) : super(key: key);
 
@@ -11,7 +12,8 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final _fullNameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _referralController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   bool _isValidEmail(String email) {
     final RegExp emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
@@ -25,7 +27,7 @@ class _RegisterPageState extends State<RegisterPage> {
         builder: (context) => RegisterInterestsPage(
           fullName: _fullNameController.text,
           email: _emailController.text,
-          referral: _referralController.text,
+          password: _passwordController.text,
         ),
       ),
     );
@@ -143,18 +145,17 @@ class _RegisterPageState extends State<RegisterPage> {
                                 ),
                               ),
                             ),
-                            // Referral code
+                            // Password
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 36.0),
+                              padding: const EdgeInsets.only(bottom: 16.0),
                               child: SizedBox(
                                 width: double.infinity,
                                 height: 64,
                                 child: TextField(
-                                  controller: _referralController,
+                                  controller: _passwordController,
                                   cursorColor:
                                       Theme.of(context).colorScheme.onPrimary,
                                   style: Theme.of(context).textTheme.bodyMedium,
-                                  obscureText: true,
                                   decoration: InputDecoration(
                                     hintStyle: Theme.of(context)
                                         .textTheme
@@ -166,7 +167,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         ),
                                     fillColor: const Color(0xFFFFFFFF),
                                     filled: true,
-                                    hintText: 'Referral Code',
+                                    hintText: 'Password',
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
                                       borderSide: const BorderSide(
@@ -178,6 +179,42 @@ class _RegisterPageState extends State<RegisterPage> {
                                 ),
                               ),
                             ),
+                            // Password
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16.0),
+                              child: SizedBox(
+                                width: double.infinity,
+                                height: 64,
+                                child: TextField(
+                                  controller: _confirmPasswordController,
+                                  cursorColor:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                  decoration: InputDecoration(
+                                    hintStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary,
+                                        ),
+                                    fillColor: const Color(0xFFFFFFFF),
+                                    filled: true,
+                                    hintText: 'Confirm Password',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(
+                                        width: 0,
+                                        style: BorderStyle.none,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            // Next button
                             Padding(
                               padding: const EdgeInsets.only(bottom: 20.0),
                               child: SizedBox(
@@ -200,6 +237,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 ),
                               ),
                             ),
+                            // Pop nav stack back to login button
                             SizedBox(
                               width: double.infinity,
                               height: 50.0,
