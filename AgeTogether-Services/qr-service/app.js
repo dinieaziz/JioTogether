@@ -94,5 +94,5 @@ app.post('/generate-qr', async (req, res) => {
 
 // Program entrypoint
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+  console.log(`Server is not running on http://localhost:${port}`);
 });
