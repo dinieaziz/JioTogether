@@ -9,6 +9,7 @@ jobs:
   build-and-push-images:
     runs-on: ubuntu-latest
     steps:
+      # Continuous Integration (CI) job to build and push Docker images to Harbor
       - name: Login to Harbor
         uses: docker/login-action@v1
         with:
