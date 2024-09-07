@@ -12,7 +12,7 @@ Map<String, bool> interests = {
 class InterestPill extends StatefulWidget {
   final String interest;
 
-  const InterestPill({Key? key, required this.interest}) : super(key: key);
+  const InterestPill({super.key, required this.interest});
 
   @override
   _InterestPillState createState() => _InterestPillState();
@@ -272,57 +272,3 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     );
   }
 }
-
-//  Column(
-//                           crossAxisAlignment: CrossAxisAlignment.start,
-//                           children: <Widget>[
-//                             Padding(
-//                               padding: const EdgeInsets.only(bottom: 20.0),
-//                               child: SizedBox(
-//                                 width: double.infinity,
-//                                 height: 50.0,
-//                                 child: ElevatedButton(
-//                                   onPressed: _handleRegister,
-//                                   style: ElevatedButton.styleFrom(
-//                                     elevation: 5,
-//                                     backgroundColor:
-//                                         Theme.of(context).primaryColor,
-//                                     shape: RoundedRectangleBorder(
-//                                       borderRadius: BorderRadius.circular(12),
-//                                     ),
-//                                   ),
-//                                   child: Text("Register",
-//                                       style: Theme.of(context)
-//                                           .textTheme
-//                                           .bodyMedium),
-//                                 ),
-//                               ),
-//                             ),
-//                             SizedBox(
-//                               width: double.infinity,
-//                               height: 50.0,
-//                               child: ElevatedButton(
-//                                 onPressed: () => Navigator.pop(context),
-//                                 style: ElevatedButton.styleFrom(
-//                                   elevation: 5,
-//                                   backgroundColor:
-//                                       Theme.of(context).colorScheme.secondary,
-//                                   shape: RoundedRectangleBorder(
-//                                     borderRadius: BorderRadius.circular(12),
-//                                   ),
-//                                 ),
-//                                 child: Text(
-//                                   "Back",
-//                                   style: Theme.of(context)
-//                                       .textTheme
-//                                       .bodyMedium
-//                                       ?.copyWith(
-//                                         color: Theme.of(context)
-//                                             .colorScheme
-//                                             .onPrimary,
-//                                       ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
