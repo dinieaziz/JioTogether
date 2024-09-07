@@ -17,56 +17,56 @@ export const connectDB = async () => {
 
 // Define the User schema
 const UserSchema = new mongoose.Schema({
-  UserID: {
+  id: {
     type: String, // UID for the user
-    required: true,
+    required: false,
     unique: true,
   },
-  Username: {
+  username: {
     type: String,
     required: true,
   },
-  Firstname: {
+  firstname: {
     type: String,
     required: true,
   },
-  DOB: {
-    type: Date,
-    required: true,
-  },
-  Email: {
+  dob: {
     type: String,
     required: true,
   },
-  Contact: {
+  email: {
+    type: String,
+    required: true,
+  },
+  contact: {
     type: Number,
     required: true,
   },
-  Password: {
+  password: {
     type: String,
     required: true,
   },
-  Role: {
+  role: {
     type: Number,
     required: true,
   },
-  Points: {
+  points: {
     type: Number,
     required: false,
   },
-  RerferralID: {
+  referralid: {
     type: String, //same as username
     required: false,
   },
-  Interests: {
+  interests: {
     type: [String],
     required: false,
   },
-  Qrhash: {
+  qrhash: {
     type: String,
     required: true,
   },
-  Qrfile: {
+  qrfile: {
     type: String,
     required: true,
   },

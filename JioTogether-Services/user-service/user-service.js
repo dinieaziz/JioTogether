@@ -139,27 +139,27 @@ server.addService(userProto.user.UserService.service, {
    }
   },
 
-  // Login user
-  Login: async (call, callback) => {
-    const user = call.request;
-    try {
-      const loginResponse = await User.findOne({ Uusername: user.username, password: user.password });
-      if (loginResponse) {
-        callback(null, loginResponse.toObject());
-      } else {
-        callback({
-          code: grpc.status.NOT_FOUND,
-          details: "User not found or invalid credentials",
-        });
-      }
-    } catch (error) {
-      console.error("Error during login:", error);
-      callback({
-        code: grpc.status.INTERNAL,
-        details: "Internal server error",
-      });
-    }
-  },
+  // // Login user
+  // Login: async (call, callback) => {
+  //   const user = call.request;
+  //   try {
+  //     const loginResponse = await User.findOne({ username: user.username, password: user.password });
+  //     if (loginResponse) {
+  //       callback(null, loginResponse.toObject());
+  //     } else {
+  //       callback({
+  //         code: grpc.status.NOT_FOUND,
+  //         details: "User not found or invalid credentials",
+  //       });
+  //     }
+  //   } catch (error) {
+  //     console.error("Error during login:", error);
+  //     callback({
+  //       code: grpc.status.INTERNAL,
+  //       details: "Internal server error",
+  //     });
+  //   }
+  // },
 });
 
 // Start server
