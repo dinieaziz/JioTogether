@@ -35,9 +35,7 @@ server.addService(userProto.user.UserService.service, {
   CreateUser: async (call, callback) => {
     try {
       let newUser = call.request;
-      console.log("New user:", newUser);
-      const createResponse = await User.create(newUser); // newUser.save();
-      console.log("Response:", createResponse);
+      const createResponse = await User.create(newUser);
       callback(null, createResponse.toObject());
     } catch (error) {
       console.error("Error creating user:", error);

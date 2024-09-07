@@ -22,7 +22,7 @@ void main() async {
   );
 
   final updateUser = UpdateOneUser(
-    // id: 9,
+    id: "66dc2b826039156456582933",
     username: 'iShowMeat',
     firstname: 'Darren',
     lastname: 'Watkins',
@@ -39,18 +39,18 @@ void main() async {
   );
 
   try {
-    final createdUser = await userService.createUser(newUser);
-    print('Created user: $createdUser');
+    // final createdUser = await userService.createUser(newUser);
+    // print('Created user: $createdUser');
 
-    final allUsers = await userService.findAllUsers();
-    print('$allUsers');
+    // final allUsers = await userService.findAllUsers();
+    // print('$allUsers');
 
     // final updatedUser = await userService.updateUser(updateUser);
     // print('Updated user: \n$updatedUser');
 
-    // await userService.deleteUser(7);
+    // await userService.deleteUser("66dc2b826039156456582933");
 
-    // final oneUser = await userService.findOneUser(1);
+    // final oneUser = await userService.findOneUser("66dc2b826039156456582933");
     // print('One user: \n$oneUser');  
   } catch (e) {
     print('Error creating user: $e');

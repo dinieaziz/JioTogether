@@ -47,22 +47,28 @@ class UserService {
   }
   
   // Update user
-  Future<ProtoUser> updateUser(UpdateOneUser payload) {
-    try {
-      UpdateOneUser request = UpdateOneUser()
-        ..id = payload.id
-        ..username = payload.username
-        ..firstname = payload.firstname
-        ..lastname = payload.lastname
-        ..email = payload.email
-        // ..stravaEmail = payload.stravaEmail
-        ..password = payload.password;
+Future<ProtoUser> updateUser(UpdateOneUser payload) {
+  try {
+    UpdateOneUser request = UpdateOneUser()
+      ..username = payload.username
+      ..firstname = payload.firstname
+      ..lastname = payload.lastname
+      ..dob = payload.dob
+      ..email = payload.email
+      ..contact = payload.contact
+      ..password = payload.password
+      ..role = payload.role
+      ..points = payload.points
+      ..referralid = payload.referralid
+      ..interests.addAll(payload.interests)
+      ..qrhash = payload.qrhash
+      ..qrfile = payload.qrfile;
 
-      return client.updateUser(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to update user');
-    }
+    return client.updateUser(request);
+  } catch (e) {
+    throw const GrpcError.internal('Failed to update user');
   }
+}
 
   // Delete user by ID
   Future<Empty> deleteUser(String id) {

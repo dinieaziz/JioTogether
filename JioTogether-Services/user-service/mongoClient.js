@@ -17,7 +17,7 @@ export const connectDB = async () => {
 const UserSchema = new mongoose.Schema({
   id: {
     type: String, // UID for the user
-    required: true,
+    required: false,
     unique: true,
   },
   username: {
