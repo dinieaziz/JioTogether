@@ -15,31 +15,38 @@ service ActivityService {
     rpc AttendActivity (AttendOneActivity) returns (UserActivity);
 }
 
+// Activity
 message Activity {
-    int32 OrganiserID = 1;
-    string Name = 2;
-    string Description = 3;
-    string RegisterCode = 4;
-    int32 NoParticipants = 5;
-    int32 NoVolunteers = 6;
-    google.protobuf.Struct DateInfo = 7;
-    google.protobuf.Struct Location = 8;
-    google.protobuf.Struct Media = 9;
-    google.protobuf.Struct Tags = 10;
+    string organiserid = 1;
+    string name = 2;
+    string description = 3;
+    int32 noparticipants = 4;
+    int32 novolunteers = 5;
+    string startdate = 6;
+    string enddate = 7;
+    string locationname = 8;
+    string locationline1 = 9;
+    string locationline2 = 10;
+    string locationpostal = 11;
+    repeated string media = 12;
+    repeated string tags = 13;
 }
 
 message ProtoActivity {
-    int32 ActivityID = 1;
-    int32 OrganiserID = 2;
-    string Name = 3;
-    string Description = 4;
-    string RegisterCode = 5;
-    int32 NoParticipants = 6;
-    int32 NoVolunteers = 7;
-    google.protobuf.Struct DateInfo = 8;
-    google.protobuf.Struct Location = 9;
-    google.protobuf.Struct Media = 10;
-    google.protobuf.Struct Tags = 11;
+    string _id = 1;
+    string organiserid = 2;
+    string name = 3;
+    string description = 4;
+    int32 noparticipants = 5;
+    int32 novolunteers = 6;
+    string startdate = 7;
+    string enddate = 8;
+    string locationname = 9;
+    string locationline1 = 10;
+    string locationline2 = 11;
+    string locationpostal = 12;
+    repeated string media = 13;
+    repeated string tags = 14;
 }
 
 message Activities {
@@ -47,36 +54,40 @@ message Activities {
 }
 
 message OneActivity {
-    int32 ActivityID = 1;
+    string _id = 1;
 }
 
 message UpdateOneActivity {
-    int32 ActivityID = 1;
-    int32 OrganiserID = 2;
-    optional string Name = 3;
-    optional string Description = 4;
-    optional string RegisterCode = 5;
-    optional int32 NoParticipants = 6;
-    optional int32 NoVolunteers = 7;
-    optional google.protobuf.Struct DateInfo = 8;
-    optional google.protobuf.Struct Location = 9;
-    optional google.protobuf.Struct Media = 10;
-    optional google.protobuf.Struct Tags = 11;
+    string _id = 1;
+    optional string organiserid = 2;
+    optional string name = 3;
+    optional string description = 4;
+    optional int32 noparticipants = 5;
+    optional int32 novolunteers = 6;
+    optional string startdate = 7;
+    optional string enddate = 8;
+    optional string locationname = 9;
+    optional string locationline1 = 10;
+    optional string locationline2 = 11;
+    optional string locationpostal = 12;
+    repeated string media = 13;
+    repeated string tags = 14;
 }
 
+// User activity
 message AttendOneActivity {
-    int32 UserID = 1;
-    int32 ActivityID = 2;
-    google.protobuf.Timestamp Datetime = 3;
-    int32 Status = 4;
-    int32 Rating = 5;
+    string userid = 1;
+    string activityid = 2;
+    google.protobuf.Timestamp datetime = 3;
+    int32 status = 4;
+    int32 rating = 5;
 }
 
 message UserActivity {
-    int32 UserActivityID = 1;
-    int32 UserID = 2;
-    int32 ActivityID = 3;
-    google.protobuf.Timestamp Datetime = 4;
-    int32 Status = 5;
-    int32 Rating = 6;
+    string _id = 1;
+    string userid = 2;
+    string activityid = 3;
+    google.protobuf.Timestamp datetime = 4;
+    int32 status = 5;
+    int32 rating = 6;
 }
