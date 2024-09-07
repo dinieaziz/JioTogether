@@ -30,6 +30,10 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  lastname: {
+    type: String,
+    required: true,
+  },
   dob: {
     type: String,
     required: true,
@@ -67,6 +71,10 @@ const UserSchema = new mongoose.Schema({
     required: true,
   },
   qrfile: {
+    type: String,
+    required: true,
+  },
+  description: {
     type: String,
     required: true,
   },
