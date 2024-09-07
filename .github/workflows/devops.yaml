@@ -1,5 +1,4 @@
-name: Build and Push Docker Images to Harbor
-
+name: Harbor CI/CD
 on:
   push:
     paths:
