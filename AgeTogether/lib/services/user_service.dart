@@ -3,19 +3,19 @@ import 'grpc/protobuf/empty.pb.dart';
 import 'grpc/user/user.pbgrpc.dart';
 
 class UserService {
-    final ClientChannel channel;
-    final UserServiceClient client;
-    
-    UserService(): channel = ClientChannel(
-          '127.0.0.1',
-          port: 5002,
-          options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
-        ),
-        client = UserServiceClient(ClientChannel(
-          '127.0.0.1',
-          port: 5002,
-          options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
-        ));
+  final ClientChannel channel;
+  final UserServiceClient client;
+  
+  UserService(): channel = ClientChannel(
+        '127.0.0.1',
+        port: 5002,
+        options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
+      ),
+      client = UserServiceClient(ClientChannel(
+        '127.0.0.1',
+        port: 5002,
+        options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
+      ));
 
   // Create User
   Future<ProtoUser> createUser(User request) async {
@@ -36,9 +36,9 @@ class UserService {
   }
 
   // Find one user by ID
-  Future<ProtoUser> findOneUser(int userID) {
+  Future<ProtoUser> findOneUser(String id) {
     try {
-      OneUser request = OneUser()..userID = userID;
+      OneUser request = OneUser()..id = id;
       
       return client.findOneUser(request);
     } catch (e) {
@@ -50,10 +50,10 @@ class UserService {
   Future<ProtoUser> updateUser(UpdateOneUser payload) {
     try {
       UpdateOneUser request = UpdateOneUser()
-        ..userID = payload.userID
+        ..id = payload.id
         ..username = payload.username
-        ..firstName = payload.firstName
-        ..lastName = payload.lastName
+        ..firstname = payload.firstname
+        ..lastname = payload.lastname
         ..email = payload.email
         // ..stravaEmail = payload.stravaEmail
         ..password = payload.password;
@@ -65,9 +65,9 @@ class UserService {
   }
 
   // Delete user by ID
-  Future<Empty> deleteUser(int userID) {
+  Future<Empty> deleteUser(String id) {
     try {  
-      OneUser request = OneUser()..userID = userID;
+      OneUser request = OneUser()..id = id;
 
       return client.deleteUser(request);
     } catch (e) {

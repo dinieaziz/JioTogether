@@ -17,58 +17,62 @@ import 'dart:typed_data' as $typed_data;
 const User$json = {
   '1': 'User',
   '2': [
-    {'1': 'Username', '3': 1, '4': 1, '5': 9, '10': 'Username'},
-    {'1': 'FirstName', '3': 2, '4': 1, '5': 9, '10': 'FirstName'},
-    {'1': 'LastName', '3': 3, '4': 1, '5': 9, '10': 'LastName'},
-    {'1': 'DOB', '3': 4, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'DOB'},
-    {'1': 'Email', '3': 5, '4': 1, '5': 9, '10': 'Email'},
-    {'1': 'Contact', '3': 6, '4': 1, '5': 9, '10': 'Contact'},
-    {'1': 'Password', '3': 7, '4': 1, '5': 9, '10': 'Password'},
-    {'1': 'Role', '3': 8, '4': 1, '5': 9, '10': 'Role'},
-    {'1': 'Points', '3': 9, '4': 1, '5': 5, '10': 'Points'},
-    {'1': 'ReferralID', '3': 10, '4': 1, '5': 9, '10': 'ReferralID'},
-    {'1': 'Interest', '3': 11, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Interest'},
+    {'1': 'username', '3': 1, '4': 1, '5': 9, '10': 'username'},
+    {'1': 'firstname', '3': 2, '4': 1, '5': 9, '10': 'firstname'},
+    {'1': 'lastname', '3': 3, '4': 1, '5': 9, '10': 'lastname'},
+    {'1': 'dob', '3': 4, '4': 1, '5': 9, '10': 'dob'},
+    {'1': 'email', '3': 5, '4': 1, '5': 9, '10': 'email'},
+    {'1': 'contact', '3': 6, '4': 1, '5': 9, '10': 'contact'},
+    {'1': 'password', '3': 7, '4': 1, '5': 9, '10': 'password'},
+    {'1': 'role', '3': 8, '4': 1, '5': 5, '10': 'role'},
+    {'1': 'points', '3': 9, '4': 1, '5': 5, '10': 'points'},
+    {'1': 'referralid', '3': 10, '4': 1, '5': 9, '10': 'referralid'},
+    {'1': 'interests', '3': 11, '4': 3, '5': 9, '10': 'interests'},
+    {'1': 'qrhash', '3': 12, '4': 1, '5': 9, '10': 'qrhash'},
+    {'1': 'qrfile', '3': 13, '4': 1, '5': 9, '10': 'qrfile'},
   ],
 };
 
 /// Descriptor for `User`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List userDescriptor = $convert.base64Decode(
-    'CgRVc2VyEhoKCFVzZXJuYW1lGAEgASgJUghVc2VybmFtZRIcCglGaXJzdE5hbWUYAiABKAlSCU'
-    'ZpcnN0TmFtZRIaCghMYXN0TmFtZRgDIAEoCVIITGFzdE5hbWUSLAoDRE9CGAQgASgLMhouZ29v'
-    'Z2xlLnByb3RvYnVmLlRpbWVzdGFtcFIDRE9CEhQKBUVtYWlsGAUgASgJUgVFbWFpbBIYCgdDb2'
-    '50YWN0GAYgASgJUgdDb250YWN0EhoKCFBhc3N3b3JkGAcgASgJUghQYXNzd29yZBISCgRSb2xl'
-    'GAggASgJUgRSb2xlEhYKBlBvaW50cxgJIAEoBVIGUG9pbnRzEh4KClJlZmVycmFsSUQYCiABKA'
-    'lSClJlZmVycmFsSUQSMwoISW50ZXJlc3QYCyABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0'
-    'UghJbnRlcmVzdA==');
+    'CgRVc2VyEhoKCHVzZXJuYW1lGAEgASgJUgh1c2VybmFtZRIcCglmaXJzdG5hbWUYAiABKAlSCW'
+    'ZpcnN0bmFtZRIaCghsYXN0bmFtZRgDIAEoCVIIbGFzdG5hbWUSEAoDZG9iGAQgASgJUgNkb2IS'
+    'FAoFZW1haWwYBSABKAlSBWVtYWlsEhgKB2NvbnRhY3QYBiABKAlSB2NvbnRhY3QSGgoIcGFzc3'
+    'dvcmQYByABKAlSCHBhc3N3b3JkEhIKBHJvbGUYCCABKAVSBHJvbGUSFgoGcG9pbnRzGAkgASgF'
+    'UgZwb2ludHMSHgoKcmVmZXJyYWxpZBgKIAEoCVIKcmVmZXJyYWxpZBIcCglpbnRlcmVzdHMYCy'
+    'ADKAlSCWludGVyZXN0cxIWCgZxcmhhc2gYDCABKAlSBnFyaGFzaBIWCgZxcmZpbGUYDSABKAlS'
+    'BnFyZmlsZQ==');
 
 @$core.Deprecated('Use protoUserDescriptor instead')
 const ProtoUser$json = {
   '1': 'ProtoUser',
   '2': [
-    {'1': 'UserID', '3': 1, '4': 1, '5': 5, '10': 'UserID'},
-    {'1': 'Username', '3': 2, '4': 1, '5': 9, '10': 'Username'},
-    {'1': 'FirstName', '3': 3, '4': 1, '5': 9, '10': 'FirstName'},
-    {'1': 'LastName', '3': 4, '4': 1, '5': 9, '10': 'LastName'},
-    {'1': 'DOB', '3': 5, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'DOB'},
-    {'1': 'Email', '3': 6, '4': 1, '5': 9, '10': 'Email'},
-    {'1': 'Contact', '3': 7, '4': 1, '5': 9, '10': 'Contact'},
-    {'1': 'Password', '3': 8, '4': 1, '5': 9, '10': 'Password'},
-    {'1': 'Role', '3': 9, '4': 1, '5': 9, '10': 'Role'},
-    {'1': 'Points', '3': 10, '4': 1, '5': 5, '10': 'Points'},
-    {'1': 'ReferralID', '3': 11, '4': 1, '5': 9, '10': 'ReferralID'},
-    {'1': 'Interest', '3': 12, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Interest'},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+    {'1': 'username', '3': 2, '4': 1, '5': 9, '10': 'username'},
+    {'1': 'firstname', '3': 3, '4': 1, '5': 9, '10': 'firstname'},
+    {'1': 'lastname', '3': 4, '4': 1, '5': 9, '10': 'lastname'},
+    {'1': 'dob', '3': 5, '4': 1, '5': 9, '10': 'dob'},
+    {'1': 'email', '3': 6, '4': 1, '5': 9, '10': 'email'},
+    {'1': 'contact', '3': 7, '4': 1, '5': 9, '10': 'contact'},
+    {'1': 'password', '3': 8, '4': 1, '5': 9, '10': 'password'},
+    {'1': 'role', '3': 9, '4': 1, '5': 5, '10': 'role'},
+    {'1': 'points', '3': 10, '4': 1, '5': 5, '10': 'points'},
+    {'1': 'referralid', '3': 11, '4': 1, '5': 9, '10': 'referralid'},
+    {'1': 'interests', '3': 12, '4': 3, '5': 9, '10': 'interests'},
+    {'1': 'qrhash', '3': 13, '4': 1, '5': 9, '10': 'qrhash'},
+    {'1': 'qrfile', '3': 14, '4': 1, '5': 9, '10': 'qrfile'},
   ],
 };
 
 /// Descriptor for `ProtoUser`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List protoUserDescriptor = $convert.base64Decode(
-    'CglQcm90b1VzZXISFgoGVXNlcklEGAEgASgFUgZVc2VySUQSGgoIVXNlcm5hbWUYAiABKAlSCF'
-    'VzZXJuYW1lEhwKCUZpcnN0TmFtZRgDIAEoCVIJRmlyc3ROYW1lEhoKCExhc3ROYW1lGAQgASgJ'
-    'UghMYXN0TmFtZRIsCgNET0IYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgNET0'
-    'ISFAoFRW1haWwYBiABKAlSBUVtYWlsEhgKB0NvbnRhY3QYByABKAlSB0NvbnRhY3QSGgoIUGFz'
-    'c3dvcmQYCCABKAlSCFBhc3N3b3JkEhIKBFJvbGUYCSABKAlSBFJvbGUSFgoGUG9pbnRzGAogAS'
-    'gFUgZQb2ludHMSHgoKUmVmZXJyYWxJRBgLIAEoCVIKUmVmZXJyYWxJRBIzCghJbnRlcmVzdBgM'
-    'IAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RSCEludGVyZXN0');
+    'CglQcm90b1VzZXISDwoDX2lkGAEgASgJUgJJZBIaCgh1c2VybmFtZRgCIAEoCVIIdXNlcm5hbW'
+    'USHAoJZmlyc3RuYW1lGAMgASgJUglmaXJzdG5hbWUSGgoIbGFzdG5hbWUYBCABKAlSCGxhc3Ru'
+    'YW1lEhAKA2RvYhgFIAEoCVIDZG9iEhQKBWVtYWlsGAYgASgJUgVlbWFpbBIYCgdjb250YWN0GA'
+    'cgASgJUgdjb250YWN0EhoKCHBhc3N3b3JkGAggASgJUghwYXNzd29yZBISCgRyb2xlGAkgASgF'
+    'UgRyb2xlEhYKBnBvaW50cxgKIAEoBVIGcG9pbnRzEh4KCnJlZmVycmFsaWQYCyABKAlSCnJlZm'
+    'VycmFsaWQSHAoJaW50ZXJlc3RzGAwgAygJUglpbnRlcmVzdHMSFgoGcXJoYXNoGA0gASgJUgZx'
+    'cmhhc2gSFgoGcXJmaWxlGA4gASgJUgZxcmZpbGU=');
 
 @$core.Deprecated('Use usersDescriptor instead')
 const Users$json = {
@@ -86,71 +90,74 @@ final $typed_data.Uint8List usersDescriptor = $convert.base64Decode(
 const OneUser$json = {
   '1': 'OneUser',
   '2': [
-    {'1': 'UserID', '3': 1, '4': 1, '5': 5, '10': 'UserID'},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
   ],
 };
 
 /// Descriptor for `OneUser`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List oneUserDescriptor = $convert.base64Decode(
-    'CgdPbmVVc2VyEhYKBlVzZXJJRBgBIAEoBVIGVXNlcklE');
+    'CgdPbmVVc2VyEg8KA19pZBgBIAEoCVICSWQ=');
 
 @$core.Deprecated('Use updateOneUserDescriptor instead')
 const UpdateOneUser$json = {
   '1': 'UpdateOneUser',
   '2': [
-    {'1': 'UserID', '3': 1, '4': 1, '5': 5, '10': 'UserID'},
-    {'1': 'Username', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'Username', '17': true},
-    {'1': 'FirstName', '3': 3, '4': 1, '5': 9, '9': 1, '10': 'FirstName', '17': true},
-    {'1': 'LastName', '3': 4, '4': 1, '5': 9, '9': 2, '10': 'LastName', '17': true},
-    {'1': 'DOB', '3': 5, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '9': 3, '10': 'DOB', '17': true},
-    {'1': 'Email', '3': 6, '4': 1, '5': 9, '9': 4, '10': 'Email', '17': true},
-    {'1': 'Contact', '3': 7, '4': 1, '5': 9, '9': 5, '10': 'Contact', '17': true},
-    {'1': 'Password', '3': 8, '4': 1, '5': 9, '9': 6, '10': 'Password', '17': true},
-    {'1': 'Role', '3': 9, '4': 1, '5': 9, '9': 7, '10': 'Role', '17': true},
-    {'1': 'Points', '3': 10, '4': 1, '5': 5, '9': 8, '10': 'Points', '17': true},
-    {'1': 'ReferralID', '3': 11, '4': 1, '5': 9, '9': 9, '10': 'ReferralID', '17': true},
-    {'1': 'Interest', '3': 12, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '9': 10, '10': 'Interest', '17': true},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+    {'1': 'username', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'username', '17': true},
+    {'1': 'firstname', '3': 3, '4': 1, '5': 9, '9': 1, '10': 'firstname', '17': true},
+    {'1': 'lastname', '3': 4, '4': 1, '5': 9, '9': 2, '10': 'lastname', '17': true},
+    {'1': 'dob', '3': 5, '4': 1, '5': 9, '9': 3, '10': 'dob', '17': true},
+    {'1': 'email', '3': 6, '4': 1, '5': 9, '9': 4, '10': 'email', '17': true},
+    {'1': 'contact', '3': 7, '4': 1, '5': 9, '9': 5, '10': 'contact', '17': true},
+    {'1': 'password', '3': 8, '4': 1, '5': 9, '9': 6, '10': 'password', '17': true},
+    {'1': 'role', '3': 9, '4': 1, '5': 5, '9': 7, '10': 'role', '17': true},
+    {'1': 'points', '3': 10, '4': 1, '5': 5, '9': 8, '10': 'points', '17': true},
+    {'1': 'referralid', '3': 11, '4': 1, '5': 9, '9': 9, '10': 'referralid', '17': true},
+    {'1': 'interests', '3': 12, '4': 3, '5': 9, '10': 'interests'},
+    {'1': 'qrhash', '3': 13, '4': 1, '5': 9, '9': 10, '10': 'qrhash', '17': true},
+    {'1': 'qrfile', '3': 14, '4': 1, '5': 9, '9': 11, '10': 'qrfile', '17': true},
   ],
   '8': [
-    {'1': '_Username'},
-    {'1': '_FirstName'},
-    {'1': '_LastName'},
-    {'1': '_DOB'},
-    {'1': '_Email'},
-    {'1': '_Contact'},
-    {'1': '_Password'},
-    {'1': '_Role'},
-    {'1': '_Points'},
-    {'1': '_ReferralID'},
-    {'1': '_Interest'},
+    {'1': '_username'},
+    {'1': '_firstname'},
+    {'1': '_lastname'},
+    {'1': '_dob'},
+    {'1': '_email'},
+    {'1': '_contact'},
+    {'1': '_password'},
+    {'1': '_role'},
+    {'1': '_points'},
+    {'1': '_referralid'},
+    {'1': '_qrhash'},
+    {'1': '_qrfile'},
   ],
 };
 
 /// Descriptor for `UpdateOneUser`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List updateOneUserDescriptor = $convert.base64Decode(
-    'Cg1VcGRhdGVPbmVVc2VyEhYKBlVzZXJJRBgBIAEoBVIGVXNlcklEEh8KCFVzZXJuYW1lGAIgAS'
-    'gJSABSCFVzZXJuYW1liAEBEiEKCUZpcnN0TmFtZRgDIAEoCUgBUglGaXJzdE5hbWWIAQESHwoI'
-    'TGFzdE5hbWUYBCABKAlIAlIITGFzdE5hbWWIAQESMQoDRE9CGAUgASgLMhouZ29vZ2xlLnByb3'
-    'RvYnVmLlRpbWVzdGFtcEgDUgNET0KIAQESGQoFRW1haWwYBiABKAlIBFIFRW1haWyIAQESHQoH'
-    'Q29udGFjdBgHIAEoCUgFUgdDb250YWN0iAEBEh8KCFBhc3N3b3JkGAggASgJSAZSCFBhc3N3b3'
-    'JkiAEBEhcKBFJvbGUYCSABKAlIB1IEUm9sZYgBARIbCgZQb2ludHMYCiABKAVICFIGUG9pbnRz'
-    'iAEBEiMKClJlZmVycmFsSUQYCyABKAlICVIKUmVmZXJyYWxJRIgBARI4CghJbnRlcmVzdBgMIA'
-    'EoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RIClIISW50ZXJlc3SIAQFCCwoJX1VzZXJuYW1l'
-    'QgwKCl9GaXJzdE5hbWVCCwoJX0xhc3ROYW1lQgYKBF9ET0JCCAoGX0VtYWlsQgoKCF9Db250YW'
-    'N0QgsKCV9QYXNzd29yZEIHCgVfUm9sZUIJCgdfUG9pbnRzQg0KC19SZWZlcnJhbElEQgsKCV9J'
-    'bnRlcmVzdA==');
+    'Cg1VcGRhdGVPbmVVc2VyEg8KA19pZBgBIAEoCVICSWQSHwoIdXNlcm5hbWUYAiABKAlIAFIIdX'
+    'Nlcm5hbWWIAQESIQoJZmlyc3RuYW1lGAMgASgJSAFSCWZpcnN0bmFtZYgBARIfCghsYXN0bmFt'
+    'ZRgEIAEoCUgCUghsYXN0bmFtZYgBARIVCgNkb2IYBSABKAlIA1IDZG9iiAEBEhkKBWVtYWlsGA'
+    'YgASgJSARSBWVtYWlsiAEBEh0KB2NvbnRhY3QYByABKAlIBVIHY29udGFjdIgBARIfCghwYXNz'
+    'd29yZBgIIAEoCUgGUghwYXNzd29yZIgBARIXCgRyb2xlGAkgASgFSAdSBHJvbGWIAQESGwoGcG'
+    '9pbnRzGAogASgFSAhSBnBvaW50c4gBARIjCgpyZWZlcnJhbGlkGAsgASgJSAlSCnJlZmVycmFs'
+    'aWSIAQESHAoJaW50ZXJlc3RzGAwgAygJUglpbnRlcmVzdHMSGwoGcXJoYXNoGA0gASgJSApSBn'
+    'FyaGFzaIgBARIbCgZxcmZpbGUYDiABKAlIC1IGcXJmaWxliAEBQgsKCV91c2VybmFtZUIMCgpf'
+    'Zmlyc3RuYW1lQgsKCV9sYXN0bmFtZUIGCgRfZG9iQggKBl9lbWFpbEIKCghfY29udGFjdEILCg'
+    'lfcGFzc3dvcmRCBwoFX3JvbGVCCQoHX3BvaW50c0INCgtfcmVmZXJyYWxpZEIJCgdfcXJoYXNo'
+    'QgkKB19xcmZpbGU=');
 
 @$core.Deprecated('Use loginRequestDescriptor instead')
 const LoginRequest$json = {
   '1': 'LoginRequest',
   '2': [
-    {'1': 'Username', '3': 1, '4': 1, '5': 9, '10': 'Username'},
-    {'1': 'Password', '3': 2, '4': 1, '5': 9, '10': 'Password'},
+    {'1': 'username', '3': 1, '4': 1, '5': 9, '10': 'username'},
+    {'1': 'password', '3': 2, '4': 1, '5': 9, '10': 'password'},
   ],
 };
 
 /// Descriptor for `LoginRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List loginRequestDescriptor = $convert.base64Decode(
-    'CgxMb2dpblJlcXVlc3QSGgoIVXNlcm5hbWUYASABKAlSCFVzZXJuYW1lEhoKCFBhc3N3b3JkGA'
-    'IgASgJUghQYXNzd29yZA==');
+    'CgxMb2dpblJlcXVlc3QSGgoIdXNlcm5hbWUYASABKAlSCHVzZXJuYW1lEhoKCHBhc3N3b3JkGA'
+    'IgASgJUghwYXNzd29yZA==');
 

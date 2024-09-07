@@ -16,32 +16,36 @@ service UserService {
 }
 
 message User {
-    string Username = 1;
-    string FirstName = 2;
-    string LastName = 3;
-    google.protobuf.Timestamp DOB = 4;
-    string Email = 5;
-    string Contact = 6;
-    string Password = 7;
-    string Role = 8;
-    int32 Points = 9;
-    string ReferralID = 10;
-    google.protobuf.Struct Interest = 11;
+    string username = 1;
+    string firstname = 2;
+    string lastname = 3;
+    string dob = 4;
+    string email = 5;
+    string contact = 6;
+    string password = 7;
+    int32 role = 8;
+    int32 points = 9;
+    string referralid = 10;
+    repeated string interests = 11;
+    string qrhash = 12;
+    string qrfile = 13;
 }
 
 message ProtoUser {
-    int32 UserID = 1;
-    string Username = 2;
-    string FirstName = 3;
-    string LastName = 4;
-    google.protobuf.Timestamp DOB = 5;
-    string Email = 6;
-    string Contact = 7;
-    string Password = 8;
-    string Role = 9;
-    int32 Points = 10;
-    string ReferralID = 11;
-    google.protobuf.Struct Interest = 12;
+    string _id = 1;
+    string username = 2;
+    string firstname = 3;
+    string lastname = 4;
+    string dob = 5;
+    string email = 6;
+    string contact = 7;
+    string password = 8;
+    int32 role = 9;
+    int32 points = 10;
+    string referralid = 11;
+    repeated string interests = 12;
+    string qrhash = 13;
+    string qrfile = 14;
 }
 
 message Users {
@@ -49,25 +53,27 @@ message Users {
 }
 
 message OneUser {
-    int32 UserID = 1;
+    string _id = 1;
 }
 
 message UpdateOneUser {
-    int32 UserID = 1;
-    optional string Username = 2;
-    optional string FirstName = 3;
-    optional string LastName = 4;
-    optional google.protobuf.Timestamp DOB = 5;
-    optional string Email = 6;
-    optional string Contact = 7;
-    optional string Password = 8;
-    optional string Role = 9;
-    optional int32 Points = 10;
-    optional string ReferralID = 11;
-    optional google.protobuf.Struct Interest = 12;
+    string _id = 1;
+    optional string username = 2;
+    optional string firstname = 3;
+    optional string lastname = 4;
+    optional string dob = 5;
+    optional string email = 6;
+    optional string contact = 7;
+    optional string password = 8;
+    optional int32 role = 9;
+    optional int32 points = 10;
+    optional string referralid = 11;
+    repeated string interests = 12;
+    optional string qrhash = 13;
+    optional string qrfile = 14;
 }
 
 message LoginRequest {
-    string Username = 1;    
-    string Password = 2; 
+    string username = 1;    
+    string password = 2; 
 }

@@ -13,35 +13,34 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import '../protobuf/struct.pb.dart' as $3;
-import '../protobuf/timestamp.pb.dart' as $2;
-
 class User extends $pb.GeneratedMessage {
   factory User({
     $core.String? username,
-    $core.String? firstName,
-    $core.String? lastName,
-    $2.Timestamp? dOB,
+    $core.String? firstname,
+    $core.String? lastname,
+    $core.String? dob,
     $core.String? email,
     $core.String? contact,
     $core.String? password,
-    $core.String? role,
+    $core.int? role,
     $core.int? points,
-    $core.String? referralID,
-    $3.Struct? interest,
+    $core.String? referralid,
+    $core.Iterable<$core.String>? interests,
+    $core.String? qrhash,
+    $core.String? qrfile,
   }) {
     final $result = create();
     if (username != null) {
       $result.username = username;
     }
-    if (firstName != null) {
-      $result.firstName = firstName;
+    if (firstname != null) {
+      $result.firstname = firstname;
     }
-    if (lastName != null) {
-      $result.lastName = lastName;
+    if (lastname != null) {
+      $result.lastname = lastname;
     }
-    if (dOB != null) {
-      $result.dOB = dOB;
+    if (dob != null) {
+      $result.dob = dob;
     }
     if (email != null) {
       $result.email = email;
@@ -58,11 +57,17 @@ class User extends $pb.GeneratedMessage {
     if (points != null) {
       $result.points = points;
     }
-    if (referralID != null) {
-      $result.referralID = referralID;
+    if (referralid != null) {
+      $result.referralid = referralid;
     }
-    if (interest != null) {
-      $result.interest = interest;
+    if (interests != null) {
+      $result.interests.addAll(interests);
+    }
+    if (qrhash != null) {
+      $result.qrhash = qrhash;
+    }
+    if (qrfile != null) {
+      $result.qrfile = qrfile;
     }
     return $result;
   }
@@ -71,17 +76,19 @@ class User extends $pb.GeneratedMessage {
   factory User.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'User', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'Username', protoName: 'Username')
-    ..aOS(2, _omitFieldNames ? '' : 'FirstName', protoName: 'FirstName')
-    ..aOS(3, _omitFieldNames ? '' : 'LastName', protoName: 'LastName')
-    ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'DOB', protoName: 'DOB', subBuilder: $2.Timestamp.create)
-    ..aOS(5, _omitFieldNames ? '' : 'Email', protoName: 'Email')
-    ..aOS(6, _omitFieldNames ? '' : 'Contact', protoName: 'Contact')
-    ..aOS(7, _omitFieldNames ? '' : 'Password', protoName: 'Password')
-    ..aOS(8, _omitFieldNames ? '' : 'Role', protoName: 'Role')
-    ..a<$core.int>(9, _omitFieldNames ? '' : 'Points', $pb.PbFieldType.O3, protoName: 'Points')
-    ..aOS(10, _omitFieldNames ? '' : 'ReferralID', protoName: 'ReferralID')
-    ..aOM<$3.Struct>(11, _omitFieldNames ? '' : 'Interest', protoName: 'Interest', subBuilder: $3.Struct.create)
+    ..aOS(1, _omitFieldNames ? '' : 'username')
+    ..aOS(2, _omitFieldNames ? '' : 'firstname')
+    ..aOS(3, _omitFieldNames ? '' : 'lastname')
+    ..aOS(4, _omitFieldNames ? '' : 'dob')
+    ..aOS(5, _omitFieldNames ? '' : 'email')
+    ..aOS(6, _omitFieldNames ? '' : 'contact')
+    ..aOS(7, _omitFieldNames ? '' : 'password')
+    ..a<$core.int>(8, _omitFieldNames ? '' : 'role', $pb.PbFieldType.O3)
+    ..a<$core.int>(9, _omitFieldNames ? '' : 'points', $pb.PbFieldType.O3)
+    ..aOS(10, _omitFieldNames ? '' : 'referralid')
+    ..pPS(11, _omitFieldNames ? '' : 'interests')
+    ..aOS(12, _omitFieldNames ? '' : 'qrhash')
+    ..aOS(13, _omitFieldNames ? '' : 'qrfile')
     ..hasRequiredFields = false
   ;
 
@@ -116,33 +123,31 @@ class User extends $pb.GeneratedMessage {
   void clearUsername() => clearField(1);
 
   @$pb.TagNumber(2)
-  $core.String get firstName => $_getSZ(1);
+  $core.String get firstname => $_getSZ(1);
   @$pb.TagNumber(2)
-  set firstName($core.String v) { $_setString(1, v); }
+  set firstname($core.String v) { $_setString(1, v); }
   @$pb.TagNumber(2)
-  $core.bool hasFirstName() => $_has(1);
+  $core.bool hasFirstname() => $_has(1);
   @$pb.TagNumber(2)
-  void clearFirstName() => clearField(2);
+  void clearFirstname() => clearField(2);
 
   @$pb.TagNumber(3)
-  $core.String get lastName => $_getSZ(2);
+  $core.String get lastname => $_getSZ(2);
   @$pb.TagNumber(3)
-  set lastName($core.String v) { $_setString(2, v); }
+  set lastname($core.String v) { $_setString(2, v); }
   @$pb.TagNumber(3)
-  $core.bool hasLastName() => $_has(2);
+  $core.bool hasLastname() => $_has(2);
   @$pb.TagNumber(3)
-  void clearLastName() => clearField(3);
+  void clearLastname() => clearField(3);
 
   @$pb.TagNumber(4)
-  $2.Timestamp get dOB => $_getN(3);
+  $core.String get dob => $_getSZ(3);
   @$pb.TagNumber(4)
-  set dOB($2.Timestamp v) { setField(4, v); }
+  set dob($core.String v) { $_setString(3, v); }
   @$pb.TagNumber(4)
-  $core.bool hasDOB() => $_has(3);
+  $core.bool hasDob() => $_has(3);
   @$pb.TagNumber(4)
-  void clearDOB() => clearField(4);
-  @$pb.TagNumber(4)
-  $2.Timestamp ensureDOB() => $_ensure(3);
+  void clearDob() => clearField(4);
 
   @$pb.TagNumber(5)
   $core.String get email => $_getSZ(4);
@@ -172,9 +177,9 @@ class User extends $pb.GeneratedMessage {
   void clearPassword() => clearField(7);
 
   @$pb.TagNumber(8)
-  $core.String get role => $_getSZ(7);
+  $core.int get role => $_getIZ(7);
   @$pb.TagNumber(8)
-  set role($core.String v) { $_setString(7, v); }
+  set role($core.int v) { $_setSignedInt32(7, v); }
   @$pb.TagNumber(8)
   $core.bool hasRole() => $_has(7);
   @$pb.TagNumber(8)
@@ -190,56 +195,68 @@ class User extends $pb.GeneratedMessage {
   void clearPoints() => clearField(9);
 
   @$pb.TagNumber(10)
-  $core.String get referralID => $_getSZ(9);
+  $core.String get referralid => $_getSZ(9);
   @$pb.TagNumber(10)
-  set referralID($core.String v) { $_setString(9, v); }
+  set referralid($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasReferralID() => $_has(9);
+  $core.bool hasReferralid() => $_has(9);
   @$pb.TagNumber(10)
-  void clearReferralID() => clearField(10);
+  void clearReferralid() => clearField(10);
 
   @$pb.TagNumber(11)
-  $3.Struct get interest => $_getN(10);
-  @$pb.TagNumber(11)
-  set interest($3.Struct v) { setField(11, v); }
-  @$pb.TagNumber(11)
-  $core.bool hasInterest() => $_has(10);
-  @$pb.TagNumber(11)
-  void clearInterest() => clearField(11);
-  @$pb.TagNumber(11)
-  $3.Struct ensureInterest() => $_ensure(10);
+  $core.List<$core.String> get interests => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $core.String get qrhash => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set qrhash($core.String v) { $_setString(11, v); }
+  @$pb.TagNumber(12)
+  $core.bool hasQrhash() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearQrhash() => clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get qrfile => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set qrfile($core.String v) { $_setString(12, v); }
+  @$pb.TagNumber(13)
+  $core.bool hasQrfile() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearQrfile() => clearField(13);
 }
 
 class ProtoUser extends $pb.GeneratedMessage {
   factory ProtoUser({
-    $core.int? userID,
+    $core.String? id,
     $core.String? username,
-    $core.String? firstName,
-    $core.String? lastName,
-    $2.Timestamp? dOB,
+    $core.String? firstname,
+    $core.String? lastname,
+    $core.String? dob,
     $core.String? email,
     $core.String? contact,
     $core.String? password,
-    $core.String? role,
+    $core.int? role,
     $core.int? points,
-    $core.String? referralID,
-    $3.Struct? interest,
+    $core.String? referralid,
+    $core.Iterable<$core.String>? interests,
+    $core.String? qrhash,
+    $core.String? qrfile,
   }) {
     final $result = create();
-    if (userID != null) {
-      $result.userID = userID;
+    if (id != null) {
+      $result.id = id;
     }
     if (username != null) {
       $result.username = username;
     }
-    if (firstName != null) {
-      $result.firstName = firstName;
+    if (firstname != null) {
+      $result.firstname = firstname;
     }
-    if (lastName != null) {
-      $result.lastName = lastName;
+    if (lastname != null) {
+      $result.lastname = lastname;
     }
-    if (dOB != null) {
-      $result.dOB = dOB;
+    if (dob != null) {
+      $result.dob = dob;
     }
     if (email != null) {
       $result.email = email;
@@ -256,11 +273,17 @@ class ProtoUser extends $pb.GeneratedMessage {
     if (points != null) {
       $result.points = points;
     }
-    if (referralID != null) {
-      $result.referralID = referralID;
+    if (referralid != null) {
+      $result.referralid = referralid;
     }
-    if (interest != null) {
-      $result.interest = interest;
+    if (interests != null) {
+      $result.interests.addAll(interests);
+    }
+    if (qrhash != null) {
+      $result.qrhash = qrhash;
+    }
+    if (qrfile != null) {
+      $result.qrfile = qrfile;
     }
     return $result;
   }
@@ -269,18 +292,20 @@ class ProtoUser extends $pb.GeneratedMessage {
   factory ProtoUser.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ProtoUser', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'UserID', $pb.PbFieldType.O3, protoName: 'UserID')
-    ..aOS(2, _omitFieldNames ? '' : 'Username', protoName: 'Username')
-    ..aOS(3, _omitFieldNames ? '' : 'FirstName', protoName: 'FirstName')
-    ..aOS(4, _omitFieldNames ? '' : 'LastName', protoName: 'LastName')
-    ..aOM<$2.Timestamp>(5, _omitFieldNames ? '' : 'DOB', protoName: 'DOB', subBuilder: $2.Timestamp.create)
-    ..aOS(6, _omitFieldNames ? '' : 'Email', protoName: 'Email')
-    ..aOS(7, _omitFieldNames ? '' : 'Contact', protoName: 'Contact')
-    ..aOS(8, _omitFieldNames ? '' : 'Password', protoName: 'Password')
-    ..aOS(9, _omitFieldNames ? '' : 'Role', protoName: 'Role')
-    ..a<$core.int>(10, _omitFieldNames ? '' : 'Points', $pb.PbFieldType.O3, protoName: 'Points')
-    ..aOS(11, _omitFieldNames ? '' : 'ReferralID', protoName: 'ReferralID')
-    ..aOM<$3.Struct>(12, _omitFieldNames ? '' : 'Interest', protoName: 'Interest', subBuilder: $3.Struct.create)
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..aOS(2, _omitFieldNames ? '' : 'username')
+    ..aOS(3, _omitFieldNames ? '' : 'firstname')
+    ..aOS(4, _omitFieldNames ? '' : 'lastname')
+    ..aOS(5, _omitFieldNames ? '' : 'dob')
+    ..aOS(6, _omitFieldNames ? '' : 'email')
+    ..aOS(7, _omitFieldNames ? '' : 'contact')
+    ..aOS(8, _omitFieldNames ? '' : 'password')
+    ..a<$core.int>(9, _omitFieldNames ? '' : 'role', $pb.PbFieldType.O3)
+    ..a<$core.int>(10, _omitFieldNames ? '' : 'points', $pb.PbFieldType.O3)
+    ..aOS(11, _omitFieldNames ? '' : 'referralid')
+    ..pPS(12, _omitFieldNames ? '' : 'interests')
+    ..aOS(13, _omitFieldNames ? '' : 'qrhash')
+    ..aOS(14, _omitFieldNames ? '' : 'qrfile')
     ..hasRequiredFields = false
   ;
 
@@ -306,13 +331,13 @@ class ProtoUser extends $pb.GeneratedMessage {
   static ProtoUser? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get userID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set userID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasUserID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearUserID() => clearField(1);
+  void clearId() => clearField(1);
 
   @$pb.TagNumber(2)
   $core.String get username => $_getSZ(1);
@@ -324,33 +349,31 @@ class ProtoUser extends $pb.GeneratedMessage {
   void clearUsername() => clearField(2);
 
   @$pb.TagNumber(3)
-  $core.String get firstName => $_getSZ(2);
+  $core.String get firstname => $_getSZ(2);
   @$pb.TagNumber(3)
-  set firstName($core.String v) { $_setString(2, v); }
+  set firstname($core.String v) { $_setString(2, v); }
   @$pb.TagNumber(3)
-  $core.bool hasFirstName() => $_has(2);
+  $core.bool hasFirstname() => $_has(2);
   @$pb.TagNumber(3)
-  void clearFirstName() => clearField(3);
+  void clearFirstname() => clearField(3);
 
   @$pb.TagNumber(4)
-  $core.String get lastName => $_getSZ(3);
+  $core.String get lastname => $_getSZ(3);
   @$pb.TagNumber(4)
-  set lastName($core.String v) { $_setString(3, v); }
+  set lastname($core.String v) { $_setString(3, v); }
   @$pb.TagNumber(4)
-  $core.bool hasLastName() => $_has(3);
+  $core.bool hasLastname() => $_has(3);
   @$pb.TagNumber(4)
-  void clearLastName() => clearField(4);
+  void clearLastname() => clearField(4);
 
   @$pb.TagNumber(5)
-  $2.Timestamp get dOB => $_getN(4);
+  $core.String get dob => $_getSZ(4);
   @$pb.TagNumber(5)
-  set dOB($2.Timestamp v) { setField(5, v); }
+  set dob($core.String v) { $_setString(4, v); }
   @$pb.TagNumber(5)
-  $core.bool hasDOB() => $_has(4);
+  $core.bool hasDob() => $_has(4);
   @$pb.TagNumber(5)
-  void clearDOB() => clearField(5);
-  @$pb.TagNumber(5)
-  $2.Timestamp ensureDOB() => $_ensure(4);
+  void clearDob() => clearField(5);
 
   @$pb.TagNumber(6)
   $core.String get email => $_getSZ(5);
@@ -380,9 +403,9 @@ class ProtoUser extends $pb.GeneratedMessage {
   void clearPassword() => clearField(8);
 
   @$pb.TagNumber(9)
-  $core.String get role => $_getSZ(8);
+  $core.int get role => $_getIZ(8);
   @$pb.TagNumber(9)
-  set role($core.String v) { $_setString(8, v); }
+  set role($core.int v) { $_setSignedInt32(8, v); }
   @$pb.TagNumber(9)
   $core.bool hasRole() => $_has(8);
   @$pb.TagNumber(9)
@@ -398,24 +421,34 @@ class ProtoUser extends $pb.GeneratedMessage {
   void clearPoints() => clearField(10);
 
   @$pb.TagNumber(11)
-  $core.String get referralID => $_getSZ(10);
+  $core.String get referralid => $_getSZ(10);
   @$pb.TagNumber(11)
-  set referralID($core.String v) { $_setString(10, v); }
+  set referralid($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasReferralID() => $_has(10);
+  $core.bool hasReferralid() => $_has(10);
   @$pb.TagNumber(11)
-  void clearReferralID() => clearField(11);
+  void clearReferralid() => clearField(11);
 
   @$pb.TagNumber(12)
-  $3.Struct get interest => $_getN(11);
-  @$pb.TagNumber(12)
-  set interest($3.Struct v) { setField(12, v); }
-  @$pb.TagNumber(12)
-  $core.bool hasInterest() => $_has(11);
-  @$pb.TagNumber(12)
-  void clearInterest() => clearField(12);
-  @$pb.TagNumber(12)
-  $3.Struct ensureInterest() => $_ensure(11);
+  $core.List<$core.String> get interests => $_getList(11);
+
+  @$pb.TagNumber(13)
+  $core.String get qrhash => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set qrhash($core.String v) { $_setString(12, v); }
+  @$pb.TagNumber(13)
+  $core.bool hasQrhash() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearQrhash() => clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.String get qrfile => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set qrfile($core.String v) { $_setString(13, v); }
+  @$pb.TagNumber(14)
+  $core.bool hasQrfile() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearQrfile() => clearField(14);
 }
 
 class Users extends $pb.GeneratedMessage {
@@ -464,11 +497,11 @@ class Users extends $pb.GeneratedMessage {
 
 class OneUser extends $pb.GeneratedMessage {
   factory OneUser({
-    $core.int? userID,
+    $core.String? id,
   }) {
     final $result = create();
-    if (userID != null) {
-      $result.userID = userID;
+    if (id != null) {
+      $result.id = id;
     }
     return $result;
   }
@@ -477,7 +510,7 @@ class OneUser extends $pb.GeneratedMessage {
   factory OneUser.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'OneUser', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'UserID', $pb.PbFieldType.O3, protoName: 'UserID')
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
     ..hasRequiredFields = false
   ;
 
@@ -503,45 +536,47 @@ class OneUser extends $pb.GeneratedMessage {
   static OneUser? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get userID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set userID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasUserID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearUserID() => clearField(1);
+  void clearId() => clearField(1);
 }
 
 class UpdateOneUser extends $pb.GeneratedMessage {
   factory UpdateOneUser({
-    $core.int? userID,
+    $core.String? id,
     $core.String? username,
-    $core.String? firstName,
-    $core.String? lastName,
-    $2.Timestamp? dOB,
+    $core.String? firstname,
+    $core.String? lastname,
+    $core.String? dob,
     $core.String? email,
     $core.String? contact,
     $core.String? password,
-    $core.String? role,
+    $core.int? role,
     $core.int? points,
-    $core.String? referralID,
-    $3.Struct? interest,
+    $core.String? referralid,
+    $core.Iterable<$core.String>? interests,
+    $core.String? qrhash,
+    $core.String? qrfile,
   }) {
     final $result = create();
-    if (userID != null) {
-      $result.userID = userID;
+    if (id != null) {
+      $result.id = id;
     }
     if (username != null) {
       $result.username = username;
     }
-    if (firstName != null) {
-      $result.firstName = firstName;
+    if (firstname != null) {
+      $result.firstname = firstname;
     }
-    if (lastName != null) {
-      $result.lastName = lastName;
+    if (lastname != null) {
+      $result.lastname = lastname;
     }
-    if (dOB != null) {
-      $result.dOB = dOB;
+    if (dob != null) {
+      $result.dob = dob;
     }
     if (email != null) {
       $result.email = email;
@@ -558,11 +593,17 @@ class UpdateOneUser extends $pb.GeneratedMessage {
     if (points != null) {
       $result.points = points;
     }
-    if (referralID != null) {
-      $result.referralID = referralID;
+    if (referralid != null) {
+      $result.referralid = referralid;
     }
-    if (interest != null) {
-      $result.interest = interest;
+    if (interests != null) {
+      $result.interests.addAll(interests);
+    }
+    if (qrhash != null) {
+      $result.qrhash = qrhash;
+    }
+    if (qrfile != null) {
+      $result.qrfile = qrfile;
     }
     return $result;
   }
@@ -571,18 +612,20 @@ class UpdateOneUser extends $pb.GeneratedMessage {
   factory UpdateOneUser.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UpdateOneUser', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'UserID', $pb.PbFieldType.O3, protoName: 'UserID')
-    ..aOS(2, _omitFieldNames ? '' : 'Username', protoName: 'Username')
-    ..aOS(3, _omitFieldNames ? '' : 'FirstName', protoName: 'FirstName')
-    ..aOS(4, _omitFieldNames ? '' : 'LastName', protoName: 'LastName')
-    ..aOM<$2.Timestamp>(5, _omitFieldNames ? '' : 'DOB', protoName: 'DOB', subBuilder: $2.Timestamp.create)
-    ..aOS(6, _omitFieldNames ? '' : 'Email', protoName: 'Email')
-    ..aOS(7, _omitFieldNames ? '' : 'Contact', protoName: 'Contact')
-    ..aOS(8, _omitFieldNames ? '' : 'Password', protoName: 'Password')
-    ..aOS(9, _omitFieldNames ? '' : 'Role', protoName: 'Role')
-    ..a<$core.int>(10, _omitFieldNames ? '' : 'Points', $pb.PbFieldType.O3, protoName: 'Points')
-    ..aOS(11, _omitFieldNames ? '' : 'ReferralID', protoName: 'ReferralID')
-    ..aOM<$3.Struct>(12, _omitFieldNames ? '' : 'Interest', protoName: 'Interest', subBuilder: $3.Struct.create)
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..aOS(2, _omitFieldNames ? '' : 'username')
+    ..aOS(3, _omitFieldNames ? '' : 'firstname')
+    ..aOS(4, _omitFieldNames ? '' : 'lastname')
+    ..aOS(5, _omitFieldNames ? '' : 'dob')
+    ..aOS(6, _omitFieldNames ? '' : 'email')
+    ..aOS(7, _omitFieldNames ? '' : 'contact')
+    ..aOS(8, _omitFieldNames ? '' : 'password')
+    ..a<$core.int>(9, _omitFieldNames ? '' : 'role', $pb.PbFieldType.O3)
+    ..a<$core.int>(10, _omitFieldNames ? '' : 'points', $pb.PbFieldType.O3)
+    ..aOS(11, _omitFieldNames ? '' : 'referralid')
+    ..pPS(12, _omitFieldNames ? '' : 'interests')
+    ..aOS(13, _omitFieldNames ? '' : 'qrhash')
+    ..aOS(14, _omitFieldNames ? '' : 'qrfile')
     ..hasRequiredFields = false
   ;
 
@@ -608,13 +651,13 @@ class UpdateOneUser extends $pb.GeneratedMessage {
   static UpdateOneUser? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get userID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set userID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasUserID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearUserID() => clearField(1);
+  void clearId() => clearField(1);
 
   @$pb.TagNumber(2)
   $core.String get username => $_getSZ(1);
@@ -626,33 +669,31 @@ class UpdateOneUser extends $pb.GeneratedMessage {
   void clearUsername() => clearField(2);
 
   @$pb.TagNumber(3)
-  $core.String get firstName => $_getSZ(2);
+  $core.String get firstname => $_getSZ(2);
   @$pb.TagNumber(3)
-  set firstName($core.String v) { $_setString(2, v); }
+  set firstname($core.String v) { $_setString(2, v); }
   @$pb.TagNumber(3)
-  $core.bool hasFirstName() => $_has(2);
+  $core.bool hasFirstname() => $_has(2);
   @$pb.TagNumber(3)
-  void clearFirstName() => clearField(3);
+  void clearFirstname() => clearField(3);
 
   @$pb.TagNumber(4)
-  $core.String get lastName => $_getSZ(3);
+  $core.String get lastname => $_getSZ(3);
   @$pb.TagNumber(4)
-  set lastName($core.String v) { $_setString(3, v); }
+  set lastname($core.String v) { $_setString(3, v); }
   @$pb.TagNumber(4)
-  $core.bool hasLastName() => $_has(3);
+  $core.bool hasLastname() => $_has(3);
   @$pb.TagNumber(4)
-  void clearLastName() => clearField(4);
+  void clearLastname() => clearField(4);
 
   @$pb.TagNumber(5)
-  $2.Timestamp get dOB => $_getN(4);
+  $core.String get dob => $_getSZ(4);
   @$pb.TagNumber(5)
-  set dOB($2.Timestamp v) { setField(5, v); }
+  set dob($core.String v) { $_setString(4, v); }
   @$pb.TagNumber(5)
-  $core.bool hasDOB() => $_has(4);
+  $core.bool hasDob() => $_has(4);
   @$pb.TagNumber(5)
-  void clearDOB() => clearField(5);
-  @$pb.TagNumber(5)
-  $2.Timestamp ensureDOB() => $_ensure(4);
+  void clearDob() => clearField(5);
 
   @$pb.TagNumber(6)
   $core.String get email => $_getSZ(5);
@@ -682,9 +723,9 @@ class UpdateOneUser extends $pb.GeneratedMessage {
   void clearPassword() => clearField(8);
 
   @$pb.TagNumber(9)
-  $core.String get role => $_getSZ(8);
+  $core.int get role => $_getIZ(8);
   @$pb.TagNumber(9)
-  set role($core.String v) { $_setString(8, v); }
+  set role($core.int v) { $_setSignedInt32(8, v); }
   @$pb.TagNumber(9)
   $core.bool hasRole() => $_has(8);
   @$pb.TagNumber(9)
@@ -700,24 +741,34 @@ class UpdateOneUser extends $pb.GeneratedMessage {
   void clearPoints() => clearField(10);
 
   @$pb.TagNumber(11)
-  $core.String get referralID => $_getSZ(10);
+  $core.String get referralid => $_getSZ(10);
   @$pb.TagNumber(11)
-  set referralID($core.String v) { $_setString(10, v); }
+  set referralid($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasReferralID() => $_has(10);
+  $core.bool hasReferralid() => $_has(10);
   @$pb.TagNumber(11)
-  void clearReferralID() => clearField(11);
+  void clearReferralid() => clearField(11);
 
   @$pb.TagNumber(12)
-  $3.Struct get interest => $_getN(11);
-  @$pb.TagNumber(12)
-  set interest($3.Struct v) { setField(12, v); }
-  @$pb.TagNumber(12)
-  $core.bool hasInterest() => $_has(11);
-  @$pb.TagNumber(12)
-  void clearInterest() => clearField(12);
-  @$pb.TagNumber(12)
-  $3.Struct ensureInterest() => $_ensure(11);
+  $core.List<$core.String> get interests => $_getList(11);
+
+  @$pb.TagNumber(13)
+  $core.String get qrhash => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set qrhash($core.String v) { $_setString(12, v); }
+  @$pb.TagNumber(13)
+  $core.bool hasQrhash() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearQrhash() => clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.String get qrfile => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set qrfile($core.String v) { $_setString(13, v); }
+  @$pb.TagNumber(14)
+  $core.bool hasQrfile() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearQrfile() => clearField(14);
 }
 
 class LoginRequest extends $pb.GeneratedMessage {
@@ -739,8 +790,8 @@ class LoginRequest extends $pb.GeneratedMessage {
   factory LoginRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'LoginRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'Username', protoName: 'Username')
-    ..aOS(2, _omitFieldNames ? '' : 'Password', protoName: 'Password')
+    ..aOS(1, _omitFieldNames ? '' : 'username')
+    ..aOS(2, _omitFieldNames ? '' : 'password')
     ..hasRequiredFields = false
   ;
 

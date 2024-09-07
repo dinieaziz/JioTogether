@@ -1,8 +1,5 @@
-import 'package:age_together/services/grpc/protobuf/struct.pb.dart';
-import 'package:age_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'package:age_together/services/grpc/user/user.pb.dart';
 import 'package:age_together/services/user_service.dart';
-import 'package:fixnum/fixnum.dart';
 
 void main() async {
   final userService = UserService();
@@ -10,37 +7,40 @@ void main() async {
   // Create a new User instance for testing
   final newUser = User(
     username: 'iShowMeat1',
-    firstName: 'Darren1',
-    lastName: 'Watkins1',
-    dOB: Timestamp(seconds: Int64(DateTime.now().millisecondsSinceEpoch ~/ 1000)),
+    firstname: 'Darren1',
+    lastname: 'Watkins1',
+    dob: '01-01-2000',
     email: 'ishow@meat.com',
     contact: '98765432', 
     password: 'Testest1',
-    role: 'organisation', 
+    role: 1, 
     points: 100, 
-    referralID: 'REF12345', 
-    interest: Struct() 
+    referralid: 'REF12345', 
+    interests: null,
+    qrfile: 'HASH12345',
+    qrhash: 'CODE12345'
   );
 
-  final updateUser = UpdateOneUser
-  (
-    userID: 9,
+  final updateUser = UpdateOneUser(
+    // id: 9,
     username: 'iShowMeat',
-    firstName: 'Darren',
-    lastName: 'Watkins',
-    dOB: Timestamp(seconds: Int64(DateTime.now().millisecondsSinceEpoch ~/ 1000)),
+    firstname: 'Darren',
+    lastname: 'Watkins',
+    dob: '01-01-2000',
     email: 'ishow@meat.com',
     contact: '98765432', 
     password: 'Testest1',
-    role: 'user', 
+    role: 1, 
     points: 20, 
-    referralID: 'REF12345', 
-    interest: Struct() 
+    referralid: 'REF12345', 
+    interests: ['streaming', 'barking'],
+    qrfile: 'HASH12345',
+    qrhash: 'CODE12345'
   );
 
   try {
     final createdUser = await userService.createUser(newUser);
-    print('Created user: \n$createdUser');
+    print('Created user: $createdUser');
 
     final allUsers = await userService.findAllUsers();
     print('$allUsers');
