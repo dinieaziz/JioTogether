@@ -22,5 +22,5 @@ jobs:
       
       - name: Run Docker build script
         run: |
-          chmod +x ./AgeTogether-Services/build.sh
-          ./AgeTogether-Services/build.sh
+          chmod +x ./JioTogether-Services/build.sh
+          ./JioTogether-Services/build.sh
