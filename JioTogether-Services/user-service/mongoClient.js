@@ -1,0 +1,77 @@
+import mongoose from 'mongoose';
+
+// Establish a MongoDB connection using Mongoose
+export const connectDB = async () => {
+  try {
+    await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
+      user: "root",
+      pass: "abangbongba",
+    });
+    console.log("Connected to MongoDB");
+  } catch (err) {
+    console.error("Error connecting to MongoDB", err);
+  }
+};
+
+// Define the User schema
+const UserSchema = new mongoose.Schema({
+  id: {
+    type: String, // UID for the user
+    required: false,
+    unique: true,
+  },
+  username: {
+    type: String,
+    required: true,
+  },
+  firstname: {
+    type: String,
+    required: true,
+  },
+  dob: {
+    type: String,
+    required: true,
+  },
+  email: {
+    type: String,
+    required: true,
+  },
+  contact: {
+    type: Number,
+    required: true,
+  },
+  password: {
+    type: String,
+    required: true,
+  },
+  role: {
+    type: Number,
+    required: true,
+  },
+  points: {
+    type: Number,
+    required: false,
+  },
+  referralid: {
+    type: String, //same as username
+    required: false,
+  },
+  interests: {
+    type: [String],
+    required: false,
+  },
+  qrhash: {
+    type: String,
+    required: true,
+  },
+  qrfile: {
+    type: String,
+    required: true,
+  },
+}, {
+  timestamps: false,  
+  collection: 'User',  
+});
+
+// Create the User model
+export const User = mongoose.model('User', UserSchema);

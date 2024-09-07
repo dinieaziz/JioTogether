@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package user;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+service UserService {
+    rpc CreateUser (User) returns (ProtoUser);
+    rpc FindAllUsers (google.protobuf.Empty) returns (Users);
+    rpc FindOneUser (OneUser) returns (ProtoUser);
+    rpc UpdateUser (UpdateOneUser) returns (ProtoUser);
+    rpc DeleteUser (OneUser) returns (google.protobuf.Empty);
+    rpc Login (LoginRequest) returns (OneUser);
+}
+
+message User {
+    string username = 1;
+    string firstname = 2;
+    string lastname = 3;
+    string dob = 4;
+    string email = 5;
+    string contact = 6;
+    string password = 7;
+    int32 role = 8;
+    int32 points = 9;
+    string referralid = 10;
+    repeated string interests = 11;
+    string qrhash = 12;
+    string qrfile = 13;
+}
+
+message ProtoUser {
+    string _id = 1;
+    string username = 2;
+    string firstname = 3;
+    string lastname = 4;
+    string dob = 5;
+    string email = 6;
+    string contact = 7;
+    string password = 8;
+    int32 role = 9;
+    int32 points = 10;
+    string referralid = 11;
+    repeated string interests = 12;
+    string qrhash = 13;
+    string qrfile = 14;
+}
+
+message Users {
+    repeated ProtoUser users = 1;
+}
+
+message OneUser {
+    string _id = 1;
+}
+
+message UpdateOneUser {
+    string _id = 1;
+    optional string username = 2;
+    optional string firstname = 3;
+    optional string lastname = 4;
+    optional string dob = 5;
+    optional string email = 6;
+    optional string contact = 7;
+    optional string password = 8;
+    optional int32 role = 9;
+    optional int32 points = 10;
+    optional string referralid = 11;
+    repeated string interests = 12;
+    optional string qrhash = 13;
+    optional string qrfile = 14;
+}
+
+message LoginRequest {
+    string username = 1;    
+    string password = 2; 
+}
