@@ -1,0 +1,30 @@
+name: jio_together
+description: "JioTogether is a mobile application aimed at rekindling the kampung spirit amongst seniors by encouraging them to participate and play an active role in activities, such as karaoke and gardening."
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.1
+
+dependencies:
+  fixnum: ^1.1.0
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  grpc: ^4.0.1
+  mobile_scanner: ^5.2.2
+  protobuf: ^3.1.0
+  shared_preferences: ^2.3.0
+  flutter_svg: ^2.0.10+1
+  flutter_web_auth_2: ^3.0.0
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/myinfo.svg
