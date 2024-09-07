@@ -18,7 +18,7 @@ export const connectDB = async () => {
 // Define the User schema
 const UserSchema = new mongoose.Schema({
   UserID: {
-    type: String, // UID for the activity
+    type: String, // UID for the user
     required: true,
     unique: true,
   },
@@ -75,5 +75,5 @@ const UserSchema = new mongoose.Schema({
   collection: 'User',  
 });
 
-// Create the Activity model
+// Create the User model
 export const User = mongoose.model('User', UserSchema);

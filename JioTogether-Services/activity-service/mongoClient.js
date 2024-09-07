@@ -15,7 +15,7 @@ export const connectDB = async () => {
   }
 };
 
-// Define the User schema
+// Define the Activity schema
 const ActivitySchema = new mongoose.Schema({
   ActivityID: {
     type: String, // UID for the activity
@@ -70,5 +70,41 @@ const ActivitySchema = new mongoose.Schema({
   collection: 'Activity',  
 });
 
+// Define the UserActivity schema
+const UserActivitySchema = new mongoose.Schema({
+  UserActivityID: {
+    type: String, // UID for the UserActivity
+    required: true,
+    unique: true,
+  },
+  UserID: {
+    type: String, // Reference to the User
+    required: true,
+  },
+  ActivityID: {
+    type: String, // Reference to the Activity
+    required: true,
+  },
+  Datetime: {
+    type: Date,
+    required: true,
+  },
+  Status: {
+    type: Number,
+    required: true,
+  },
+  Rating: {
+    type: Number,
+    required: false,
+  }
+}, {
+  timestamps: false,  
+  collection: 'UserActivity',  
+});
+
+
 // Create the Activity model
 export const Activity = mongoose.model('Activity', ActivitySchema);
+
+// Create the UserActivity model
+export const UserActivity = mongoose.model('UserActivity', UserActivitySchema);
