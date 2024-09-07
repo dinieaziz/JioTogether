@@ -5,7 +5,7 @@ import { User, connectDB } from "./mongoClient.js";
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
-const PORT = 5002;
+const PORT = 5001;
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
@@ -63,7 +63,7 @@ server.addService(userProto.user.UserService.service, {
   // Find one user by ID
   FindOneUser: async (call, callback) => {
     try {
-      const user = await User.findOne({ userid: call.request.userid });
+      const user = await User.findOne({ _id: call.request._id });
       if (user) {
         callback(null, user.toObject());
       } else {
@@ -95,7 +95,7 @@ server.addService(userProto.user.UserService.service, {
 
       // Find and update the user
       const updatedUser = await User.findOneAndUpdate(
-        { userid: userUpdates.userid },
+        { _id: userUpdates._id },
         userUpdates,
         { new: true } // Return the updated document
       );
@@ -120,8 +120,8 @@ server.addService(userProto.user.UserService.service, {
   // Delete user by ID
   DeleteUser: async (call, callback) => {
     try {
-      const userid = call.request.userid;
-      const result = await User.deleteOne({ userid: userid });
+      const _id = call.request._id;
+      const result = await User.deleteOne({ _id: _id });
       if (result.deletedCount > 0) {
          callback(null, null);
       } else {
@@ -137,28 +137,6 @@ server.addService(userProto.user.UserService.service, {
         details: "Internal server error",
       });
    }
-  },
-
-  // Login user
-  Login: async (call, callback) => {
-    const user = call.request;
-    try {
-      const loginResponse = await User.findOne({ Uusername: user.username, password: user.password });
-      if (loginResponse) {
-        callback(null, loginResponse.toObject());
-      } else {
-        callback({
-          code: grpc.status.NOT_FOUND,
-          details: "User not found or invalid credentials",
-        });
-      }
-    } catch (error) {
-      console.error("Error during login:", error);
-      callback({
-        code: grpc.status.INTERNAL,
-        details: "Internal server error",
-      });
-    }
   },
 });
 

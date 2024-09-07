@@ -8,12 +8,12 @@ class UserService {
   
   UserService(): channel = ClientChannel(
         '127.0.0.1',
-        port: 5002,
+        port: 5001,
         options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
       ),
       client = UserServiceClient(ClientChannel(
         '127.0.0.1',
-        port: 5002,
+        port: 5001,
         options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
       ));
 
@@ -27,55 +27,53 @@ class UserService {
   }
 
   // Find all users
-  Future<Users> findAllUsers() {
+  Future<Users> findAllUsers() async {
     try {
-      return client.findAllUsers(Empty());
+      return await client.findAllUsers(Empty());
     } catch (e) {
       throw const GrpcError.internal('Failed to find all users');
     }
   }
 
   // Find one user by ID
-  Future<ProtoUser> findOneUser(String id) {
+  Future<ProtoUser> findOneUser(String id) async {
     try {
-      OneUser request = OneUser()..id = id;
-      
-      return client.findOneUser(request);
+      return await client.findOneUser(OneUser()..id = id);
     } catch (e) {
       throw const GrpcError.internal('Failed to find one user');
     }
   }
   
   // Update user
-Future<ProtoUser> updateUser(UpdateOneUser payload) {
-  try {
-    UpdateOneUser request = UpdateOneUser()
-      ..username = payload.username
-      ..firstname = payload.firstname
-      ..lastname = payload.lastname
-      ..dob = payload.dob
-      ..email = payload.email
-      ..contact = payload.contact
-      ..password = payload.password
-      ..role = payload.role
-      ..points = payload.points
-      ..referralid = payload.referralid
-      ..interests.addAll(payload.interests)
-      ..qrhash = payload.qrhash
-      ..qrfile = payload.qrfile;
+  Future<ProtoUser> updateUser(UpdateOneUser payload) async{
+    try {
+      UpdateOneUser request = UpdateOneUser()
+        ..id = payload.id
+        ..username = payload.username
+        ..firstname = payload.firstname
+        ..lastname = payload.lastname
+        ..dob = payload.dob
+        ..email = payload.email
+        ..contact = payload.contact
+        ..password = payload.password
+        ..role = payload.role
+        ..points = payload.points
+        ..referralid = payload.referralid
+        ..interests.addAll(payload.interests)
+        ..qrhash = payload.qrhash
+        ..qrfile = payload.qrfile
+        ..description = payload.description;
 
-    return client.updateUser(request);
-  } catch (e) {
-    throw const GrpcError.internal('Failed to update user');
+      return await client.updateUser(request);
+    } catch (e) {
+      throw const GrpcError.internal('Failed to update user');
+    }
   }
-}
 
   // Delete user by ID
-  Future<Empty> deleteUser(String id) {
+  Future<Empty> deleteUser(String id) async {
     try {  
-      OneUser request = OneUser()..id = id;
-
-      return client.deleteUser(request);
+      return await client.deleteUser(OneUser()..id = id);
     } catch (e) {
       throw const GrpcError.internal('Failed to delete user');
     }

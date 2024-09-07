@@ -29,6 +29,7 @@ message User {
     repeated string interests = 11;
     string qrhash = 12;
     string qrfile = 13;
+    string description = 14;
 }
 
 message ProtoUser {
@@ -46,6 +47,7 @@ message ProtoUser {
     repeated string interests = 12;
     string qrhash = 13;
     string qrfile = 14;
+    string description = 15;
 }
 
 message Users {
@@ -71,6 +73,7 @@ message UpdateOneUser {
     repeated string interests = 12;
     optional string qrhash = 13;
     optional string qrfile = 14;
+    optional string description = 15;
 }
 
 message LoginRequest {

@@ -28,6 +28,7 @@ class User extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? interests,
     $core.String? qrhash,
     $core.String? qrfile,
+    $core.String? description,
   }) {
     final $result = create();
     if (username != null) {
@@ -69,6 +70,9 @@ class User extends $pb.GeneratedMessage {
     if (qrfile != null) {
       $result.qrfile = qrfile;
     }
+    if (description != null) {
+      $result.description = description;
+    }
     return $result;
   }
   User._() : super();
@@ -89,6 +93,7 @@ class User extends $pb.GeneratedMessage {
     ..pPS(11, _omitFieldNames ? '' : 'interests')
     ..aOS(12, _omitFieldNames ? '' : 'qrhash')
     ..aOS(13, _omitFieldNames ? '' : 'qrfile')
+    ..aOS(14, _omitFieldNames ? '' : 'description')
     ..hasRequiredFields = false
   ;
 
@@ -223,6 +228,15 @@ class User extends $pb.GeneratedMessage {
   $core.bool hasQrfile() => $_has(12);
   @$pb.TagNumber(13)
   void clearQrfile() => clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.String get description => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set description($core.String v) { $_setString(13, v); }
+  @$pb.TagNumber(14)
+  $core.bool hasDescription() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearDescription() => clearField(14);
 }
 
 class ProtoUser extends $pb.GeneratedMessage {
@@ -241,6 +255,7 @@ class ProtoUser extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? interests,
     $core.String? qrhash,
     $core.String? qrfile,
+    $core.String? description,
   }) {
     final $result = create();
     if (id != null) {
@@ -285,6 +300,9 @@ class ProtoUser extends $pb.GeneratedMessage {
     if (qrfile != null) {
       $result.qrfile = qrfile;
     }
+    if (description != null) {
+      $result.description = description;
+    }
     return $result;
   }
   ProtoUser._() : super();
@@ -306,6 +324,7 @@ class ProtoUser extends $pb.GeneratedMessage {
     ..pPS(12, _omitFieldNames ? '' : 'interests')
     ..aOS(13, _omitFieldNames ? '' : 'qrhash')
     ..aOS(14, _omitFieldNames ? '' : 'qrfile')
+    ..aOS(15, _omitFieldNames ? '' : 'description')
     ..hasRequiredFields = false
   ;
 
@@ -449,6 +468,15 @@ class ProtoUser extends $pb.GeneratedMessage {
   $core.bool hasQrfile() => $_has(13);
   @$pb.TagNumber(14)
   void clearQrfile() => clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get description => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set description($core.String v) { $_setString(14, v); }
+  @$pb.TagNumber(15)
+  $core.bool hasDescription() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearDescription() => clearField(15);
 }
 
 class Users extends $pb.GeneratedMessage {
@@ -561,6 +589,7 @@ class UpdateOneUser extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? interests,
     $core.String? qrhash,
     $core.String? qrfile,
+    $core.String? description,
   }) {
     final $result = create();
     if (id != null) {
@@ -605,6 +634,9 @@ class UpdateOneUser extends $pb.GeneratedMessage {
     if (qrfile != null) {
       $result.qrfile = qrfile;
     }
+    if (description != null) {
+      $result.description = description;
+    }
     return $result;
   }
   UpdateOneUser._() : super();
@@ -626,6 +658,7 @@ class UpdateOneUser extends $pb.GeneratedMessage {
     ..pPS(12, _omitFieldNames ? '' : 'interests')
     ..aOS(13, _omitFieldNames ? '' : 'qrhash')
     ..aOS(14, _omitFieldNames ? '' : 'qrfile')
+    ..aOS(15, _omitFieldNames ? '' : 'description')
     ..hasRequiredFields = false
   ;
 
@@ -769,6 +802,15 @@ class UpdateOneUser extends $pb.GeneratedMessage {
   $core.bool hasQrfile() => $_has(13);
   @$pb.TagNumber(14)
   void clearQrfile() => clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get description => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set description($core.String v) { $_setString(14, v); }
+  @$pb.TagNumber(15)
+  $core.bool hasDescription() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearDescription() => clearField(15);
 }
 
 class LoginRequest extends $pb.GeneratedMessage {

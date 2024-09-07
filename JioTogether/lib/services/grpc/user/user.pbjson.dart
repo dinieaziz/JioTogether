@@ -30,6 +30,7 @@ const User$json = {
     {'1': 'interests', '3': 11, '4': 3, '5': 9, '10': 'interests'},
     {'1': 'qrhash', '3': 12, '4': 1, '5': 9, '10': 'qrhash'},
     {'1': 'qrfile', '3': 13, '4': 1, '5': 9, '10': 'qrfile'},
+    {'1': 'description', '3': 14, '4': 1, '5': 9, '10': 'description'},
   ],
 };
 
@@ -41,7 +42,7 @@ final $typed_data.Uint8List userDescriptor = $convert.base64Decode(
     'dvcmQYByABKAlSCHBhc3N3b3JkEhIKBHJvbGUYCCABKAVSBHJvbGUSFgoGcG9pbnRzGAkgASgF'
     'UgZwb2ludHMSHgoKcmVmZXJyYWxpZBgKIAEoCVIKcmVmZXJyYWxpZBIcCglpbnRlcmVzdHMYCy'
     'ADKAlSCWludGVyZXN0cxIWCgZxcmhhc2gYDCABKAlSBnFyaGFzaBIWCgZxcmZpbGUYDSABKAlS'
-    'BnFyZmlsZQ==');
+    'BnFyZmlsZRIgCgtkZXNjcmlwdGlvbhgOIAEoCVILZGVzY3JpcHRpb24=');
 
 @$core.Deprecated('Use protoUserDescriptor instead')
 const ProtoUser$json = {
@@ -61,6 +62,7 @@ const ProtoUser$json = {
     {'1': 'interests', '3': 12, '4': 3, '5': 9, '10': 'interests'},
     {'1': 'qrhash', '3': 13, '4': 1, '5': 9, '10': 'qrhash'},
     {'1': 'qrfile', '3': 14, '4': 1, '5': 9, '10': 'qrfile'},
+    {'1': 'description', '3': 15, '4': 1, '5': 9, '10': 'description'},
   ],
 };
 
@@ -72,7 +74,8 @@ final $typed_data.Uint8List protoUserDescriptor = $convert.base64Decode(
     'cgASgJUgdjb250YWN0EhoKCHBhc3N3b3JkGAggASgJUghwYXNzd29yZBISCgRyb2xlGAkgASgF'
     'UgRyb2xlEhYKBnBvaW50cxgKIAEoBVIGcG9pbnRzEh4KCnJlZmVycmFsaWQYCyABKAlSCnJlZm'
     'VycmFsaWQSHAoJaW50ZXJlc3RzGAwgAygJUglpbnRlcmVzdHMSFgoGcXJoYXNoGA0gASgJUgZx'
-    'cmhhc2gSFgoGcXJmaWxlGA4gASgJUgZxcmZpbGU=');
+    'cmhhc2gSFgoGcXJmaWxlGA4gASgJUgZxcmZpbGUSIAoLZGVzY3JpcHRpb24YDyABKAlSC2Rlc2'
+    'NyaXB0aW9u');
 
 @$core.Deprecated('Use usersDescriptor instead')
 const Users$json = {
@@ -116,6 +119,7 @@ const UpdateOneUser$json = {
     {'1': 'interests', '3': 12, '4': 3, '5': 9, '10': 'interests'},
     {'1': 'qrhash', '3': 13, '4': 1, '5': 9, '9': 10, '10': 'qrhash', '17': true},
     {'1': 'qrfile', '3': 14, '4': 1, '5': 9, '9': 11, '10': 'qrfile', '17': true},
+    {'1': 'description', '3': 15, '4': 1, '5': 9, '9': 12, '10': 'description', '17': true},
   ],
   '8': [
     {'1': '_username'},
@@ -130,6 +134,7 @@ const UpdateOneUser$json = {
     {'1': '_referralid'},
     {'1': '_qrhash'},
     {'1': '_qrfile'},
+    {'1': '_description'},
   ],
 };
 
@@ -142,10 +147,11 @@ final $typed_data.Uint8List updateOneUserDescriptor = $convert.base64Decode(
     'd29yZBgIIAEoCUgGUghwYXNzd29yZIgBARIXCgRyb2xlGAkgASgFSAdSBHJvbGWIAQESGwoGcG'
     '9pbnRzGAogASgFSAhSBnBvaW50c4gBARIjCgpyZWZlcnJhbGlkGAsgASgJSAlSCnJlZmVycmFs'
     'aWSIAQESHAoJaW50ZXJlc3RzGAwgAygJUglpbnRlcmVzdHMSGwoGcXJoYXNoGA0gASgJSApSBn'
-    'FyaGFzaIgBARIbCgZxcmZpbGUYDiABKAlIC1IGcXJmaWxliAEBQgsKCV91c2VybmFtZUIMCgpf'
-    'Zmlyc3RuYW1lQgsKCV9sYXN0bmFtZUIGCgRfZG9iQggKBl9lbWFpbEIKCghfY29udGFjdEILCg'
-    'lfcGFzc3dvcmRCBwoFX3JvbGVCCQoHX3BvaW50c0INCgtfcmVmZXJyYWxpZEIJCgdfcXJoYXNo'
-    'QgkKB19xcmZpbGU=');
+    'FyaGFzaIgBARIbCgZxcmZpbGUYDiABKAlIC1IGcXJmaWxliAEBEiUKC2Rlc2NyaXB0aW9uGA8g'
+    'ASgJSAxSC2Rlc2NyaXB0aW9uiAEBQgsKCV91c2VybmFtZUIMCgpfZmlyc3RuYW1lQgsKCV9sYX'
+    'N0bmFtZUIGCgRfZG9iQggKBl9lbWFpbEIKCghfY29udGFjdEILCglfcGFzc3dvcmRCBwoFX3Jv'
+    'bGVCCQoHX3BvaW50c0INCgtfcmVmZXJyYWxpZEIJCgdfcXJoYXNoQgkKB19xcmZpbGVCDgoMX2'
+    'Rlc2NyaXB0aW9u');
 
 @$core.Deprecated('Use loginRequestDescriptor instead')
 const LoginRequest$json = {
