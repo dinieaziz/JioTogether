@@ -13,25 +13,28 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import '../protobuf/struct.pb.dart' as $2;
-import '../protobuf/timestamp.pb.dart' as $3;
+import '../protobuf/timestamp.pb.dart' as $2;
 
+/// Activity
 class Activity extends $pb.GeneratedMessage {
   factory Activity({
-    $core.int? organiserID,
+    $core.String? organiserid,
     $core.String? name,
     $core.String? description,
-    $core.String? registerCode,
-    $core.int? noParticipants,
-    $core.int? noVolunteers,
-    $2.Struct? dateInfo,
-    $2.Struct? location,
-    $2.Struct? media,
-    $2.Struct? tags,
+    $core.int? noparticipants,
+    $core.int? novolunteers,
+    $core.String? startdate,
+    $core.String? enddate,
+    $core.String? locationname,
+    $core.String? locationline1,
+    $core.String? locationline2,
+    $core.String? locationpostal,
+    $core.Iterable<$core.String>? media,
+    $core.Iterable<$core.String>? tags,
   }) {
     final $result = create();
-    if (organiserID != null) {
-      $result.organiserID = organiserID;
+    if (organiserid != null) {
+      $result.organiserid = organiserid;
     }
     if (name != null) {
       $result.name = name;
@@ -39,26 +42,35 @@ class Activity extends $pb.GeneratedMessage {
     if (description != null) {
       $result.description = description;
     }
-    if (registerCode != null) {
-      $result.registerCode = registerCode;
+    if (noparticipants != null) {
+      $result.noparticipants = noparticipants;
     }
-    if (noParticipants != null) {
-      $result.noParticipants = noParticipants;
+    if (novolunteers != null) {
+      $result.novolunteers = novolunteers;
     }
-    if (noVolunteers != null) {
-      $result.noVolunteers = noVolunteers;
+    if (startdate != null) {
+      $result.startdate = startdate;
     }
-    if (dateInfo != null) {
-      $result.dateInfo = dateInfo;
+    if (enddate != null) {
+      $result.enddate = enddate;
     }
-    if (location != null) {
-      $result.location = location;
+    if (locationname != null) {
+      $result.locationname = locationname;
+    }
+    if (locationline1 != null) {
+      $result.locationline1 = locationline1;
+    }
+    if (locationline2 != null) {
+      $result.locationline2 = locationline2;
+    }
+    if (locationpostal != null) {
+      $result.locationpostal = locationpostal;
     }
     if (media != null) {
-      $result.media = media;
+      $result.media.addAll(media);
     }
     if (tags != null) {
-      $result.tags = tags;
+      $result.tags.addAll(tags);
     }
     return $result;
   }
@@ -67,16 +79,19 @@ class Activity extends $pb.GeneratedMessage {
   factory Activity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'Activity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'OrganiserID', $pb.PbFieldType.O3, protoName: 'OrganiserID')
-    ..aOS(2, _omitFieldNames ? '' : 'Name', protoName: 'Name')
-    ..aOS(3, _omitFieldNames ? '' : 'Description', protoName: 'Description')
-    ..aOS(4, _omitFieldNames ? '' : 'RegisterCode', protoName: 'RegisterCode')
-    ..a<$core.int>(5, _omitFieldNames ? '' : 'NoParticipants', $pb.PbFieldType.O3, protoName: 'NoParticipants')
-    ..a<$core.int>(6, _omitFieldNames ? '' : 'NoVolunteers', $pb.PbFieldType.O3, protoName: 'NoVolunteers')
-    ..aOM<$2.Struct>(7, _omitFieldNames ? '' : 'DateInfo', protoName: 'DateInfo', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(8, _omitFieldNames ? '' : 'Location', protoName: 'Location', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(9, _omitFieldNames ? '' : 'Media', protoName: 'Media', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(10, _omitFieldNames ? '' : 'Tags', protoName: 'Tags', subBuilder: $2.Struct.create)
+    ..aOS(1, _omitFieldNames ? '' : 'organiserid')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'description')
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'noparticipants', $pb.PbFieldType.O3)
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'novolunteers', $pb.PbFieldType.O3)
+    ..aOS(6, _omitFieldNames ? '' : 'startdate')
+    ..aOS(7, _omitFieldNames ? '' : 'enddate')
+    ..aOS(8, _omitFieldNames ? '' : 'locationname')
+    ..aOS(9, _omitFieldNames ? '' : 'locationline1')
+    ..aOS(10, _omitFieldNames ? '' : 'locationline2')
+    ..aOS(11, _omitFieldNames ? '' : 'locationpostal')
+    ..pPS(12, _omitFieldNames ? '' : 'media')
+    ..pPS(13, _omitFieldNames ? '' : 'tags')
     ..hasRequiredFields = false
   ;
 
@@ -102,13 +117,13 @@ class Activity extends $pb.GeneratedMessage {
   static Activity? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get organiserID => $_getIZ(0);
+  $core.String get organiserid => $_getSZ(0);
   @$pb.TagNumber(1)
-  set organiserID($core.int v) { $_setSignedInt32(0, v); }
+  set organiserid($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasOrganiserID() => $_has(0);
+  $core.bool hasOrganiserid() => $_has(0);
   @$pb.TagNumber(1)
-  void clearOrganiserID() => clearField(1);
+  void clearOrganiserid() => clearField(1);
 
   @$pb.TagNumber(2)
   $core.String get name => $_getSZ(1);
@@ -129,97 +144,107 @@ class Activity extends $pb.GeneratedMessage {
   void clearDescription() => clearField(3);
 
   @$pb.TagNumber(4)
-  $core.String get registerCode => $_getSZ(3);
+  $core.int get noparticipants => $_getIZ(3);
   @$pb.TagNumber(4)
-  set registerCode($core.String v) { $_setString(3, v); }
+  set noparticipants($core.int v) { $_setSignedInt32(3, v); }
   @$pb.TagNumber(4)
-  $core.bool hasRegisterCode() => $_has(3);
+  $core.bool hasNoparticipants() => $_has(3);
   @$pb.TagNumber(4)
-  void clearRegisterCode() => clearField(4);
+  void clearNoparticipants() => clearField(4);
 
   @$pb.TagNumber(5)
-  $core.int get noParticipants => $_getIZ(4);
+  $core.int get novolunteers => $_getIZ(4);
   @$pb.TagNumber(5)
-  set noParticipants($core.int v) { $_setSignedInt32(4, v); }
+  set novolunteers($core.int v) { $_setSignedInt32(4, v); }
   @$pb.TagNumber(5)
-  $core.bool hasNoParticipants() => $_has(4);
+  $core.bool hasNovolunteers() => $_has(4);
   @$pb.TagNumber(5)
-  void clearNoParticipants() => clearField(5);
+  void clearNovolunteers() => clearField(5);
 
   @$pb.TagNumber(6)
-  $core.int get noVolunteers => $_getIZ(5);
+  $core.String get startdate => $_getSZ(5);
   @$pb.TagNumber(6)
-  set noVolunteers($core.int v) { $_setSignedInt32(5, v); }
+  set startdate($core.String v) { $_setString(5, v); }
   @$pb.TagNumber(6)
-  $core.bool hasNoVolunteers() => $_has(5);
+  $core.bool hasStartdate() => $_has(5);
   @$pb.TagNumber(6)
-  void clearNoVolunteers() => clearField(6);
+  void clearStartdate() => clearField(6);
 
   @$pb.TagNumber(7)
-  $2.Struct get dateInfo => $_getN(6);
+  $core.String get enddate => $_getSZ(6);
   @$pb.TagNumber(7)
-  set dateInfo($2.Struct v) { setField(7, v); }
+  set enddate($core.String v) { $_setString(6, v); }
   @$pb.TagNumber(7)
-  $core.bool hasDateInfo() => $_has(6);
+  $core.bool hasEnddate() => $_has(6);
   @$pb.TagNumber(7)
-  void clearDateInfo() => clearField(7);
-  @$pb.TagNumber(7)
-  $2.Struct ensureDateInfo() => $_ensure(6);
+  void clearEnddate() => clearField(7);
 
   @$pb.TagNumber(8)
-  $2.Struct get location => $_getN(7);
+  $core.String get locationname => $_getSZ(7);
   @$pb.TagNumber(8)
-  set location($2.Struct v) { setField(8, v); }
+  set locationname($core.String v) { $_setString(7, v); }
   @$pb.TagNumber(8)
-  $core.bool hasLocation() => $_has(7);
+  $core.bool hasLocationname() => $_has(7);
   @$pb.TagNumber(8)
-  void clearLocation() => clearField(8);
-  @$pb.TagNumber(8)
-  $2.Struct ensureLocation() => $_ensure(7);
+  void clearLocationname() => clearField(8);
 
   @$pb.TagNumber(9)
-  $2.Struct get media => $_getN(8);
+  $core.String get locationline1 => $_getSZ(8);
   @$pb.TagNumber(9)
-  set media($2.Struct v) { setField(9, v); }
+  set locationline1($core.String v) { $_setString(8, v); }
   @$pb.TagNumber(9)
-  $core.bool hasMedia() => $_has(8);
+  $core.bool hasLocationline1() => $_has(8);
   @$pb.TagNumber(9)
-  void clearMedia() => clearField(9);
-  @$pb.TagNumber(9)
-  $2.Struct ensureMedia() => $_ensure(8);
+  void clearLocationline1() => clearField(9);
 
   @$pb.TagNumber(10)
-  $2.Struct get tags => $_getN(9);
+  $core.String get locationline2 => $_getSZ(9);
   @$pb.TagNumber(10)
-  set tags($2.Struct v) { setField(10, v); }
+  set locationline2($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasTags() => $_has(9);
+  $core.bool hasLocationline2() => $_has(9);
   @$pb.TagNumber(10)
-  void clearTags() => clearField(10);
-  @$pb.TagNumber(10)
-  $2.Struct ensureTags() => $_ensure(9);
+  void clearLocationline2() => clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get locationpostal => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set locationpostal($core.String v) { $_setString(10, v); }
+  @$pb.TagNumber(11)
+  $core.bool hasLocationpostal() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearLocationpostal() => clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.List<$core.String> get media => $_getList(11);
+
+  @$pb.TagNumber(13)
+  $core.List<$core.String> get tags => $_getList(12);
 }
 
 class ProtoActivity extends $pb.GeneratedMessage {
   factory ProtoActivity({
-    $core.int? activityID,
-    $core.int? organiserID,
+    $core.String? id,
+    $core.String? organiserid,
     $core.String? name,
     $core.String? description,
-    $core.String? registerCode,
-    $core.int? noParticipants,
-    $core.int? noVolunteers,
-    $2.Struct? dateInfo,
-    $2.Struct? location,
-    $2.Struct? media,
-    $2.Struct? tags,
+    $core.int? noparticipants,
+    $core.int? novolunteers,
+    $core.String? startdate,
+    $core.String? enddate,
+    $core.String? locationname,
+    $core.String? locationline1,
+    $core.String? locationline2,
+    $core.String? locationpostal,
+    $core.Iterable<$core.String>? media,
+    $core.Iterable<$core.String>? tags,
   }) {
     final $result = create();
-    if (activityID != null) {
-      $result.activityID = activityID;
+    if (id != null) {
+      $result.id = id;
     }
-    if (organiserID != null) {
-      $result.organiserID = organiserID;
+    if (organiserid != null) {
+      $result.organiserid = organiserid;
     }
     if (name != null) {
       $result.name = name;
@@ -227,26 +252,35 @@ class ProtoActivity extends $pb.GeneratedMessage {
     if (description != null) {
       $result.description = description;
     }
-    if (registerCode != null) {
-      $result.registerCode = registerCode;
+    if (noparticipants != null) {
+      $result.noparticipants = noparticipants;
     }
-    if (noParticipants != null) {
-      $result.noParticipants = noParticipants;
+    if (novolunteers != null) {
+      $result.novolunteers = novolunteers;
     }
-    if (noVolunteers != null) {
-      $result.noVolunteers = noVolunteers;
+    if (startdate != null) {
+      $result.startdate = startdate;
     }
-    if (dateInfo != null) {
-      $result.dateInfo = dateInfo;
+    if (enddate != null) {
+      $result.enddate = enddate;
     }
-    if (location != null) {
-      $result.location = location;
+    if (locationname != null) {
+      $result.locationname = locationname;
+    }
+    if (locationline1 != null) {
+      $result.locationline1 = locationline1;
+    }
+    if (locationline2 != null) {
+      $result.locationline2 = locationline2;
+    }
+    if (locationpostal != null) {
+      $result.locationpostal = locationpostal;
     }
     if (media != null) {
-      $result.media = media;
+      $result.media.addAll(media);
     }
     if (tags != null) {
-      $result.tags = tags;
+      $result.tags.addAll(tags);
     }
     return $result;
   }
@@ -255,17 +289,20 @@ class ProtoActivity extends $pb.GeneratedMessage {
   factory ProtoActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ProtoActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'ActivityID', $pb.PbFieldType.O3, protoName: 'ActivityID')
-    ..a<$core.int>(2, _omitFieldNames ? '' : 'OrganiserID', $pb.PbFieldType.O3, protoName: 'OrganiserID')
-    ..aOS(3, _omitFieldNames ? '' : 'Name', protoName: 'Name')
-    ..aOS(4, _omitFieldNames ? '' : 'Description', protoName: 'Description')
-    ..aOS(5, _omitFieldNames ? '' : 'RegisterCode', protoName: 'RegisterCode')
-    ..a<$core.int>(6, _omitFieldNames ? '' : 'NoParticipants', $pb.PbFieldType.O3, protoName: 'NoParticipants')
-    ..a<$core.int>(7, _omitFieldNames ? '' : 'NoVolunteers', $pb.PbFieldType.O3, protoName: 'NoVolunteers')
-    ..aOM<$2.Struct>(8, _omitFieldNames ? '' : 'DateInfo', protoName: 'DateInfo', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(9, _omitFieldNames ? '' : 'Location', protoName: 'Location', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(10, _omitFieldNames ? '' : 'Media', protoName: 'Media', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(11, _omitFieldNames ? '' : 'Tags', protoName: 'Tags', subBuilder: $2.Struct.create)
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..aOS(2, _omitFieldNames ? '' : 'organiserid')
+    ..aOS(3, _omitFieldNames ? '' : 'name')
+    ..aOS(4, _omitFieldNames ? '' : 'description')
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'noparticipants', $pb.PbFieldType.O3)
+    ..a<$core.int>(6, _omitFieldNames ? '' : 'novolunteers', $pb.PbFieldType.O3)
+    ..aOS(7, _omitFieldNames ? '' : 'startdate')
+    ..aOS(8, _omitFieldNames ? '' : 'enddate')
+    ..aOS(9, _omitFieldNames ? '' : 'locationname')
+    ..aOS(10, _omitFieldNames ? '' : 'locationline1')
+    ..aOS(11, _omitFieldNames ? '' : 'locationline2')
+    ..aOS(12, _omitFieldNames ? '' : 'locationpostal')
+    ..pPS(13, _omitFieldNames ? '' : 'media')
+    ..pPS(14, _omitFieldNames ? '' : 'tags')
     ..hasRequiredFields = false
   ;
 
@@ -291,22 +328,22 @@ class ProtoActivity extends $pb.GeneratedMessage {
   static ProtoActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get activityID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set activityID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasActivityID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearActivityID() => clearField(1);
+  void clearId() => clearField(1);
 
   @$pb.TagNumber(2)
-  $core.int get organiserID => $_getIZ(1);
+  $core.String get organiserid => $_getSZ(1);
   @$pb.TagNumber(2)
-  set organiserID($core.int v) { $_setSignedInt32(1, v); }
+  set organiserid($core.String v) { $_setString(1, v); }
   @$pb.TagNumber(2)
-  $core.bool hasOrganiserID() => $_has(1);
+  $core.bool hasOrganiserid() => $_has(1);
   @$pb.TagNumber(2)
-  void clearOrganiserID() => clearField(2);
+  void clearOrganiserid() => clearField(2);
 
   @$pb.TagNumber(3)
   $core.String get name => $_getSZ(2);
@@ -327,75 +364,82 @@ class ProtoActivity extends $pb.GeneratedMessage {
   void clearDescription() => clearField(4);
 
   @$pb.TagNumber(5)
-  $core.String get registerCode => $_getSZ(4);
+  $core.int get noparticipants => $_getIZ(4);
   @$pb.TagNumber(5)
-  set registerCode($core.String v) { $_setString(4, v); }
+  set noparticipants($core.int v) { $_setSignedInt32(4, v); }
   @$pb.TagNumber(5)
-  $core.bool hasRegisterCode() => $_has(4);
+  $core.bool hasNoparticipants() => $_has(4);
   @$pb.TagNumber(5)
-  void clearRegisterCode() => clearField(5);
+  void clearNoparticipants() => clearField(5);
 
   @$pb.TagNumber(6)
-  $core.int get noParticipants => $_getIZ(5);
+  $core.int get novolunteers => $_getIZ(5);
   @$pb.TagNumber(6)
-  set noParticipants($core.int v) { $_setSignedInt32(5, v); }
+  set novolunteers($core.int v) { $_setSignedInt32(5, v); }
   @$pb.TagNumber(6)
-  $core.bool hasNoParticipants() => $_has(5);
+  $core.bool hasNovolunteers() => $_has(5);
   @$pb.TagNumber(6)
-  void clearNoParticipants() => clearField(6);
+  void clearNovolunteers() => clearField(6);
 
   @$pb.TagNumber(7)
-  $core.int get noVolunteers => $_getIZ(6);
+  $core.String get startdate => $_getSZ(6);
   @$pb.TagNumber(7)
-  set noVolunteers($core.int v) { $_setSignedInt32(6, v); }
+  set startdate($core.String v) { $_setString(6, v); }
   @$pb.TagNumber(7)
-  $core.bool hasNoVolunteers() => $_has(6);
+  $core.bool hasStartdate() => $_has(6);
   @$pb.TagNumber(7)
-  void clearNoVolunteers() => clearField(7);
+  void clearStartdate() => clearField(7);
 
   @$pb.TagNumber(8)
-  $2.Struct get dateInfo => $_getN(7);
+  $core.String get enddate => $_getSZ(7);
   @$pb.TagNumber(8)
-  set dateInfo($2.Struct v) { setField(8, v); }
+  set enddate($core.String v) { $_setString(7, v); }
   @$pb.TagNumber(8)
-  $core.bool hasDateInfo() => $_has(7);
+  $core.bool hasEnddate() => $_has(7);
   @$pb.TagNumber(8)
-  void clearDateInfo() => clearField(8);
-  @$pb.TagNumber(8)
-  $2.Struct ensureDateInfo() => $_ensure(7);
+  void clearEnddate() => clearField(8);
 
   @$pb.TagNumber(9)
-  $2.Struct get location => $_getN(8);
+  $core.String get locationname => $_getSZ(8);
   @$pb.TagNumber(9)
-  set location($2.Struct v) { setField(9, v); }
+  set locationname($core.String v) { $_setString(8, v); }
   @$pb.TagNumber(9)
-  $core.bool hasLocation() => $_has(8);
+  $core.bool hasLocationname() => $_has(8);
   @$pb.TagNumber(9)
-  void clearLocation() => clearField(9);
-  @$pb.TagNumber(9)
-  $2.Struct ensureLocation() => $_ensure(8);
+  void clearLocationname() => clearField(9);
 
   @$pb.TagNumber(10)
-  $2.Struct get media => $_getN(9);
+  $core.String get locationline1 => $_getSZ(9);
   @$pb.TagNumber(10)
-  set media($2.Struct v) { setField(10, v); }
+  set locationline1($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasMedia() => $_has(9);
+  $core.bool hasLocationline1() => $_has(9);
   @$pb.TagNumber(10)
-  void clearMedia() => clearField(10);
-  @$pb.TagNumber(10)
-  $2.Struct ensureMedia() => $_ensure(9);
+  void clearLocationline1() => clearField(10);
 
   @$pb.TagNumber(11)
-  $2.Struct get tags => $_getN(10);
+  $core.String get locationline2 => $_getSZ(10);
   @$pb.TagNumber(11)
-  set tags($2.Struct v) { setField(11, v); }
+  set locationline2($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasTags() => $_has(10);
+  $core.bool hasLocationline2() => $_has(10);
   @$pb.TagNumber(11)
-  void clearTags() => clearField(11);
-  @$pb.TagNumber(11)
-  $2.Struct ensureTags() => $_ensure(10);
+  void clearLocationline2() => clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get locationpostal => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set locationpostal($core.String v) { $_setString(11, v); }
+  @$pb.TagNumber(12)
+  $core.bool hasLocationpostal() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearLocationpostal() => clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.List<$core.String> get media => $_getList(12);
+
+  @$pb.TagNumber(14)
+  $core.List<$core.String> get tags => $_getList(13);
 }
 
 class Activities extends $pb.GeneratedMessage {
@@ -444,11 +488,11 @@ class Activities extends $pb.GeneratedMessage {
 
 class OneActivity extends $pb.GeneratedMessage {
   factory OneActivity({
-    $core.int? activityID,
+    $core.String? id,
   }) {
     final $result = create();
-    if (activityID != null) {
-      $result.activityID = activityID;
+    if (id != null) {
+      $result.id = id;
     }
     return $result;
   }
@@ -457,7 +501,7 @@ class OneActivity extends $pb.GeneratedMessage {
   factory OneActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'OneActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'ActivityID', $pb.PbFieldType.O3, protoName: 'ActivityID')
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
     ..hasRequiredFields = false
   ;
 
@@ -483,35 +527,38 @@ class OneActivity extends $pb.GeneratedMessage {
   static OneActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get activityID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set activityID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasActivityID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearActivityID() => clearField(1);
+  void clearId() => clearField(1);
 }
 
 class UpdateOneActivity extends $pb.GeneratedMessage {
   factory UpdateOneActivity({
-    $core.int? activityID,
-    $core.int? organiserID,
+    $core.String? id,
+    $core.String? organiserid,
     $core.String? name,
     $core.String? description,
-    $core.String? registerCode,
-    $core.int? noParticipants,
-    $core.int? noVolunteers,
-    $2.Struct? dateInfo,
-    $2.Struct? location,
-    $2.Struct? media,
-    $2.Struct? tags,
+    $core.int? noparticipants,
+    $core.int? novolunteers,
+    $core.String? startdate,
+    $core.String? enddate,
+    $core.String? locationname,
+    $core.String? locationline1,
+    $core.String? locationline2,
+    $core.String? locationpostal,
+    $core.Iterable<$core.String>? media,
+    $core.Iterable<$core.String>? tags,
   }) {
     final $result = create();
-    if (activityID != null) {
-      $result.activityID = activityID;
+    if (id != null) {
+      $result.id = id;
     }
-    if (organiserID != null) {
-      $result.organiserID = organiserID;
+    if (organiserid != null) {
+      $result.organiserid = organiserid;
     }
     if (name != null) {
       $result.name = name;
@@ -519,26 +566,35 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
     if (description != null) {
       $result.description = description;
     }
-    if (registerCode != null) {
-      $result.registerCode = registerCode;
+    if (noparticipants != null) {
+      $result.noparticipants = noparticipants;
     }
-    if (noParticipants != null) {
-      $result.noParticipants = noParticipants;
+    if (novolunteers != null) {
+      $result.novolunteers = novolunteers;
     }
-    if (noVolunteers != null) {
-      $result.noVolunteers = noVolunteers;
+    if (startdate != null) {
+      $result.startdate = startdate;
     }
-    if (dateInfo != null) {
-      $result.dateInfo = dateInfo;
+    if (enddate != null) {
+      $result.enddate = enddate;
     }
-    if (location != null) {
-      $result.location = location;
+    if (locationname != null) {
+      $result.locationname = locationname;
+    }
+    if (locationline1 != null) {
+      $result.locationline1 = locationline1;
+    }
+    if (locationline2 != null) {
+      $result.locationline2 = locationline2;
+    }
+    if (locationpostal != null) {
+      $result.locationpostal = locationpostal;
     }
     if (media != null) {
-      $result.media = media;
+      $result.media.addAll(media);
     }
     if (tags != null) {
-      $result.tags = tags;
+      $result.tags.addAll(tags);
     }
     return $result;
   }
@@ -547,17 +603,20 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
   factory UpdateOneActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UpdateOneActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'ActivityID', $pb.PbFieldType.O3, protoName: 'ActivityID')
-    ..a<$core.int>(2, _omitFieldNames ? '' : 'OrganiserID', $pb.PbFieldType.O3, protoName: 'OrganiserID')
-    ..aOS(3, _omitFieldNames ? '' : 'Name', protoName: 'Name')
-    ..aOS(4, _omitFieldNames ? '' : 'Description', protoName: 'Description')
-    ..aOS(5, _omitFieldNames ? '' : 'RegisterCode', protoName: 'RegisterCode')
-    ..a<$core.int>(6, _omitFieldNames ? '' : 'NoParticipants', $pb.PbFieldType.O3, protoName: 'NoParticipants')
-    ..a<$core.int>(7, _omitFieldNames ? '' : 'NoVolunteers', $pb.PbFieldType.O3, protoName: 'NoVolunteers')
-    ..aOM<$2.Struct>(8, _omitFieldNames ? '' : 'DateInfo', protoName: 'DateInfo', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(9, _omitFieldNames ? '' : 'Location', protoName: 'Location', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(10, _omitFieldNames ? '' : 'Media', protoName: 'Media', subBuilder: $2.Struct.create)
-    ..aOM<$2.Struct>(11, _omitFieldNames ? '' : 'Tags', protoName: 'Tags', subBuilder: $2.Struct.create)
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..aOS(2, _omitFieldNames ? '' : 'organiserid')
+    ..aOS(3, _omitFieldNames ? '' : 'name')
+    ..aOS(4, _omitFieldNames ? '' : 'description')
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'noparticipants', $pb.PbFieldType.O3)
+    ..a<$core.int>(6, _omitFieldNames ? '' : 'novolunteers', $pb.PbFieldType.O3)
+    ..aOS(7, _omitFieldNames ? '' : 'startdate')
+    ..aOS(8, _omitFieldNames ? '' : 'enddate')
+    ..aOS(9, _omitFieldNames ? '' : 'locationname')
+    ..aOS(10, _omitFieldNames ? '' : 'locationline1')
+    ..aOS(11, _omitFieldNames ? '' : 'locationline2')
+    ..aOS(12, _omitFieldNames ? '' : 'locationpostal')
+    ..pPS(13, _omitFieldNames ? '' : 'media')
+    ..pPS(14, _omitFieldNames ? '' : 'tags')
     ..hasRequiredFields = false
   ;
 
@@ -583,22 +642,22 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
   static UpdateOneActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get activityID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set activityID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasActivityID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearActivityID() => clearField(1);
+  void clearId() => clearField(1);
 
   @$pb.TagNumber(2)
-  $core.int get organiserID => $_getIZ(1);
+  $core.String get organiserid => $_getSZ(1);
   @$pb.TagNumber(2)
-  set organiserID($core.int v) { $_setSignedInt32(1, v); }
+  set organiserid($core.String v) { $_setString(1, v); }
   @$pb.TagNumber(2)
-  $core.bool hasOrganiserID() => $_has(1);
+  $core.bool hasOrganiserid() => $_has(1);
   @$pb.TagNumber(2)
-  void clearOrganiserID() => clearField(2);
+  void clearOrganiserid() => clearField(2);
 
   @$pb.TagNumber(3)
   $core.String get name => $_getSZ(2);
@@ -619,91 +678,99 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
   void clearDescription() => clearField(4);
 
   @$pb.TagNumber(5)
-  $core.String get registerCode => $_getSZ(4);
+  $core.int get noparticipants => $_getIZ(4);
   @$pb.TagNumber(5)
-  set registerCode($core.String v) { $_setString(4, v); }
+  set noparticipants($core.int v) { $_setSignedInt32(4, v); }
   @$pb.TagNumber(5)
-  $core.bool hasRegisterCode() => $_has(4);
+  $core.bool hasNoparticipants() => $_has(4);
   @$pb.TagNumber(5)
-  void clearRegisterCode() => clearField(5);
+  void clearNoparticipants() => clearField(5);
 
   @$pb.TagNumber(6)
-  $core.int get noParticipants => $_getIZ(5);
+  $core.int get novolunteers => $_getIZ(5);
   @$pb.TagNumber(6)
-  set noParticipants($core.int v) { $_setSignedInt32(5, v); }
+  set novolunteers($core.int v) { $_setSignedInt32(5, v); }
   @$pb.TagNumber(6)
-  $core.bool hasNoParticipants() => $_has(5);
+  $core.bool hasNovolunteers() => $_has(5);
   @$pb.TagNumber(6)
-  void clearNoParticipants() => clearField(6);
+  void clearNovolunteers() => clearField(6);
 
   @$pb.TagNumber(7)
-  $core.int get noVolunteers => $_getIZ(6);
+  $core.String get startdate => $_getSZ(6);
   @$pb.TagNumber(7)
-  set noVolunteers($core.int v) { $_setSignedInt32(6, v); }
+  set startdate($core.String v) { $_setString(6, v); }
   @$pb.TagNumber(7)
-  $core.bool hasNoVolunteers() => $_has(6);
+  $core.bool hasStartdate() => $_has(6);
   @$pb.TagNumber(7)
-  void clearNoVolunteers() => clearField(7);
+  void clearStartdate() => clearField(7);
 
   @$pb.TagNumber(8)
-  $2.Struct get dateInfo => $_getN(7);
+  $core.String get enddate => $_getSZ(7);
   @$pb.TagNumber(8)
-  set dateInfo($2.Struct v) { setField(8, v); }
+  set enddate($core.String v) { $_setString(7, v); }
   @$pb.TagNumber(8)
-  $core.bool hasDateInfo() => $_has(7);
+  $core.bool hasEnddate() => $_has(7);
   @$pb.TagNumber(8)
-  void clearDateInfo() => clearField(8);
-  @$pb.TagNumber(8)
-  $2.Struct ensureDateInfo() => $_ensure(7);
+  void clearEnddate() => clearField(8);
 
   @$pb.TagNumber(9)
-  $2.Struct get location => $_getN(8);
+  $core.String get locationname => $_getSZ(8);
   @$pb.TagNumber(9)
-  set location($2.Struct v) { setField(9, v); }
+  set locationname($core.String v) { $_setString(8, v); }
   @$pb.TagNumber(9)
-  $core.bool hasLocation() => $_has(8);
+  $core.bool hasLocationname() => $_has(8);
   @$pb.TagNumber(9)
-  void clearLocation() => clearField(9);
-  @$pb.TagNumber(9)
-  $2.Struct ensureLocation() => $_ensure(8);
+  void clearLocationname() => clearField(9);
 
   @$pb.TagNumber(10)
-  $2.Struct get media => $_getN(9);
+  $core.String get locationline1 => $_getSZ(9);
   @$pb.TagNumber(10)
-  set media($2.Struct v) { setField(10, v); }
+  set locationline1($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasMedia() => $_has(9);
+  $core.bool hasLocationline1() => $_has(9);
   @$pb.TagNumber(10)
-  void clearMedia() => clearField(10);
-  @$pb.TagNumber(10)
-  $2.Struct ensureMedia() => $_ensure(9);
+  void clearLocationline1() => clearField(10);
 
   @$pb.TagNumber(11)
-  $2.Struct get tags => $_getN(10);
+  $core.String get locationline2 => $_getSZ(10);
   @$pb.TagNumber(11)
-  set tags($2.Struct v) { setField(11, v); }
+  set locationline2($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasTags() => $_has(10);
+  $core.bool hasLocationline2() => $_has(10);
   @$pb.TagNumber(11)
-  void clearTags() => clearField(11);
-  @$pb.TagNumber(11)
-  $2.Struct ensureTags() => $_ensure(10);
+  void clearLocationline2() => clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get locationpostal => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set locationpostal($core.String v) { $_setString(11, v); }
+  @$pb.TagNumber(12)
+  $core.bool hasLocationpostal() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearLocationpostal() => clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.List<$core.String> get media => $_getList(12);
+
+  @$pb.TagNumber(14)
+  $core.List<$core.String> get tags => $_getList(13);
 }
 
+/// User activity
 class AttendOneActivity extends $pb.GeneratedMessage {
   factory AttendOneActivity({
-    $core.int? userID,
-    $core.int? activityID,
-    $3.Timestamp? datetime,
+    $core.String? userid,
+    $core.String? activityid,
+    $2.Timestamp? datetime,
     $core.int? status,
     $core.int? rating,
   }) {
     final $result = create();
-    if (userID != null) {
-      $result.userID = userID;
+    if (userid != null) {
+      $result.userid = userid;
     }
-    if (activityID != null) {
-      $result.activityID = activityID;
+    if (activityid != null) {
+      $result.activityid = activityid;
     }
     if (datetime != null) {
       $result.datetime = datetime;
@@ -721,11 +788,11 @@ class AttendOneActivity extends $pb.GeneratedMessage {
   factory AttendOneActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AttendOneActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'UserID', $pb.PbFieldType.O3, protoName: 'UserID')
-    ..a<$core.int>(2, _omitFieldNames ? '' : 'ActivityID', $pb.PbFieldType.O3, protoName: 'ActivityID')
-    ..aOM<$3.Timestamp>(3, _omitFieldNames ? '' : 'Datetime', protoName: 'Datetime', subBuilder: $3.Timestamp.create)
-    ..a<$core.int>(4, _omitFieldNames ? '' : 'Status', $pb.PbFieldType.O3, protoName: 'Status')
-    ..a<$core.int>(5, _omitFieldNames ? '' : 'Rating', $pb.PbFieldType.O3, protoName: 'Rating')
+    ..aOS(1, _omitFieldNames ? '' : 'userid')
+    ..aOS(2, _omitFieldNames ? '' : 'activityid')
+    ..aOM<$2.Timestamp>(3, _omitFieldNames ? '' : 'datetime', subBuilder: $2.Timestamp.create)
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'status', $pb.PbFieldType.O3)
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'rating', $pb.PbFieldType.O3)
     ..hasRequiredFields = false
   ;
 
@@ -751,33 +818,33 @@ class AttendOneActivity extends $pb.GeneratedMessage {
   static AttendOneActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get userID => $_getIZ(0);
+  $core.String get userid => $_getSZ(0);
   @$pb.TagNumber(1)
-  set userID($core.int v) { $_setSignedInt32(0, v); }
+  set userid($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasUserID() => $_has(0);
+  $core.bool hasUserid() => $_has(0);
   @$pb.TagNumber(1)
-  void clearUserID() => clearField(1);
+  void clearUserid() => clearField(1);
 
   @$pb.TagNumber(2)
-  $core.int get activityID => $_getIZ(1);
+  $core.String get activityid => $_getSZ(1);
   @$pb.TagNumber(2)
-  set activityID($core.int v) { $_setSignedInt32(1, v); }
+  set activityid($core.String v) { $_setString(1, v); }
   @$pb.TagNumber(2)
-  $core.bool hasActivityID() => $_has(1);
+  $core.bool hasActivityid() => $_has(1);
   @$pb.TagNumber(2)
-  void clearActivityID() => clearField(2);
+  void clearActivityid() => clearField(2);
 
   @$pb.TagNumber(3)
-  $3.Timestamp get datetime => $_getN(2);
+  $2.Timestamp get datetime => $_getN(2);
   @$pb.TagNumber(3)
-  set datetime($3.Timestamp v) { setField(3, v); }
+  set datetime($2.Timestamp v) { setField(3, v); }
   @$pb.TagNumber(3)
   $core.bool hasDatetime() => $_has(2);
   @$pb.TagNumber(3)
   void clearDatetime() => clearField(3);
   @$pb.TagNumber(3)
-  $3.Timestamp ensureDatetime() => $_ensure(2);
+  $2.Timestamp ensureDatetime() => $_ensure(2);
 
   @$pb.TagNumber(4)
   $core.int get status => $_getIZ(3);
@@ -800,22 +867,22 @@ class AttendOneActivity extends $pb.GeneratedMessage {
 
 class UserActivity extends $pb.GeneratedMessage {
   factory UserActivity({
-    $core.int? userActivityID,
-    $core.int? userID,
-    $core.int? activityID,
-    $3.Timestamp? datetime,
+    $core.String? id,
+    $core.String? userid,
+    $core.String? activityid,
+    $2.Timestamp? datetime,
     $core.int? status,
     $core.int? rating,
   }) {
     final $result = create();
-    if (userActivityID != null) {
-      $result.userActivityID = userActivityID;
+    if (id != null) {
+      $result.id = id;
     }
-    if (userID != null) {
-      $result.userID = userID;
+    if (userid != null) {
+      $result.userid = userid;
     }
-    if (activityID != null) {
-      $result.activityID = activityID;
+    if (activityid != null) {
+      $result.activityid = activityid;
     }
     if (datetime != null) {
       $result.datetime = datetime;
@@ -833,12 +900,12 @@ class UserActivity extends $pb.GeneratedMessage {
   factory UserActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UserActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
-    ..a<$core.int>(1, _omitFieldNames ? '' : 'UserActivityID', $pb.PbFieldType.O3, protoName: 'UserActivityID')
-    ..a<$core.int>(2, _omitFieldNames ? '' : 'UserID', $pb.PbFieldType.O3, protoName: 'UserID')
-    ..a<$core.int>(3, _omitFieldNames ? '' : 'ActivityID', $pb.PbFieldType.O3, protoName: 'ActivityID')
-    ..aOM<$3.Timestamp>(4, _omitFieldNames ? '' : 'Datetime', protoName: 'Datetime', subBuilder: $3.Timestamp.create)
-    ..a<$core.int>(5, _omitFieldNames ? '' : 'Status', $pb.PbFieldType.O3, protoName: 'Status')
-    ..a<$core.int>(6, _omitFieldNames ? '' : 'Rating', $pb.PbFieldType.O3, protoName: 'Rating')
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..aOS(2, _omitFieldNames ? '' : 'userid')
+    ..aOS(3, _omitFieldNames ? '' : 'activityid')
+    ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'datetime', subBuilder: $2.Timestamp.create)
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'status', $pb.PbFieldType.O3)
+    ..a<$core.int>(6, _omitFieldNames ? '' : 'rating', $pb.PbFieldType.O3)
     ..hasRequiredFields = false
   ;
 
@@ -864,42 +931,42 @@ class UserActivity extends $pb.GeneratedMessage {
   static UserActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.int get userActivityID => $_getIZ(0);
+  $core.String get id => $_getSZ(0);
   @$pb.TagNumber(1)
-  set userActivityID($core.int v) { $_setSignedInt32(0, v); }
+  set id($core.String v) { $_setString(0, v); }
   @$pb.TagNumber(1)
-  $core.bool hasUserActivityID() => $_has(0);
+  $core.bool hasId() => $_has(0);
   @$pb.TagNumber(1)
-  void clearUserActivityID() => clearField(1);
+  void clearId() => clearField(1);
 
   @$pb.TagNumber(2)
-  $core.int get userID => $_getIZ(1);
+  $core.String get userid => $_getSZ(1);
   @$pb.TagNumber(2)
-  set userID($core.int v) { $_setSignedInt32(1, v); }
+  set userid($core.String v) { $_setString(1, v); }
   @$pb.TagNumber(2)
-  $core.bool hasUserID() => $_has(1);
+  $core.bool hasUserid() => $_has(1);
   @$pb.TagNumber(2)
-  void clearUserID() => clearField(2);
+  void clearUserid() => clearField(2);
 
   @$pb.TagNumber(3)
-  $core.int get activityID => $_getIZ(2);
+  $core.String get activityid => $_getSZ(2);
   @$pb.TagNumber(3)
-  set activityID($core.int v) { $_setSignedInt32(2, v); }
+  set activityid($core.String v) { $_setString(2, v); }
   @$pb.TagNumber(3)
-  $core.bool hasActivityID() => $_has(2);
+  $core.bool hasActivityid() => $_has(2);
   @$pb.TagNumber(3)
-  void clearActivityID() => clearField(3);
+  void clearActivityid() => clearField(3);
 
   @$pb.TagNumber(4)
-  $3.Timestamp get datetime => $_getN(3);
+  $2.Timestamp get datetime => $_getN(3);
   @$pb.TagNumber(4)
-  set datetime($3.Timestamp v) { setField(4, v); }
+  set datetime($2.Timestamp v) { setField(4, v); }
   @$pb.TagNumber(4)
   $core.bool hasDatetime() => $_has(3);
   @$pb.TagNumber(4)
   void clearDatetime() => clearField(4);
   @$pb.TagNumber(4)
-  $3.Timestamp ensureDatetime() => $_ensure(3);
+  $2.Timestamp ensureDatetime() => $_ensure(3);
 
   @$pb.TagNumber(5)
   $core.int get status => $_getIZ(4);

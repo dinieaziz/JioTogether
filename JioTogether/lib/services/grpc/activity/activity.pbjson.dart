@@ -17,59 +17,65 @@ import 'dart:typed_data' as $typed_data;
 const Activity$json = {
   '1': 'Activity',
   '2': [
-    {'1': 'OrganiserID', '3': 1, '4': 1, '5': 5, '10': 'OrganiserID'},
-    {'1': 'Name', '3': 2, '4': 1, '5': 9, '10': 'Name'},
-    {'1': 'Description', '3': 3, '4': 1, '5': 9, '10': 'Description'},
-    {'1': 'RegisterCode', '3': 4, '4': 1, '5': 9, '10': 'RegisterCode'},
-    {'1': 'NoParticipants', '3': 5, '4': 1, '5': 5, '10': 'NoParticipants'},
-    {'1': 'NoVolunteers', '3': 6, '4': 1, '5': 5, '10': 'NoVolunteers'},
-    {'1': 'DateInfo', '3': 7, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'DateInfo'},
-    {'1': 'Location', '3': 8, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Location'},
-    {'1': 'Media', '3': 9, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Media'},
-    {'1': 'Tags', '3': 10, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Tags'},
+    {'1': 'organiserid', '3': 1, '4': 1, '5': 9, '10': 'organiserid'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'description', '3': 3, '4': 1, '5': 9, '10': 'description'},
+    {'1': 'noparticipants', '3': 4, '4': 1, '5': 5, '10': 'noparticipants'},
+    {'1': 'novolunteers', '3': 5, '4': 1, '5': 5, '10': 'novolunteers'},
+    {'1': 'startdate', '3': 6, '4': 1, '5': 9, '10': 'startdate'},
+    {'1': 'enddate', '3': 7, '4': 1, '5': 9, '10': 'enddate'},
+    {'1': 'locationname', '3': 8, '4': 1, '5': 9, '10': 'locationname'},
+    {'1': 'locationline1', '3': 9, '4': 1, '5': 9, '10': 'locationline1'},
+    {'1': 'locationline2', '3': 10, '4': 1, '5': 9, '10': 'locationline2'},
+    {'1': 'locationpostal', '3': 11, '4': 1, '5': 9, '10': 'locationpostal'},
+    {'1': 'media', '3': 12, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'tags', '3': 13, '4': 3, '5': 9, '10': 'tags'},
   ],
 };
 
 /// Descriptor for `Activity`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List activityDescriptor = $convert.base64Decode(
-    'CghBY3Rpdml0eRIgCgtPcmdhbmlzZXJJRBgBIAEoBVILT3JnYW5pc2VySUQSEgoETmFtZRgCIA'
-    'EoCVIETmFtZRIgCgtEZXNjcmlwdGlvbhgDIAEoCVILRGVzY3JpcHRpb24SIgoMUmVnaXN0ZXJD'
-    'b2RlGAQgASgJUgxSZWdpc3RlckNvZGUSJgoOTm9QYXJ0aWNpcGFudHMYBSABKAVSDk5vUGFydG'
-    'ljaXBhbnRzEiIKDE5vVm9sdW50ZWVycxgGIAEoBVIMTm9Wb2x1bnRlZXJzEjMKCERhdGVJbmZv'
-    'GAcgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdFIIRGF0ZUluZm8SMwoITG9jYXRpb24YCC'
-    'ABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0UghMb2NhdGlvbhItCgVNZWRpYRgJIAEoCzIX'
-    'Lmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RSBU1lZGlhEisKBFRhZ3MYCiABKAsyFy5nb29nbGUucH'
-    'JvdG9idWYuU3RydWN0UgRUYWdz');
+    'CghBY3Rpdml0eRIgCgtvcmdhbmlzZXJpZBgBIAEoCVILb3JnYW5pc2VyaWQSEgoEbmFtZRgCIA'
+    'EoCVIEbmFtZRIgCgtkZXNjcmlwdGlvbhgDIAEoCVILZGVzY3JpcHRpb24SJgoObm9wYXJ0aWNp'
+    'cGFudHMYBCABKAVSDm5vcGFydGljaXBhbnRzEiIKDG5vdm9sdW50ZWVycxgFIAEoBVIMbm92b2'
+    'x1bnRlZXJzEhwKCXN0YXJ0ZGF0ZRgGIAEoCVIJc3RhcnRkYXRlEhgKB2VuZGRhdGUYByABKAlS'
+    'B2VuZGRhdGUSIgoMbG9jYXRpb25uYW1lGAggASgJUgxsb2NhdGlvbm5hbWUSJAoNbG9jYXRpb2'
+    '5saW5lMRgJIAEoCVINbG9jYXRpb25saW5lMRIkCg1sb2NhdGlvbmxpbmUyGAogASgJUg1sb2Nh'
+    'dGlvbmxpbmUyEiYKDmxvY2F0aW9ucG9zdGFsGAsgASgJUg5sb2NhdGlvbnBvc3RhbBIUCgVtZW'
+    'RpYRgMIAMoCVIFbWVkaWESEgoEdGFncxgNIAMoCVIEdGFncw==');
 
 @$core.Deprecated('Use protoActivityDescriptor instead')
 const ProtoActivity$json = {
   '1': 'ProtoActivity',
   '2': [
-    {'1': 'ActivityID', '3': 1, '4': 1, '5': 5, '10': 'ActivityID'},
-    {'1': 'OrganiserID', '3': 2, '4': 1, '5': 5, '10': 'OrganiserID'},
-    {'1': 'Name', '3': 3, '4': 1, '5': 9, '10': 'Name'},
-    {'1': 'Description', '3': 4, '4': 1, '5': 9, '10': 'Description'},
-    {'1': 'RegisterCode', '3': 5, '4': 1, '5': 9, '10': 'RegisterCode'},
-    {'1': 'NoParticipants', '3': 6, '4': 1, '5': 5, '10': 'NoParticipants'},
-    {'1': 'NoVolunteers', '3': 7, '4': 1, '5': 5, '10': 'NoVolunteers'},
-    {'1': 'DateInfo', '3': 8, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'DateInfo'},
-    {'1': 'Location', '3': 9, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Location'},
-    {'1': 'Media', '3': 10, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Media'},
-    {'1': 'Tags', '3': 11, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '10': 'Tags'},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+    {'1': 'organiserid', '3': 2, '4': 1, '5': 9, '10': 'organiserid'},
+    {'1': 'name', '3': 3, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'description', '3': 4, '4': 1, '5': 9, '10': 'description'},
+    {'1': 'noparticipants', '3': 5, '4': 1, '5': 5, '10': 'noparticipants'},
+    {'1': 'novolunteers', '3': 6, '4': 1, '5': 5, '10': 'novolunteers'},
+    {'1': 'startdate', '3': 7, '4': 1, '5': 9, '10': 'startdate'},
+    {'1': 'enddate', '3': 8, '4': 1, '5': 9, '10': 'enddate'},
+    {'1': 'locationname', '3': 9, '4': 1, '5': 9, '10': 'locationname'},
+    {'1': 'locationline1', '3': 10, '4': 1, '5': 9, '10': 'locationline1'},
+    {'1': 'locationline2', '3': 11, '4': 1, '5': 9, '10': 'locationline2'},
+    {'1': 'locationpostal', '3': 12, '4': 1, '5': 9, '10': 'locationpostal'},
+    {'1': 'media', '3': 13, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'tags', '3': 14, '4': 3, '5': 9, '10': 'tags'},
   ],
 };
 
 /// Descriptor for `ProtoActivity`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List protoActivityDescriptor = $convert.base64Decode(
-    'Cg1Qcm90b0FjdGl2aXR5Eh4KCkFjdGl2aXR5SUQYASABKAVSCkFjdGl2aXR5SUQSIAoLT3JnYW'
-    '5pc2VySUQYAiABKAVSC09yZ2FuaXNlcklEEhIKBE5hbWUYAyABKAlSBE5hbWUSIAoLRGVzY3Jp'
-    'cHRpb24YBCABKAlSC0Rlc2NyaXB0aW9uEiIKDFJlZ2lzdGVyQ29kZRgFIAEoCVIMUmVnaXN0ZX'
-    'JDb2RlEiYKDk5vUGFydGljaXBhbnRzGAYgASgFUg5Ob1BhcnRpY2lwYW50cxIiCgxOb1ZvbHVu'
-    'dGVlcnMYByABKAVSDE5vVm9sdW50ZWVycxIzCghEYXRlSW5mbxgIIAEoCzIXLmdvb2dsZS5wcm'
-    '90b2J1Zi5TdHJ1Y3RSCERhdGVJbmZvEjMKCExvY2F0aW9uGAkgASgLMhcuZ29vZ2xlLnByb3Rv'
-    'YnVmLlN0cnVjdFIITG9jYXRpb24SLQoFTWVkaWEYCiABKAsyFy5nb29nbGUucHJvdG9idWYuU3'
-    'RydWN0UgVNZWRpYRIrCgRUYWdzGAsgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdFIEVGFn'
-    'cw==');
+    'Cg1Qcm90b0FjdGl2aXR5Eg8KA19pZBgBIAEoCVICSWQSIAoLb3JnYW5pc2VyaWQYAiABKAlSC2'
+    '9yZ2FuaXNlcmlkEhIKBG5hbWUYAyABKAlSBG5hbWUSIAoLZGVzY3JpcHRpb24YBCABKAlSC2Rl'
+    'c2NyaXB0aW9uEiYKDm5vcGFydGljaXBhbnRzGAUgASgFUg5ub3BhcnRpY2lwYW50cxIiCgxub3'
+    'ZvbHVudGVlcnMYBiABKAVSDG5vdm9sdW50ZWVycxIcCglzdGFydGRhdGUYByABKAlSCXN0YXJ0'
+    'ZGF0ZRIYCgdlbmRkYXRlGAggASgJUgdlbmRkYXRlEiIKDGxvY2F0aW9ubmFtZRgJIAEoCVIMbG'
+    '9jYXRpb25uYW1lEiQKDWxvY2F0aW9ubGluZTEYCiABKAlSDWxvY2F0aW9ubGluZTESJAoNbG9j'
+    'YXRpb25saW5lMhgLIAEoCVINbG9jYXRpb25saW5lMhImCg5sb2NhdGlvbnBvc3RhbBgMIAEoCV'
+    'IObG9jYXRpb25wb3N0YWwSFAoFbWVkaWEYDSADKAlSBW1lZGlhEhIKBHRhZ3MYDiADKAlSBHRh'
+    'Z3M=');
 
 @$core.Deprecated('Use activitiesDescriptor instead')
 const Activities$json = {
@@ -88,94 +94,100 @@ final $typed_data.Uint8List activitiesDescriptor = $convert.base64Decode(
 const OneActivity$json = {
   '1': 'OneActivity',
   '2': [
-    {'1': 'ActivityID', '3': 1, '4': 1, '5': 5, '10': 'ActivityID'},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
   ],
 };
 
 /// Descriptor for `OneActivity`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List oneActivityDescriptor = $convert.base64Decode(
-    'CgtPbmVBY3Rpdml0eRIeCgpBY3Rpdml0eUlEGAEgASgFUgpBY3Rpdml0eUlE');
+    'CgtPbmVBY3Rpdml0eRIPCgNfaWQYASABKAlSAklk');
 
 @$core.Deprecated('Use updateOneActivityDescriptor instead')
 const UpdateOneActivity$json = {
   '1': 'UpdateOneActivity',
   '2': [
-    {'1': 'ActivityID', '3': 1, '4': 1, '5': 5, '10': 'ActivityID'},
-    {'1': 'OrganiserID', '3': 2, '4': 1, '5': 5, '10': 'OrganiserID'},
-    {'1': 'Name', '3': 3, '4': 1, '5': 9, '9': 0, '10': 'Name', '17': true},
-    {'1': 'Description', '3': 4, '4': 1, '5': 9, '9': 1, '10': 'Description', '17': true},
-    {'1': 'RegisterCode', '3': 5, '4': 1, '5': 9, '9': 2, '10': 'RegisterCode', '17': true},
-    {'1': 'NoParticipants', '3': 6, '4': 1, '5': 5, '9': 3, '10': 'NoParticipants', '17': true},
-    {'1': 'NoVolunteers', '3': 7, '4': 1, '5': 5, '9': 4, '10': 'NoVolunteers', '17': true},
-    {'1': 'DateInfo', '3': 8, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '9': 5, '10': 'DateInfo', '17': true},
-    {'1': 'Location', '3': 9, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '9': 6, '10': 'Location', '17': true},
-    {'1': 'Media', '3': 10, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '9': 7, '10': 'Media', '17': true},
-    {'1': 'Tags', '3': 11, '4': 1, '5': 11, '6': '.google.protobuf.Struct', '9': 8, '10': 'Tags', '17': true},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+    {'1': 'organiserid', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'organiserid', '17': true},
+    {'1': 'name', '3': 3, '4': 1, '5': 9, '9': 1, '10': 'name', '17': true},
+    {'1': 'description', '3': 4, '4': 1, '5': 9, '9': 2, '10': 'description', '17': true},
+    {'1': 'noparticipants', '3': 5, '4': 1, '5': 5, '9': 3, '10': 'noparticipants', '17': true},
+    {'1': 'novolunteers', '3': 6, '4': 1, '5': 5, '9': 4, '10': 'novolunteers', '17': true},
+    {'1': 'startdate', '3': 7, '4': 1, '5': 9, '9': 5, '10': 'startdate', '17': true},
+    {'1': 'enddate', '3': 8, '4': 1, '5': 9, '9': 6, '10': 'enddate', '17': true},
+    {'1': 'locationname', '3': 9, '4': 1, '5': 9, '9': 7, '10': 'locationname', '17': true},
+    {'1': 'locationline1', '3': 10, '4': 1, '5': 9, '9': 8, '10': 'locationline1', '17': true},
+    {'1': 'locationline2', '3': 11, '4': 1, '5': 9, '9': 9, '10': 'locationline2', '17': true},
+    {'1': 'locationpostal', '3': 12, '4': 1, '5': 9, '9': 10, '10': 'locationpostal', '17': true},
+    {'1': 'media', '3': 13, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'tags', '3': 14, '4': 3, '5': 9, '10': 'tags'},
   ],
   '8': [
-    {'1': '_Name'},
-    {'1': '_Description'},
-    {'1': '_RegisterCode'},
-    {'1': '_NoParticipants'},
-    {'1': '_NoVolunteers'},
-    {'1': '_DateInfo'},
-    {'1': '_Location'},
-    {'1': '_Media'},
-    {'1': '_Tags'},
+    {'1': '_organiserid'},
+    {'1': '_name'},
+    {'1': '_description'},
+    {'1': '_noparticipants'},
+    {'1': '_novolunteers'},
+    {'1': '_startdate'},
+    {'1': '_enddate'},
+    {'1': '_locationname'},
+    {'1': '_locationline1'},
+    {'1': '_locationline2'},
+    {'1': '_locationpostal'},
   ],
 };
 
 /// Descriptor for `UpdateOneActivity`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List updateOneActivityDescriptor = $convert.base64Decode(
-    'ChFVcGRhdGVPbmVBY3Rpdml0eRIeCgpBY3Rpdml0eUlEGAEgASgFUgpBY3Rpdml0eUlEEiAKC0'
-    '9yZ2FuaXNlcklEGAIgASgFUgtPcmdhbmlzZXJJRBIXCgROYW1lGAMgASgJSABSBE5hbWWIAQES'
-    'JQoLRGVzY3JpcHRpb24YBCABKAlIAVILRGVzY3JpcHRpb26IAQESJwoMUmVnaXN0ZXJDb2RlGA'
-    'UgASgJSAJSDFJlZ2lzdGVyQ29kZYgBARIrCg5Ob1BhcnRpY2lwYW50cxgGIAEoBUgDUg5Ob1Bh'
-    'cnRpY2lwYW50c4gBARInCgxOb1ZvbHVudGVlcnMYByABKAVIBFIMTm9Wb2x1bnRlZXJziAEBEj'
-    'gKCERhdGVJbmZvGAggASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdEgFUghEYXRlSW5mb4gB'
-    'ARI4CghMb2NhdGlvbhgJIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RIBlIITG9jYXRpb2'
-    '6IAQESMgoFTWVkaWEYCiABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0SAdSBU1lZGlhiAEB'
-    'EjAKBFRhZ3MYCyABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0SAhSBFRhZ3OIAQFCBwoFX0'
-    '5hbWVCDgoMX0Rlc2NyaXB0aW9uQg8KDV9SZWdpc3RlckNvZGVCEQoPX05vUGFydGljaXBhbnRz'
-    'Qg8KDV9Ob1ZvbHVudGVlcnNCCwoJX0RhdGVJbmZvQgsKCV9Mb2NhdGlvbkIICgZfTWVkaWFCBw'
-    'oFX1RhZ3M=');
+    'ChFVcGRhdGVPbmVBY3Rpdml0eRIPCgNfaWQYASABKAlSAklkEiUKC29yZ2FuaXNlcmlkGAIgAS'
+    'gJSABSC29yZ2FuaXNlcmlkiAEBEhcKBG5hbWUYAyABKAlIAVIEbmFtZYgBARIlCgtkZXNjcmlw'
+    'dGlvbhgEIAEoCUgCUgtkZXNjcmlwdGlvbogBARIrCg5ub3BhcnRpY2lwYW50cxgFIAEoBUgDUg'
+    '5ub3BhcnRpY2lwYW50c4gBARInCgxub3ZvbHVudGVlcnMYBiABKAVIBFIMbm92b2x1bnRlZXJz'
+    'iAEBEiEKCXN0YXJ0ZGF0ZRgHIAEoCUgFUglzdGFydGRhdGWIAQESHQoHZW5kZGF0ZRgIIAEoCU'
+    'gGUgdlbmRkYXRliAEBEicKDGxvY2F0aW9ubmFtZRgJIAEoCUgHUgxsb2NhdGlvbm5hbWWIAQES'
+    'KQoNbG9jYXRpb25saW5lMRgKIAEoCUgIUg1sb2NhdGlvbmxpbmUxiAEBEikKDWxvY2F0aW9ubG'
+    'luZTIYCyABKAlICVINbG9jYXRpb25saW5lMogBARIrCg5sb2NhdGlvbnBvc3RhbBgMIAEoCUgK'
+    'Ug5sb2NhdGlvbnBvc3RhbIgBARIUCgVtZWRpYRgNIAMoCVIFbWVkaWESEgoEdGFncxgOIAMoCV'
+    'IEdGFnc0IOCgxfb3JnYW5pc2VyaWRCBwoFX25hbWVCDgoMX2Rlc2NyaXB0aW9uQhEKD19ub3Bh'
+    'cnRpY2lwYW50c0IPCg1fbm92b2x1bnRlZXJzQgwKCl9zdGFydGRhdGVCCgoIX2VuZGRhdGVCDw'
+    'oNX2xvY2F0aW9ubmFtZUIQCg5fbG9jYXRpb25saW5lMUIQCg5fbG9jYXRpb25saW5lMkIRCg9f'
+    'bG9jYXRpb25wb3N0YWw=');
 
 @$core.Deprecated('Use attendOneActivityDescriptor instead')
 const AttendOneActivity$json = {
   '1': 'AttendOneActivity',
   '2': [
-    {'1': 'UserID', '3': 1, '4': 1, '5': 5, '10': 'UserID'},
-    {'1': 'ActivityID', '3': 2, '4': 1, '5': 5, '10': 'ActivityID'},
-    {'1': 'Datetime', '3': 3, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'Datetime'},
-    {'1': 'Status', '3': 4, '4': 1, '5': 5, '10': 'Status'},
-    {'1': 'Rating', '3': 5, '4': 1, '5': 5, '10': 'Rating'},
+    {'1': 'userid', '3': 1, '4': 1, '5': 9, '10': 'userid'},
+    {'1': 'activityid', '3': 2, '4': 1, '5': 9, '10': 'activityid'},
+    {'1': 'datetime', '3': 3, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'datetime'},
+    {'1': 'status', '3': 4, '4': 1, '5': 5, '10': 'status'},
+    {'1': 'rating', '3': 5, '4': 1, '5': 5, '10': 'rating'},
   ],
 };
 
 /// Descriptor for `AttendOneActivity`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List attendOneActivityDescriptor = $convert.base64Decode(
-    'ChFBdHRlbmRPbmVBY3Rpdml0eRIWCgZVc2VySUQYASABKAVSBlVzZXJJRBIeCgpBY3Rpdml0eU'
-    'lEGAIgASgFUgpBY3Rpdml0eUlEEjYKCERhdGV0aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVm'
-    'LlRpbWVzdGFtcFIIRGF0ZXRpbWUSFgoGU3RhdHVzGAQgASgFUgZTdGF0dXMSFgoGUmF0aW5nGA'
-    'UgASgFUgZSYXRpbmc=');
+    'ChFBdHRlbmRPbmVBY3Rpdml0eRIWCgZ1c2VyaWQYASABKAlSBnVzZXJpZBIeCgphY3Rpdml0eW'
+    'lkGAIgASgJUgphY3Rpdml0eWlkEjYKCGRhdGV0aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVm'
+    'LlRpbWVzdGFtcFIIZGF0ZXRpbWUSFgoGc3RhdHVzGAQgASgFUgZzdGF0dXMSFgoGcmF0aW5nGA'
+    'UgASgFUgZyYXRpbmc=');
 
 @$core.Deprecated('Use userActivityDescriptor instead')
 const UserActivity$json = {
   '1': 'UserActivity',
   '2': [
-    {'1': 'UserActivityID', '3': 1, '4': 1, '5': 5, '10': 'UserActivityID'},
-    {'1': 'UserID', '3': 2, '4': 1, '5': 5, '10': 'UserID'},
-    {'1': 'ActivityID', '3': 3, '4': 1, '5': 5, '10': 'ActivityID'},
-    {'1': 'Datetime', '3': 4, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'Datetime'},
-    {'1': 'Status', '3': 5, '4': 1, '5': 5, '10': 'Status'},
-    {'1': 'Rating', '3': 6, '4': 1, '5': 5, '10': 'Rating'},
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+    {'1': 'userid', '3': 2, '4': 1, '5': 9, '10': 'userid'},
+    {'1': 'activityid', '3': 3, '4': 1, '5': 9, '10': 'activityid'},
+    {'1': 'datetime', '3': 4, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'datetime'},
+    {'1': 'status', '3': 5, '4': 1, '5': 5, '10': 'status'},
+    {'1': 'rating', '3': 6, '4': 1, '5': 5, '10': 'rating'},
   ],
 };
 
 /// Descriptor for `UserActivity`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List userActivityDescriptor = $convert.base64Decode(
-    'CgxVc2VyQWN0aXZpdHkSJgoOVXNlckFjdGl2aXR5SUQYASABKAVSDlVzZXJBY3Rpdml0eUlEEh'
-    'YKBlVzZXJJRBgCIAEoBVIGVXNlcklEEh4KCkFjdGl2aXR5SUQYAyABKAVSCkFjdGl2aXR5SUQS'
-    'NgoIRGF0ZXRpbWUYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghEYXRldGltZR'
-    'IWCgZTdGF0dXMYBSABKAVSBlN0YXR1cxIWCgZSYXRpbmcYBiABKAVSBlJhdGluZw==');
+    'CgxVc2VyQWN0aXZpdHkSDwoDX2lkGAEgASgJUgJJZBIWCgZ1c2VyaWQYAiABKAlSBnVzZXJpZB'
+    'IeCgphY3Rpdml0eWlkGAMgASgJUgphY3Rpdml0eWlkEjYKCGRhdGV0aW1lGAQgASgLMhouZ29v'
+    'Z2xlLnByb3RvYnVmLlRpbWVzdGFtcFIIZGF0ZXRpbWUSFgoGc3RhdHVzGAUgASgFUgZzdGF0dX'
+    'MSFgoGcmF0aW5nGAYgASgFUgZyYXRpbmc=');
 

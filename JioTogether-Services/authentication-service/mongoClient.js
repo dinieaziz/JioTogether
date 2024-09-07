@@ -4,8 +4,6 @@ import mongoose from 'mongoose';
 export const connectDB = async () => {
   try {
     await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
       user: root,
       pass: abangbongba,
     });

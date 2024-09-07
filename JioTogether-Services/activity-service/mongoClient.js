@@ -4,10 +4,8 @@ import mongoose from 'mongoose';
 export const connectDB = async () => {
   try {
     await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      user: root,
-      pass: abangbongba,
+      user: "root",
+      pass: "abangbongba",
     });
     console.log("Connected to MongoDB");
   } catch (err) {
@@ -17,51 +15,60 @@ export const connectDB = async () => {
 
 // Define the Activity schema
 const ActivitySchema = new mongoose.Schema({
-  ActivityID: {
+  id: {
     type: String, // UID for the activity
-    required: true,
+    required: false,
     unique: true,
   },
-  OrganiserID: {
+  organiserid: {
     type: String,
     required: true,
   },
-  Name: {
+  name: {
     type: String,
     required: true,
   },
-  Description: {
+  description: {
     type: String,
     required: true,
   },
-  RegisterCode: {
+  noparticipants: {
     type: Number,
     required: true,
   },
-  NoParticipants: {
+  novolunteers: {
     type: Number,
     required: true,
   },
-  NoVolunteers: {
-    type: Number,
+  startdate: {
+    type: String,
     required: true,
   },
-  DateInfo: {
-    type: Date,
+  enddate: {
+    type: String,
     required: true,
   },
-  Location: {
-    type: {
-        latitude: Number,
-        longitude: Number,
-    },
+  locationname: {
+    type: String,
     required: true,
   },
-  Media: {
+  locationline1: {
+    type: String,
+    required: true,
+  },
+  locationline2: {
+    type: String,
+    required: true,
+  },
+  locationpostal: {
+    type: String,
+    required: true,
+  },
+  media: {
     type: [String],  // Array of strings (e.g., URLs or file paths)
     required: false,
   },
-  Tags: {
+  tags: {
     type: [String],  // Array of tags
     required: false,
   },
@@ -72,28 +79,28 @@ const ActivitySchema = new mongoose.Schema({
 
 // Define the UserActivity schema
 const UserActivitySchema = new mongoose.Schema({
-  UserActivityID: {
+  id: {
     type: String, // UID for the UserActivity
     required: true,
     unique: true,
   },
-  UserID: {
+  userid: {
     type: String, // Reference to the User
     required: true,
   },
-  ActivityID: {
+  activitiyid: {
     type: String, // Reference to the Activity
     required: true,
   },
-  Datetime: {
+  datetime: {
     type: Date,
     required: true,
   },
-  Status: {
+  status: {
     type: Number,
     required: true,
   },
-  Rating: {
+  rating: {
     type: Number,
     required: false,
   }
