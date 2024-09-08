@@ -44,7 +44,8 @@ const RewardSchema = new mongoose.Schema({
   }
 }, {
   timestamps: true,  
-  collection: 'Reward',  
+  collection: 'Reward',
+  versionKey: false,
 });
 
 // Define the UserReward schema
@@ -80,7 +81,8 @@ const UserRewardSchema = new mongoose.Schema({
   }
 }, {
   timestamps: true,  
-  collection: 'UserReward',  
+  collection: 'UserReward',
+  versionKey: false,
 });
 
 
@@ -149,7 +151,8 @@ const UserSchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: 'User',  
+  collection: 'User',
+  versionKey: false,
 });
 
 // Create the Reward model

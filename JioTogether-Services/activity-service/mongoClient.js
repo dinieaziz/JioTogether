@@ -74,7 +74,8 @@ const ActivitySchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: 'Activity',  
+  collection: 'Activity',
+  versionKey: false,
 });
 
 // Define the UserActivity schema
@@ -106,7 +107,8 @@ const UserActivitySchema = new mongoose.Schema({
   }
 }, {
   timestamps: false,  
-  collection: 'UserActivity',  
+  collection: 'UserActivity',
+  versionKey: false,
 });
 
 

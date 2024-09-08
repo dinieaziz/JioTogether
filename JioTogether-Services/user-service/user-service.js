@@ -2,6 +2,8 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
+import crypto from 'crypto';
+import axios from 'axios';
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
@@ -35,8 +37,48 @@ server.addService(userProto.user.UserService.service, {
   CreateUser: async (call, callback) => {
     try {
       let newUser = call.request;
+
+      // Create the user in MongoDB
       const createResponse = await User.create(newUser);
-      callback(null, createResponse.toObject());
+      const createdUser = createResponse.toObject();
+
+      // Generate QR Code by calling the Express API
+      const qrResponse = await axios.post(
+        'http://localhost:5003/generate-qr',
+        {
+          id: createdUser._id,
+          username: createdUser.username,
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+
+      if (qrResponse.status !== 200) {
+        throw new Error('Failed to generate QR code');
+      }
+
+      // Parse the response to get qrfile
+      const qrData = qrResponse.data;
+      const qrFile = qrData.filename;
+      
+      // Generate qrhash based on the user's id and username (same logic as in Express)
+      const qrHash = crypto.createHash('sha256').update(createdUser._id + createdUser.username).digest('hex');
+
+      // Update the user with qrhash and qrfile
+      await User.updateOne(
+        { _id: createdUser._id },
+        { $set: { qrhash: qrHash, qrfile: qrFile } }
+      );
+
+      // Send back the updated user
+      const updatedUser = await User.findOne({ _id: createdUser._id });
+
+      console.log("User created successfully:", updatedUser);
+
+      callback(null, updatedUser.toObject());
     } catch (error) {
       console.error("Error creating user:", error);
       callback({

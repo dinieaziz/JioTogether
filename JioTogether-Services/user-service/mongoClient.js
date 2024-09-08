@@ -66,19 +66,20 @@ const UserSchema = new mongoose.Schema({
   },
   qrhash: {
     type: String,
-    required: true,
+    required: false,
   },
   qrfile: {
     type: String,
-    required: true,
+    required: false,
   },
   description: {
     type: String,
-    required: true,
+    required: false,
   },
 }, {
   timestamps: false,  
   collection: 'User',  
+  versionKey: false,
 });
 
 // Create the User model

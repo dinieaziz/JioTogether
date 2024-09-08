@@ -78,7 +78,8 @@ const UserSchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: 'User',  
+  collection: 'User',
+  versionKey: false,
 });
 
 // Create the User model
