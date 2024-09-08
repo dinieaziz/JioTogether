@@ -2,10 +2,12 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
+import jwt from "jsonwebtoken";
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5000;
+const JWT_SECRET = "abangbongba"; /* To be stored in Openshift Secrets */
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
@@ -21,10 +23,10 @@ const userProto = grpc.loadPackageDefinition(packageDefinition);
 
 // MongoDB connection
 connectDB().then(() => {
-   console.log("MongoDB connection successful");
- }).catch((err) => {
-   console.error("MongoDB connection failed", err);
- });
+    console.log("MongoDB connection successful");
+  }).catch((err) => {
+    console.error("MongoDB connection failed", err);
+  });
 
 // Implement your gRPC service
 const server = new grpc.Server();
@@ -35,9 +37,19 @@ server.addService(userProto.user.UserService.service, {
   Login: async (call, callback) => {
     const user = call.request;
     try {
+      /* 
+        Password has no hash 
+      */
       const loginResponse = await User.findOne({ username: user.username, password: user.password });
       if (loginResponse) {
-        callback(null, loginResponse.toObject());
+        // Generate a token
+        const token = jwt.sign(
+          { userId: loginResponse._id },  
+          JWT_SECRET,  // Secret key
+          { expiresIn: '2y' }  // Token expiration time (2 years)
+        );
+        
+        callback(null, { token });
       } else {
         callback({
           code: grpc.status.NOT_FOUND,
@@ -52,14 +64,31 @@ server.addService(userProto.user.UserService.service, {
       });
     }
   },
+  // Validate Token
+  ValidateToken: async (call, callback) => {
+    const { token } = call.request;
+    try {
+      // Verify the token with the secret key
+      const decoded = jwt.verify(token, JWT_SECRET);
+
+      // Return decoded if valid
+      callback(null, decoded);
+    } catch (error) {
+      console.error("Error validating token:", error);
+      callback({
+        code: grpc.status.UNAUTHENTICATED,
+        details: "Invalid token",
+      });
+    }
+  }
 });
 
 // Start server
 server.bindAsync(
-  `${SERVER_IP}:${PORT}`,
-  grpc.ServerCredentials.createInsecure(),
-  () => {
-    console.log(`Server running at http://${SERVER_IP}:${PORT}`);
-  }
+    `${SERVER_IP}:${PORT}`,
+    grpc.ServerCredentials.createInsecure(),
+    () => {
+      console.log(`Server running at http://${SERVER_IP}:${PORT}`);
+    }
 );
- 
+   

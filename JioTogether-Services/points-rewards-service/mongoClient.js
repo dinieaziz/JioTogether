@@ -17,28 +17,28 @@ export const connectDB = async () => {
 
 // Define the Reward schema
 const RewardSchema = new mongoose.Schema({
-  RewardID: {
+  id: {
     type: String, // UID for the reward
     required: true,
     unique: true,
   },
-  Name: {
+  name: {
     type: String,
     required: true,
   },
-  Description: {
+  description: {
     type: String,
     required: true,
   },
-  Quantity: {
+  quantity: {
     type: Number,
     required: true,
   },
-  AvailableQuantity: {
+  availableQuantity: {
     type: Number, // Available quantity of reward after user redemptions
     required: true,
   },
-  Points: {
+  points: {
     type: Number, // Points required to redeem the reward`
     required: true,
   }
@@ -49,28 +49,28 @@ const RewardSchema = new mongoose.Schema({
 
 // Define the UserReward schema
 const UserRewardSchema = new mongoose.Schema({
-  UserRewardID: {
+  id: {
     type: String, // UID for the UserReward
     required: true,
     unique: true,
   },
-  UserID: {
+  userid: {
     type: String, // Reference to the User
     required: true,
   },
-  RewardID: {
+  rewardid: {
     type: String, // Reference to the Reward
     required: true,
   },
-  Datetime: {
-    type: Date,
+  datetime: {
+    type: String,
     required: true,
   },
-  Points: {
+  points: {
     type: Number, 
     required: true,
   },
-  Remarks: {
+  remarks: {
     type: String, 
     required: false,
   }
