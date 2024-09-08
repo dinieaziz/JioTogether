@@ -7,11 +7,8 @@ import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/pages/organisation/view_insights.dart';
 import 'package:jio_together/utils/check_login.dart';
-import 'package:jio_together/components/qr_scanner.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
-
-import 'package:shared_preferences/shared_preferences.dart';
 
 class ActionCard extends StatelessWidget {
   final Color color;

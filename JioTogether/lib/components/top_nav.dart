@@ -16,7 +16,7 @@ class TopNav extends StatelessWidget {
       } else if (action == "Home") {
         return Icons.home_outlined;
       } else {
-        return Icons.cancel;
+        return Icons.close;
       }
     }
 
@@ -37,10 +37,14 @@ class TopNav extends StatelessWidget {
                 style: Theme.of(context).textTheme.displayMedium,
               ),
               const Spacer(),
-              IconButton(
-                icon: SizedBox(
-                  height: 140,
-                  child: Column(
+              SizedBox(
+                height: 140,
+                child: IconButton(
+                  style: IconButton.styleFrom(
+                    padding: const EdgeInsets.all(12),
+                    shape: const CircleBorder(),
+                  ),
+                  icon: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -55,29 +59,31 @@ class TopNav extends StatelessWidget {
                                       Theme.of(context).colorScheme.tertiary)),
                     ],
                   ),
+                  onPressed: () async {
+                    if (action == "Logout") {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const LoginPage()),
+                        (Route<dynamic> route) => false,
+                      );
+                      // Remove from shared preferences
+                      final SharedPreferences prefs =
+                          await SharedPreferences.getInstance();
+                      prefs.remove('userid');
+                    } else if (action == "Home") {
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const DashboardPage()),
+                        (Route<dynamic> route) => false,
+                      );
+                    } else {
+                      Navigator.pop(context);
+                    }
+                  },
                 ),
-                onPressed: () async {
-                  if (action == "Logout") {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const LoginPage()),
-                      (Route<dynamic> route) => false,
-                    );
-                    // Remove from shared preferences
-                    final SharedPreferences prefs =
-                        await SharedPreferences.getInstance();
-                    prefs.remove('userid');
-                  } else if (action == "Home") {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const DashboardPage()),
-                      (Route<dynamic> route) => false,
-                    );
-                  }
-                },
-              ),
+              )
             ],
           ),
         ),
