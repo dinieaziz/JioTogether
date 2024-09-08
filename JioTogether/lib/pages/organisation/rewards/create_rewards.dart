@@ -1,3 +1,4 @@
+import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
@@ -31,6 +32,11 @@ class _CreateRewardsPageState extends State<CreateRewardsPage> {
   Future<void> _handleCreateRewards() async {
     if (_formKey.currentState!.validate()) {
       // Create the reward
+      print(_nameController.text);
+      print(_descriptionController.text);
+      print(_quantityController.text);
+      print(_pointsController.text);
+
       // Redirect to the next page
       Navigator.pushAndRemoveUntil(
           context,
@@ -85,178 +91,49 @@ class _CreateRewardsPageState extends State<CreateRewardsPage> {
                   autovalidateMode: AutovalidateMode.disabled,
                   child: Column(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: TextFormField(
-                          controller: _nameController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the name of the reward';
-                            }
-                            return null;
-                          },
-                          cursorColor: Theme.of(context).colorScheme.onPrimary,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                          decoration: InputDecoration(
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: const Color(0xFFAEAEAE)),
-                            fillColor: const Color(0xFFFFFFFF),
-                            filled: true,
-                            hintText: '*Name',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                width: 0,
-                                style: BorderStyle.none,
-                              ),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.red,
-                                width: 0,
-                              ),
-                            ),
-                          ),
-                        ),
+                      TextInput(
+                        controller: _nameController,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter the name of the reward';
+                          }
+                          return null;
+                        },
+                        hintText: '*Name',
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: TextFormField(
-                          controller: _descriptionController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter a description';
-                            }
-                            return null;
-                          },
-                          cursorColor: Theme.of(context).colorScheme.onPrimary,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                          maxLines: 3,
-                          maxLength: 120,
-                          decoration: InputDecoration(
-                            counterText: '',
-                            counterStyle: TextStyle(fontSize: 0),
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: const Color(0xFFAEAEAE)),
-                            fillColor: const Color(0xFFFFFFFF),
-                            filled: true,
-                            hintText: '*Description',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                width: 0,
-                                style: BorderStyle.none,
-                              ),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.red,
-                                width: 0,
-                              ),
-                            ),
-                          ),
-                        ),
+                      TextInput(
+                        controller: _descriptionController,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a description';
+                          }
+                          return null;
+                        },
+                        hintText: '*Description',
+                        maxLength: 120,
+                        maxLines: 3,
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: TextFormField(
-                          controller: _quantityController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the quantity';
-                            }
-                            return null;
-                          },
-                          keyboardType: TextInputType.number,
-                          cursorColor: Theme.of(context).colorScheme.onPrimary,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                          decoration: InputDecoration(
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: const Color(0xFFAEAEAE)),
-                            fillColor: const Color(0xFFFFFFFF),
-                            filled: true,
-                            hintText: '*Quantity',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                width: 0,
-                                style: BorderStyle.none,
-                              ),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.red,
-                                width: 0,
-                              ),
-                            ),
-                          ),
-                        ),
+                      TextInput(
+                        controller: _quantityController,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a quantity';
+                          }
+                          return null;
+                        },
+                        hintText: '*Quantity',
+                        keyboardType: TextInputType.number,
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: TextFormField(
-                          controller: _pointsController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the points required';
-                            }
-                            return null;
-                          },
-                          cursorColor: Theme.of(context).colorScheme.onPrimary,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                          decoration: InputDecoration(
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: const Color(0xFFAEAEAE)),
-                            fillColor: const Color(0xFFFFFFFF),
-                            filled: true,
-                            hintText: '*Points Required',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                width: 0,
-                                style: BorderStyle.none,
-                              ),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                color: Colors.red,
-                                width: 0,
-                              ),
-                            ),
-                          ),
-                        ),
+                      TextInput(
+                        controller: _pointsController,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter the points required';
+                          }
+                          return null;
+                        },
+                        hintText: '*Points',
+                        keyboardType: TextInputType.number,
                       ),
                       const SizedBox(height: 64),
                       Padding(

@@ -1,3 +1,4 @@
+import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/common/register_interests.dart';
 import 'package:flutter/material.dart';
 
@@ -111,179 +112,59 @@ class _RegisterPageState extends State<RegisterPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
                                 // Full name
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 8.0),
-                                  child: TextFormField(
-                                    controller: _fullNameController,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return 'Please enter your full name';
-                                      }
-                                      return null;
-                                    },
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                        ),
-                                    decoration: InputDecoration(
-                                      hintStyle: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: const Color(0xFFAEAEAE)),
-                                      fillColor: const Color(0xFFFFFFFF),
-                                      filled: true,
-                                      hintText: 'Full name',
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          width: 0,
-                                          style: BorderStyle.none,
-                                        ),
-                                      ),
-                                      errorBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          color: Colors.red,
-                                          width: 0,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                TextInput(
+                                  controller: _fullNameController,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter your full name';
+                                    }
+                                    return null;
+                                  },
+                                  hintText: 'Full name',
                                 ),
 
                                 // Email
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 8.0),
-                                  child: TextFormField(
-                                    controller: _emailController,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return 'Please enter your email';
-                                      } else if (!_isValidEmail(value)) {
-                                        return 'Please enter a valid email';
-                                      }
-                                      return null;
-                                    },
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                        ),
-                                    decoration: InputDecoration(
-                                      hintStyle: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: const Color(0xFFAEAEAE)),
-                                      fillColor: const Color(0xFFFFFFFF),
-                                      filled: true,
-                                      hintText: 'Email',
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          width: 0,
-                                          style: BorderStyle.none,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                TextInput(
+                                  controller: _emailController,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter your email';
+                                    } else if (!_isValidEmail(value)) {
+                                      return 'Please enter a valid email';
+                                    }
+                                    return null;
+                                  },
+                                  hintText: 'Email',
                                 ),
+
                                 // Password
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 8.0),
-                                  child: TextFormField(
-                                    controller: _passwordController,
-                                    obscureText: true,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return 'Please enter your password';
-                                      }
-                                      return null;
-                                    },
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                        ),
-                                    decoration: InputDecoration(
-                                      hintStyle: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: const Color(0xFFAEAEAE)),
-                                      fillColor: const Color(0xFFFFFFFF),
-                                      filled: true,
-                                      hintText: 'Password',
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          width: 0,
-                                          style: BorderStyle.none,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                TextInput(
+                                  controller: _passwordController,
+                                  obscureText: true,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter your password';
+                                    }
+                                    return null;
+                                  },
+                                  hintText: 'Password',
                                 ),
+
                                 // Confirm Password
-                                Padding(
+                                TextInput(
+                                  controller: _confirmPasswordController,
                                   padding: const EdgeInsets.only(bottom: 28.0),
-                                  child: TextFormField(
-                                    controller: _confirmPasswordController,
-                                    obscureText: true,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return 'Please confirm your password';
-                                      } else if (value !=
-                                          _passwordController.text) {
-                                        return 'Passwords do not match';
-                                      }
-                                      return null;
-                                    },
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                        ),
-                                    decoration: InputDecoration(
-                                      hintStyle: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: const Color(0xFFAEAEAE)),
-                                      fillColor: const Color(0xFFFFFFFF),
-                                      filled: true,
-                                      hintText: 'Confirm Password',
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          width: 0,
-                                          style: BorderStyle.none,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                  obscureText: true,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please confirm your password';
+                                    } else if (value !=
+                                        _passwordController.text) {
+                                      return 'Passwords do not match';
+                                    }
+                                    return null;
+                                  },
+                                  hintText: 'Confirm Password',
                                 ),
 
                                 // Next button

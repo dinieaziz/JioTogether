@@ -1,3 +1,4 @@
+import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/models/singpass_user.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
@@ -217,102 +218,29 @@ class _LoginPageState extends State<LoginPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                TextFormField(
+                                TextInput(
                                   controller: _usernameController,
+                                  padding: const EdgeInsets.all(0.0),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
                                       return 'Please enter your username';
                                     }
                                     return null;
                                   },
-                                  cursorColor:
-                                      Theme.of(context).colorScheme.onPrimary,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .primary,
-                                      ),
-                                  decoration: InputDecoration(
-                                    constraints:
-                                        const BoxConstraints(minHeight: 64),
-                                    hintStyle: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                            color: const Color(0xFFAEAEAE)),
-                                    fillColor: const Color(0xFFFFFFFF),
-                                    filled: true,
-                                    hintText: 'Username',
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(
-                                        width: 0,
-                                        style: BorderStyle.none,
-                                      ),
-                                    ),
-                                    errorBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(
-                                        color: Colors.red,
-                                        width: 0,
-                                      ),
-                                    ),
-                                  ),
+                                  hintText: 'Username',
                                 ),
-                                Padding(
+                                TextInput(
+                                  controller: _passwordController,
                                   padding: const EdgeInsets.only(
                                       top: 8.0, bottom: 24.0),
-                                  child: TextFormField(
-                                    controller: _passwordController,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return 'Please enter your password';
-                                      }
-                                      return null;
-                                    },
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.primary,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium
-                                        ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                        ),
-                                    obscureText: true,
-                                    decoration: InputDecoration(
-                                      constraints:
-                                          const BoxConstraints(minHeight: 64),
-                                      helperText: " ",
-                                      hintStyle: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                            color: const Color(0xFFAEAEAE),
-                                          ),
-                                      fillColor: const Color(0xFFFFFFFF),
-                                      filled: true,
-                                      hintText: 'Password',
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          width: 0,
-                                          style: BorderStyle.none,
-                                        ),
-                                      ),
-                                      errorBorder: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                        borderSide: const BorderSide(
-                                          color: Colors.red,
-                                          width: 0,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                                  obscureText: true,
+                                  validator: (value) {
+                                    if (value == null || value.isEmpty) {
+                                      return 'Please enter your password';
+                                    }
+                                    return null;
+                                  },
+                                  hintText: 'Password',
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 12.0),

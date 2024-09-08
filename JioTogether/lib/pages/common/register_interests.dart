@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 
@@ -364,38 +365,14 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                     ),
 
                     // Referral code
-                    Padding(
+                    TextInput(
+                      controller: _referralController,
                       padding: const EdgeInsets.only(top: 16.0),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 64,
-                        child: TextField(
-                          controller: _referralController,
-                          cursorColor: Theme.of(context).colorScheme.primary,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary),
-                          decoration: InputDecoration(
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: const Color(0xFFAEAEAE)),
-                            fillColor: const Color(0xFFFFFFFF),
-                            filled: true,
-                            hintText: 'Referral Code (optional)',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                              borderSide: const BorderSide(
-                                width: 0,
-                                style: BorderStyle.none,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      obscureText: true,
+                      validator: (value) {},
+                      hintText: 'Referral Code (optional)',
                     ),
+
                     Padding(
                       padding: const EdgeInsets.only(top: 24.0),
                       child: SizedBox(
