@@ -1,4 +1,5 @@
 import 'package:grpc/grpc.dart';
+import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'grpc/protobuf/empty.pb.dart';
 import 'grpc/activity/activity.pbgrpc.dart';
 
@@ -17,6 +18,7 @@ class ActivityService {
         options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
   ));
 
+  /* Activity functions */
   // Create Activity
   Future<ProtoActivity> createActivity(Activity request) async {
     try {  
@@ -60,5 +62,66 @@ class ActivityService {
     } catch (e) {
       throw const GrpcError.internal('Failed to delete activity');
     }
+  }
+
+  /* UserActivity functions */
+  // Create UserActivity
+  Future<ProtoUserActivity> createUserActivity(UserActivity request) async {
+    try {
+      // Convert DateTime to Timestamp before sending the request
+      request.datetime = Timestamp.fromDateTime(request.datetime.toDateTime());
+
+      return await client.createUserActivity(request);
+    } catch (e) {
+      throw const GrpcError.internal('Failed to create activity');
+    }
+  }
+
+  // Find one user activity by ID
+  Future<ProtoUserActivity> findOneUserActivity(String id) async{
+    try {    
+      ProtoUserActivity response = await client.findOneUserActivity(OneUserActivity()..id = id);
+      
+      // Convert Timestamp to DateTime after receiving the response
+      response.datetime = timestampFromDateTime(dateTimeFromTimestamp(response.datetime));
+
+      return response;
+    } catch (e) {
+      throw const GrpcError.internal('Failed to find one user activity');
+    }
+  }
+  
+  // Update user activity by ID
+  Future<ProtoUserActivity> updateUserActivity(UpdateOneUserActivity payload) async {
+     try {
+      // Convert DateTime to Timestamp before sending the request
+      payload.datetime = Timestamp.fromDateTime(payload.datetime.toDateTime());
+
+      return await client.updateUserActivity(payload);
+    } catch (e) {
+      throw const GrpcError.internal('Failed to update user activity');
+    }
+  }
+
+  // Delete user activity by ID
+  Future<Empty> deleteUserActivity(String id) async{
+    try {  
+      return await client.deleteUserActivity(OneUserActivity()..id = id);
+    } catch (e) {
+      throw const GrpcError.internal('Failed to delete user activity');
+    }
+  }
+
+  // Helper function to convert Dart DateTime to gRPC Timestamp
+  Timestamp timestampFromDateTime(DateTime dateTime) {
+    return Timestamp.fromDateTime(dateTime.toUtc());
+  }
+
+  // Helper function to convert gRPC Timestamp to Dart DateTime
+  DateTime dateTimeFromTimestamp(Timestamp timestamp) {
+    return DateTime.fromMillisecondsSinceEpoch(
+      timestamp.seconds.toInt() * 1000,
+      isUtc: true,
+    );
   }
 }

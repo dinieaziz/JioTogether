@@ -757,8 +757,8 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
 }
 
 /// User activity
-class AttendOneActivity extends $pb.GeneratedMessage {
-  factory AttendOneActivity({
+class UserActivity extends $pb.GeneratedMessage {
+  factory UserActivity({
     $core.String? userid,
     $core.String? activityid,
     $2.Timestamp? datetime,
@@ -783,11 +783,11 @@ class AttendOneActivity extends $pb.GeneratedMessage {
     }
     return $result;
   }
-  AttendOneActivity._() : super();
-  factory AttendOneActivity.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
-  factory AttendOneActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+  UserActivity._() : super();
+  factory UserActivity.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory UserActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AttendOneActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UserActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'userid')
     ..aOS(2, _omitFieldNames ? '' : 'activityid')
     ..aOM<$2.Timestamp>(3, _omitFieldNames ? '' : 'datetime', subBuilder: $2.Timestamp.create)
@@ -800,22 +800,22 @@ class AttendOneActivity extends $pb.GeneratedMessage {
   'Using this can add significant overhead to your binary. '
   'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
   'Will be removed in next major version')
-  AttendOneActivity clone() => AttendOneActivity()..mergeFromMessage(this);
+  UserActivity clone() => UserActivity()..mergeFromMessage(this);
   @$core.Deprecated(
   'Using this can add significant overhead to your binary. '
   'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
   'Will be removed in next major version')
-  AttendOneActivity copyWith(void Function(AttendOneActivity) updates) => super.copyWith((message) => updates(message as AttendOneActivity)) as AttendOneActivity;
+  UserActivity copyWith(void Function(UserActivity) updates) => super.copyWith((message) => updates(message as UserActivity)) as UserActivity;
 
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
-  static AttendOneActivity create() => AttendOneActivity._();
-  AttendOneActivity createEmptyInstance() => create();
-  static $pb.PbList<AttendOneActivity> createRepeated() => $pb.PbList<AttendOneActivity>();
+  static UserActivity create() => UserActivity._();
+  UserActivity createEmptyInstance() => create();
+  static $pb.PbList<UserActivity> createRepeated() => $pb.PbList<UserActivity>();
   @$core.pragma('dart2js:noInline')
-  static AttendOneActivity getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AttendOneActivity>(create);
-  static AttendOneActivity? _defaultInstance;
+  static UserActivity getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UserActivity>(create);
+  static UserActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
   $core.String get userid => $_getSZ(0);
@@ -865,8 +865,8 @@ class AttendOneActivity extends $pb.GeneratedMessage {
   void clearRating() => clearField(5);
 }
 
-class UserActivity extends $pb.GeneratedMessage {
-  factory UserActivity({
+class ProtoUserActivity extends $pb.GeneratedMessage {
+  factory ProtoUserActivity({
     $core.String? id,
     $core.String? userid,
     $core.String? activityid,
@@ -895,11 +895,11 @@ class UserActivity extends $pb.GeneratedMessage {
     }
     return $result;
   }
-  UserActivity._() : super();
-  factory UserActivity.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
-  factory UserActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+  ProtoUserActivity._() : super();
+  factory ProtoUserActivity.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ProtoUserActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
 
-  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UserActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ProtoUserActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'Id')
     ..aOS(2, _omitFieldNames ? '' : 'userid')
     ..aOS(3, _omitFieldNames ? '' : 'activityid')
@@ -913,22 +913,194 @@ class UserActivity extends $pb.GeneratedMessage {
   'Using this can add significant overhead to your binary. '
   'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
   'Will be removed in next major version')
-  UserActivity clone() => UserActivity()..mergeFromMessage(this);
+  ProtoUserActivity clone() => ProtoUserActivity()..mergeFromMessage(this);
   @$core.Deprecated(
   'Using this can add significant overhead to your binary. '
   'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
   'Will be removed in next major version')
-  UserActivity copyWith(void Function(UserActivity) updates) => super.copyWith((message) => updates(message as UserActivity)) as UserActivity;
+  ProtoUserActivity copyWith(void Function(ProtoUserActivity) updates) => super.copyWith((message) => updates(message as ProtoUserActivity)) as ProtoUserActivity;
 
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
-  static UserActivity create() => UserActivity._();
-  UserActivity createEmptyInstance() => create();
-  static $pb.PbList<UserActivity> createRepeated() => $pb.PbList<UserActivity>();
+  static ProtoUserActivity create() => ProtoUserActivity._();
+  ProtoUserActivity createEmptyInstance() => create();
+  static $pb.PbList<ProtoUserActivity> createRepeated() => $pb.PbList<ProtoUserActivity>();
   @$core.pragma('dart2js:noInline')
-  static UserActivity getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UserActivity>(create);
-  static UserActivity? _defaultInstance;
+  static ProtoUserActivity getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProtoUserActivity>(create);
+  static ProtoUserActivity? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get userid => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set userid($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasUserid() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUserid() => clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get activityid => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set activityid($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasActivityid() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearActivityid() => clearField(3);
+
+  @$pb.TagNumber(4)
+  $2.Timestamp get datetime => $_getN(3);
+  @$pb.TagNumber(4)
+  set datetime($2.Timestamp v) { setField(4, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasDatetime() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDatetime() => clearField(4);
+  @$pb.TagNumber(4)
+  $2.Timestamp ensureDatetime() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $core.int get status => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set status($core.int v) { $_setSignedInt32(4, v); }
+  @$pb.TagNumber(5)
+  $core.bool hasStatus() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStatus() => clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get rating => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set rating($core.int v) { $_setSignedInt32(5, v); }
+  @$pb.TagNumber(6)
+  $core.bool hasRating() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRating() => clearField(6);
+}
+
+class OneUserActivity extends $pb.GeneratedMessage {
+  factory OneUserActivity({
+    $core.String? id,
+  }) {
+    final $result = create();
+    if (id != null) {
+      $result.id = id;
+    }
+    return $result;
+  }
+  OneUserActivity._() : super();
+  factory OneUserActivity.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory OneUserActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'OneUserActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  OneUserActivity clone() => OneUserActivity()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  OneUserActivity copyWith(void Function(OneUserActivity) updates) => super.copyWith((message) => updates(message as OneUserActivity)) as OneUserActivity;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static OneUserActivity create() => OneUserActivity._();
+  OneUserActivity createEmptyInstance() => create();
+  static $pb.PbList<OneUserActivity> createRepeated() => $pb.PbList<OneUserActivity>();
+  @$core.pragma('dart2js:noInline')
+  static OneUserActivity getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<OneUserActivity>(create);
+  static OneUserActivity? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => clearField(1);
+}
+
+class UpdateOneUserActivity extends $pb.GeneratedMessage {
+  factory UpdateOneUserActivity({
+    $core.String? id,
+    $core.String? userid,
+    $core.String? activityid,
+    $2.Timestamp? datetime,
+    $core.int? status,
+    $core.int? rating,
+  }) {
+    final $result = create();
+    if (id != null) {
+      $result.id = id;
+    }
+    if (userid != null) {
+      $result.userid = userid;
+    }
+    if (activityid != null) {
+      $result.activityid = activityid;
+    }
+    if (datetime != null) {
+      $result.datetime = datetime;
+    }
+    if (status != null) {
+      $result.status = status;
+    }
+    if (rating != null) {
+      $result.rating = rating;
+    }
+    return $result;
+  }
+  UpdateOneUserActivity._() : super();
+  factory UpdateOneUserActivity.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory UpdateOneUserActivity.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UpdateOneUserActivity', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'Id')
+    ..aOS(2, _omitFieldNames ? '' : 'userid')
+    ..aOS(3, _omitFieldNames ? '' : 'activityid')
+    ..aOM<$2.Timestamp>(4, _omitFieldNames ? '' : 'datetime', subBuilder: $2.Timestamp.create)
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'status', $pb.PbFieldType.O3)
+    ..a<$core.int>(6, _omitFieldNames ? '' : 'rating', $pb.PbFieldType.O3)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  UpdateOneUserActivity clone() => UpdateOneUserActivity()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  UpdateOneUserActivity copyWith(void Function(UpdateOneUserActivity) updates) => super.copyWith((message) => updates(message as UpdateOneUserActivity)) as UpdateOneUserActivity;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UpdateOneUserActivity create() => UpdateOneUserActivity._();
+  UpdateOneUserActivity createEmptyInstance() => create();
+  static $pb.PbList<UpdateOneUserActivity> createRepeated() => $pb.PbList<UpdateOneUserActivity>();
+  @$core.pragma('dart2js:noInline')
+  static UpdateOneUserActivity getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateOneUserActivity>(create);
+  static UpdateOneUserActivity? _defaultInstance;
 
   @$pb.TagNumber(1)
   $core.String get id => $_getSZ(0);

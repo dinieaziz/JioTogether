@@ -152,9 +152,9 @@ final $typed_data.Uint8List updateOneActivityDescriptor = $convert.base64Decode(
     'oNX2xvY2F0aW9ubmFtZUIQCg5fbG9jYXRpb25saW5lMUIQCg5fbG9jYXRpb25saW5lMkIRCg9f'
     'bG9jYXRpb25wb3N0YWw=');
 
-@$core.Deprecated('Use attendOneActivityDescriptor instead')
-const AttendOneActivity$json = {
-  '1': 'AttendOneActivity',
+@$core.Deprecated('Use userActivityDescriptor instead')
+const UserActivity$json = {
+  '1': 'UserActivity',
   '2': [
     {'1': 'userid', '3': 1, '4': 1, '5': 9, '10': 'userid'},
     {'1': 'activityid', '3': 2, '4': 1, '5': 9, '10': 'activityid'},
@@ -164,16 +164,16 @@ const AttendOneActivity$json = {
   ],
 };
 
-/// Descriptor for `AttendOneActivity`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List attendOneActivityDescriptor = $convert.base64Decode(
-    'ChFBdHRlbmRPbmVBY3Rpdml0eRIWCgZ1c2VyaWQYASABKAlSBnVzZXJpZBIeCgphY3Rpdml0eW'
-    'lkGAIgASgJUgphY3Rpdml0eWlkEjYKCGRhdGV0aW1lGAMgASgLMhouZ29vZ2xlLnByb3RvYnVm'
-    'LlRpbWVzdGFtcFIIZGF0ZXRpbWUSFgoGc3RhdHVzGAQgASgFUgZzdGF0dXMSFgoGcmF0aW5nGA'
-    'UgASgFUgZyYXRpbmc=');
+/// Descriptor for `UserActivity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List userActivityDescriptor = $convert.base64Decode(
+    'CgxVc2VyQWN0aXZpdHkSFgoGdXNlcmlkGAEgASgJUgZ1c2VyaWQSHgoKYWN0aXZpdHlpZBgCIA'
+    'EoCVIKYWN0aXZpdHlpZBI2CghkYXRldGltZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1l'
+    'c3RhbXBSCGRhdGV0aW1lEhYKBnN0YXR1cxgEIAEoBVIGc3RhdHVzEhYKBnJhdGluZxgFIAEoBV'
+    'IGcmF0aW5n');
 
-@$core.Deprecated('Use userActivityDescriptor instead')
-const UserActivity$json = {
-  '1': 'UserActivity',
+@$core.Deprecated('Use protoUserActivityDescriptor instead')
+const ProtoUserActivity$json = {
+  '1': 'ProtoUserActivity',
   '2': [
     {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
     {'1': 'userid', '3': 2, '4': 1, '5': 9, '10': 'userid'},
@@ -184,10 +184,51 @@ const UserActivity$json = {
   ],
 };
 
-/// Descriptor for `UserActivity`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List userActivityDescriptor = $convert.base64Decode(
-    'CgxVc2VyQWN0aXZpdHkSDwoDX2lkGAEgASgJUgJJZBIWCgZ1c2VyaWQYAiABKAlSBnVzZXJpZB'
-    'IeCgphY3Rpdml0eWlkGAMgASgJUgphY3Rpdml0eWlkEjYKCGRhdGV0aW1lGAQgASgLMhouZ29v'
-    'Z2xlLnByb3RvYnVmLlRpbWVzdGFtcFIIZGF0ZXRpbWUSFgoGc3RhdHVzGAUgASgFUgZzdGF0dX'
-    'MSFgoGcmF0aW5nGAYgASgFUgZyYXRpbmc=');
+/// Descriptor for `ProtoUserActivity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List protoUserActivityDescriptor = $convert.base64Decode(
+    'ChFQcm90b1VzZXJBY3Rpdml0eRIPCgNfaWQYASABKAlSAklkEhYKBnVzZXJpZBgCIAEoCVIGdX'
+    'NlcmlkEh4KCmFjdGl2aXR5aWQYAyABKAlSCmFjdGl2aXR5aWQSNgoIZGF0ZXRpbWUYBCABKAsy'
+    'Gi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghkYXRldGltZRIWCgZzdGF0dXMYBSABKAVSBn'
+    'N0YXR1cxIWCgZyYXRpbmcYBiABKAVSBnJhdGluZw==');
+
+@$core.Deprecated('Use oneUserActivityDescriptor instead')
+const OneUserActivity$json = {
+  '1': 'OneUserActivity',
+  '2': [
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+  ],
+};
+
+/// Descriptor for `OneUserActivity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List oneUserActivityDescriptor = $convert.base64Decode(
+    'Cg9PbmVVc2VyQWN0aXZpdHkSDwoDX2lkGAEgASgJUgJJZA==');
+
+@$core.Deprecated('Use updateOneUserActivityDescriptor instead')
+const UpdateOneUserActivity$json = {
+  '1': 'UpdateOneUserActivity',
+  '2': [
+    {'1': '_id', '3': 1, '4': 1, '5': 9, '10': 'Id'},
+    {'1': 'userid', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'userid', '17': true},
+    {'1': 'activityid', '3': 3, '4': 1, '5': 9, '9': 1, '10': 'activityid', '17': true},
+    {'1': 'datetime', '3': 4, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '9': 2, '10': 'datetime', '17': true},
+    {'1': 'status', '3': 5, '4': 1, '5': 5, '9': 3, '10': 'status', '17': true},
+    {'1': 'rating', '3': 6, '4': 1, '5': 5, '9': 4, '10': 'rating', '17': true},
+  ],
+  '8': [
+    {'1': '_userid'},
+    {'1': '_activityid'},
+    {'1': '_datetime'},
+    {'1': '_status'},
+    {'1': '_rating'},
+  ],
+};
+
+/// Descriptor for `UpdateOneUserActivity`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List updateOneUserActivityDescriptor = $convert.base64Decode(
+    'ChVVcGRhdGVPbmVVc2VyQWN0aXZpdHkSDwoDX2lkGAEgASgJUgJJZBIbCgZ1c2VyaWQYAiABKA'
+    'lIAFIGdXNlcmlkiAEBEiMKCmFjdGl2aXR5aWQYAyABKAlIAVIKYWN0aXZpdHlpZIgBARI7Cghk'
+    'YXRldGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAlIIZGF0ZXRpbWWIAQ'
+    'ESGwoGc3RhdHVzGAUgASgFSANSBnN0YXR1c4gBARIbCgZyYXRpbmcYBiABKAVIBFIGcmF0aW5n'
+    'iAEBQgkKB191c2VyaWRCDQoLX2FjdGl2aXR5aWRCCwoJX2RhdGV0aW1lQgkKB19zdGF0dXNCCQ'
+    'oHX3JhdGluZw==');
 

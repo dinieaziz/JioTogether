@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:jio_together/pages/login.dart';
+import 'package:jio_together/pages/common/login.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({Key key = const Key('defaultKey')}) : super(key: key);
@@ -21,7 +21,7 @@ class _OnboardingPageState extends State<OnboardingPage>
 
     // Initialize the AnimationController and Animation
     _controller = AnimationController(
-      duration: const Duration(seconds: 2),
+      duration: const Duration(seconds: 4),
       vsync: this,
     );
 
@@ -60,15 +60,35 @@ class _OnboardingPageState extends State<OnboardingPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: FadeTransition(
-          opacity: _animation,
-          child: Text(
-            'JioTogether',
-            style: Theme.of(context).textTheme.displayLarge,
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Stack(fit: StackFit.expand, children: <Widget>[
+            Image.asset(
+              "assets/splash_background.gif",
+              fit: BoxFit.cover,
+            ),
+            Positioned.fill(
+              child: Opacity(
+                opacity: 0.4,
+                child: Container(
+                  color: const Color(0xFF000000),
+                ),
+              ),
+            ),
+          ]),
+          Center(
+            child: FadeTransition(
+              opacity: _animation,
+              child: Text(
+                'JioTogether',
+                style: Theme.of(context).textTheme.displayLarge,
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

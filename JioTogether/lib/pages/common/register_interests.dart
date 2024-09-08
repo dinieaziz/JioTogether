@@ -1,0 +1,453 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
+
+Map<String, bool> interests = {
+  'Cooking': false,
+  'Sewing': false,
+  'Tai Chi': false,
+  'Swimming': false,
+  'Chess': false,
+  'Gardening': false
+};
+
+class InterestPill extends StatefulWidget {
+  final String interest;
+
+  const InterestPill({super.key, required this.interest});
+
+  @override
+  _InterestPillState createState() => _InterestPillState();
+}
+
+class _InterestPillState extends State<InterestPill> {
+  bool _isChosen = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(right: 16.0, bottom: 12.0),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20.0),
+      ),
+      child: ElevatedButton(
+        onPressed: () => {
+          setState(() => _isChosen = !_isChosen),
+          interests[widget.interest] = _isChosen,
+        },
+        style: ElevatedButton.styleFrom(
+          elevation: 5,
+          backgroundColor: _isChosen ? const Color(0xFFF32828) : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        ),
+        child: Text(
+          widget.interest,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: _isChosen
+                    ? const Color(0xFFF6F5F8)
+                    : Theme.of(context).colorScheme.primary,
+              ),
+        ),
+      ),
+    );
+  }
+}
+
+class RegisterInterestsPage extends StatefulWidget {
+  final String fullName;
+  final String email;
+  final String password;
+
+  const RegisterInterestsPage({
+    Key key = const Key('defaultKey'),
+    required this.fullName,
+    required this.email,
+    required this.password,
+  }) : super(key: key);
+
+  @override
+  State<StatefulWidget> createState() => _RegisterInterestsPageState();
+}
+
+class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
+  final _popupFormKey = GlobalKey<FormState>();
+
+  final _scrollController = ScrollController();
+  final _referralController = TextEditingController();
+  final _contactController = TextEditingController();
+  final _dobController = TextEditingController();
+
+  Future<void> _handleRegister() async {
+    if (!_popupFormKey.currentState!.validate()) {
+      return;
+    }
+
+    Navigator.pop(context);
+
+    // Retrive selected interests
+    List<String> selectedInterests = interests.entries
+        .where((entry) => entry.value)
+        .map((entry) => entry.key)
+        .toList();
+
+    // Create username
+    String username = widget.fullName.split(' ').join('').toLowerCase();
+
+    // First name is everything before the first space
+    final String firstName = widget.fullName.split(' ')[0];
+
+    // Last name is everything after the first space
+    final String lastName = widget.fullName.split(' ').sublist(1).join(' ');
+
+    // Initialize the service
+    UserService userService = UserService();
+
+    // Create a request object for creating a user
+    User userRequest = User()
+      ..username = username
+      ..firstname = firstName
+      ..lastname = lastName
+      ..dob = _dobController.text
+      ..email = widget.email
+      ..contact = _contactController.text
+      ..password = widget.password
+      ..role = 1 // Register should always be a general user
+      ..points = 0
+      ..referralid = _referralController.text
+      ..interests.addAll(selectedInterests);
+
+    try {
+      // Call the createUser function
+      ProtoUser newUser = await userService.createUser(userRequest);
+
+      // Handle the success
+      print('User created');
+    } catch (e) {
+      // Handle the error
+      print('Error creating user: $e');
+    }
+  }
+
+  pickDate({required BuildContext context}) async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      lastDate: DateTime.now(),
+      firstDate: DateTime(2015),
+      initialDate: DateTime.now(),
+    );
+    if (pickedDate == null) return;
+    _dobController.text = DateFormat('dd-MM-yyyy').format(pickedDate);
+  }
+
+  _detailsPopup() async {
+    await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+              backgroundColor: Theme.of(context).colorScheme.secondary,
+              title: Text('Final details...',
+                  style: Theme.of(context).textTheme.bodyLarge),
+              content: Stack(
+                clipBehavior: Clip.none,
+                children: <Widget>[
+                  Form(
+                    key: _popupFormKey,
+                    autovalidateMode: AutovalidateMode.disabled,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: TextFormField(
+                            controller: _contactController,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter your contact number';
+                              }
+                              return null;
+                            },
+                            keyboardType: TextInputType.number,
+                            cursorColor:
+                                Theme.of(context).colorScheme.onPrimary,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                            decoration: InputDecoration(
+                              hintStyle: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(color: const Color(0xFFAEAEAE)),
+                              fillColor: const Color(0xFFFFFFFF),
+                              filled: true,
+                              hintText: 'Contact Number',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(
+                                  width: 0,
+                                  style: BorderStyle.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.translucent,
+                            onTap: () => pickDate(context: context),
+                            child: IgnorePointer(
+                              child: TextFormField(
+                                controller: _dobController,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please select your date of birth';
+                                  }
+                                  return null;
+                                },
+                                readOnly: true,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
+                                    ),
+                                decoration: InputDecoration(
+                                  hintStyle: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                          color: const Color(0xFFAEAEAE)),
+                                  fillColor: const Color(0xFFFFFFFF),
+                                  filled: true,
+                                  hintText: 'Date of Birth',
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: const BorderSide(
+                                      width: 0,
+                                      style: BorderStyle.none,
+                                    ),
+                                  ),
+                                ),
+                                onTap: () => pickDate,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 24.0),
+                          child: SizedBox(
+                            width: double.infinity,
+                            height: 50.0,
+                            child: ElevatedButton(
+                              onPressed: _handleRegister,
+                              style: ElevatedButton.styleFrom(
+                                elevation: 5,
+                                backgroundColor: Theme.of(context).primaryColor,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: Text("Register",
+                                  style:
+                                      Theme.of(context).textTheme.bodyMedium),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ));
+  }
+
+  @override
+  void dispose() {
+    // Set all values in the map to false when the page is disposed
+    interests.updateAll((key, value) => false);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Stack(children: <Widget>[
+            Image.asset(
+              "assets/splash_background.gif",
+              fit: BoxFit.cover,
+            ),
+            Positioned.fill(
+              child: Opacity(
+                opacity: 0.6,
+                child: Container(
+                  color: const Color(0xFF000000),
+                ),
+              ),
+            ),
+          ]),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              const SizedBox(height: 150.0),
+              Center(
+                child: Text(
+                  "JioTogether",
+                  style: Theme.of(context).textTheme.displayLarge,
+                ),
+              ),
+              const SizedBox(height: 40.0),
+              Container(
+                height: MediaQuery.of(context).size.height - 242,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(36),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.25),
+                        spreadRadius: 2,
+                        blurRadius: 8,
+                        offset: const Offset(4, 4),
+                      )
+                    ]),
+                padding:
+                    const EdgeInsets.only(top: 32.0, left: 50.0, right: 50.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4.0),
+                      child: Text(
+                        "Interests",
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20.0),
+                      child: Text(
+                        "Select your favourite interests",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 200,
+                      child: Scrollbar(
+                        controller: _scrollController,
+                        thumbVisibility: true,
+                        child: SingleChildScrollView(
+                          controller: _scrollController,
+                          scrollDirection: Axis.vertical,
+                          padding: const EdgeInsets.all(0.0),
+                          child: Wrap(
+                              children: interests.entries
+                                  .map((entry) =>
+                                      InterestPill(interest: entry.key))
+                                  .toList()),
+                        ),
+                      ),
+                    ),
+
+                    // Referral code
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 64,
+                        child: TextField(
+                          controller: _referralController,
+                          cursorColor: Theme.of(context).colorScheme.primary,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary),
+                          decoration: InputDecoration(
+                            hintStyle: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(color: const Color(0xFFAEAEAE)),
+                            fillColor: const Color(0xFFFFFFFF),
+                            filled: true,
+                            hintText: 'Referral Code (optional)',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: const BorderSide(
+                                width: 0,
+                                style: BorderStyle.none,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 24.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 50.0,
+                        child: ElevatedButton(
+                          onPressed: _detailsPopup,
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            backgroundColor: Theme.of(context).primaryColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text("Register",
+                              style: Theme.of(context).textTheme.bodyMedium),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 50.0,
+                        child: ElevatedButton(
+                          onPressed: () => Navigator.pop(context),
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            backgroundColor: const Color(0xFFFFFFFF),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            "Back",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}
