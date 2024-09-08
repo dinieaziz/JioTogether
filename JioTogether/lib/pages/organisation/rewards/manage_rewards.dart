@@ -58,7 +58,7 @@ final List<Reward> rewards = [
     name: '\$10 Fairprice Voucher',
     description: '\$10 Fairprice Voucher',
     quantity: 10,
-    availableQty: 5,
+    availableQty: 0,
     points: 100,
   ),
   Reward(
@@ -83,6 +83,7 @@ class RewardCard extends StatelessWidget {
   final int qty;
 
   const RewardCard({
+    super.key,
     required this.name,
     required this.availableQty,
     required this.qty,
@@ -91,7 +92,9 @@ class RewardCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-        color: const Color(0xFFFFFEFD),
+        color: availableQty == 0
+            ? const Color(0xFFC7C7C7)
+            : const Color(0xFFFFFEFD),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
@@ -100,16 +103,20 @@ class RewardCard extends StatelessWidget {
             Text(
               name,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: const Color(0xFFFF3F25),
+                    color: availableQty == 0
+                        ? const Color(0xFFAEAEAE)
+                        : const Color(0xFFFF3F25),
                     fontWeight: FontWeight.w500,
                   ),
             ),
             const SizedBox(height: 28),
             Text('$availableQty of $qty available',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(fontWeight: FontWeight.w500, fontSize: 16)),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
+                    color: availableQty == 0
+                        ? const Color(0xFFAEAEAE)
+                        : const Color(0xFF0C1619))),
           ]),
         ));
   }
@@ -179,41 +186,48 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
         preferredSize: Size.fromHeight(120),
         child: TopNav(action: "Home"),
       ),
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              textAlign: TextAlign.start,
-              "Manage Rewards",
-              style: Theme.of(context).textTheme.bodyLarge,
+      body: GestureDetector(
+        onTap: () {
+          setState(() {
+            _showActionModal = false;
+          });
+        },
+        child: Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
-            const SizedBox(height: 18),
-            _isLoading
-                ? Container(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: const Center(child: CircularProgressIndicator()),
-                  )
-                : Flexible(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: _cards,
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                textAlign: TextAlign.start,
+                "Manage Rewards",
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 18),
+              _isLoading
+                  ? Container(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: const Center(child: CircularProgressIndicator()),
+                    )
+                  : Flexible(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: _cards,
+                        ),
                       ),
                     ),
-                  ),
-            const SizedBox(
-              height: 30,
-            ),
-          ],
+              const SizedBox(
+                height: 30,
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: Align(
@@ -249,13 +263,18 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                                     height: 50,
                                     width: 160,
                                     child: TextButton(
-                                      onPressed: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const CreateRewardsPage(),
+                                      onPressed: () => {
+                                        setState(() {
+                                          _showActionModal = !_showActionModal;
+                                        }),
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const CreateRewardsPage(),
+                                          ),
                                         ),
-                                      ),
+                                      },
                                       style: TextButton.styleFrom(
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -280,13 +299,18 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                                     height: 50,
                                     width: 160,
                                     child: TextButton(
-                                      onPressed: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const CreateRewardsPage(),
+                                      onPressed: () => {
+                                        setState(() {
+                                          _showActionModal = !_showActionModal;
+                                        }),
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const CreateRewardsPage(),
+                                          ),
                                         ),
-                                      ),
+                                      },
                                       style: TextButton.styleFrom(
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -294,7 +318,7 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                                         ),
                                       ),
                                       child: Text(
-                                        "Something",
+                                        "Scan QR Code",
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall
@@ -320,6 +344,7 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                   _showActionModal = !_showActionModal;
                 })
               },
+              isModalVisible: _showActionModal,
             ),
           ])),
     );

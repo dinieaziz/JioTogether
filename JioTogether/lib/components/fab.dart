@@ -3,8 +3,13 @@ import 'package:flutter/material.dart';
 class RotatingButton extends StatefulWidget {
   // Add an action
   final void Function() action;
+  final bool isModalVisible;
 
-  const RotatingButton({super.key, required this.action});
+  const RotatingButton({
+    super.key,
+    required this.action,
+    required this.isModalVisible,
+  });
 
   @override
   _RotatingButtonState createState() => _RotatingButtonState();
@@ -23,6 +28,22 @@ class _RotatingButtonState extends State<RotatingButton>
       duration: const Duration(milliseconds: 100),
     );
     _animation = Tween<double>(begin: 0, end: 1).animate(_animationController);
+
+    if (widget.isModalVisible) {
+      _animationController.forward();
+    }
+  }
+
+  @override
+  void didUpdateWidget(RotatingButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // Update animation when isModalVisible changes from outside
+    if (widget.isModalVisible && !_animationController.isCompleted) {
+      _animationController.forward();
+    } else if (!widget.isModalVisible && _animationController.isCompleted) {
+      _animationController.reverse();
+    }
   }
 
   @override

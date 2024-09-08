@@ -69,111 +69,111 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
         ),
       ),
       floatingActionButton: Align(
-          alignment: const Alignment(0.95, 0.95),
-          child: Stack(alignment: const Alignment(1.0, 1.0), children: [
-            Transform.translate(
-              offset: const Offset(0, -70.0),
-              child: _showActionModal
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(18),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(
-                          sigmaX: 2.0,
-                          sigmaY: 2.0,
-                        ),
-                        child: Material(
-                          color: Colors.white.withOpacity(0.6),
-                          elevation: 20,
-                          child: Container(
-                            padding: const EdgeInsets.all(18),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.5),
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: SizedBox(
-                              height: 120,
-                              width: 160,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  SizedBox(
-                                    height: 50,
-                                    width: 160,
-                                    child: TextButton(
-                                      onPressed: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const CreateActivityPage(),
-                                        ),
-                                      ),
-                                      style: TextButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        "Create New",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: const Color(0xFF0C1619),
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 16),
+        alignment: const Alignment(0.95, 0.95),
+        child: Stack(alignment: const Alignment(1.0, 1.0), children: [
+          Transform.translate(
+            offset: const Offset(0, -70.0),
+            child: _showActionModal
+                ? ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(
+                        sigmaX: 2.0,
+                        sigmaY: 2.0,
+                      ),
+                      child: Material(
+                        color: Colors.white.withOpacity(0.6),
+                        elevation: 20,
+                        child: Container(
+                          padding: const EdgeInsets.all(18),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.5),
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: SizedBox(
+                            height: 120,
+                            width: 160,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  height: 50,
+                                  width: 160,
+                                  child: TextButton(
+                                    onPressed: () => Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const CreateActivityPage(),
                                       ),
                                     ),
-                                  ),
-                                  const Divider(
-                                      color: Color(0xFFDCDCDC), height: 4),
-                                  SizedBox(
-                                    height: 50,
-                                    width: 160,
-                                    child: TextButton(
-                                      onPressed: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                              const DeleteActivityPage(),
-                                        ),
-                                      ),
-                                      style: TextButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        "Delete Activity",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: const Color(0xFF0C1619),
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 16),
+                                    style: TextButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
                                     ),
+                                    child: Text(
+                                      "Create New",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: const Color(0xFF0C1619),
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 16),
+                                    ),
                                   ),
-                                ],
-                              ),
+                                ),
+                                const Divider(
+                                    color: Color(0xFFDCDCDC), height: 4),
+                                SizedBox(
+                                  height: 50,
+                                  width: 160,
+                                  child: TextButton(
+                                    onPressed: () => Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const DeleteActivityPage(),
+                                      ),
+                                    ),
+                                    style: TextButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      "Delete Activity",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: const Color(0xFF0C1619),
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 16),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                    )
-                  : null,
-            ),
-            RotatingButton(
-              action: () => {
-                setState(() {
-                  _showActionModal = !_showActionModal;
-                })
-              },
-            ),
-          ])),
+                    ),
+                  )
+                : null,
+          ),
+          RotatingButton(
+            action: () => {
+              setState(() {
+                _showActionModal = !_showActionModal;
+              })
+            },
+            isModalVisible: _showActionModal,
+          ),
+        ]),
+      ),
     );
   }
 }
