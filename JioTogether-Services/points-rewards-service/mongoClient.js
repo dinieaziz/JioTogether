@@ -39,7 +39,7 @@ const RewardSchema = new mongoose.Schema({
     required: true,
   },
   points: {
-    type: Number, // Points required to redeem the reward`
+    type: String, // Points required to redeem the reward`
     required: true,
   }
 }, {
@@ -60,14 +60,18 @@ const UserRewardSchema = new mongoose.Schema({
   },
   rewardid: {
     type: String, // Reference to the Reward
-    required: true,
+    required: false,
   },
   datetime: {
     type: String,
     required: true,
   },
   points: {
-    type: Number, 
+    type: String, 
+    required: true,
+  },
+  status: {
+    type: String,
     required: true,
   },
   remarks: {
@@ -79,8 +83,80 @@ const UserRewardSchema = new mongoose.Schema({
   collection: 'UserReward',  
 });
 
+
+// Define the User schema
+const UserSchema = new mongoose.Schema({
+  id: {
+    type: String, // UID for the user
+    required: false,
+    unique: true,
+  },
+  username: {
+    type: String,
+    required: true,
+  },
+  firstname: {
+    type: String,
+    required: true,
+  },
+  lastname: {
+    type: String,
+    required: true,
+  },
+  dob: {
+    type: String,
+    required: true,
+  },
+  email: {
+    type: String,
+    required: true,
+  },
+  contact: {
+    type: Number,
+    required: true,
+  },
+  password: {
+    type: String,
+    required: true,
+  },
+  role: {
+    type: Number,
+    required: true,
+  },
+  points: {
+    type: Number,
+    required: false,
+  },
+  referralid: {
+    type: String, //same as username
+    required: false,
+  },
+  interests: {
+    type: [String],
+    required: false,
+  },
+  qrhash: {
+    type: String,
+    required: true,
+  },
+  qrfile: {
+    type: String,
+    required: true,
+  },
+  description: {
+    type: String,
+    required: true,
+  },
+}, {
+  timestamps: false,  
+  collection: 'User',  
+});
+
 // Create the Reward model
 export const Reward = mongoose.model('Reward', RewardSchema);
 
 // Create the Reward model
 export const UserReward = mongoose.model('UserReward', UserRewardSchema);
+
+// Create the User model
+export const User = mongoose.model('User', UserSchema);

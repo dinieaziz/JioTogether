@@ -4,7 +4,7 @@ import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
 import jwt from "jsonwebtoken";
 
-const PROTO_PATH = "proto/user.proto";
+const PROTO_PATH = "proto/auth.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5000;
 const JWT_SECRET = "abangbongba"; /* To be stored in Openshift Secrets */
@@ -19,7 +19,7 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
 });
 
 // Obtain the package
-const userProto = grpc.loadPackageDefinition(packageDefinition);
+const authProto = grpc.loadPackageDefinition(packageDefinition);
 
 // MongoDB connection
 connectDB().then(() => {
@@ -32,7 +32,7 @@ connectDB().then(() => {
 const server = new grpc.Server();
 
 // Add service to the server
-server.addService(userProto.user.UserService.service, {
+server.addService(authProto.auth.AuthService.service, {
   // Login user
   Login: async (call, callback) => {
     const user = call.request;

@@ -1,23 +1,34 @@
 // Import the necessary modules
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
-import { Reward, UserReward, connectDB } from "./mongoClient.js";
+import { Reward, UserReward, User, connectDB } from "./mongoClient.js";
 
-const PROTO_PATH = "proto/reward.proto";
+const REWARD_PROTO_PATH = "proto/reward.proto";
+const USERREWARD_PROTO_PATH = "proto/user_reward.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5003;
 
-// Load the .proto file
-const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
+// Load the .proto file for RewardService
+const rewardPackageDefinition = protoLoader.loadSync(REWARD_PROTO_PATH, {
   keepCase: true,
   longs: String,
   enums: String,
   defaults: true,
   oneofs: true,
 });
-
 // Obtain the package
-const rewardProto = grpc.loadPackageDefinition(packageDefinition);
+const rewardProto = grpc.loadPackageDefinition(rewardPackageDefinition).reward;
+
+// Load the .proto file for UserRewardService
+const userRewardPackageDefinition = protoLoader.loadSync(USERREWARD_PROTO_PATH, {
+  keepCase: true,
+  longs: String,
+  enums: String,
+  defaults: true,
+  oneofs: true,
+});
+// Obtain the package
+const userRewardProto = grpc.loadPackageDefinition(userRewardPackageDefinition).userReward;
 
 // MongoDB connection
 connectDB().then(() => {
@@ -29,8 +40,8 @@ connectDB().then(() => {
 // Implement your gRPC service
 const server = new grpc.Server();
 
-// Add service to the server
-server.addService(rewardProto.reward.RewardService.service, {
+// Add reward service to the server
+server.addService(rewardProto.RewardService.service, {
   // Create reward
   CreateReward: async (call, callback) => {
     try {
@@ -142,8 +153,105 @@ server.addService(rewardProto.reward.RewardService.service, {
         });
     }
   },
+});
 
-  /* Reward Activity */
+/* User Reward Activity */
+// Add user reward service to the server
+server.addService(userRewardProto.userRewardPackageDefinition.service, {
+  // Validate points, deduct from user's account, and store reward in user's account
+  RedeemReward: async (call, callback) => {
+    const { userid, rewardid, points, status, remarks } = call.request;
+
+    try{
+      // Find the user by the id
+      const user = await User.findOne({ _id: userid });
+      // Convert string to number (Point)
+      const transact_points = parseInt(points);
+
+      if (!user) {
+        callback({
+          code: grpc.status.NOT_FOUND,
+          details: "User not found",
+        });
+      }
+
+      // Check if user has enough points
+      if(transact_points > 0 && user.points < transact_points){
+        callback({
+          code: grpc.status.FAILED_PRECONDITION,
+          details: "Insufficient points to redeem this reward",
+        });
+      }
+
+      // Transact points from user's account
+      user.points += transact_points;
+      await user.save();
+
+      // Find the reward by the id
+      // Make sure the rewardid is not empty string
+      if(rewardid && rewardid.trim() !== ""){
+        const reward = await Reward.findOne({ _id: rewardid });
+
+        if (!reward) {
+          callback({
+            code: grpc.status.NOT_FOUND,
+            details: "Reward not found",
+          });
+        } 
+
+        // Check if reward is available
+        if(reward.availableQuantity <= 0){
+          callback({
+            code: grpc.status.UNAVAILABLE,
+            details: "Reward is not available",
+          });
+        }
+
+        // Update reward's available quantity
+        reward.availableQuantity -= 1;
+        await reward.save();  
+      }
+
+      // Create new UserReward object
+      const userReward = new UserReward({
+        userid: userid,
+        rewardid: rewardid,
+        datetime: new Date().toISOString(),
+        points: points,
+        status: status,
+        remarks: remarks,
+      });
+      // Save the UserReward object
+      await UserReward.create(userReward);
+
+      callback(null, { success: true, message: "Reward redeemed successfully" });
+
+    }catch (error) {
+      console.error("Error during reward redemption:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error during reward redemption",
+      });
+    }
+  },
+  // Fetch all rewards redeemed by the user from the UserReward collection
+  GetUserRewards: async (call, callback) => {
+  
+  },
+  /*
+  // Fetch and return the list of claimed rewards
+  GetClaimedRewards: async (call, callback) => {
+  
+  }, 
+  // Fetch and return the list of unclaimed rewards
+  GetUnClaimedRewards: async (call, callback) => {
+
+  }, 
+  */
+  // Update the rewards to set their status to 'CLAIMED'
+  CollectReward: async (call, callback) => {
+    
+  },
 });
 
 // Start server

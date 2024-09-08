@@ -12,7 +12,6 @@ service UserService {
     rpc FindOneUser (OneUser) returns (ProtoUser);
     rpc UpdateUser (UpdateOneUser) returns (ProtoUser);
     rpc DeleteUser (OneUser) returns (google.protobuf.Empty);
-    rpc Login (LoginRequest) returns (OneUser);
 }
 
 message User {
@@ -74,9 +73,4 @@ message UpdateOneUser {
     optional string qrhash = 13;
     optional string qrfile = 14;
     optional string description = 15;
-}
-
-message LoginRequest {
-    string username = 1;    
-    string password = 2; 
 }

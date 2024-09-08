@@ -7,76 +7,44 @@ import "google/protobuf/timestamp.proto";
 import "google/protobuf/struct.proto";
 
 service RewardService {
-    rpc CreateUser (User) returns (ProtoUser);
-    rpc FindAllUsers (google.protobuf.Empty) returns (Users);
-    rpc FindOneUser (OneUser) returns (ProtoUser);
-    rpc UpdateUser (UpdateOneUser) returns (ProtoUser);
-    rpc DeleteUser (OneUser) returns (google.protobuf.Empty);
-    rpc Login (LoginRequest) returns (OneUser);
+    rpc CreateReward (Reward) returns (ProtoReward);
+    rpc FindAllRewards (google.protobuf.Empty) returns (Rewards);
+    rpc FindOneReward (OneReward) returns (ProtoReward);
+    rpc UpdateReward (UpdateOneReward) returns (ProtoReward);
+    rpc DeleteReward (OneReward) returns (google.protobuf.Empty);
 }
 
-message User {
-    string username = 1;
-    string firstname = 2;
-    string lastname = 3;
-    string dob = 4;
-    string email = 5;
-    string contact = 6;
-    string password = 7;
-    int32 role = 8;
-    int32 points = 9;
-    string referralid = 10;
-    repeated string interests = 11;
-    string qrhash = 12;
-    string qrfile = 13;
-    string description = 14;
+message Reward {
+    string name = 1;
+    string description = 2;
+    int32 quantity = 3;
+    int32 availableQuantity = 4;
+    String points = 5;
 }
 
-message ProtoUser {
+message ProtoReward {
     string _id = 1;
-    string username = 2;
-    string firstname = 3;
-    string lastname = 4;
-    string dob = 5;
-    string email = 6;
-    string contact = 7;
-    string password = 8;
-    int32 role = 9;
-    int32 points = 10;
-    string referralid = 11;
-    repeated string interests = 12;
-    string qrhash = 13;
-    string qrfile = 14;
-    string description = 15;
+    string name = 2;
+    string description = 3;
+    int32 quantity = 4;
+    int32 availableQuantity = 5;
+    String points = 6;
 }
 
-message Users {
-    repeated ProtoUser users = 1;
+message Rewards {
+    repeated ProtoReward rewards = 1;
 }
 
-message OneUser {
+message OneReward {
     string _id = 1;
 }
 
-message UpdateOneUser {
+message UpdateOneReward {
     string _id = 1;
-    optional string username = 2;
-    optional string firstname = 3;
-    optional string lastname = 4;
-    optional string dob = 5;
-    optional string email = 6;
-    optional string contact = 7;
-    optional string password = 8;
-    optional int32 role = 9;
-    optional int32 points = 10;
-    optional string referralid = 11;
-    repeated string interests = 12;
-    optional string qrhash = 13;
-    optional string qrfile = 14;
-    optional string description = 15;
+    optional string name = 2;
+    optional string description = 3;
+    optional int32 quantity = 4;
+    optional int32 availableQuantity = 5;
+    optional String points = 6;
 }
 
-message LoginRequest {
-    string username = 1;    
-    string password = 2; 
-}
