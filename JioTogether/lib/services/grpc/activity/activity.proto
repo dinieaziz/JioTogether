@@ -12,7 +12,11 @@ service ActivityService {
     rpc FindOneActivity (OneActivity) returns (ProtoActivity);
     rpc UpdateActivity (UpdateOneActivity) returns (ProtoActivity);
     rpc DeleteActivity (OneActivity) returns (google.protobuf.Empty);
-    rpc AttendActivity (AttendOneActivity) returns (UserActivity);
+    
+    rpc CreateUserActivity (UserActivity) returns (ProtoUserActivity);
+    rpc FindOneUserActivity (OneUserActivity) returns (ProtoUserActivity);
+    rpc UpdateUserActivity (UpdateOneUserActivity) returns (ProtoUserActivity);
+    rpc DeleteUserActivity (OneUserActivity) returns (google.protobuf.Empty);
 }
 
 // Activity
@@ -75,7 +79,7 @@ message UpdateOneActivity {
 }
 
 // User activity
-message AttendOneActivity {
+message UserActivity {
     string userid = 1;
     string activityid = 2;
     google.protobuf.Timestamp datetime = 3;
@@ -83,11 +87,24 @@ message AttendOneActivity {
     int32 rating = 5;
 }
 
-message UserActivity {
+message ProtoUserActivity {
     string _id = 1;
     string userid = 2;
     string activityid = 3;
     google.protobuf.Timestamp datetime = 4;
     int32 status = 5;
     int32 rating = 6;
+}
+
+message OneUserActivity {
+    string _id = 1;
+}
+
+message UpdateOneUserActivity {
+    string _id = 1;
+    optional string userid = 2;
+    optional string activityid = 3;
+    optional google.protobuf.Timestamp datetime = 4;
+    optional int32 status = 5;
+    optional int32 rating = 6;
 }

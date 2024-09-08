@@ -1,3 +1,4 @@
+import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
@@ -46,18 +47,53 @@ void main() async {
   // Create a new Activity instance for testing
   final newActivity = Activity(
     organiserid: '123435676',
-    name: 'Test Activity1',
-    description: 'This is a test activity1',
-    noparticipants: 20,
-    novolunteers: 4,
+    name: 'Test Activity2',
+    description: 'This is a test activity2',
+    noparticipants: 50,
+    novolunteers: 8,
     startdate: '01-01-2024',
     enddate: '05-01-2024',
-    locationname: 'Test Location1',
-    locationline1: 'Test Address1',
-    locationline2: 'Test Address1',
+    locationname: 'Test Location2',
+    locationline1: 'Test Address2',
+    locationline2: 'Test Address2',
+    locationpostal: '654321',
+    media: null,
+    tags: ['tag1', 'tag2'],
+  );
+
+  final updateActivity = UpdateOneActivity(
+    id: '66dd2c1f219c9418d873a147',
+    organiserid: '123435676',
+    name: 'Test Activity',
+    description: 'This is a test activity',
+    noparticipants: 50,
+    novolunteers: 8,
+    startdate: '01-01-2024',
+    enddate: '05-01-2024',
+    locationname: 'Test Location',
+    locationline1: 'Test Address',
+    locationline2: 'Test Address',
     locationpostal: '123456',
     media: null,
     tags: ['tag1', 'tag2'],
+  );
+
+  // Create a new Activity instance for testing
+  final newUserActivity = UserActivity(
+    userid: 'test1',
+    activityid: 'test2',
+    datetime: Timestamp.fromDateTime(DateTime.now()),
+    status: 1,
+    rating: 2,
+  );
+
+  final updateUserActivity = UpdateOneUserActivity(
+    id: '66dd40211420c515dc2dbbf1',
+    userid: '66dc4997d63ef44b17f0689a',
+    activityid: '66dd2c1f219c9418d873a147',
+    datetime: Timestamp.fromDateTime(DateTime.now()),
+    status: 1,
+    rating: 10,
   );
 
   try {
@@ -81,12 +117,32 @@ void main() async {
 
 
     /* Activity testing */
-    final createdActivity = await activityService.createActivity(newActivity);
-    print('Created user: $createdActivity');
+    // final createdActivity = await activityService.createActivity(newActivity);
+    // print('Created activity: $createdActivity');
 
-    // final oneActivity = await activityService.findOneActivity("66dcae2985a3091e6e4f0d6a");
+    // final oneActivity = await activityService.findOneActivity("66dd2bbe219c9418d873a144");
     // print('One user: \n$oneActivity');
-    
+
+    // final updatedActivity = await activityService.updateActivity(updateActivity);
+    // print('Updated activity: \n$updatedActivity');
+
+    // final allActivities = await activityService.findAllActivities();
+    // print('$allActivities');
+
+    // await activityService.deleteActivity("66dd2bbe219c9418d873a144");
+
+    /* UserActivity testing */
+    // final createdUserActivity = await activityService.createUserActivity(newUserActivity);
+    // print('Created activity: $createdUserActivity');
+
+    // final oneUserActivity = await activityService.findOneUserActivity("66dd40211420c515dc2dbbf1");
+    // print('One user: \n$oneUserActivity');
+
+    // final updatedUserActivity = await activityService.updateUserActivity(updateUserActivity);
+    // print('Updated activity: \n$updatedUserActivity');
+
+    // final oneUserActivity2 = await activityService.findOneUserActivity("66dd40211420c515dc2dbbf1");
+    // print('One user: \n$oneUserActivity2');
   } catch (e) {
     print('Error creating user: $e');
   }

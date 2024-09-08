@@ -29,14 +29,20 @@ connectDB().then(() => {
 // Implement your gRPC service
 const server = new grpc.Server();
 
+// Helper function to convert gRPC Timestamp to JavaScript Date
+function timestampToDate(timestamp) {
+  return new Date(timestamp.seconds * 1000 + timestamp.nanos / 1000000);
+}
+
 // Add service to the server
 server.addService(activityProto.activity.ActivityService.service, {
+  /* Activity functions */
   // Create activity
   CreateActivity: async (call, callback) => {
     try {
       let newActivity = call.request;
       const createResponse = await Activity.create(newActivity);
-      callback(null, createResponse.toObject());
+      callback(null, { _id: createResponse._id.toString() });
     } catch (error) {
       console.error("Error creating activity:", error);
       callback({
@@ -94,10 +100,10 @@ server.addService(activityProto.activity.ActivityService.service, {
       });
 
       // Find and update the activity
-      const updatedActivity = await User.findOneAndUpdate(
-        { activityid: activityUpdates.activityid },
+      const updatedActivity = await Activity.findOneAndUpdate(
+        { _id: activityUpdates._id },
         activityUpdates,
-        { new: true } // Return the updated document
+        { new: true }
       );
 
       if (updatedActivity) {
@@ -137,6 +143,108 @@ server.addService(activityProto.activity.ActivityService.service, {
         details: "Internal server error",
       });
    }
+  },
+
+  /* User activity functions */
+  // Create user activity
+  CreateUserActivity: async (call, callback) => {
+    try {
+      let newUserActivity = call.request;
+
+      // Convert gRPC Timestamp to JavaScript Date before saving
+      newUserActivity.datetime = timestampToDate(newUserActivity.datetime);
+      
+      const createResponse = await UserActivity.create(newUserActivity);
+      callback(null, { _id: createResponse._id.toString() });
+    } catch (error) {
+      console.error("Error creating activity:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error",
+      });
+    }
+  },
+
+  // Find one user activity by ID
+  FindOneUserActivity: async (call, callback) => {
+    try {
+      const userActivity = await UserActivity.findOne({ _id: call.request._id });
+      if (userActivity) {
+        callback(null, userActivity.toObject());
+      } else {
+        callback({
+          code: grpc.status.NOT_FOUND,
+          details: "User activity not found",
+        });
+      }
+    } catch (error) {
+      console.error("Error finding one user activity:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error",
+      });
+    }
+  },
+
+  // Update user activity
+  UpdateUserActivity: async (call, callback) => {
+    try {
+      const userActivityUpdates = call.request;
+
+      // Remove empty keys
+      Object.keys(userActivityUpdates).forEach((key) => {
+        if (userActivityUpdates[key] === "") {
+          delete userActivityUpdates[key];
+        }
+      });
+
+      // Convert gRPC Timestamp to JavaScript Date before saving
+      userActivityUpdates.datetime = timestampToDate(userActivityUpdates.datetime);
+
+      // Find and update the activity
+      const updatedUserActivity = await UserActivity.findOneAndUpdate(
+        { _id: userActivityUpdates._id },
+        userActivityUpdates,
+        { new: true }
+      );
+
+      if (updatedUserActivity) {
+        callback(null, updatedUserActivity.toObject());
+      } else {
+        callback({
+          code: grpc.status.NOT_FOUND,
+          details: "User activity not found",
+        });
+      }
+    } catch (error) {
+      console.error("Error updating user activity:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error",
+      });
+    }
+  },
+
+  // Delete user activity by ID
+  DeleteUserActivity: async (call, callback) => {
+    try {
+      const _id = call.request._id;
+      const result = await UserActivity.deleteOne({ _id: _id });
+      if (result.deletedCount > 0) {
+          callback(null, null);
+      } else {
+          callback({
+            code: grpc.status.NOT_FOUND,
+            details: "User activity not found",
+          });
+      }
+    } catch (error) {
+      console.error("Error deleting user activity:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error",
+      });
+    }
   },
 });
 

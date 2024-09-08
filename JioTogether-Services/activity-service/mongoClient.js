@@ -15,11 +15,11 @@ export const connectDB = async () => {
 
 // Define the Activity schema
 const ActivitySchema = new mongoose.Schema({
-  id: {
-    type: String, // UID for the activity
-    required: false,
-    unique: true,
-  },
+  // _id: {
+  //   type: String, // UID for the activity
+  //   required: false,
+  //   unique: true,
+  // },
   organiserid: {
     type: String,
     required: true,
@@ -79,16 +79,16 @@ const ActivitySchema = new mongoose.Schema({
 
 // Define the UserActivity schema
 const UserActivitySchema = new mongoose.Schema({
-  id: {
-    type: String, // UID for the UserActivity
-    required: true,
-    unique: true,
-  },
+  // _id: {
+  //   type: String, // UID for the UserActivity
+  //   required: true,
+  //   unique: true,
+  // },
   userid: {
     type: String, // Reference to the User
     required: true,
   },
-  activitiyid: {
+  activityid: {
     type: String, // Reference to the Activity
     required: true,
   },
