@@ -119,8 +119,8 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
       ..role = 1 // Register should always be a general user
       ..points = 0
       ..referralid = _referralController.text
-      ..interests.addAll(selectedInterests);
-
+      ..interests.addAll(selectedInterests)
+      ..description = '';
     try {
       // Call the createUser function
       ProtoUser newUser = await userService.createUser(userRequest);
