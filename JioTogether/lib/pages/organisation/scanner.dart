@@ -1,14 +1,64 @@
 import 'package:flutter/material.dart';
 import 'package:jio_together/components/top_nav.dart';
+import 'package:jio_together/pages/organisation/rewards/redeem_reward.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScannerPage extends StatefulWidget {
+  final String? activityId;
+  final String action;
+  final String organisationId;
+
+  const ScannerPage(
+      {super.key,
+      required this.action,
+      required this.organisationId,
+      this.activityId});
+
   @override
   _ScannerPageState createState() => _ScannerPageState();
 }
 
 class _ScannerPageState extends State<ScannerPage> {
   final MobileScannerController controller = MobileScannerController();
+  bool _registerSuccess = false;
+  bool _scanned = false;
+
+  void _registerParticipant(String barcode) async {
+    if (_scanned) return; // Prevent multiple registrations
+
+    setState(() {
+      _scanned = true;
+    });
+
+    print("Registering participant with barcode: $barcode");
+    print(widget.organisationId);
+    print(widget.activityId);
+
+    setState(() {
+      _registerSuccess = true;
+    });
+
+    Future.delayed(const Duration(milliseconds: 1300), () {
+      if (mounted && Navigator.canPop(context)) {
+        Navigator.of(context).pop();
+      }
+    });
+  }
+
+  void _redeemReward(String barcode) async {
+    if (_scanned) return; // Prevent multiple registrations
+
+    if (mounted && Navigator.canPop(context)) {
+      setState(() {
+        _scanned = true;
+      });
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const RedeemRewardPage(),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,13 +68,21 @@ class _ScannerPageState extends State<ScannerPage> {
       height: 200,
     );
 
+    final shiftedScanWindow = scanWindow.shift(const Offset(0, -180.0));
+
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
         child: TopNav(action: "Home"),
       ),
-      body: Material(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -32,7 +90,7 @@ class _ScannerPageState extends State<ScannerPage> {
               child: MobileScanner(
                 fit: BoxFit.cover,
                 controller: controller,
-                scanWindow: scanWindow,
+                scanWindow: shiftedScanWindow,
                 errorBuilder: (context, error, child) {
                   String errorMessage;
                   switch (error.errorCode) {
@@ -56,36 +114,68 @@ class _ScannerPageState extends State<ScannerPage> {
                     child: Align(
                       alignment: Alignment.topLeft,
                       child: StreamBuilder(
-                        stream: controller.barcodes,
-                        builder: (context, snapshot) {
-                          final scannedBarcodes = snapshot.data?.barcodes ?? [];
+                          stream: controller.barcodes,
+                          builder: (context, snapshot) {
+                            final scannedBarcodes =
+                                snapshot.data?.barcodes ?? [];
 
-                          if (scannedBarcodes.isEmpty) {
-                            return Text("");
-                          }
+                            if (scannedBarcodes.isEmpty) {
+                              return Text("");
+                            }
 
-                          String value = scannedBarcodes.first.displayValue ??
-                              'No display value.';
+                            String value = scannedBarcodes.first.displayValue ??
+                                'No display value.';
+                            print(value);
 
-                          if (value.length == 64) {
-                            Future.microtask(() {
-                              controller.stop().then((_) {
-                                controller.dispose();
-                                if (Navigator.canPop(context)) {
-                                  Navigator.of(context).pop();
-                                }
-                              });
-                            });
-                          }
+                            if (value.length == 9) {
+                              if (mounted) {
+                                WidgetsBinding.instance
+                                    .addPostFrameCallback((_) {
+                                  controller.stop().then((_) {
+                                    if (mounted) {
+                                      controller.dispose();
 
-                          print(value);
+                                      if (widget.action == "register") {
+                                        _registerParticipant(value);
+                                      } else if (widget.action == "redeem") {
+                                        _redeemReward(value);
+                                      }
+                                    }
+                                  }).catchError((error) {
+                                    // Handle any errors during stop/disposal
+                                    print(
+                                        "Error stopping or disposing controller: $error");
+                                  });
+                                });
+                                return const SizedBox.shrink();
+                              }
+                            }
 
-                          return Text("");
-                        },
-                      ),
+                            return const Text("");
+                          }),
                     ),
                   );
                 },
+              ),
+            ),
+            AnimatedOpacity(
+              opacity: _registerSuccess ? 1.0 : 0.0, // Fade-in condition
+              duration: const Duration(milliseconds: 500),
+              child: Center(
+                child: Container(
+                  child: Container(
+                    height: 200,
+                    width: 200,
+                    decoration: const BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.all(Radius.circular(12.0)),
+                    ),
+                    child: Image.asset(
+                      'assets/register_success.png',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
               ),
             ),
             ValueListenableBuilder(

@@ -30,3 +30,5 @@ flutter:
   assets:
     - assets/myinfo.svg
     - assets/splash_background.gif
+    - assets/register_success.png
+    - assets/register_failed.png

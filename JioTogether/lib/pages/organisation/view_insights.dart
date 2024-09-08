@@ -1,5 +1,3 @@
-// TODO: View Volunteers page
-
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/utils/check_login.dart';

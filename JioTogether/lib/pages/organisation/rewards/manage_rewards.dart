@@ -4,6 +4,7 @@ import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/create_rewards.dart';
+import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -136,6 +137,8 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
   bool _isLoading = true;
   bool _showActionModal = false;
 
+  String? userId;
+
   @override
   void initState() {
     super.initState();
@@ -167,7 +170,7 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
   }
 
   Future<void> _checkLoginStatus() async {
-    String? userId = await isLoggedIn();
+    userId = await isLoggedIn();
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack
@@ -299,15 +302,17 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                                     height: 50,
                                     width: 160,
                                     child: TextButton(
-                                      onPressed: () => {
+                                      onPressed: () async => {
                                         setState(() {
                                           _showActionModal = !_showActionModal;
                                         }),
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) =>
-                                                const CreateRewardsPage(),
+                                            builder: (context) => ScannerPage(
+                                              organisationId: userId.toString(),
+                                              action: "redeem",
+                                            ),
                                           ),
                                         ),
                                       },

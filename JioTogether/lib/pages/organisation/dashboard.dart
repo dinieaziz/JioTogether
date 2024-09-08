@@ -1,5 +1,3 @@
-// TODO: Dashboard Page
-
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
@@ -9,6 +7,8 @@ import 'package:jio_together/pages/organisation/view_insights.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ActionCard extends StatelessWidget {
   final Color color;
@@ -77,6 +77,94 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
+  _registerParticipant() async {
+    // TODO: When organisation clicks this, should check that there is an ongoing activity
+    final String activityName = "Crochet";
+    final String activityStartDate = "01-01-2024";
+    final String activityEndDate = "05-01-2024";
+    final String activityId = "66dd2c1f219c9418d873a147";
+
+    // get orgnaization ID from shared preferences
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final organisationId = prefs.get('userid').toString();
+
+    // Open dialog if there is an ongoing activity
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Register Participant",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onPrimary)),
+          content: RichText(
+            text: TextSpan(
+              style: DefaultTextStyle.of(context).style,
+              children: <TextSpan>[
+                TextSpan(
+                    text: "Confirm registering for activity: ",
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onPrimary)),
+                TextSpan(
+                    text: activityName,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.tertiary)),
+                TextSpan(
+                    text: ' from ',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onPrimary)),
+                TextSpan(
+                    text: activityStartDate,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.tertiary)),
+                TextSpan(
+                    text: ' to ',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.tertiary)),
+                TextSpan(
+                    text: activityEndDate,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.tertiary)),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Cancel',
+                  style: TextStyle(fontWeight: FontWeight.w500)),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ScannerPage(
+                      organisationId: organisationId,
+                      activityId: activityId,
+                      action: "register",
+                    ),
+                  ),
+                );
+              },
+              child: const Text('Continue',
+                  style: TextStyle(fontWeight: FontWeight.w500)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -122,21 +210,14 @@ class _DashboardPageState extends State<DashboardPage> {
               runSpacing: 16,
               children: [
                 ActionCard(
-                  color: Color(0xFF6EB6FE),
-                  splashColor: Color(0xFF6CB2FF),
+                  color: const Color(0xFF6EB6FE),
+                  splashColor: const Color(0xFF6CB2FF),
                   text: "Register Participant",
-                  action: () => {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ScannerPage(),
-                      ),
-                    )
-                  },
+                  action: _registerParticipant,
                 ),
                 ActionCard(
-                  color: Color(0xFFFF7A78),
-                  splashColor: Color(0xFFFF6173),
+                  color: const Color(0xFFFF7A78),
+                  splashColor: const Color(0xFFFF6173),
                   text: "Manage Activities",
                   action: () => {
                     Navigator.push(
@@ -148,8 +229,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   },
                 ),
                 ActionCard(
-                  color: Color(0xFF767DF2),
-                  splashColor: Color(0xFF7B83FF),
+                  color: const Color(0xFF767DF2),
+                  splashColor: const Color(0xFF7B83FF),
                   text: "Manage Rewards",
                   action: () => {
                     Navigator.push(
@@ -161,8 +242,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   },
                 ),
                 ActionCard(
-                  color: Color(0xFFFFAD5A),
-                  splashColor: Color(0xFFEBA15D),
+                  color: const Color(0xFFFFAD5A),
+                  splashColor: const Color(0xFFEBA15D),
                   text: "View Insights",
                   action: () => {
                     Navigator.push(
