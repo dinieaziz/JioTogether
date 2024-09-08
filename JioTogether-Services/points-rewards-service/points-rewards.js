@@ -236,7 +236,24 @@ server.addService(userRewardProto.userRewardPackageDefinition.service, {
   },
   // Fetch all rewards redeemed by the user from the UserReward collection
   GetUserRewards: async (call, callback) => {
-  
+    try {
+      const userrewards = await UserReward.find({ userid: call.request.userid });
+        
+      if (userrewards) {
+        callback(null, { userrewards });
+      } else {
+        callback({
+            code: grpc.status.NOT_FOUND,
+            details: "User's reward not found",
+        });
+      }
+    } catch (error) {
+      console.error("Error finding all rewards:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error. Cannot find all user's rewards.",
+      });
+    }
   },
   /*
   // Fetch and return the list of claimed rewards
@@ -250,7 +267,34 @@ server.addService(userRewardProto.userRewardPackageDefinition.service, {
   */
   // Update the rewards to set their status to 'CLAIMED'
   CollectReward: async (call, callback) => {
-    
+    try {
+      const { userid, rewardid } = call.request;
+      const reward = await UserReward.findOne({ userid: userid, rewardid: rewardid });
+        
+      if (reward) {
+        if(reward.status !== "CLAIMED"){
+          reward.status = "CLAIMED";
+          await reward.save();
+          callback(null, { success: true, message: "Reward claimed successfully" });
+        } else {
+          callback({
+            code: grpc.status.ALREADY_EXISTS,
+            details: "Reward already claimed",
+          });
+        }
+      } else {
+        callback({
+            code: grpc.status.NOT_FOUND,
+            details: "Requested reward not found",
+        });
+      }
+    } catch (error) {
+      console.error("Error finding reward:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error. Cannot find requested reward.",
+      });
+    }
   },
 });
 
