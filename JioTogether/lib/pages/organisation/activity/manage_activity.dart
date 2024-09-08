@@ -224,8 +224,8 @@ String formatTime(String timeStr) {
               borderRadius: BorderRadius.circular(8.0),
               child: Image.asset(
                 '/Users/jr/Desktop/Innofest/tanzu/JioTogether/assets/activity_image.png', 
-                height: 50,
-                width: 50,
+                height: 80,
+                width: 80,
                 fit: BoxFit.cover,
               ),
             ),
@@ -243,11 +243,11 @@ String formatTime(String timeStr) {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${formatDate(startDate)}, ${formatTime(startTime)} - ${formatTime(endTime)}',
+                    '${formatDate(startDate)}\n${formatTime(startTime)} - ${formatTime(endTime)}',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: const Color(0xFF0C1619),
                           fontWeight: FontWeight.w500,
-                          fontSize: 10,
+                          fontSize: 16,
                         ),
                   ),
                 ],
@@ -434,7 +434,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) =>
-                                            const DeleteActivityPage(),
+                                            const CreateActivityPage(),
                                       ),
                                     ),
                                     style: TextButton.styleFrom(
