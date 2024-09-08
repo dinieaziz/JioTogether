@@ -1,20 +1,20 @@
-// TODO: Create Activity Page
+// TODO: View Volunteers page
 
-import 'package:jio_together/pages/login.dart';
+import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
-class CreateActivityPage extends StatefulWidget {
-  const CreateActivityPage({super.key});
+class ViewInsightsPage extends StatefulWidget {
+  const ViewInsightsPage({super.key});
 
   @override
-  State<CreateActivityPage> createState() {
-    return _CreateActivityPageState();
+  State<ViewInsightsPage> createState() {
+    return _ViewInsightsPageState();
   }
 }
 
-class _CreateActivityPageState extends State<CreateActivityPage> {
+class _ViewInsightsPageState extends State<ViewInsightsPage> {
   @override
   void initState() {
     super.initState();

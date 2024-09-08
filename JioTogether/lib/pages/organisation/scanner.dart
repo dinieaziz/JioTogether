@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jio_together/components/top_nav.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScannerPage extends StatefulWidget {
@@ -17,112 +18,92 @@ class _ScannerPageState extends State<ScannerPage> {
       height: 200,
     );
 
-    return Material(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Center(
-            child: MobileScanner(
-              fit: BoxFit.contain,
-              controller: controller,
-              scanWindow: scanWindow,
-              errorBuilder: (context, error, child) {
-                String errorMessage;
-                switch (error.errorCode) {
-                  case MobileScannerErrorCode.controllerUninitialized:
-                    errorMessage = 'Controller not ready.';
-                  case MobileScannerErrorCode.permissionDenied:
-                    errorMessage = 'Permission denied';
-                  case MobileScannerErrorCode.unsupported:
-                    errorMessage = 'Scanning is unsupported on this device';
-                  default:
-                    errorMessage = 'Generic Error';
-                    break;
-                }
-                return Center(
-                  child: Text(errorMessage),
-                );
-              },
-              overlayBuilder: (context, constraints) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20.0, vertical: 60.0),
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: StreamBuilder(
-                      stream: controller.barcodes,
-                      builder: (context, snapshot) {
-                        final scannedBarcodes = snapshot.data?.barcodes ?? [];
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(120),
+        child: TopNav(action: "Home"),
+      ),
+      body: Material(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Center(
+              child: MobileScanner(
+                fit: BoxFit.cover,
+                controller: controller,
+                scanWindow: scanWindow,
+                errorBuilder: (context, error, child) {
+                  String errorMessage;
+                  switch (error.errorCode) {
+                    case MobileScannerErrorCode.controllerUninitialized:
+                      errorMessage = 'Controller not ready.';
+                    case MobileScannerErrorCode.permissionDenied:
+                      errorMessage = 'Permission denied';
+                    case MobileScannerErrorCode.unsupported:
+                      errorMessage = 'Scanning is unsupported on this device';
+                    default:
+                      errorMessage = 'Generic Error';
+                      break;
+                  }
+                  return Center(
+                    child: Text(errorMessage),
+                  );
+                },
+                overlayBuilder: (context, constraints) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 60.0),
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: StreamBuilder(
+                        stream: controller.barcodes,
+                        builder: (context, snapshot) {
+                          final scannedBarcodes = snapshot.data?.barcodes ?? [];
 
-                        if (scannedBarcodes.isEmpty) {
-                          return Text("");
-                        }
+                          if (scannedBarcodes.isEmpty) {
+                            return Text("");
+                          }
 
-                        String value = scannedBarcodes.first.displayValue ??
-                            'No display value.';
+                          String value = scannedBarcodes.first.displayValue ??
+                              'No display value.';
 
-                        if (value.length == 64) {
-                          Future.microtask(() {
-                            controller.stop().then((_) {
-                              controller.dispose();
-                              if (Navigator.canPop(context)) {
-                                Navigator.of(context).pop();
-                              }
+                          if (value.length == 64) {
+                            Future.microtask(() {
+                              controller.stop().then((_) {
+                                controller.dispose();
+                                if (Navigator.canPop(context)) {
+                                  Navigator.of(context).pop();
+                                }
+                              });
                             });
-                          });
-                        }
+                          }
 
-                        print(value);
+                          print(value);
 
-                        return Text("");
-                      },
+                          return Text("");
+                        },
+                      ),
                     ),
-                  ),
-                );
-              },
-            ),
-          ),
-          ValueListenableBuilder(
-            valueListenable: controller,
-            builder: (context, value, child) {
-              if (!value.isInitialized ||
-                  !value.isRunning ||
-                  value.error != null) {
-                return const SizedBox();
-              }
-
-              return CustomPaint(
-                painter: ScannerOverlay(scanWindow: scanWindow),
-              );
-            },
-          ),
-          Align(
-            alignment: Alignment.topLeft,
-            child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 60.0),
-              child: Row(
-                children: [
-                  Text(
-                    'Scan QR or NRIC!',
-                    overflow: TextOverflow.fade,
-                    style: TextStyle(color: Colors.white),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () async {
-                      await controller
-                          .stop()
-                          .then((value) => controller.dispose())
-                          .then((value) => Navigator.of(context).pop());
-                    },
-                  ),
-                ],
+                  );
+                },
               ),
             ),
-          ),
-        ],
+            ValueListenableBuilder(
+              valueListenable: controller,
+              builder: (context, value, child) {
+                if (!value.isInitialized ||
+                    !value.isRunning ||
+                    value.error != null) {
+                  return const SizedBox();
+                }
+
+                return CustomPaint(
+                  painter: ScannerOverlay(scanWindow: scanWindow),
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -145,13 +126,15 @@ class ScannerOverlay extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final shiftedScanWindow = scanWindow.shift(const Offset(0, -180.0));
+
     // Pass the size to the custom paint widget
     final backgroundPath = Path()..addRect(Rect.largest);
 
     final cutoutPath = Path()
       ..addRRect(
         RRect.fromRectAndCorners(
-          scanWindow,
+          shiftedScanWindow,
           topLeft: Radius.circular(borderRadius),
           topRight: Radius.circular(borderRadius),
           bottomLeft: Radius.circular(borderRadius),
@@ -176,7 +159,7 @@ class ScannerOverlay extends CustomPainter {
       ..strokeWidth = 4.0;
 
     final borderRect = RRect.fromRectAndCorners(
-      scanWindow,
+      shiftedScanWindow,
       topLeft: Radius.circular(borderRadius),
       topRight: Radius.circular(borderRadius),
       bottomLeft: Radius.circular(borderRadius),

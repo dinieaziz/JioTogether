@@ -1,6 +1,6 @@
 // TODO: Contact page
 
-import 'package:jio_together/pages/login.dart';
+import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
