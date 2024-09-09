@@ -12,10 +12,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Expose port
-EXPOSE 5005
+EXPOSE 5004
 
 # Set environment variables
 ENV FLASK_APP=app.py
 
 # Run the Flask application
-CMD ["flask", "run", "--host=0.0.0.0", "--port=5005"]
+CMD ["flask", "run", "--host=0.0.0.0", "--port=5004"]

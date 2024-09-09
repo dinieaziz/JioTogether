@@ -2,8 +2,10 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
-import crypto from 'crypto';
-import axios from 'axios';
+// import crypto from 'crypto';
+// import axios from 'axios';
+import { generate_qr } from './utils/qr-service.js';
+import { bucket_uploadImage } from './utils/image-upload.js';
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
@@ -41,7 +43,8 @@ server.addService(userProto.user.UserService.service, {
       // Create the user in MongoDB
       const createResponse = await User.create(newUser);
       const createdUser = createResponse.toObject();
-
+      
+      /*
       // Generate QR Code by calling the Express API
       const qrResponse = await axios.post(
         'http://localhost:5003/generate-qr',
@@ -72,6 +75,19 @@ server.addService(userProto.user.UserService.service, {
         { _id: createdUser._id },
         { $set: { qrhash: qrHash, qrfile: qrFile } }
       );
+      */
+      
+      // Generate QR Code
+      const { file_name, temp_file, qrHash } = await generate_qr(createdUser._id, createdUser.username);
+
+      // Upload QR Code image to GridFS
+      await bucket_uploadImage(temp_file, file_name);
+
+      // Update the created user
+      await User.updateOne(
+        { _id: createdUser._id },
+        { $set: { qrhash: qrHash, qrfile: file_name } }
+      );
 
       // Send back the updated user
       const updatedUser = await User.findOne({ _id: createdUser._id });
@@ -80,10 +96,10 @@ server.addService(userProto.user.UserService.service, {
 
       callback(null, updatedUser.toObject());
     } catch (error) {
-      console.error("Error creating user:", error);
+      console.error("Error creating user: ", error);
       callback({
         code: grpc.status.INTERNAL,
-        details: "Internal server error",
+        details: `Internal server error: ${error}`,
       });
     }
   },

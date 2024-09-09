@@ -17,7 +17,7 @@ RUN npm install
 COPY . .
 
 # Step 7: Expose the port
-EXPOSE 5003
+EXPOSE 5004
 
 # Step 8: Define entrypoint
-CMD ["node", "app.js"]
+CMD ["node", "qr-service.js"]

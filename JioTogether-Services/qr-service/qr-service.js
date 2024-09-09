@@ -8,7 +8,7 @@ const mongodb = require('mongodb');
 const { MongoClient, ObjectId } = require('mongodb');
 
 // Configurations
-const port = 5003;
+const port = 5004;
 const mongoURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
 const dbName = 'tanzu';
 const collection = 'User';
@@ -63,14 +63,14 @@ app.post('/generate-qr', async (req, res) => {
       });
 
       // Update user details
-      const filter = { _id: new ObjectId(id) };
-      const updateDocument = {
-          $set: {
-            qrhash: hash,
-            qrfile: file_name
-          }
-      };
-      userCollection.updateOne(filter, updateDocument);
+      // const filter = { _id: new ObjectId(id) };
+      // const updateDocument = {
+      //     $set: {
+      //       qrhash: hash,
+      //       qrfile: file_name
+      //     }
+      // };
+      // userCollection.updateOne(filter, updateDocument);
 
       // Update response
       res.json({ filename: file_name });
