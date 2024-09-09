@@ -46,7 +46,7 @@ Future<void> _handleCreateActivity() async {
   if (_formKey.currentState!.validate()) {
     // Create a new Activity instance from form input
     final newActivity = grpc_activity.Activity(
-      organiserid: '123435676',
+      organiserid: '9900291',
       name: _nameController.text,
       description: _descriptionController.text,
       noparticipants: int.parse(_noParticipantsController.text),
@@ -60,7 +60,6 @@ Future<void> _handleCreateActivity() async {
       media: [],  
       tags: ['tag1', 'tag2'],  
     );
-
       print(_nameController.text);
       print(_descriptionController.text);
       print(_noParticipantsController.text);
@@ -75,6 +74,8 @@ Future<void> _handleCreateActivity() async {
       print(_locationPostalController.text);
 
     try {
+      print("Calling Activity Service");
+      print(newActivity);
       // Call the activity creation service
       final createdActivity = await activityService.createActivity(newActivity);
       print('Created activity: $createdActivity');
