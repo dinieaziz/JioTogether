@@ -489,14 +489,14 @@ class Activities extends $pb.GeneratedMessage {
 class FindActivitiesRequest extends $pb.GeneratedMessage {
   factory FindActivitiesRequest({
     $core.String? activityid,
-    $core.String? userid,
+    $core.String? organiserid,
   }) {
     final $result = create();
     if (activityid != null) {
       $result.activityid = activityid;
     }
-    if (userid != null) {
-      $result.userid = userid;
+    if (organiserid != null) {
+      $result.organiserid = organiserid;
     }
     return $result;
   }
@@ -506,7 +506,7 @@ class FindActivitiesRequest extends $pb.GeneratedMessage {
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FindActivitiesRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'activityid')
-    ..aOS(2, _omitFieldNames ? '' : 'userid')
+    ..aOS(2, _omitFieldNames ? '' : 'organiserid')
     ..hasRequiredFields = false
   ;
 
@@ -541,13 +541,13 @@ class FindActivitiesRequest extends $pb.GeneratedMessage {
   void clearActivityid() => clearField(1);
 
   @$pb.TagNumber(2)
-  $core.String get userid => $_getSZ(1);
+  $core.String get organiserid => $_getSZ(1);
   @$pb.TagNumber(2)
-  set userid($core.String v) { $_setString(1, v); }
+  set organiserid($core.String v) { $_setString(1, v); }
   @$pb.TagNumber(2)
-  $core.bool hasUserid() => $_has(1);
+  $core.bool hasOrganiserid() => $_has(1);
   @$pb.TagNumber(2)
-  void clearUserid() => clearField(2);
+  void clearOrganiserid() => clearField(2);
 }
 
 class OneActivity extends $pb.GeneratedMessage {
@@ -1049,6 +1049,114 @@ class ProtoUserActivity extends $pb.GeneratedMessage {
   $core.bool hasRating() => $_has(5);
   @$pb.TagNumber(6)
   void clearRating() => clearField(6);
+}
+
+class UserActivities extends $pb.GeneratedMessage {
+  factory UserActivities({
+    $core.Iterable<ProtoUserActivity>? useractivities,
+  }) {
+    final $result = create();
+    if (useractivities != null) {
+      $result.useractivities.addAll(useractivities);
+    }
+    return $result;
+  }
+  UserActivities._() : super();
+  factory UserActivities.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory UserActivities.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UserActivities', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+    ..pc<ProtoUserActivity>(1, _omitFieldNames ? '' : 'useractivities', $pb.PbFieldType.PM, subBuilder: ProtoUserActivity.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  UserActivities clone() => UserActivities()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  UserActivities copyWith(void Function(UserActivities) updates) => super.copyWith((message) => updates(message as UserActivities)) as UserActivities;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UserActivities create() => UserActivities._();
+  UserActivities createEmptyInstance() => create();
+  static $pb.PbList<UserActivities> createRepeated() => $pb.PbList<UserActivities>();
+  @$core.pragma('dart2js:noInline')
+  static UserActivities getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UserActivities>(create);
+  static UserActivities? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<ProtoUserActivity> get useractivities => $_getList(0);
+}
+
+class FindUserActivitiesRequest extends $pb.GeneratedMessage {
+  factory FindUserActivitiesRequest({
+    $core.String? activityid,
+    $core.String? userid,
+  }) {
+    final $result = create();
+    if (activityid != null) {
+      $result.activityid = activityid;
+    }
+    if (userid != null) {
+      $result.userid = userid;
+    }
+    return $result;
+  }
+  FindUserActivitiesRequest._() : super();
+  factory FindUserActivitiesRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FindUserActivitiesRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FindUserActivitiesRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'activityid')
+    ..aOS(2, _omitFieldNames ? '' : 'userid')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FindUserActivitiesRequest clone() => FindUserActivitiesRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FindUserActivitiesRequest copyWith(void Function(FindUserActivitiesRequest) updates) => super.copyWith((message) => updates(message as FindUserActivitiesRequest)) as FindUserActivitiesRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FindUserActivitiesRequest create() => FindUserActivitiesRequest._();
+  FindUserActivitiesRequest createEmptyInstance() => create();
+  static $pb.PbList<FindUserActivitiesRequest> createRepeated() => $pb.PbList<FindUserActivitiesRequest>();
+  @$core.pragma('dart2js:noInline')
+  static FindUserActivitiesRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FindUserActivitiesRequest>(create);
+  static FindUserActivitiesRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get activityid => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set activityid($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasActivityid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearActivityid() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get userid => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set userid($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasUserid() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUserid() => clearField(2);
 }
 
 class OneUserActivity extends $pb.GeneratedMessage {

@@ -9,13 +9,15 @@ class ActivityService {
 
   ActivityService()
       : channel = ClientChannel(
-          '192.168.1.199',
+          '127.0.0.1',
+          // '192.168.1.199',
           port: 5002,
           options:
               const ChannelOptions(credentials: ChannelCredentials.insecure()),
         ),
         client = ActivityServiceClient(ClientChannel(
-          '192.168.1.199',
+          '127.0.0.1',
+          // '192.168.1.199',
           port: 5002,
           options:
               const ChannelOptions(credentials: ChannelCredentials.insecure()),
@@ -32,7 +34,7 @@ class ActivityService {
   }
 
   // Find all activities with optional parameters
-  Future<Activities> findAllActivities({String? activityid, String? userid}) async {
+  Future<Activities> findAllActivities({String? activityid, String? organiserid}) async {
     try {
       // Create a request object and set the optional parameters if provided
       final request = FindActivitiesRequest();
@@ -43,8 +45,8 @@ class ActivityService {
       }
       
       // Set the user ID if provided
-      if (userid != null) {
-        request.userid = userid; 
+      if (organiserid != null) {
+        request.organiserid = organiserid; 
       }
       
       // Make the gRPC call with the request object
@@ -91,6 +93,37 @@ class ActivityService {
       return await client.createUserActivity(request);
     } catch (e) {
       throw const GrpcError.internal('Failed to create activity');
+    }
+  }
+
+  // Find all user activities with optional parameters
+  Future<UserActivities> findAllUserActivities({String? activityid, String? userid}) async {
+    try {
+      // Create a request object and set the optional parameters if provided
+      final request = FindUserActivitiesRequest();
+      
+      // Set the activity ID if provided
+      if (activityid != null) {
+        request.activityid = activityid; 
+      }
+      
+      // Set the user ID if provided
+      if (userid != null) {
+        request.userid = userid; 
+      }
+
+      // Make the gRPC call with the request object
+      final UserActivities response = await client.findAllUserActivities(request);
+
+      // Convert Timestamp to DateTime for each activity in the response
+      for (var userActivity in response.useractivities) {
+        userActivity.datetime = 
+            timestampFromDateTime(dateTimeFromTimestamp(userActivity.datetime));
+      }
+
+      return response;
+    } catch (e) {
+      throw const GrpcError.internal('Failed to find all activities');
     }
   }
 

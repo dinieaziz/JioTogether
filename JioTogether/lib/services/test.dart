@@ -120,8 +120,11 @@ void main() async {
     // final createdActivity = await activityService.createActivity(newActivity);
     // print('Created activity: $createdActivity');
 
-    // final oneActivity = await activityService.findOneActivity("66dd2bbe219c9418d873a144");
-    // print('One user: \n$oneActivity');
+    // final activity = await activityService.findAllActivities(organiserid: "123435676");
+    // print('Activity by organiser, 123435676: \n$activity');
+
+    // final activities = await activityService.findAllActivities();
+    // print('All activities: \n$activities ');
 
     // final updatedActivity = await activityService.updateActivity(updateActivity);
     // print('Updated activity: \n$updatedActivity');
@@ -136,14 +139,17 @@ void main() async {
     // final createdUserActivity = await activityService.createUserActivity(newUserActivity);
     // print('Created activity: $createdUserActivity');
 
-    // final oneUserActivity = await activityService.findOneUserActivity("66dd40211420c515dc2dbbf1");
-    // print('One user: \n$oneUserActivity');
+    final userActivity = await activityService.findAllUserActivities(userid: "66dc4997d63ef44b17f0689a");
+    print('Activity by user, 66dc4997d63ef44b17f0689a: \n$userActivity');
+
+    final userActivities = await activityService.findAllUserActivities();
+    print('All activities: \n$userActivities');
 
     // final updatedUserActivity = await activityService.updateUserActivity(updateUserActivity);
     // print('Updated activity: \n$updatedUserActivity');
 
     // final oneUserActivity2 = await activityService.findOneUserActivity("66dd40211420c515dc2dbbf1");
-    // print('One user: \n$oneUserActivity2');
+    // print('One activity: \n$oneUserActivity2');
   } catch (e) {
     print('Error creating user: $e');
   }

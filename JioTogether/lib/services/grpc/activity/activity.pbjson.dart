@@ -95,14 +95,14 @@ const FindActivitiesRequest$json = {
   '1': 'FindActivitiesRequest',
   '2': [
     {'1': 'activityid', '3': 1, '4': 1, '5': 9, '10': 'activityid'},
-    {'1': 'userid', '3': 2, '4': 1, '5': 9, '10': 'userid'},
+    {'1': 'organiserid', '3': 2, '4': 1, '5': 9, '10': 'organiserid'},
   ],
 };
 
 /// Descriptor for `FindActivitiesRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List findActivitiesRequestDescriptor = $convert.base64Decode(
     'ChVGaW5kQWN0aXZpdGllc1JlcXVlc3QSHgoKYWN0aXZpdHlpZBgBIAEoCVIKYWN0aXZpdHlpZB'
-    'IWCgZ1c2VyaWQYAiABKAlSBnVzZXJpZA==');
+    'IgCgtvcmdhbmlzZXJpZBgCIAEoCVILb3JnYW5pc2VyaWQ=');
 
 @$core.Deprecated('Use oneActivityDescriptor instead')
 const OneActivity$json = {
@@ -204,6 +204,33 @@ final $typed_data.Uint8List protoUserActivityDescriptor = $convert.base64Decode(
     'NlcmlkEh4KCmFjdGl2aXR5aWQYAyABKAlSCmFjdGl2aXR5aWQSNgoIZGF0ZXRpbWUYBCABKAsy'
     'Gi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUghkYXRldGltZRIWCgZzdGF0dXMYBSABKAVSBn'
     'N0YXR1cxIWCgZyYXRpbmcYBiABKAVSBnJhdGluZw==');
+
+@$core.Deprecated('Use userActivitiesDescriptor instead')
+const UserActivities$json = {
+  '1': 'UserActivities',
+  '2': [
+    {'1': 'useractivities', '3': 1, '4': 3, '5': 11, '6': '.activity.ProtoUserActivity', '10': 'useractivities'},
+  ],
+};
+
+/// Descriptor for `UserActivities`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List userActivitiesDescriptor = $convert.base64Decode(
+    'Cg5Vc2VyQWN0aXZpdGllcxJDCg51c2VyYWN0aXZpdGllcxgBIAMoCzIbLmFjdGl2aXR5LlByb3'
+    'RvVXNlckFjdGl2aXR5Ug51c2VyYWN0aXZpdGllcw==');
+
+@$core.Deprecated('Use findUserActivitiesRequestDescriptor instead')
+const FindUserActivitiesRequest$json = {
+  '1': 'FindUserActivitiesRequest',
+  '2': [
+    {'1': 'activityid', '3': 1, '4': 1, '5': 9, '10': 'activityid'},
+    {'1': 'userid', '3': 2, '4': 1, '5': 9, '10': 'userid'},
+  ],
+};
+
+/// Descriptor for `FindUserActivitiesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List findUserActivitiesRequestDescriptor = $convert.base64Decode(
+    'ChlGaW5kVXNlckFjdGl2aXRpZXNSZXF1ZXN0Eh4KCmFjdGl2aXR5aWQYASABKAlSCmFjdGl2aX'
+    'R5aWQSFgoGdXNlcmlkGAIgASgJUgZ1c2VyaWQ=');
 
 @$core.Deprecated('Use oneUserActivityDescriptor instead')
 const OneUserActivity$json = {

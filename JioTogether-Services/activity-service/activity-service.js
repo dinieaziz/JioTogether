@@ -54,11 +54,11 @@ server.addService(activityProto.activity.ActivityService.service, {
     }
   },
 
-  // Find all activities with optional filtering by activityid or userid
+  // Find all activities with optional filtering by activityid or organiserid
   FindAllActivities: async (call, callback) => {
     try {
       // Extract the optional parameters from the request
-      const { activityid, userid } = call.request;
+      const { activityid, organiserid } = call.request;
 
       // Create a query object
       let query = {};
@@ -67,8 +67,8 @@ server.addService(activityProto.activity.ActivityService.service, {
       if (activityid) {
         query._id = activityid; 
       }
-      if (userid) {
-        query.organiserid = userid;
+      if (organiserid) {
+        query.organiserid = organiserid;
       }
 
       // Find the activities based on the query
@@ -185,6 +185,39 @@ server.addService(activityProto.activity.ActivityService.service, {
       callback(null, { _id: createResponse._id.toString() });
     } catch (error) {
       console.error("Error creating activity:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error",
+      });
+    }
+  },
+
+  // Find all user activities with optional filtering by activityid or userid
+  FindAllUserActivities: async (call, callback) => {
+    try {
+      // Extract the optional parameters from the request
+      const { activityid, userid } = call.request;
+
+      // Create a query object
+      let query = {};
+
+      // Filters to the query by activityid or userid
+      if (activityid) {
+        query.activityid = activityid; 
+      }
+      if (userid) {
+        query.userid = userid;
+      }
+
+      // Find the activities based on the query
+      const userActivities = await UserActivity.find(query);
+
+      console.log(userActivities);
+
+      // Return the found user activities
+      callback(null, { userActivities });
+    } catch (error) {
+      console.error("Error finding all activities:", error);
       callback({
         code: grpc.status.INTERNAL,
         details: "Internal server error",
