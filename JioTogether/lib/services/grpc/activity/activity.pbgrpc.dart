@@ -26,9 +26,9 @@ class ActivityServiceClient extends $grpc.Client {
       '/activity.ActivityService/CreateActivity',
       ($0.Activity value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.ProtoActivity.fromBuffer(value));
-  static final _$findAllActivities = $grpc.ClientMethod<$1.Empty, $0.Activities>(
+  static final _$findAllActivities = $grpc.ClientMethod<$0.FindActivitiesRequest, $0.Activities>(
       '/activity.ActivityService/FindAllActivities',
-      ($1.Empty value) => value.writeToBuffer(),
+      ($0.FindActivitiesRequest value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.Activities.fromBuffer(value));
   static final _$findOneActivity = $grpc.ClientMethod<$0.OneActivity, $0.ProtoActivity>(
       '/activity.ActivityService/FindOneActivity',
@@ -69,7 +69,7 @@ class ActivityServiceClient extends $grpc.Client {
     return $createUnaryCall(_$createActivity, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.Activities> findAllActivities($1.Empty request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.Activities> findAllActivities($0.FindActivitiesRequest request, {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$findAllActivities, request, options: options);
   }
 
@@ -114,12 +114,12 @@ abstract class ActivityServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.Activity.fromBuffer(value),
         ($0.ProtoActivity value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$1.Empty, $0.Activities>(
+    $addMethod($grpc.ServiceMethod<$0.FindActivitiesRequest, $0.Activities>(
         'FindAllActivities',
         findAllActivities_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $1.Empty.fromBuffer(value),
+        ($core.List<$core.int> value) => $0.FindActivitiesRequest.fromBuffer(value),
         ($0.Activities value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.OneActivity, $0.ProtoActivity>(
         'FindOneActivity',
@@ -176,7 +176,7 @@ abstract class ActivityServiceBase extends $grpc.Service {
     return createActivity(call, await request);
   }
 
-  $async.Future<$0.Activities> findAllActivities_Pre($grpc.ServiceCall call, $async.Future<$1.Empty> request) async {
+  $async.Future<$0.Activities> findAllActivities_Pre($grpc.ServiceCall call, $async.Future<$0.FindActivitiesRequest> request) async {
     return findAllActivities(call, await request);
   }
 
@@ -209,7 +209,7 @@ abstract class ActivityServiceBase extends $grpc.Service {
   }
 
   $async.Future<$0.ProtoActivity> createActivity($grpc.ServiceCall call, $0.Activity request);
-  $async.Future<$0.Activities> findAllActivities($grpc.ServiceCall call, $1.Empty request);
+  $async.Future<$0.Activities> findAllActivities($grpc.ServiceCall call, $0.FindActivitiesRequest request);
   $async.Future<$0.ProtoActivity> findOneActivity($grpc.ServiceCall call, $0.OneActivity request);
   $async.Future<$0.ProtoActivity> updateActivity($grpc.ServiceCall call, $0.UpdateOneActivity request);
   $async.Future<$1.Empty> deleteActivity($grpc.ServiceCall call, $0.OneActivity request);

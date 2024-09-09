@@ -486,6 +486,70 @@ class Activities extends $pb.GeneratedMessage {
   $core.List<ProtoActivity> get activities => $_getList(0);
 }
 
+class FindActivitiesRequest extends $pb.GeneratedMessage {
+  factory FindActivitiesRequest({
+    $core.String? activityid,
+    $core.String? userid,
+  }) {
+    final $result = create();
+    if (activityid != null) {
+      $result.activityid = activityid;
+    }
+    if (userid != null) {
+      $result.userid = userid;
+    }
+    return $result;
+  }
+  FindActivitiesRequest._() : super();
+  factory FindActivitiesRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FindActivitiesRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FindActivitiesRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'activityid')
+    ..aOS(2, _omitFieldNames ? '' : 'userid')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FindActivitiesRequest clone() => FindActivitiesRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FindActivitiesRequest copyWith(void Function(FindActivitiesRequest) updates) => super.copyWith((message) => updates(message as FindActivitiesRequest)) as FindActivitiesRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FindActivitiesRequest create() => FindActivitiesRequest._();
+  FindActivitiesRequest createEmptyInstance() => create();
+  static $pb.PbList<FindActivitiesRequest> createRepeated() => $pb.PbList<FindActivitiesRequest>();
+  @$core.pragma('dart2js:noInline')
+  static FindActivitiesRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FindActivitiesRequest>(create);
+  static FindActivitiesRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get activityid => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set activityid($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasActivityid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearActivityid() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get userid => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set userid($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasUserid() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUserid() => clearField(2);
+}
+
 class OneActivity extends $pb.GeneratedMessage {
   factory OneActivity({
     $core.String? id,

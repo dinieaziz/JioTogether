@@ -31,10 +31,24 @@ class ActivityService {
     }
   }
 
-  // Find all activities
-  Future<Activities> findAllActivities() async {
+  // Find all activities with optional parameters
+  Future<Activities> findAllActivities({String? activityid, String? userid}) async {
     try {
-      return await client.findAllActivities(Empty());
+      // Create a request object and set the optional parameters if provided
+      final request = FindActivitiesRequest();
+      
+      // Set the activity ID if provided
+      if (activityid != null) {
+        request.activityid = activityid; 
+      }
+      
+      // Set the user ID if provided
+      if (userid != null) {
+        request.userid = userid; 
+      }
+      
+      // Make the gRPC call with the request object
+      return await client.findAllActivities(request);
     } catch (e) {
       throw const GrpcError.internal('Failed to find all activities');
     }

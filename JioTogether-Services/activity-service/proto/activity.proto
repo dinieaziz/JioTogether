@@ -8,7 +8,7 @@ import "google/protobuf/struct.proto";
 
 service ActivityService {
     rpc CreateActivity (Activity) returns (ProtoActivity);
-    rpc FindAllActivities (google.protobuf.Empty) returns (Activities);
+    rpc FindAllActivities (FindActivitiesRequest) returns (Activities);
     rpc FindOneActivity (OneActivity) returns (ProtoActivity);
     rpc UpdateActivity (UpdateOneActivity) returns (ProtoActivity);
     rpc DeleteActivity (OneActivity) returns (google.protobuf.Empty);
@@ -55,6 +55,11 @@ message ProtoActivity {
 
 message Activities {
     repeated ProtoActivity activities = 1;
+}
+
+message FindActivitiesRequest {
+  string activityid = 1;
+  string userid = 2;
 }
 
 message OneActivity {

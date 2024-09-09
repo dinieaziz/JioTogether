@@ -90,6 +90,20 @@ final $typed_data.Uint8List activitiesDescriptor = $convert.base64Decode(
     'CgpBY3Rpdml0aWVzEjcKCmFjdGl2aXRpZXMYASADKAsyFy5hY3Rpdml0eS5Qcm90b0FjdGl2aX'
     'R5UgphY3Rpdml0aWVz');
 
+@$core.Deprecated('Use findActivitiesRequestDescriptor instead')
+const FindActivitiesRequest$json = {
+  '1': 'FindActivitiesRequest',
+  '2': [
+    {'1': 'activityid', '3': 1, '4': 1, '5': 9, '10': 'activityid'},
+    {'1': 'userid', '3': 2, '4': 1, '5': 9, '10': 'userid'},
+  ],
+};
+
+/// Descriptor for `FindActivitiesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List findActivitiesRequestDescriptor = $convert.base64Decode(
+    'ChVGaW5kQWN0aXZpdGllc1JlcXVlc3QSHgoKYWN0aXZpdHlpZBgBIAEoCVIKYWN0aXZpdHlpZB'
+    'IWCgZ1c2VyaWQYAiABKAlSBnVzZXJpZA==');
+
 @$core.Deprecated('Use oneActivityDescriptor instead')
 const OneActivity$json = {
   '1': 'OneActivity',

@@ -54,10 +54,27 @@ server.addService(activityProto.activity.ActivityService.service, {
     }
   },
 
-  // Find all activities
+  // Find all activities with optional filtering by activityid or userid
   FindAllActivities: async (call, callback) => {
     try {
-      const activities = await Activity.find();
+      // Extract the optional parameters from the request
+      const { activityid, userid } = call.request;
+
+      // Create a query object
+      let query = {};
+
+      // Filters to the query by activityid or userid
+      if (activityid) {
+        query._id = activityid; 
+      }
+      if (userid) {
+        query.organiserid = userid;
+      }
+
+      // Find the activities based on the query
+      const activities = await Activity.find(query);
+
+      // Return the found activities
       callback(null, { activities });
     } catch (error) {
       console.error("Error finding all activities:", error);
