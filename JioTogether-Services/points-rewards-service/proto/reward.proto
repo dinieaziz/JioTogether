@@ -45,6 +45,6 @@ message UpdateOneReward {
     optional string description = 3;
     optional int32 quantity = 4;
     optional int32 availableQuantity = 5;
-    optional String points = 6;
+    optional string points = 6;
 }
 
