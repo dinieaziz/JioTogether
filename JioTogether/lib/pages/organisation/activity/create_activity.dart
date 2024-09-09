@@ -25,20 +25,16 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   // TextEditingControllers for each field
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
-  final TextEditingController _noParticipantsController =
-      TextEditingController();
+  final TextEditingController _noParticipantsController =TextEditingController();
   final TextEditingController _noVolunteersController = TextEditingController();
   final TextEditingController _startDateController = TextEditingController();
   final TextEditingController _endDateController = TextEditingController();
   final TextEditingController _startTimeController = TextEditingController();
   final TextEditingController _endTimeController = TextEditingController();
   final TextEditingController _locationNameController = TextEditingController();
-  final TextEditingController _locationLine1Controller =
-      TextEditingController();
-  final TextEditingController _locationLine2Controller =
-      TextEditingController();
-  final TextEditingController _locationPostalController =
-      TextEditingController();
+  final TextEditingController _locationLine1Controller = TextEditingController();
+  final TextEditingController _locationLine2Controller = TextEditingController();
+  final TextEditingController _locationPostalController = TextEditingController();
 
   @override
   void initState() {
@@ -46,13 +42,13 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     _checkLoginStatus();
   }
 
-  Future<void> _handleCreateActivity() async {
-    final activityService = ActivityService();
+Future<void> _handleCreateActivity() async {
+  final activityService = ActivityService();
 
   if (_formKey.currentState!.validate()) {
     // Create a new Activity instance from form input
     final newActivity = grpc_activity.Activity(
-      organiserid: '9900291',
+      organiserid: '123435676',
       name: _nameController.text,
       description: _descriptionController.text,
       noparticipants: int.parse(_noParticipantsController.text),
@@ -66,24 +62,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       media: [],  
       tags: ['tag1', 'tag2'],  
     );
-    if (_formKey.currentState!.validate()) {
-      // Create a new Activity instance from form input
-      final newActivity = grpc_activity.Activity(
-        organiserid: '123435676',
-        name: _nameController.text,
-        description: _descriptionController.text,
-        noparticipants: int.parse(_noParticipantsController.text),
-        novolunteers: int.parse(_noVolunteersController.text),
-        startdate: _startDateController.text,
-        enddate: _endDateController.text,
-        locationname: _locationNameController.text,
-        locationline1: _locationLine1Controller.text,
-        locationline2: _locationLine2Controller.text,
-        locationpostal: _locationPostalController.text,
-        media: [],
-        tags: ['tag1', 'tag2'],
-      );
-
+      //Debug
       print(_nameController.text);
       print(_descriptionController.text);
       print(_noParticipantsController.text);
@@ -98,30 +77,22 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       print(_locationPostalController.text);
 
     try {
-      print("Calling Activity Service");
-      print(newActivity);
       // Call the activity creation service
       final createdActivity = await activityService.createActivity(newActivity);
       print('Created activity: $createdActivity');
-      try {
-        // Call the activity creation service
-        final createdActivity =
-            await activityService.createActivity(newActivity);
-        print('Created activity: $createdActivity');
 
-        // Redirect to the next page (e.g., ManageActivityPage)
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-              builder: (context) => const manage_activity.ManageActivityPage()),
-          (Route<dynamic> route) => false,
-        );
-      } catch (e) {
-        // Handle any errors during activity creation
-        print('Error creating activity: $e');
-      }
+      // Redirect to the next page (e.g., ManageActivityPage)
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const manage_activity.ManageActivityPage()),
+        (Route<dynamic> route) => false,
+      );
+    } catch (e) {
+      // Handle any errors during activity creation
+      print('Error creating activity: $e');
     }
   }
+}
 
   Future<void> _checkLoginStatus() async {
     String? userId = await getUserId();
