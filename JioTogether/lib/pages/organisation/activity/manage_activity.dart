@@ -245,7 +245,7 @@ class ActivityCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(8.0),
               child: Image.asset(
-                '/Users/jr/Desktop/Innofest/tanzu/JioTogether/assets/activity_image.png',
+                'assets/activity_image.png',
                 height: 80,
                 width: 80,
                 fit: BoxFit.cover,
