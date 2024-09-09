@@ -1,6 +1,6 @@
-const crypto = require('crypto');
-const QRCode = require('qrcode');
-const path = require('path');
+import crypto from 'crypto';
+import QRCode from 'qrcode';
+import path from 'path';
 
 export async function generate_qr(id, username){
     try{

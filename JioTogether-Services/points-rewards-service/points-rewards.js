@@ -17,7 +17,7 @@ const rewardPackageDefinition = protoLoader.loadSync(REWARD_PROTO_PATH, {
   oneofs: true,
 });
 // Obtain the package
-const rewardProto = grpc.loadPackageDefinition(rewardPackageDefinition).reward;
+const rewardProto = grpc.loadPackageDefinition(rewardPackageDefinition);
 
 // Load the .proto file for UserRewardService
 const userRewardPackageDefinition = protoLoader.loadSync(USERREWARD_PROTO_PATH, {
@@ -28,7 +28,7 @@ const userRewardPackageDefinition = protoLoader.loadSync(USERREWARD_PROTO_PATH, 
   oneofs: true,
 });
 // Obtain the package
-const userRewardProto = grpc.loadPackageDefinition(userRewardPackageDefinition).userReward;
+const userRewardProto = grpc.loadPackageDefinition(userRewardPackageDefinition);
 
 // MongoDB connection
 connectDB().then(() => {
@@ -41,7 +41,7 @@ connectDB().then(() => {
 const server = new grpc.Server();
 
 // Add reward service to the server
-server.addService(rewardProto.RewardService.service, {
+server.addService(rewardProto.reward.RewardService.service, {
   // Create reward
   CreateReward: async (call, callback) => {
     try {
@@ -157,7 +157,7 @@ server.addService(rewardProto.RewardService.service, {
 
 /* User Reward Activity */
 // Add user reward service to the server
-server.addService(userRewardProto.userRewardPackageDefinition.service, {
+server.addService(userRewardProto.userReward.userRewardService.service, {
   // Validate points, deduct from user's account, and store reward in user's account
   RedeemReward: async (call, callback) => {
     const { userid, rewardid, points, status, remarks } = call.request;
