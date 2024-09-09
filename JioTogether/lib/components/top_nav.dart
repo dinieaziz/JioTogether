@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:jio_together/utils/check_login.dart';
 
 class TopNav extends StatelessWidget {
   final String action;
@@ -68,9 +68,7 @@ class TopNav extends StatelessWidget {
                         (Route<dynamic> route) => false,
                       );
                       // Remove from shared preferences
-                      final SharedPreferences prefs =
-                          await SharedPreferences.getInstance();
-                      prefs.remove('userid');
+                      removePref();
                     } else if (action == "Home") {
                       Navigator.pushAndRemoveUntil(
                         context,

@@ -5,15 +5,14 @@ import 'package:jio_together/pages/organisation/dashboard.dart';
 import 'package:jio_together/pages/common/register.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
-
-const MYINFO_AUTH_BASE_URL = "http://localhost:3001/";
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -38,14 +37,30 @@ class _LoginPageState extends State<LoginPage> {
     _checkLoginStatus();
   }
 
+  Future<int> _getRole(userId) async {
+    final userService = UserService();
+    try {
+      ProtoUser user = await userService.findOneUser(userId);
+
+      return user.role;
+    } catch (e) {
+      print('Fetching user failed: $e');
+    }
+    return 0;
+  }
+
+  /* Check if user is logged in
+  * If user is logged in, navigate to the appropriate page
+  */
+
   Future<void> _checkLoginStatus() async {
     // Your async logic here
-    String? userId = await isLoggedIn();
+    String? userId = await getUserId();
 
     if (userId != null) {
-      // TODO: Check role here
+      int role = await _getRole(userId.toString());
 
-      final role = 2; // 1 for general user, 2 for admin
+      if (role == 0) return;
 
       // Navigate to the
       Navigator.pushAndRemoveUntil(
@@ -56,11 +71,11 @@ class _LoginPageState extends State<LoginPage> {
         (Route<dynamic> route) => false,
       );
     }
-    print('Async function has completed.');
   }
 
+  // MIGHT REMOVE
+  static const MYINFO_AUTH_BASE_URL = "http://192.168.1.199:3001/";
   void _launchURL(BuildContext context) async {
-    final theme = Theme.of(context);
     // Present the dialog to the user
     try {
       final result = await FlutterWebAuth2.authenticate(
@@ -116,14 +131,11 @@ class _LoginPageState extends State<LoginPage> {
       _enabledButtons = false;
     });
 
-    // Simulate a network request
-
     // Temporary user ID
-    final String userId = "66dab1d47aa8b2011cdb61ce";
+    final String userId = "66dc4997d63ef44b17f0689a";
 
     // Store the user ID in the app shared preferences
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('userid', userId);
+    await setUserId(userId);
 
     int role = 2; // 1 for general user, 2 for admin
 

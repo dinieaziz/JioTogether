@@ -30,13 +30,12 @@ class _ScannerPageState extends State<ScannerPage> {
       _scanned = true;
     });
 
-    print("Registering participant with barcode: $barcode");
-    print(widget.organisationId);
-    print(widget.activityId);
-
     setState(() {
       _registerSuccess = true;
     });
+
+    // Update user-activity
+    // Update user-reward
 
     Future.delayed(const Duration(milliseconds: 1300), () {
       if (mounted && Navigator.canPop(context)) {
@@ -54,7 +53,7 @@ class _ScannerPageState extends State<ScannerPage> {
       });
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (context) => const RedeemRewardPage(),
+          builder: (context) => RedeemRewardPage(userId: barcode),
         ),
       );
     }
@@ -120,12 +119,11 @@ class _ScannerPageState extends State<ScannerPage> {
                                 snapshot.data?.barcodes ?? [];
 
                             if (scannedBarcodes.isEmpty) {
-                              return Text("");
+                              return const Text("");
                             }
 
                             String value = scannedBarcodes.first.displayValue ??
                                 'No display value.';
-                            print(value);
 
                             if (value.length == 9) {
                               if (mounted) {
@@ -163,17 +161,15 @@ class _ScannerPageState extends State<ScannerPage> {
               duration: const Duration(milliseconds: 500),
               child: Center(
                 child: Container(
-                  child: Container(
-                    height: 200,
-                    width: 200,
-                    decoration: const BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.all(Radius.circular(12.0)),
-                    ),
-                    child: Image.asset(
-                      'assets/register_success.png',
-                      fit: BoxFit.cover,
-                    ),
+                  height: 200,
+                  width: 200,
+                  decoration: const BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.all(Radius.circular(12.0)),
+                  ),
+                  child: Image.asset(
+                    'assets/register_success.png',
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),

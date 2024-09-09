@@ -6,22 +6,25 @@ import 'grpc/activity/activity.pbgrpc.dart';
 class ActivityService {
   final ClientChannel channel;
   final ActivityServiceClient client;
-  
-  ActivityService(): channel = ClientChannel(
-        '127.0.0.1',
-        port: 5002,
-        options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
-      ),
-      client = ActivityServiceClient(ClientChannel(
-        '127.0.0.1',
-        port: 5002,
-        options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
-  ));
+
+  ActivityService()
+      : channel = ClientChannel(
+          '192.168.1.199',
+          port: 5002,
+          options:
+              const ChannelOptions(credentials: ChannelCredentials.insecure()),
+        ),
+        client = ActivityServiceClient(ClientChannel(
+          '192.168.1.199',
+          port: 5002,
+          options:
+              const ChannelOptions(credentials: ChannelCredentials.insecure()),
+        ));
 
   /* Activity functions */
   // Create Activity
   Future<ProtoActivity> createActivity(Activity request) async {
-    try {  
+    try {
       return await client.createActivity(request);
     } catch (e) {
       throw const GrpcError.internal('Failed to create activity');
@@ -29,8 +32,8 @@ class ActivityService {
   }
 
   // Find all activities
-  Future<Activities> findAllActivities() async{
-   try {
+  Future<Activities> findAllActivities() async {
+    try {
       return await client.findAllActivities(Empty());
     } catch (e) {
       throw const GrpcError.internal('Failed to find all activities');
@@ -38,17 +41,17 @@ class ActivityService {
   }
 
   // Find one activity by ID
-  Future<ProtoActivity> findOneActivity(String id) async{
-    try {    
+  Future<ProtoActivity> findOneActivity(String id) async {
+    try {
       return await client.findOneActivity(OneActivity()..id = id);
     } catch (e) {
       throw const GrpcError.internal('Failed to find one activity');
     }
   }
-  
+
   // Update activity by ID
   Future<ProtoActivity> updateActivity(UpdateOneActivity payload) async {
-     try {
+    try {
       return await client.updateActivity(payload);
     } catch (e) {
       throw const GrpcError.internal('Failed to update activity');
@@ -56,8 +59,8 @@ class ActivityService {
   }
 
   // Delete activity by ID
-  Future<Empty> deleteActivity(String id) async{
-    try {  
+  Future<Empty> deleteActivity(String id) async {
+    try {
       return await client.deleteActivity(OneActivity()..id = id);
     } catch (e) {
       throw const GrpcError.internal('Failed to delete activity');
@@ -78,22 +81,25 @@ class ActivityService {
   }
 
   // Find one user activity by ID
-  Future<ProtoUserActivity> findOneUserActivity(String id) async{
-    try {    
-      ProtoUserActivity response = await client.findOneUserActivity(OneUserActivity()..id = id);
-      
+  Future<ProtoUserActivity> findOneUserActivity(String id) async {
+    try {
+      ProtoUserActivity response =
+          await client.findOneUserActivity(OneUserActivity()..id = id);
+
       // Convert Timestamp to DateTime after receiving the response
-      response.datetime = timestampFromDateTime(dateTimeFromTimestamp(response.datetime));
+      response.datetime =
+          timestampFromDateTime(dateTimeFromTimestamp(response.datetime));
 
       return response;
     } catch (e) {
       throw const GrpcError.internal('Failed to find one user activity');
     }
   }
-  
+
   // Update user activity by ID
-  Future<ProtoUserActivity> updateUserActivity(UpdateOneUserActivity payload) async {
-     try {
+  Future<ProtoUserActivity> updateUserActivity(
+      UpdateOneUserActivity payload) async {
+    try {
       // Convert DateTime to Timestamp before sending the request
       payload.datetime = Timestamp.fromDateTime(payload.datetime.toDateTime());
 
@@ -104,8 +110,8 @@ class ActivityService {
   }
 
   // Delete user activity by ID
-  Future<Empty> deleteUserActivity(String id) async{
-    try {  
+  Future<Empty> deleteUserActivity(String id) async {
+    try {
       return await client.deleteUserActivity(OneUserActivity()..id = id);
     } catch (e) {
       throw const GrpcError.internal('Failed to delete user activity');

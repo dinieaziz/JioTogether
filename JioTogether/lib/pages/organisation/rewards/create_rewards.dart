@@ -46,7 +46,7 @@ class _CreateRewardsPageState extends State<CreateRewardsPage> {
   }
 
   Future<void> _checkLoginStatus() async {
-    String? userId = await isLoggedIn();
+    String? userId = await getUserId();
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack
