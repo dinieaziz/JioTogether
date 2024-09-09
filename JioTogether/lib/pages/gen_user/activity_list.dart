@@ -1,9 +1,14 @@
+import 'package:jio_together/components/top_nav.dart';
+import 'package:jio_together/components/activity_card_gen_user.dart';
 import 'package:jio_together/pages/common/login.dart';
+
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/grpc/activity/activity.pb.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
-
-import 'package:shared_preferences/shared_preferences.dart';
 
 class ActivityListPage extends StatefulWidget {
   const ActivityListPage({super.key});
@@ -15,14 +20,51 @@ class ActivityListPage extends StatefulWidget {
 }
 
 class _ActivityListPageState extends State<ActivityListPage> {
+  String? userId;
+
+  String? _name;
+  bool _isLoading = true;
+  List<ActivityCard> _activities = [];
+
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
   }
 
+  Future<ProtoUser?> _fetchUserData(userId) async {
+    // Get user data
+    try {
+      ProtoUser user = await UserService().findOneUser(userId);
+
+      setState(() {
+        _name = user.firstname;
+      });
+
+      return user;
+    } catch (e) {
+      print('Fetching user failed: $e');
+    }
+
+    return null;
+  }
+
+  Future<Activities?> _fetchActivities() async {
+    // Get user data
+    try {
+      Activities activities = await ActivityService().findAllActivities();
+
+      return activities;
+    } catch (e) {
+      print('Fetching activities failed: $e');
+    }
+
+    return null;
+  }
+
   Future<void> _checkLoginStatus() async {
-    String? userId = await getUserId();
+    userId = await getUserId();
+    List<ActivityCard> cards = [];
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack
@@ -34,99 +76,104 @@ class _ActivityListPageState extends State<ActivityListPage> {
     }
 
     // User is logged in, retrieve the user's data
+    ProtoUser? currUser = await _fetchUserData(userId);
+    if (currUser == null) {
+      // Navigate to the LoginPage and clear the navigation stack
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginPage()),
+        (Route<dynamic> route) => false,
+      );
+    }
 
-    // Get activites available
+    // Get nearby activites available
+    Activities? activities = await _fetchActivities();
+
+    if (activities == null) {
+      // No activities
+      setState(() {
+        _isLoading = false;
+      });
+    } else {
+      for (int i = activities.activities.length - 1; i >= 0; i--) {
+        ProtoActivity activity = activities.activities[i];
+
+        // TODO: Get nearest activities
+        String location = activity.locationname;
+
+        // cards.add(
+        //   ActivityCard(
+        //     name: activity.name,
+        //     location: activity.locationname,
+        //     startDate: activity.startdate,
+        //     startTime: activity.starttime,
+        //     endTime: activity.endtime,
+        //     organiser: activity.organiser,
+        //   ),
+        // );
+      }
+      setState(() {
+        _isLoading = false;
+        _activities = cards;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(context).colorScheme.surface,
-      child: Column(children: [
-        // Navigation bar
-        const SizedBox(height: 60.0),
-        Row(children: [
-          const SizedBox(width: 20.0),
-          Text('Activities', style: Theme.of(context).textTheme.titleLarge),
-          const Spacer(),
-          ElevatedButton(
-            onPressed: () => {
-              showGeneralDialog(
-                  barrierColor: Colors.black.withOpacity(0.5),
-                  transitionBuilder: (context, a1, a2, widget) {
-                    final curvedValue =
-                        Curves.easeInOutBack.transform(a1.value) - 1.0;
-                    return Transform(
-                      transform: Matrix4.translationValues(
-                          0.0, curvedValue * 200, 0.0),
-                      child: Opacity(
-                        opacity: a1.value,
-                        child: AlertDialog(
-                            shape: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(16.0)),
-                            title: Row(children: [
-                              Text('Me!!'),
-                              const Spacer(),
-                              IconButton(
-                                icon: const Icon(Icons.close),
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                              ),
-                            ]),
-                            content: SizedBox(
-                              height: 300,
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Name: John Doe',
-                                      textAlign: TextAlign.left,
-                                    ),
-                                    Image.network(
-                                        'https://pngimg.com/uploads/qr_code/qr_code_PNG34.png')
-                                  ]),
-                            )),
+    return Scaffold(
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(120),
+        child: TopNav(action: "Logout"),
+      ),
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              "Hi $_name",
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimary, fontSize: 38),
+            ),
+            Text(
+              "What activity would you like to participate in?",
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimary, fontSize: 20),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              "Nearby Activities",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 16),
+            _isLoading
+                ? Container(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: const CircularProgressIndicator(),
+                  )
+                : Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: _activities,
                       ),
-                    );
-                  },
-                  transitionDuration: Duration(milliseconds: 200),
-                  barrierDismissible: true,
-                  barrierLabel: '',
-                  context: context,
-                  pageBuilder: (context, animation1, animation2) {
-                    return const SizedBox.shrink();
-                  })
-            },
-            style: ElevatedButton.styleFrom(
-              elevation: 5,
-              backgroundColor: Theme.of(context).secondaryHeaderColor,
-              shape: const CircleBorder(),
-            ),
-            child: Text(
-              "",
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () async {
-              // Clear the shared_preferences
-              final SharedPreferences prefs =
-                  await SharedPreferences.getInstance();
-              await prefs.remove("userid");
-
-              // Clear the user's data and navigate to the LoginPage
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (context) => const LoginPage()),
-                (Route<dynamic> route) => false,
-              );
-            },
-          ),
-          const SizedBox(width: 20.0),
-        ]),
-      ]),
+                    ),
+                  )
+          ],
+        ),
+      ),
     );
   }
 }
