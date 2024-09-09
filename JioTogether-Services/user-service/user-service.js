@@ -5,7 +5,7 @@ import { User, connectDB } from "./mongoClient.js";
 // import crypto from 'crypto';
 // import axios from 'axios';
 import { generate_qr } from './utils/qr-service.js';
-import { bucket_uploadImage } from './utils/image-upload.js';
+import { bucket_uploadImage } from './utils/gridFS-service.js';
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
