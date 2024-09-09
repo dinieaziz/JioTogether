@@ -132,12 +132,13 @@ class _LoginPageState extends State<LoginPage> {
     });
 
     // Temporary user ID
-    final String userId = "66dc4997d63ef44b17f0689a";
+    final String organiserId = "66dc4997d63ef44b17f0689a";
+    final String genuserId = "66ddd464e130ed8d3d88606d";
 
     // Store the user ID in the app shared preferences
-    await setUserId(userId);
+    await setUserId(genuserId);
 
-    int role = 2; // 1 for general user, 2 for admin
+    int role = 1; // 1 for general user, 2 for admin
 
     // Navigate to the home page based on user's role
     Navigator.pushAndRemoveUntil(
