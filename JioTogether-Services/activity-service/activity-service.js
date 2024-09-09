@@ -20,11 +20,13 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
 const activityProto = grpc.loadPackageDefinition(packageDefinition);
 
 // MongoDB connection
-connectDB().then(() => {
-   console.log("MongoDB connection successful");
- }).catch((err) => {
-   console.error("MongoDB connection failed", err);
- });
+connectDB()
+  .then(() => {
+    console.log("MongoDB connection successful");
+  })
+  .catch((err) => {
+    console.error("MongoDB connection failed", err);
+  });
 
 // Implement your gRPC service
 const server = new grpc.Server();
@@ -129,20 +131,20 @@ server.addService(activityProto.activity.ActivityService.service, {
       const _id = call.request._id;
       const result = await Activity.deleteOne({ _id: _id });
       if (result.deletedCount > 0) {
-         callback(null, null);
+        callback(null, null);
       } else {
-         callback({
-           code: grpc.status.NOT_FOUND,
-           details: "Activity not found",
-         });
+        callback({
+          code: grpc.status.NOT_FOUND,
+          details: "Activity not found",
+        });
       }
-   } catch (error) {
+    } catch (error) {
       console.error("Error deleting activity:", error);
       callback({
         code: grpc.status.INTERNAL,
         details: "Internal server error",
       });
-   }
+    }
   },
 
   /* User activity functions */
@@ -152,8 +154,16 @@ server.addService(activityProto.activity.ActivityService.service, {
       let newUserActivity = call.request;
 
       // Convert gRPC Timestamp to JavaScript Date before saving
-      newUserActivity.datetime = timestampToDate(newUserActivity.datetime);
-      
+      if (
+        newUserActivity.datetime.seconds == 0 &&
+        newUserActivity.datetime.nanos == 0
+      ) {
+        // Default to now
+        newUserActivity.datetime = new Date();
+      } else {
+        newUserActivity.datetime = timestampToDate(newUserActivity.datetime);
+      }
+
       const createResponse = await UserActivity.create(newUserActivity);
       callback(null, { _id: createResponse._id.toString() });
     } catch (error) {
@@ -168,7 +178,9 @@ server.addService(activityProto.activity.ActivityService.service, {
   // Find one user activity by ID
   FindOneUserActivity: async (call, callback) => {
     try {
-      const userActivity = await UserActivity.findOne({ _id: call.request._id });
+      const userActivity = await UserActivity.findOne({
+        _id: call.request._id,
+      });
       if (userActivity) {
         callback(null, userActivity.toObject());
       } else {
@@ -199,7 +211,9 @@ server.addService(activityProto.activity.ActivityService.service, {
       });
 
       // Convert gRPC Timestamp to JavaScript Date before saving
-      userActivityUpdates.datetime = timestampToDate(userActivityUpdates.datetime);
+      userActivityUpdates.datetime = timestampToDate(
+        userActivityUpdates.datetime
+      );
 
       // Find and update the activity
       const updatedUserActivity = await UserActivity.findOneAndUpdate(
@@ -231,12 +245,12 @@ server.addService(activityProto.activity.ActivityService.service, {
       const _id = call.request._id;
       const result = await UserActivity.deleteOne({ _id: _id });
       if (result.deletedCount > 0) {
-          callback(null, null);
+        callback(null, null);
       } else {
-          callback({
-            code: grpc.status.NOT_FOUND,
-            details: "User activity not found",
-          });
+        callback({
+          code: grpc.status.NOT_FOUND,
+          details: "User activity not found",
+        });
       }
     } catch (error) {
       console.error("Error deleting user activity:", error);
@@ -256,4 +270,3 @@ server.bindAsync(
     console.log(`Server running at http://${SERVER_IP}:${PORT}`);
   }
 );
- 
