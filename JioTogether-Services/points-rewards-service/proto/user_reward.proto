@@ -6,7 +6,7 @@ import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/struct.proto";
 
-service RewardService { 
+service userRewardService { 
     rpc RedeemReward (RedeemRequest) returns (RedeemRespond);
     rpc GetUserRewards (UserRewardsRequest) returns (UserRewards);
     rpc CollectReward (CollectRewardRequest) returns (RedeemRespond);

@@ -1,6 +1,6 @@
-const fs = require('fs');
-const mongodb = require('mongodb');
-const { MongoClient } = require('mongodb');
+import fs from 'fs';
+import mongodb from 'mongodb';
+import { MongoClient } from 'mongodb';
 
 // Establish a MongoDB connection using Mongoose
 const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';

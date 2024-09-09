@@ -117,6 +117,8 @@ class _RegisterPageState extends State<RegisterPage> {
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
                                       return 'Please enter your full name';
+                                    } else if (value.split(' ').length < 2) {
+                                      return 'Please enter both first and last name';
                                     }
                                     return null;
                                   },

@@ -221,11 +221,11 @@ class ActivityCard extends StatelessWidget {
     // required this.endTime,
   });
 
-String formatDate(String dateStr) {
-  DateTime date = DateTime.parse(dateStr);  
-  String formattedDate = DateFormat('d MMM, EEEE').format(date);  
-  return formattedDate;
-}
+  String formatDate(String dateStr) {
+    DateTime date = DateTime.parse(dateStr);
+    String formattedDate = DateFormat('d MMM, EEEE').format(date);
+    return formattedDate;
+  }
 
 // String formatTime(String timeStr) {
 //     DateTime time = DateFormat('HH:mm').parse(timeStr);
@@ -245,13 +245,13 @@ String formatDate(String dateStr) {
             ClipRRect(
               borderRadius: BorderRadius.circular(8.0),
               child: Image.asset(
-                '/Users/jr/Desktop/Innofest/tanzu/JioTogether/assets/activity_image.png', 
+                '/Users/jr/Desktop/Innofest/tanzu/JioTogether/assets/activity_image.png',
                 height: 80,
                 width: 80,
                 fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(width: 10), 
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -370,7 +370,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
 }
 
   Future<void> _checkLoginStatus() async {
-    String? userId = await isLoggedIn();
+    String? userId = await getUserId();
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack
