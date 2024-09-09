@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 
 class RedeemRewardPage extends StatefulWidget {
-  const RedeemRewardPage({super.key});
+  final String? userId;
+
+  const RedeemRewardPage({super.key, required this.userId});
 
   @override
   State<RedeemRewardPage> createState() {
@@ -18,10 +20,27 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
   void initState() {
     super.initState();
     _checkLoginStatus();
+    _fetchUser();
+
+    _fetchUserRewards();
+  }
+
+  Future<void> _fetchUser() async {
+    // Fetch user details
+
+    // Also fetch from userRewards
+  }
+
+  Future<void> _fetchUserRewards() async {
+    // Fetch from userRewards
+
+    // Use reward ids to fetch rewards
+
+    // Mock data
   }
 
   Future<void> _checkLoginStatus() async {
-    String? userId = await isLoggedIn();
+    String? userId = await getUserId();
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/text_input.dart';
+import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
+import 'package:jio_together/utils/check_login.dart';
 
 Map<String, bool> interests = {
   'Cooking': false,
@@ -82,10 +84,52 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
   final _contactController = TextEditingController();
   final _dobController = TextEditingController();
 
+  bool _isRegistering = false;
+
+  completeRegister(bool success) async {
+    // Show dialog
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+        title: Text(success
+            ? 'Registration complete!'
+            : 'Registration failed, please try again'),
+        // content: const Text('You have successfully registered!'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => success
+                ? {
+                    setState(() {
+                      _isRegistering = false;
+                    }),
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const ActivityListPage()),
+                        (route) => false),
+                  }
+                : {
+                    setState(() {
+                      _isRegistering = false;
+                    }),
+                    Navigator.pop(context),
+                  },
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _handleRegister() async {
     if (!_popupFormKey.currentState!.validate()) {
       return;
     }
+
+    setState(() {
+      _isRegistering = true;
+    });
 
     Navigator.pop(context);
 
@@ -124,11 +168,15 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     try {
       // Call the createUser function
       ProtoUser newUser = await userService.createUser(userRequest);
+      await setUserId(newUser.id);
+
+      completeRegister(true);
 
       // Handle the success
       print('User created');
     } catch (e) {
       // Handle the error
+      completeRegister(false);
       print('Error creating user: $e');
     }
   }
@@ -369,7 +417,9 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                       controller: _referralController,
                       padding: const EdgeInsets.only(top: 16.0),
                       obscureText: true,
-                      validator: (value) {},
+                      validator: (value) {
+                        return null;
+                      },
                       hintText: 'Referral Code (optional)',
                     ),
 
@@ -379,7 +429,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                         width: double.infinity,
                         height: 50.0,
                         child: ElevatedButton(
-                          onPressed: _detailsPopup,
+                          onPressed: !_isRegistering ? _detailsPopup : null,
                           style: ElevatedButton.styleFrom(
                             elevation: 5,
                             backgroundColor: Theme.of(context).primaryColor,
@@ -388,7 +438,14 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                             ),
                           ),
                           child: Text("Register",
-                              style: Theme.of(context).textTheme.bodyMedium),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: _isRegistering
+                                        ? Theme.of(context).colorScheme.primary
+                                        : const Color(0xFFFFFFFF),
+                                  )),
                         ),
                       ),
                     ),
@@ -398,7 +455,9 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                         width: double.infinity,
                         height: 50.0,
                         child: ElevatedButton(
-                          onPressed: () => Navigator.pop(context),
+                          onPressed: !_isRegistering
+                              ? () => Navigator.pop(context)
+                              : null,
                           style: ElevatedButton.styleFrom(
                             elevation: 5,
                             backgroundColor: const Color(0xFFFFFFFF),

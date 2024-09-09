@@ -1,14 +1,17 @@
+import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/pages/organisation/view_insights.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/grpc/activity/activity.pb.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
-
-import 'package:shared_preferences/shared_preferences.dart';
 
 class ActionCard extends StatelessWidget {
   final Color color;
@@ -32,7 +35,7 @@ class ActionCard extends StatelessWidget {
       child: InkWell(
         splashColor: splashColor,
         onTap: action,
-        child: Container(
+        child: SizedBox(
           height: (MediaQuery.of(context).size.height - 434) / 2,
           width: (MediaQuery.of(context).size.width - 72) / 2,
           child: Align(
@@ -58,14 +61,36 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
+  ProtoUser? user;
+
+  String _organisation = "";
+
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
   }
 
+  Future<ProtoUser?> _fetchUserData(userId) async {
+    // Get user data
+    try {
+      user = await UserService().findOneUser(userId);
+
+      if (user != null) {
+        setState(() {
+          _organisation = user!.firstname;
+        });
+      }
+      return user;
+    } catch (e) {
+      print('Fetching user failed: $e');
+    }
+
+    return null;
+  }
+
   Future<void> _checkLoginStatus() async {
-    String? userId = await isLoggedIn();
+    String? userId = await getUserId();
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack
@@ -75,94 +100,183 @@ class _DashboardPageState extends State<DashboardPage> {
         (Route<dynamic> route) => false,
       );
     }
+
+    // User is logged in, retrieve the user's data
+    await _fetchUserData(userId.toString());
+
+    if (user == null) {
+      // Invalid user
+      removePref();
+
+      // Navigate to the LoginPage and clear the navigation stack
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginPage()),
+        (Route<dynamic> route) => false,
+      );
+    }
+  }
+
+  Future<ProtoActivity?> _getCurrentActivity(String organisationId) async {
+    // Get current activity
+    final organisationId = await getUserId();
+
+    final activities = await ActivityService().findAllActivities();
+
+    final now = DateTime.now();
+    final formatter = DateFormat('dd-MM-yyyy');
+
+    for (var activity in activities.activities) {
+      final startDate = formatter.parse(activity.startdate);
+      final endDate = formatter.parse(activity.enddate);
+
+      if (now.isAfter(startDate) &&
+          now.isBefore(endDate) &&
+          activity.organiserid == organisationId) {
+        return activity;
+      }
+    }
+
+    return null;
   }
 
   _registerParticipant() async {
-    // TODO: When organisation clicks this, should check that there is an ongoing activity
-    final String activityName = "Crochet";
-    final String activityStartDate = "01-01-2024";
-    final String activityEndDate = "05-01-2024";
-    final String activityId = "66dd2c1f219c9418d873a147";
+    /* When organisation clicks this, check that there is an ongoing activity */
 
-    // get orgnaization ID from shared preferences
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final organisationId = prefs.get('userid').toString();
+    // Get orgnaization ID from shared preferences
+    final String organisationId = getUserId().toString();
+
+    final activity = await _getCurrentActivity(organisationId);
+
+    final String activityName = activity?.name ?? "";
+    final String activityStartDate = activity?.startdate ?? "";
+    final String activityEndDate = activity?.enddate ?? "";
+    final String activityId = activity?.id ?? "";
 
     // Open dialog if there is an ongoing activity
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("Register Participant",
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.onPrimary)),
-          content: RichText(
-            text: TextSpan(
-              style: DefaultTextStyle.of(context).style,
-              children: <TextSpan>[
-                TextSpan(
-                    text: "Confirm registering for activity: ",
+    if (mounted) {
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("Register Participant",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary)),
+            content: activity == null
+                ? Text(
+                    "No ongoing activity found!",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onPrimary)),
-                TextSpan(
-                    text: activityName,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.tertiary)),
-                TextSpan(
-                    text: ' from ',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onPrimary)),
-                TextSpan(
-                    text: activityStartDate,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.tertiary)),
-                TextSpan(
-                    text: ' to ',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.tertiary)),
-                TextSpan(
-                    text: activityEndDate,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.tertiary)),
-              ],
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text('Cancel',
-                  style: TextStyle(fontWeight: FontWeight.w500)),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ScannerPage(
-                      organisationId: organisationId,
-                      activityId: activityId,
-                      action: "register",
+                        color: Theme.of(context).colorScheme.onPrimary),
+                  )
+                : RichText(
+                    text: TextSpan(
+                      style: DefaultTextStyle.of(context).style,
+                      children: <TextSpan>[
+                        TextSpan(
+                            text: "Confirm registering for activity: ",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary)),
+                        TextSpan(
+                            text: activityName,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .tertiary)),
+                        TextSpan(
+                            text: ' from ',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary)),
+                        TextSpan(
+                            text: activityStartDate,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .tertiary)),
+                        TextSpan(
+                            text: ' to ',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .tertiary)),
+                        TextSpan(
+                            text: activityEndDate,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .tertiary)),
+                      ],
                     ),
                   ),
-                );
-              },
-              child: const Text('Continue',
-                  style: TextStyle(fontWeight: FontWeight.w500)),
-            ),
-          ],
-        );
-      },
-    );
+            actions: activity == null
+                ? <Widget>[
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text('Ok',
+                          style: TextStyle(fontWeight: FontWeight.w500)),
+                    ),
+                  ]
+                : <Widget>[
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text('Cancel',
+                          style: TextStyle(fontWeight: FontWeight.w500)),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ScannerPage(
+                              organisationId: organisationId,
+                              activityId: activityId,
+                              action: "register",
+                            ),
+                          ),
+                        );
+                      },
+                      child: const Text('Continue',
+                          style: TextStyle(fontWeight: FontWeight.w500)),
+                    ),
+                  ],
+          );
+        },
+      );
+    }
   }
 
   @override
@@ -187,14 +301,14 @@ class _DashboardPageState extends State<DashboardPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Text(
-              "Hi Jane",
+              "Hi Jane", // TODO: Replace with user's name
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
                   ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
             ),
             Text(
-              "From LionBefrienders",
+              "From $_organisation",
               style: Theme.of(context).textTheme.labelLarge,
             ),
             Text(

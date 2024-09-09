@@ -199,13 +199,13 @@ class ActivityCard extends StatelessWidget {
     required this.endTime,
   });
 
-String formatDate(String dateStr) {
-  DateTime date = DateTime.parse(dateStr);  
-  String formattedDate = DateFormat('d MMM, EEEE').format(date);  
-  return formattedDate;
-}
+  String formatDate(String dateStr) {
+    DateTime date = DateTime.parse(dateStr);
+    String formattedDate = DateFormat('d MMM, EEEE').format(date);
+    return formattedDate;
+  }
 
-String formatTime(String timeStr) {
+  String formatTime(String timeStr) {
     DateTime time = DateFormat('HH:mm').parse(timeStr);
     return DateFormat('h:mma').format(time);
   }
@@ -223,13 +223,13 @@ String formatTime(String timeStr) {
             ClipRRect(
               borderRadius: BorderRadius.circular(8.0),
               child: Image.asset(
-                '/Users/jr/Desktop/Innofest/tanzu/JioTogether/assets/activity_image.png', 
+                '/Users/jr/Desktop/Innofest/tanzu/JioTogether/assets/activity_image.png',
                 height: 80,
                 width: 80,
                 fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(width: 10), 
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,34 +284,35 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
   }
 
   void _fetchAllActivitiesEntries() async {
-  List<ActivityCard> cards = [];
+    List<ActivityCard> cards = [];
 
-  for (int i = activities.length - 1; i >= 0; i--) {
-    cards.add(
-      ActivityCard(
-        name: activities[i].name,
-        location: activities[i].locationLine1 + ", " + activities[i].locationLine2,
-        postalCode: activities[i].locationPostal,
-        noParticipant: activities[i].noParticipant,
-        noVolunteers: activities[i].noVolunteers,
-        startDate: activities[i].startDate,
-        endDate: activities[i].endDate,
-        startTime: activities[i].startTime,
-        endTime: activities[i].endTime,
-      ),
-    );
+    for (int i = activities.length - 1; i >= 0; i--) {
+      cards.add(
+        ActivityCard(
+          name: activities[i].name,
+          location:
+              activities[i].locationLine1 + ", " + activities[i].locationLine2,
+          postalCode: activities[i].locationPostal,
+          noParticipant: activities[i].noParticipant,
+          noVolunteers: activities[i].noVolunteers,
+          startDate: activities[i].startDate,
+          endDate: activities[i].endDate,
+          startTime: activities[i].startTime,
+          endTime: activities[i].endTime,
+        ),
+      );
+    }
+    // Set the state with the updated list of ActivityCards and stop loading
+    if (mounted) {
+      setState(() {
+        _cards = List<ActivityCard>.from(cards);
+        _isLoading = false;
+      });
+    }
   }
-  // Set the state with the updated list of ActivityCards and stop loading
-  if (mounted) {
-    setState(() {
-      _cards = List<ActivityCard>.from(cards);
-      _isLoading = false;
-    });
-  }
-}
 
   Future<void> _checkLoginStatus() async {
-    String? userId = await isLoggedIn();
+    String? userId = await getUserId();
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack

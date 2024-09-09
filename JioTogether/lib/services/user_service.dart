@@ -5,21 +5,24 @@ import 'grpc/user/user.pbgrpc.dart';
 class UserService {
   final ClientChannel channel;
   final UserServiceClient client;
-  
-  UserService(): channel = ClientChannel(
-        '127.0.0.1',
-        port: 5001,
-        options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
-      ),
-      client = UserServiceClient(ClientChannel(
-        '127.0.0.1',
-        port: 5001,
-        options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
-      ));
+
+  UserService()
+      : channel = ClientChannel(
+          '192.168.1.199',
+          port: 5001,
+          options:
+              const ChannelOptions(credentials: ChannelCredentials.insecure()),
+        ),
+        client = UserServiceClient(ClientChannel(
+          '192.168.1.199',
+          port: 5001,
+          options:
+              const ChannelOptions(credentials: ChannelCredentials.insecure()),
+        ));
 
   // Create User
   Future<ProtoUser> createUser(User request) async {
-    try {  
+    try {
       return await client.createUser(request);
     } catch (e) {
       throw const GrpcError.internal('Failed to create user');
@@ -40,12 +43,12 @@ class UserService {
     try {
       return await client.findOneUser(OneUser()..id = id);
     } catch (e) {
-      throw const GrpcError.internal('Failed to find one user');
+      throw GrpcError.internal('Failed to find one user: $e');
     }
   }
-  
+
   // Update user
-  Future<ProtoUser> updateUser(UpdateOneUser payload) async{
+  Future<ProtoUser> updateUser(UpdateOneUser payload) async {
     try {
       UpdateOneUser request = UpdateOneUser()
         ..id = payload.id
@@ -72,7 +75,7 @@ class UserService {
 
   // Delete user by ID
   Future<Empty> deleteUser(String id) async {
-    try {  
+    try {
       return await client.deleteUser(OneUser()..id = id);
     } catch (e) {
       throw const GrpcError.internal('Failed to delete user');
