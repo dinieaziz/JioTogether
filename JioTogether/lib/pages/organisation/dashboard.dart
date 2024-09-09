@@ -124,7 +124,7 @@ class _DashboardPageState extends State<DashboardPage> {
     final activities = await ActivityService().findAllActivities();
 
     final now = DateTime.now();
-    final formatter = DateFormat('dd-MM-yyyy');
+    final formatter = DateFormat('yyyy-MM-dd');
 
     for (var activity in activities.activities) {
       final startDate = formatter.parse(activity.startdate);

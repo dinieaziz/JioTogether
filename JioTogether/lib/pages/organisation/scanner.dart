@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/organisation/rewards/redeem_reward.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/grpc/activity/activity.pbgrpc.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScannerPage extends StatefulWidget {
@@ -30,12 +32,46 @@ class _ScannerPageState extends State<ScannerPage> {
       _scanned = true;
     });
 
+    /* Update user-activity */
+    ActivityService activityService = ActivityService();
+
+    // First we retrieve the corresponding user activity
+    ProtoUserActivity? userActivity;
+    // ProtoUserActivity userActivity = await activityService.findOneUserActivity();
+
+    // If the user activity does not exist, we create a new one
+    if (userActivity == null) {
+      await activityService.createUserActivity(UserActivity(
+        userid: barcode,
+        activityid: widget.activityId,
+        status: 3,
+        rating: -1,
+      ));
+    } else {
+      // Else we update the existing user activity
+      await activityService.updateUserActivity(UpdateOneUserActivity(
+        id: userActivity.id,
+        status: 3,
+      ));
+    }
+
+    /* Update user-reward */
+    // RewardService rewardService = RewardService();
+
+    // Retrieve the activity details for description
+    // ProtoActivity activity = await activityService.findOneActivity(widget.activityId!);
+
+    // Create a new user reward based on the user activity's inital status
+    // await rewardService.createUserReward(UserReward(
+    //   userid: barcode,
+    //   points: userActivity.status == 2 ? 20 : 10,
+    //   status: 0,
+    //   remarks: "${activity.name} - ${DateFormat('dd-MM-yyyy').format(now)} (${userActivity.status == 2 ? 'Volunteered' : 'Attended'})",
+    // ));
+
     setState(() {
       _registerSuccess = true;
     });
-
-    // Update user-activity
-    // Update user-reward
 
     Future.delayed(const Duration(milliseconds: 1300), () {
       if (mounted && Navigator.canPop(context)) {
