@@ -6,10 +6,17 @@ import { User, connectDB } from "./mongoClient.js";
 // import axios from 'axios';
 import { generate_qr } from './utils/qr-service.js';
 import { bucket_uploadImage } from './utils/gridFS-service.js';
+import * as fs from 'fs';
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5001;
+const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const credentials = grpc.ServerCredentials.createSsl(
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
@@ -201,9 +208,9 @@ server.addService(userProto.user.UserService.service, {
 // Start server
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  grpc.ServerCredentials.createInsecure(),
+  credentials,
   () => {
-    console.log(`Server running at http://${SERVER_IP}:${PORT}`);
+    console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
 );
  
