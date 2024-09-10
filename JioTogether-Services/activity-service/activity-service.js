@@ -212,12 +212,12 @@ server.addService(activityProto.activity.ActivityService.service, {
       // Find the activities based on the query
       const userActivities = await UserActivity.find(query);
 
-      console.log(userActivities);
+      const response = { useractivities: userActivities.map(activity => activity.toObject()) };
 
       // Return the found user activities
-      callback(null, { userActivities });
+      callback(null, response);
     } catch (error) {
-      console.error("Error finding all activities:", error);
+      console.error("Error finding all user activities:", error);
       callback({
         code: grpc.status.INTERNAL,
         details: "Internal server error",
