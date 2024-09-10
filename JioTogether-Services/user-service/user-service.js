@@ -14,6 +14,7 @@ const PORT = 5001;
 const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
 const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
 const credentials = grpc.ServerCredentials.createSsl(
+  null,
   [{ cert_chain: certificate, private_key: privateKey }],
   false
 );
