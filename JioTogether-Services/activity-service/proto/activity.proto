@@ -90,7 +90,7 @@ message UpdateOneActivity {
     optional string locationline2 = 14;
     optional string locationpostal = 15;
     repeated string media = 16;
-    repeated string tags = 17
+    repeated string tags = 17;
 }
 
 // User activity

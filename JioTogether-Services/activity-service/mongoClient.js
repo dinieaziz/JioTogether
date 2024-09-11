@@ -48,7 +48,7 @@ const ActivitySchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  enddate: {
+  starttime: {
     type: String,
     required: true,
   },
