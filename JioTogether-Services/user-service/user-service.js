@@ -211,6 +211,7 @@ server.bindAsync(
   `${SERVER_IP}:${PORT}`,
   credentials,
   () => {
+    server.start();
     console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
 );
