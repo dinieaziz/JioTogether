@@ -13,7 +13,7 @@
     "@grpc/grpc-js": "^1.11.2",
     "@grpc/proto-loader": "^0.7.13",
     "axios": "^1.7.7",
-    "express": "^4.19.2",
+    "express": "^4.20.0",
     "mongodb": "^6.8.0",
     "mongoose": "^8.6.1",
     "sequelize": "^6.37.1",
