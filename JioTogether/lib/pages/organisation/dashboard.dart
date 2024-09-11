@@ -1,3 +1,4 @@
+import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -74,7 +75,8 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<ProtoUser?> _fetchUserData(userId) async {
     // Get user data
     try {
-      user = await UserService().findOneUser(userId);
+      ClientChannel channel = await createChannel();
+      user = await UserService(channel).findOneUser(userId);
 
       if (user != null) {
         setState(() {
@@ -121,7 +123,9 @@ class _DashboardPageState extends State<DashboardPage> {
     // Get current activity
     final organisationId = await getUserId();
 
-    final activities = await ActivityService().findAllActivities();
+    ClientChannel channel = await createActivityChannel();
+    ActivityService activityService = ActivityService(channel);
+    final activities = await activityService.findAllActivities();
 
     final now = DateTime.now();
     final formatter = DateFormat('yyyy-MM-dd');

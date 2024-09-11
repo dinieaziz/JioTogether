@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/organisation/rewards/redeem_reward.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pbgrpc.dart';
+import 'package:jio_together/utils/check_login.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScannerPage extends StatefulWidget {
@@ -33,7 +35,8 @@ class _ScannerPageState extends State<ScannerPage> {
     });
 
     /* Update user-activity */
-    ActivityService activityService = ActivityService();
+    ClientChannel channel = await createActivityChannel();
+    ActivityService activityService = ActivityService(channel);
 
     // First we retrieve the corresponding user activity
     ProtoUserActivity? userActivity;

@@ -1,3 +1,4 @@
+import 'package:grpc/grpc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<String?> getUserId() async {
@@ -14,4 +15,34 @@ Future<void> setUserId(String userId) async {
 Future<void> removePref() async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
   prefs.remove('userid');
+}
+
+Future<ClientChannel> createChannel() async {
+  return ClientChannel(
+    'user-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    port: 443,
+    options: ChannelOptions(
+      credentials: ChannelCredentials.secure(
+        onBadCertificate: (cert, host) {
+          // Print and bypass certificate validation
+          return true;
+        },
+      ),
+    ),
+  );
+}
+
+Future<ClientChannel> createActivityChannel() async {
+  return ClientChannel(
+    'activity-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    port: 443,
+    options: ChannelOptions(
+      credentials: ChannelCredentials.secure(
+        onBadCertificate: (cert, host) {
+          // Print and bypass certificate validation
+          return true;
+        },
+      ),
+    ),
+  );
 }

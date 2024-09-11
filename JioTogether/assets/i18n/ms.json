@@ -1,0 +1,22 @@
+{
+  "language": {
+    "name": {
+      "en": "Inggeris",
+      "zh": "Mandarin",
+      "ms": "Melayu",
+      "ta": "Tamil"
+    },
+    "selection": {
+      "title": "Pilih Bahasa",
+      "message": "Sila pilih bahasa pilihan anda"
+    },
+    "form": {
+      "message": "Pilih bahasa pilihan anda",
+      "submit": "Mula"
+    }
+  },
+  "button": {
+    "submit": "Hantar",
+    "cancel": "Batal"
+  }
+}

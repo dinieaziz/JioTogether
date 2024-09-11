@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -265,7 +266,8 @@ class ActivityCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    formatDate(startDate), //\n${formatTime(startTime)} - ${formatTime(endTime)}
+                    formatDate(
+                        startDate), //\n${formatTime(startTime)} - ${formatTime(endTime)}
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: const Color(0xFF0C1619),
                           fontWeight: FontWeight.w500,
@@ -306,68 +308,70 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
   }
 
   void _fetchAllActivitiesEntries() async {
-  final activityService = ActivityService(); 
-  List<ActivityCard> cards = [];
+    ClientChannel channel = await createActivityChannel();
+    ActivityService activityService = ActivityService(channel);
 
-  try {
-    // Call the gRPC method to get activities from MongoDB
-    final allActivities = await activityService.findAllActivities();
+    List<ActivityCard> cards = [];
 
-    // Assuming 'activities' is the list field inside the 'Activities' object
-    final activitiesList = allActivities.activities; 
+    try {
+      // Call the gRPC method to get activities from MongoDB
+      final allActivities = await activityService.findAllActivities();
 
-    // Iterating through the activities in the list
-    for (var activityData in activitiesList) {
-      Activity activity = Activity(
-        name: activityData.name, 
-        description: activityData.description, 
-        noParticipant: activityData.noparticipants,
-        noVolunteers: activityData.novolunteers,
-        startDate: activityData.startdate,
-        endDate: activityData.enddate,
-        // startTime: activityData.starttime,
-        // endTime: activityData.endtime,
-        locationName: activityData.locationname,
-        locationLine1: activityData.locationline1,
-        locationLine2: activityData.locationline2,
-        locationPostal: activityData.locationpostal,
-        media: activityData.media ?? {}, 
-        tags: activityData.tags ?? {},
-      );
+      // Assuming 'activities' is the list field inside the 'Activities' object
+      final activitiesList = allActivities.activities;
 
-      // Create ActivityCard widgets using the fetched data
-      cards.add(
-        ActivityCard(
-          name: activity.name,
-          location: "${activity.locationLine1}, ${activity.locationLine2}",
-          postalCode: activity.locationPostal,
-          noParticipant: activity.noParticipant,
-          noVolunteers: activity.noVolunteers,
-          startDate: activity.startDate,
-          endDate: activity.endDate,
-          // startTime: activity.startTime,
-          // endTime: activity.endTime,
-        ),
-      );
-    }
+      // Iterating through the activities in the list
+      for (var activityData in activitiesList) {
+        Activity activity = Activity(
+          name: activityData.name,
+          description: activityData.description,
+          noParticipant: activityData.noparticipants,
+          noVolunteers: activityData.novolunteers,
+          startDate: activityData.startdate,
+          endDate: activityData.enddate,
+          // startTime: activityData.starttime,
+          // endTime: activityData.endtime,
+          locationName: activityData.locationname,
+          locationLine1: activityData.locationline1,
+          locationLine2: activityData.locationline2,
+          locationPostal: activityData.locationpostal,
+          media: activityData.media ?? {},
+          tags: activityData.tags ?? {},
+        );
 
-    // Set the state with the fetched activities and stop loading
-    if (mounted) {
-      setState(() {
-        _cards = List<ActivityCard>.from(cards);
-        _isLoading = false;
-      });
-    }
-  } catch (error) {
-    print("Error fetching activities: $error");
+        // Create ActivityCard widgets using the fetched data
+        cards.add(
+          ActivityCard(
+            name: activity.name,
+            location: "${activity.locationLine1}, ${activity.locationLine2}",
+            postalCode: activity.locationPostal,
+            noParticipant: activity.noParticipant,
+            noVolunteers: activity.noVolunteers,
+            startDate: activity.startDate,
+            endDate: activity.endDate,
+            // startTime: activity.startTime,
+            // endTime: activity.endTime,
+          ),
+        );
+      }
 
-    if (mounted) {
-      setState(() {
-        _isLoading = false;
-      });
+      // Set the state with the fetched activities and stop loading
+      if (mounted) {
+        setState(() {
+          _cards = List<ActivityCard>.from(cards);
+          _isLoading = false;
+        });
+      }
+    } catch (error) {
+      print("Error fetching activities: $error");
+
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
-}
 
   Future<void> _checkLoginStatus() async {
     String? userId = await getUserId();

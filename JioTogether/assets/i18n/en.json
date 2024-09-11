@@ -1,0 +1,22 @@
+{
+  "language": {
+    "name": {
+      "en": "English",
+      "zh": "Mandarin",
+      "ms": "Malay",
+      "ta": "Tamil"
+    },
+    "selection": {
+      "title": "Select Language",
+      "message": "Please select your preferred language"
+    },
+    "form": {
+      "message": "Select your preferred language",
+      "submit": "Get started"
+    }
+  },
+  "button": {
+    "submit": "Submit",
+    "cancel": "Cancel"
+  }
+}

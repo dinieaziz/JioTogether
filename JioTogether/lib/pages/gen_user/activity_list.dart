@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/components/activity_card_gen_user.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -35,11 +39,16 @@ class _ActivityListPageState extends State<ActivityListPage> {
   Future<ProtoUser?> _fetchUserData(userId) async {
     // Get user data
     try {
-      ProtoUser user = await UserService().findOneUser(userId);
+      print('Fetching user data');
+      ClientChannel channel = await createChannel();
 
+      ProtoUser user = await UserService(channel).findOneUser(userId);
+      print(user.firstname);
       setState(() {
         _name = user.firstname;
       });
+
+      print('User data fetched: ${user.firstname}');
 
       return user;
     } catch (e) {
@@ -52,7 +61,11 @@ class _ActivityListPageState extends State<ActivityListPage> {
   Future<Activities?> _fetchActivities() async {
     // Get user data
     try {
-      Activities activities = await ActivityService().findAllActivities();
+      print('Fetching activities');
+
+      ClientChannel channel = await createActivityChannel();
+      ActivityService activityService = ActivityService(channel);
+      Activities activities = await activityService.findAllActivities();
 
       return activities;
     } catch (e) {
@@ -99,6 +112,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
         ProtoActivity activity = activities.activities[i];
 
         // TODO: Get nearest activities
+        print(activity.name);
         String location = activity.locationname;
 
         // cards.add(

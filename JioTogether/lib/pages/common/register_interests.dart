@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
@@ -149,7 +150,8 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     final String lastName = widget.fullName.split(' ').sublist(1).join(' ');
 
     // Initialize the service
-    UserService userService = UserService();
+    ClientChannel channel = await createChannel();
+    UserService userService = UserService(channel);
 
     // Create a request object for creating a user
     User userRequest = User()

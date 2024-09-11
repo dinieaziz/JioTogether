@@ -1,0 +1,22 @@
+{
+  "language": {
+    "name": {
+      "en": "英文",
+      "zh": "普通话",
+      "ms": "马来语",
+      "ta": "泰米尔语"
+    },
+    "selection": {
+      "title": "选择语言",
+      "message": "请选择您的首选语言"
+    },
+    "form": {
+      "message": "请选择您的首选语言",
+      "submit": "开始"
+    }
+  },
+  "button": {
+    "submit": "提交",
+    "cancel": "取消"
+  }
+}

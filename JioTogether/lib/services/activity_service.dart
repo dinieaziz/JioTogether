@@ -7,21 +7,8 @@ class ActivityService {
   final ClientChannel channel;
   final ActivityServiceClient client;
 
-  ActivityService()
-      : channel = ClientChannel(
-          '127.0.0.1',
-          // '192.168.1.199',
-          port: 5002,
-          options:
-              const ChannelOptions(credentials: ChannelCredentials.insecure()),
-        ),
-        client = ActivityServiceClient(ClientChannel(
-          '127.0.0.1',
-          // '192.168.1.199',
-          port: 5002,
-          options:
-              const ChannelOptions(credentials: ChannelCredentials.insecure()),
-        ));
+  // Constructor accepts the initialized channel
+  ActivityService(this.channel) : client = ActivityServiceClient(channel);
 
   /* Activity functions */
   // Create Activity
@@ -34,21 +21,22 @@ class ActivityService {
   }
 
   // Find all activities with optional parameters
-  Future<Activities> findAllActivities({String? activityid, String? organiserid}) async {
+  Future<Activities> findAllActivities(
+      {String? activityid, String? organiserid}) async {
     try {
       // Create a request object and set the optional parameters if provided
       final request = FindActivitiesRequest();
-      
+
       // Set the activity ID if provided
       if (activityid != null) {
-        request.activityid = activityid; 
+        request.activityid = activityid;
       }
-      
+
       // Set the user ID if provided
       if (organiserid != null) {
-        request.organiserid = organiserid; 
+        request.organiserid = organiserid;
       }
-      
+
       // Make the gRPC call with the request object
       return await client.findAllActivities(request);
     } catch (e) {
@@ -97,27 +85,29 @@ class ActivityService {
   }
 
   // Find all user activities with optional parameters
-  Future<UserActivities> findAllUserActivities({String? activityid, String? userid}) async {
+  Future<UserActivities> findAllUserActivities(
+      {String? activityid, String? userid}) async {
     try {
       // Create a request object and set the optional parameters if provided
       final request = FindUserActivitiesRequest();
-      
+
       // Set the activity ID if provided
       if (activityid != null) {
-        request.activityid = activityid; 
+        request.activityid = activityid;
       }
-      
+
       // Set the user ID if provided
       if (userid != null) {
-        request.userid = userid; 
+        request.userid = userid;
       }
 
       // Make the gRPC call with the request object
-      final UserActivities response = await client.findAllUserActivities(request);
+      final UserActivities response =
+          await client.findAllUserActivities(request);
 
       // Convert Timestamp to DateTime for each activity in the response
       for (var userActivity in response.useractivities) {
-        userActivity.datetime = 
+        userActivity.datetime =
             timestampFromDateTime(dateTimeFromTimestamp(userActivity.datetime));
       }
 
