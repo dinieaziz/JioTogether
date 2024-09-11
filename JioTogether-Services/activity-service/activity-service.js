@@ -3,6 +3,7 @@ import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { ReflectionService } from '@grpc/reflection';
 import { Activity, UserActivity, connectDB } from "./mongoClient.js";
+import * as fs from 'fs';
 
 const PROTO_PATH = "proto/activity.proto";
 const SERVER_IP = "0.0.0.0";
@@ -16,6 +17,14 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
+const privateKey = fs.readFileSync('tls/tls.key');
+const certificate = fs.readFileSync('tls/tls.crt');
+const credentials = grpc.ServerCredentials.createSsl(
+  null,
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
+
 
 // Obtain the package
 const activityProto = grpc.loadPackageDefinition(packageDefinition);
@@ -319,7 +328,7 @@ reflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  grpc.ServerCredentials.createInsecure(),
+  credentials,
   () => {
     console.log(`Server running at http://${SERVER_IP}:${PORT}`);
   }
