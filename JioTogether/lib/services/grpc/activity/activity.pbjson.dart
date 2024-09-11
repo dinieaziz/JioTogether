@@ -24,12 +24,15 @@ const Activity$json = {
     {'1': 'novolunteers', '3': 5, '4': 1, '5': 5, '10': 'novolunteers'},
     {'1': 'startdate', '3': 6, '4': 1, '5': 9, '10': 'startdate'},
     {'1': 'enddate', '3': 7, '4': 1, '5': 9, '10': 'enddate'},
-    {'1': 'locationname', '3': 8, '4': 1, '5': 9, '10': 'locationname'},
-    {'1': 'locationline1', '3': 9, '4': 1, '5': 9, '10': 'locationline1'},
-    {'1': 'locationline2', '3': 10, '4': 1, '5': 9, '10': 'locationline2'},
-    {'1': 'locationpostal', '3': 11, '4': 1, '5': 9, '10': 'locationpostal'},
-    {'1': 'media', '3': 12, '4': 3, '5': 9, '10': 'media'},
-    {'1': 'tags', '3': 13, '4': 3, '5': 9, '10': 'tags'},
+    {'1': 'starttime', '3': 8, '4': 1, '5': 9, '10': 'starttime'},
+    {'1': 'endtime', '3': 9, '4': 1, '5': 9, '10': 'endtime'},
+    {'1': 'duration', '3': 10, '4': 1, '5': 9, '10': 'duration'},
+    {'1': 'locationname', '3': 11, '4': 1, '5': 9, '10': 'locationname'},
+    {'1': 'locationline1', '3': 12, '4': 1, '5': 9, '10': 'locationline1'},
+    {'1': 'locationline2', '3': 13, '4': 1, '5': 9, '10': 'locationline2'},
+    {'1': 'locationpostal', '3': 14, '4': 1, '5': 9, '10': 'locationpostal'},
+    {'1': 'media', '3': 15, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'tags', '3': 16, '4': 3, '5': 9, '10': 'tags'},
   ],
 };
 
@@ -39,10 +42,12 @@ final $typed_data.Uint8List activityDescriptor = $convert.base64Decode(
     'EoCVIEbmFtZRIgCgtkZXNjcmlwdGlvbhgDIAEoCVILZGVzY3JpcHRpb24SJgoObm9wYXJ0aWNp'
     'cGFudHMYBCABKAVSDm5vcGFydGljaXBhbnRzEiIKDG5vdm9sdW50ZWVycxgFIAEoBVIMbm92b2'
     'x1bnRlZXJzEhwKCXN0YXJ0ZGF0ZRgGIAEoCVIJc3RhcnRkYXRlEhgKB2VuZGRhdGUYByABKAlS'
-    'B2VuZGRhdGUSIgoMbG9jYXRpb25uYW1lGAggASgJUgxsb2NhdGlvbm5hbWUSJAoNbG9jYXRpb2'
-    '5saW5lMRgJIAEoCVINbG9jYXRpb25saW5lMRIkCg1sb2NhdGlvbmxpbmUyGAogASgJUg1sb2Nh'
-    'dGlvbmxpbmUyEiYKDmxvY2F0aW9ucG9zdGFsGAsgASgJUg5sb2NhdGlvbnBvc3RhbBIUCgVtZW'
-    'RpYRgMIAMoCVIFbWVkaWESEgoEdGFncxgNIAMoCVIEdGFncw==');
+    'B2VuZGRhdGUSHAoJc3RhcnR0aW1lGAggASgJUglzdGFydHRpbWUSGAoHZW5kdGltZRgJIAEoCV'
+    'IHZW5kdGltZRIaCghkdXJhdGlvbhgKIAEoCVIIZHVyYXRpb24SIgoMbG9jYXRpb25uYW1lGAsg'
+    'ASgJUgxsb2NhdGlvbm5hbWUSJAoNbG9jYXRpb25saW5lMRgMIAEoCVINbG9jYXRpb25saW5lMR'
+    'IkCg1sb2NhdGlvbmxpbmUyGA0gASgJUg1sb2NhdGlvbmxpbmUyEiYKDmxvY2F0aW9ucG9zdGFs'
+    'GA4gASgJUg5sb2NhdGlvbnBvc3RhbBIUCgVtZWRpYRgPIAMoCVIFbWVkaWESEgoEdGFncxgQIA'
+    'MoCVIEdGFncw==');
 
 @$core.Deprecated('Use protoActivityDescriptor instead')
 const ProtoActivity$json = {
@@ -56,12 +61,15 @@ const ProtoActivity$json = {
     {'1': 'novolunteers', '3': 6, '4': 1, '5': 5, '10': 'novolunteers'},
     {'1': 'startdate', '3': 7, '4': 1, '5': 9, '10': 'startdate'},
     {'1': 'enddate', '3': 8, '4': 1, '5': 9, '10': 'enddate'},
-    {'1': 'locationname', '3': 9, '4': 1, '5': 9, '10': 'locationname'},
-    {'1': 'locationline1', '3': 10, '4': 1, '5': 9, '10': 'locationline1'},
-    {'1': 'locationline2', '3': 11, '4': 1, '5': 9, '10': 'locationline2'},
-    {'1': 'locationpostal', '3': 12, '4': 1, '5': 9, '10': 'locationpostal'},
-    {'1': 'media', '3': 13, '4': 3, '5': 9, '10': 'media'},
-    {'1': 'tags', '3': 14, '4': 3, '5': 9, '10': 'tags'},
+    {'1': 'starttime', '3': 9, '4': 1, '5': 9, '10': 'starttime'},
+    {'1': 'endtime', '3': 10, '4': 1, '5': 9, '10': 'endtime'},
+    {'1': 'duration', '3': 11, '4': 1, '5': 9, '10': 'duration'},
+    {'1': 'locationname', '3': 12, '4': 1, '5': 9, '10': 'locationname'},
+    {'1': 'locationline1', '3': 13, '4': 1, '5': 9, '10': 'locationline1'},
+    {'1': 'locationline2', '3': 14, '4': 1, '5': 9, '10': 'locationline2'},
+    {'1': 'locationpostal', '3': 15, '4': 1, '5': 9, '10': 'locationpostal'},
+    {'1': 'media', '3': 16, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'tags', '3': 17, '4': 3, '5': 9, '10': 'tags'},
   ],
 };
 
@@ -71,11 +79,12 @@ final $typed_data.Uint8List protoActivityDescriptor = $convert.base64Decode(
     '9yZ2FuaXNlcmlkEhIKBG5hbWUYAyABKAlSBG5hbWUSIAoLZGVzY3JpcHRpb24YBCABKAlSC2Rl'
     'c2NyaXB0aW9uEiYKDm5vcGFydGljaXBhbnRzGAUgASgFUg5ub3BhcnRpY2lwYW50cxIiCgxub3'
     'ZvbHVudGVlcnMYBiABKAVSDG5vdm9sdW50ZWVycxIcCglzdGFydGRhdGUYByABKAlSCXN0YXJ0'
-    'ZGF0ZRIYCgdlbmRkYXRlGAggASgJUgdlbmRkYXRlEiIKDGxvY2F0aW9ubmFtZRgJIAEoCVIMbG'
-    '9jYXRpb25uYW1lEiQKDWxvY2F0aW9ubGluZTEYCiABKAlSDWxvY2F0aW9ubGluZTESJAoNbG9j'
-    'YXRpb25saW5lMhgLIAEoCVINbG9jYXRpb25saW5lMhImCg5sb2NhdGlvbnBvc3RhbBgMIAEoCV'
-    'IObG9jYXRpb25wb3N0YWwSFAoFbWVkaWEYDSADKAlSBW1lZGlhEhIKBHRhZ3MYDiADKAlSBHRh'
-    'Z3M=');
+    'ZGF0ZRIYCgdlbmRkYXRlGAggASgJUgdlbmRkYXRlEhwKCXN0YXJ0dGltZRgJIAEoCVIJc3Rhcn'
+    'R0aW1lEhgKB2VuZHRpbWUYCiABKAlSB2VuZHRpbWUSGgoIZHVyYXRpb24YCyABKAlSCGR1cmF0'
+    'aW9uEiIKDGxvY2F0aW9ubmFtZRgMIAEoCVIMbG9jYXRpb25uYW1lEiQKDWxvY2F0aW9ubGluZT'
+    'EYDSABKAlSDWxvY2F0aW9ubGluZTESJAoNbG9jYXRpb25saW5lMhgOIAEoCVINbG9jYXRpb25s'
+    'aW5lMhImCg5sb2NhdGlvbnBvc3RhbBgPIAEoCVIObG9jYXRpb25wb3N0YWwSFAoFbWVkaWEYEC'
+    'ADKAlSBW1lZGlhEhIKBHRhZ3MYESADKAlSBHRhZ3M=');
 
 @$core.Deprecated('Use activitiesDescriptor instead')
 const Activities$json = {
@@ -128,12 +137,15 @@ const UpdateOneActivity$json = {
     {'1': 'novolunteers', '3': 6, '4': 1, '5': 5, '9': 4, '10': 'novolunteers', '17': true},
     {'1': 'startdate', '3': 7, '4': 1, '5': 9, '9': 5, '10': 'startdate', '17': true},
     {'1': 'enddate', '3': 8, '4': 1, '5': 9, '9': 6, '10': 'enddate', '17': true},
-    {'1': 'locationname', '3': 9, '4': 1, '5': 9, '9': 7, '10': 'locationname', '17': true},
-    {'1': 'locationline1', '3': 10, '4': 1, '5': 9, '9': 8, '10': 'locationline1', '17': true},
-    {'1': 'locationline2', '3': 11, '4': 1, '5': 9, '9': 9, '10': 'locationline2', '17': true},
-    {'1': 'locationpostal', '3': 12, '4': 1, '5': 9, '9': 10, '10': 'locationpostal', '17': true},
-    {'1': 'media', '3': 13, '4': 3, '5': 9, '10': 'media'},
-    {'1': 'tags', '3': 14, '4': 3, '5': 9, '10': 'tags'},
+    {'1': 'starttime', '3': 9, '4': 1, '5': 9, '9': 7, '10': 'starttime', '17': true},
+    {'1': 'endtime', '3': 10, '4': 1, '5': 9, '9': 8, '10': 'endtime', '17': true},
+    {'1': 'duration', '3': 11, '4': 1, '5': 9, '9': 9, '10': 'duration', '17': true},
+    {'1': 'locationname', '3': 12, '4': 1, '5': 9, '9': 10, '10': 'locationname', '17': true},
+    {'1': 'locationline1', '3': 13, '4': 1, '5': 9, '9': 11, '10': 'locationline1', '17': true},
+    {'1': 'locationline2', '3': 14, '4': 1, '5': 9, '9': 12, '10': 'locationline2', '17': true},
+    {'1': 'locationpostal', '3': 15, '4': 1, '5': 9, '9': 13, '10': 'locationpostal', '17': true},
+    {'1': 'media', '3': 16, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'tags', '3': 17, '4': 3, '5': 9, '10': 'tags'},
   ],
   '8': [
     {'1': '_organiserid'},
@@ -143,6 +155,9 @@ const UpdateOneActivity$json = {
     {'1': '_novolunteers'},
     {'1': '_startdate'},
     {'1': '_enddate'},
+    {'1': '_starttime'},
+    {'1': '_endtime'},
+    {'1': '_duration'},
     {'1': '_locationname'},
     {'1': '_locationline1'},
     {'1': '_locationline2'},
@@ -157,14 +172,16 @@ final $typed_data.Uint8List updateOneActivityDescriptor = $convert.base64Decode(
     'dGlvbhgEIAEoCUgCUgtkZXNjcmlwdGlvbogBARIrCg5ub3BhcnRpY2lwYW50cxgFIAEoBUgDUg'
     '5ub3BhcnRpY2lwYW50c4gBARInCgxub3ZvbHVudGVlcnMYBiABKAVIBFIMbm92b2x1bnRlZXJz'
     'iAEBEiEKCXN0YXJ0ZGF0ZRgHIAEoCUgFUglzdGFydGRhdGWIAQESHQoHZW5kZGF0ZRgIIAEoCU'
-    'gGUgdlbmRkYXRliAEBEicKDGxvY2F0aW9ubmFtZRgJIAEoCUgHUgxsb2NhdGlvbm5hbWWIAQES'
-    'KQoNbG9jYXRpb25saW5lMRgKIAEoCUgIUg1sb2NhdGlvbmxpbmUxiAEBEikKDWxvY2F0aW9ubG'
-    'luZTIYCyABKAlICVINbG9jYXRpb25saW5lMogBARIrCg5sb2NhdGlvbnBvc3RhbBgMIAEoCUgK'
-    'Ug5sb2NhdGlvbnBvc3RhbIgBARIUCgVtZWRpYRgNIAMoCVIFbWVkaWESEgoEdGFncxgOIAMoCV'
-    'IEdGFnc0IOCgxfb3JnYW5pc2VyaWRCBwoFX25hbWVCDgoMX2Rlc2NyaXB0aW9uQhEKD19ub3Bh'
-    'cnRpY2lwYW50c0IPCg1fbm92b2x1bnRlZXJzQgwKCl9zdGFydGRhdGVCCgoIX2VuZGRhdGVCDw'
-    'oNX2xvY2F0aW9ubmFtZUIQCg5fbG9jYXRpb25saW5lMUIQCg5fbG9jYXRpb25saW5lMkIRCg9f'
-    'bG9jYXRpb25wb3N0YWw=');
+    'gGUgdlbmRkYXRliAEBEiEKCXN0YXJ0dGltZRgJIAEoCUgHUglzdGFydHRpbWWIAQESHQoHZW5k'
+    'dGltZRgKIAEoCUgIUgdlbmR0aW1liAEBEh8KCGR1cmF0aW9uGAsgASgJSAlSCGR1cmF0aW9uiA'
+    'EBEicKDGxvY2F0aW9ubmFtZRgMIAEoCUgKUgxsb2NhdGlvbm5hbWWIAQESKQoNbG9jYXRpb25s'
+    'aW5lMRgNIAEoCUgLUg1sb2NhdGlvbmxpbmUxiAEBEikKDWxvY2F0aW9ubGluZTIYDiABKAlIDF'
+    'INbG9jYXRpb25saW5lMogBARIrCg5sb2NhdGlvbnBvc3RhbBgPIAEoCUgNUg5sb2NhdGlvbnBv'
+    'c3RhbIgBARIUCgVtZWRpYRgQIAMoCVIFbWVkaWESEgoEdGFncxgRIAMoCVIEdGFnc0IOCgxfb3'
+    'JnYW5pc2VyaWRCBwoFX25hbWVCDgoMX2Rlc2NyaXB0aW9uQhEKD19ub3BhcnRpY2lwYW50c0IP'
+    'Cg1fbm92b2x1bnRlZXJzQgwKCl9zdGFydGRhdGVCCgoIX2VuZGRhdGVCDAoKX3N0YXJ0dGltZU'
+    'IKCghfZW5kdGltZUILCglfZHVyYXRpb25CDwoNX2xvY2F0aW9ubmFtZUIQCg5fbG9jYXRpb25s'
+    'aW5lMUIQCg5fbG9jYXRpb25saW5lMkIRCg9fbG9jYXRpb25wb3N0YWw=');
 
 @$core.Deprecated('Use userActivityDescriptor instead')
 const UserActivity$json = {

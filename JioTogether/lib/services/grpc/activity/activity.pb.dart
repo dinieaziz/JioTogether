@@ -25,6 +25,9 @@ class Activity extends $pb.GeneratedMessage {
     $core.int? novolunteers,
     $core.String? startdate,
     $core.String? enddate,
+    $core.String? starttime,
+    $core.String? endtime,
+    $core.String? duration,
     $core.String? locationname,
     $core.String? locationline1,
     $core.String? locationline2,
@@ -53,6 +56,15 @@ class Activity extends $pb.GeneratedMessage {
     }
     if (enddate != null) {
       $result.enddate = enddate;
+    }
+    if (starttime != null) {
+      $result.starttime = starttime;
+    }
+    if (endtime != null) {
+      $result.endtime = endtime;
+    }
+    if (duration != null) {
+      $result.duration = duration;
     }
     if (locationname != null) {
       $result.locationname = locationname;
@@ -86,12 +98,15 @@ class Activity extends $pb.GeneratedMessage {
     ..a<$core.int>(5, _omitFieldNames ? '' : 'novolunteers', $pb.PbFieldType.O3)
     ..aOS(6, _omitFieldNames ? '' : 'startdate')
     ..aOS(7, _omitFieldNames ? '' : 'enddate')
-    ..aOS(8, _omitFieldNames ? '' : 'locationname')
-    ..aOS(9, _omitFieldNames ? '' : 'locationline1')
-    ..aOS(10, _omitFieldNames ? '' : 'locationline2')
-    ..aOS(11, _omitFieldNames ? '' : 'locationpostal')
-    ..pPS(12, _omitFieldNames ? '' : 'media')
-    ..pPS(13, _omitFieldNames ? '' : 'tags')
+    ..aOS(8, _omitFieldNames ? '' : 'starttime')
+    ..aOS(9, _omitFieldNames ? '' : 'endtime')
+    ..aOS(10, _omitFieldNames ? '' : 'duration')
+    ..aOS(11, _omitFieldNames ? '' : 'locationname')
+    ..aOS(12, _omitFieldNames ? '' : 'locationline1')
+    ..aOS(13, _omitFieldNames ? '' : 'locationline2')
+    ..aOS(14, _omitFieldNames ? '' : 'locationpostal')
+    ..pPS(15, _omitFieldNames ? '' : 'media')
+    ..pPS(16, _omitFieldNames ? '' : 'tags')
     ..hasRequiredFields = false
   ;
 
@@ -180,46 +195,73 @@ class Activity extends $pb.GeneratedMessage {
   void clearEnddate() => clearField(7);
 
   @$pb.TagNumber(8)
-  $core.String get locationname => $_getSZ(7);
+  $core.String get starttime => $_getSZ(7);
   @$pb.TagNumber(8)
-  set locationname($core.String v) { $_setString(7, v); }
+  set starttime($core.String v) { $_setString(7, v); }
   @$pb.TagNumber(8)
-  $core.bool hasLocationname() => $_has(7);
+  $core.bool hasStarttime() => $_has(7);
   @$pb.TagNumber(8)
-  void clearLocationname() => clearField(8);
+  void clearStarttime() => clearField(8);
 
   @$pb.TagNumber(9)
-  $core.String get locationline1 => $_getSZ(8);
+  $core.String get endtime => $_getSZ(8);
   @$pb.TagNumber(9)
-  set locationline1($core.String v) { $_setString(8, v); }
+  set endtime($core.String v) { $_setString(8, v); }
   @$pb.TagNumber(9)
-  $core.bool hasLocationline1() => $_has(8);
+  $core.bool hasEndtime() => $_has(8);
   @$pb.TagNumber(9)
-  void clearLocationline1() => clearField(9);
+  void clearEndtime() => clearField(9);
 
   @$pb.TagNumber(10)
-  $core.String get locationline2 => $_getSZ(9);
+  $core.String get duration => $_getSZ(9);
   @$pb.TagNumber(10)
-  set locationline2($core.String v) { $_setString(9, v); }
+  set duration($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasLocationline2() => $_has(9);
+  $core.bool hasDuration() => $_has(9);
   @$pb.TagNumber(10)
-  void clearLocationline2() => clearField(10);
+  void clearDuration() => clearField(10);
 
   @$pb.TagNumber(11)
-  $core.String get locationpostal => $_getSZ(10);
+  $core.String get locationname => $_getSZ(10);
   @$pb.TagNumber(11)
-  set locationpostal($core.String v) { $_setString(10, v); }
+  set locationname($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasLocationpostal() => $_has(10);
+  $core.bool hasLocationname() => $_has(10);
   @$pb.TagNumber(11)
-  void clearLocationpostal() => clearField(11);
+  void clearLocationname() => clearField(11);
 
   @$pb.TagNumber(12)
-  $core.List<$core.String> get media => $_getList(11);
+  $core.String get locationline1 => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set locationline1($core.String v) { $_setString(11, v); }
+  @$pb.TagNumber(12)
+  $core.bool hasLocationline1() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearLocationline1() => clearField(12);
 
   @$pb.TagNumber(13)
-  $core.List<$core.String> get tags => $_getList(12);
+  $core.String get locationline2 => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set locationline2($core.String v) { $_setString(12, v); }
+  @$pb.TagNumber(13)
+  $core.bool hasLocationline2() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearLocationline2() => clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.String get locationpostal => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set locationpostal($core.String v) { $_setString(13, v); }
+  @$pb.TagNumber(14)
+  $core.bool hasLocationpostal() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearLocationpostal() => clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.List<$core.String> get media => $_getList(14);
+
+  @$pb.TagNumber(16)
+  $core.List<$core.String> get tags => $_getList(15);
 }
 
 class ProtoActivity extends $pb.GeneratedMessage {
@@ -232,6 +274,9 @@ class ProtoActivity extends $pb.GeneratedMessage {
     $core.int? novolunteers,
     $core.String? startdate,
     $core.String? enddate,
+    $core.String? starttime,
+    $core.String? endtime,
+    $core.String? duration,
     $core.String? locationname,
     $core.String? locationline1,
     $core.String? locationline2,
@@ -263,6 +308,15 @@ class ProtoActivity extends $pb.GeneratedMessage {
     }
     if (enddate != null) {
       $result.enddate = enddate;
+    }
+    if (starttime != null) {
+      $result.starttime = starttime;
+    }
+    if (endtime != null) {
+      $result.endtime = endtime;
+    }
+    if (duration != null) {
+      $result.duration = duration;
     }
     if (locationname != null) {
       $result.locationname = locationname;
@@ -297,12 +351,15 @@ class ProtoActivity extends $pb.GeneratedMessage {
     ..a<$core.int>(6, _omitFieldNames ? '' : 'novolunteers', $pb.PbFieldType.O3)
     ..aOS(7, _omitFieldNames ? '' : 'startdate')
     ..aOS(8, _omitFieldNames ? '' : 'enddate')
-    ..aOS(9, _omitFieldNames ? '' : 'locationname')
-    ..aOS(10, _omitFieldNames ? '' : 'locationline1')
-    ..aOS(11, _omitFieldNames ? '' : 'locationline2')
-    ..aOS(12, _omitFieldNames ? '' : 'locationpostal')
-    ..pPS(13, _omitFieldNames ? '' : 'media')
-    ..pPS(14, _omitFieldNames ? '' : 'tags')
+    ..aOS(9, _omitFieldNames ? '' : 'starttime')
+    ..aOS(10, _omitFieldNames ? '' : 'endtime')
+    ..aOS(11, _omitFieldNames ? '' : 'duration')
+    ..aOS(12, _omitFieldNames ? '' : 'locationname')
+    ..aOS(13, _omitFieldNames ? '' : 'locationline1')
+    ..aOS(14, _omitFieldNames ? '' : 'locationline2')
+    ..aOS(15, _omitFieldNames ? '' : 'locationpostal')
+    ..pPS(16, _omitFieldNames ? '' : 'media')
+    ..pPS(17, _omitFieldNames ? '' : 'tags')
     ..hasRequiredFields = false
   ;
 
@@ -400,46 +457,73 @@ class ProtoActivity extends $pb.GeneratedMessage {
   void clearEnddate() => clearField(8);
 
   @$pb.TagNumber(9)
-  $core.String get locationname => $_getSZ(8);
+  $core.String get starttime => $_getSZ(8);
   @$pb.TagNumber(9)
-  set locationname($core.String v) { $_setString(8, v); }
+  set starttime($core.String v) { $_setString(8, v); }
   @$pb.TagNumber(9)
-  $core.bool hasLocationname() => $_has(8);
+  $core.bool hasStarttime() => $_has(8);
   @$pb.TagNumber(9)
-  void clearLocationname() => clearField(9);
+  void clearStarttime() => clearField(9);
 
   @$pb.TagNumber(10)
-  $core.String get locationline1 => $_getSZ(9);
+  $core.String get endtime => $_getSZ(9);
   @$pb.TagNumber(10)
-  set locationline1($core.String v) { $_setString(9, v); }
+  set endtime($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasLocationline1() => $_has(9);
+  $core.bool hasEndtime() => $_has(9);
   @$pb.TagNumber(10)
-  void clearLocationline1() => clearField(10);
+  void clearEndtime() => clearField(10);
 
   @$pb.TagNumber(11)
-  $core.String get locationline2 => $_getSZ(10);
+  $core.String get duration => $_getSZ(10);
   @$pb.TagNumber(11)
-  set locationline2($core.String v) { $_setString(10, v); }
+  set duration($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasLocationline2() => $_has(10);
+  $core.bool hasDuration() => $_has(10);
   @$pb.TagNumber(11)
-  void clearLocationline2() => clearField(11);
+  void clearDuration() => clearField(11);
 
   @$pb.TagNumber(12)
-  $core.String get locationpostal => $_getSZ(11);
+  $core.String get locationname => $_getSZ(11);
   @$pb.TagNumber(12)
-  set locationpostal($core.String v) { $_setString(11, v); }
+  set locationname($core.String v) { $_setString(11, v); }
   @$pb.TagNumber(12)
-  $core.bool hasLocationpostal() => $_has(11);
+  $core.bool hasLocationname() => $_has(11);
   @$pb.TagNumber(12)
-  void clearLocationpostal() => clearField(12);
+  void clearLocationname() => clearField(12);
 
   @$pb.TagNumber(13)
-  $core.List<$core.String> get media => $_getList(12);
+  $core.String get locationline1 => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set locationline1($core.String v) { $_setString(12, v); }
+  @$pb.TagNumber(13)
+  $core.bool hasLocationline1() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearLocationline1() => clearField(13);
 
   @$pb.TagNumber(14)
-  $core.List<$core.String> get tags => $_getList(13);
+  $core.String get locationline2 => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set locationline2($core.String v) { $_setString(13, v); }
+  @$pb.TagNumber(14)
+  $core.bool hasLocationline2() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearLocationline2() => clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get locationpostal => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set locationpostal($core.String v) { $_setString(14, v); }
+  @$pb.TagNumber(15)
+  $core.bool hasLocationpostal() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearLocationpostal() => clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.List<$core.String> get media => $_getList(15);
+
+  @$pb.TagNumber(17)
+  $core.List<$core.String> get tags => $_getList(16);
 }
 
 class Activities extends $pb.GeneratedMessage {
@@ -610,6 +694,9 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
     $core.int? novolunteers,
     $core.String? startdate,
     $core.String? enddate,
+    $core.String? starttime,
+    $core.String? endtime,
+    $core.String? duration,
     $core.String? locationname,
     $core.String? locationline1,
     $core.String? locationline2,
@@ -641,6 +728,15 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
     }
     if (enddate != null) {
       $result.enddate = enddate;
+    }
+    if (starttime != null) {
+      $result.starttime = starttime;
+    }
+    if (endtime != null) {
+      $result.endtime = endtime;
+    }
+    if (duration != null) {
+      $result.duration = duration;
     }
     if (locationname != null) {
       $result.locationname = locationname;
@@ -675,12 +771,15 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
     ..a<$core.int>(6, _omitFieldNames ? '' : 'novolunteers', $pb.PbFieldType.O3)
     ..aOS(7, _omitFieldNames ? '' : 'startdate')
     ..aOS(8, _omitFieldNames ? '' : 'enddate')
-    ..aOS(9, _omitFieldNames ? '' : 'locationname')
-    ..aOS(10, _omitFieldNames ? '' : 'locationline1')
-    ..aOS(11, _omitFieldNames ? '' : 'locationline2')
-    ..aOS(12, _omitFieldNames ? '' : 'locationpostal')
-    ..pPS(13, _omitFieldNames ? '' : 'media')
-    ..pPS(14, _omitFieldNames ? '' : 'tags')
+    ..aOS(9, _omitFieldNames ? '' : 'starttime')
+    ..aOS(10, _omitFieldNames ? '' : 'endtime')
+    ..aOS(11, _omitFieldNames ? '' : 'duration')
+    ..aOS(12, _omitFieldNames ? '' : 'locationname')
+    ..aOS(13, _omitFieldNames ? '' : 'locationline1')
+    ..aOS(14, _omitFieldNames ? '' : 'locationline2')
+    ..aOS(15, _omitFieldNames ? '' : 'locationpostal')
+    ..pPS(16, _omitFieldNames ? '' : 'media')
+    ..pPS(17, _omitFieldNames ? '' : 'tags')
     ..hasRequiredFields = false
   ;
 
@@ -778,46 +877,73 @@ class UpdateOneActivity extends $pb.GeneratedMessage {
   void clearEnddate() => clearField(8);
 
   @$pb.TagNumber(9)
-  $core.String get locationname => $_getSZ(8);
+  $core.String get starttime => $_getSZ(8);
   @$pb.TagNumber(9)
-  set locationname($core.String v) { $_setString(8, v); }
+  set starttime($core.String v) { $_setString(8, v); }
   @$pb.TagNumber(9)
-  $core.bool hasLocationname() => $_has(8);
+  $core.bool hasStarttime() => $_has(8);
   @$pb.TagNumber(9)
-  void clearLocationname() => clearField(9);
+  void clearStarttime() => clearField(9);
 
   @$pb.TagNumber(10)
-  $core.String get locationline1 => $_getSZ(9);
+  $core.String get endtime => $_getSZ(9);
   @$pb.TagNumber(10)
-  set locationline1($core.String v) { $_setString(9, v); }
+  set endtime($core.String v) { $_setString(9, v); }
   @$pb.TagNumber(10)
-  $core.bool hasLocationline1() => $_has(9);
+  $core.bool hasEndtime() => $_has(9);
   @$pb.TagNumber(10)
-  void clearLocationline1() => clearField(10);
+  void clearEndtime() => clearField(10);
 
   @$pb.TagNumber(11)
-  $core.String get locationline2 => $_getSZ(10);
+  $core.String get duration => $_getSZ(10);
   @$pb.TagNumber(11)
-  set locationline2($core.String v) { $_setString(10, v); }
+  set duration($core.String v) { $_setString(10, v); }
   @$pb.TagNumber(11)
-  $core.bool hasLocationline2() => $_has(10);
+  $core.bool hasDuration() => $_has(10);
   @$pb.TagNumber(11)
-  void clearLocationline2() => clearField(11);
+  void clearDuration() => clearField(11);
 
   @$pb.TagNumber(12)
-  $core.String get locationpostal => $_getSZ(11);
+  $core.String get locationname => $_getSZ(11);
   @$pb.TagNumber(12)
-  set locationpostal($core.String v) { $_setString(11, v); }
+  set locationname($core.String v) { $_setString(11, v); }
   @$pb.TagNumber(12)
-  $core.bool hasLocationpostal() => $_has(11);
+  $core.bool hasLocationname() => $_has(11);
   @$pb.TagNumber(12)
-  void clearLocationpostal() => clearField(12);
+  void clearLocationname() => clearField(12);
 
   @$pb.TagNumber(13)
-  $core.List<$core.String> get media => $_getList(12);
+  $core.String get locationline1 => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set locationline1($core.String v) { $_setString(12, v); }
+  @$pb.TagNumber(13)
+  $core.bool hasLocationline1() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearLocationline1() => clearField(13);
 
   @$pb.TagNumber(14)
-  $core.List<$core.String> get tags => $_getList(13);
+  $core.String get locationline2 => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set locationline2($core.String v) { $_setString(13, v); }
+  @$pb.TagNumber(14)
+  $core.bool hasLocationline2() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearLocationline2() => clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get locationpostal => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set locationpostal($core.String v) { $_setString(14, v); }
+  @$pb.TagNumber(15)
+  $core.bool hasLocationpostal() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearLocationpostal() => clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.List<$core.String> get media => $_getList(15);
+
+  @$pb.TagNumber(17)
+  $core.List<$core.String> get tags => $_getList(16);
 }
 
 /// User activity

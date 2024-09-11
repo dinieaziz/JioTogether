@@ -29,12 +29,15 @@ message Activity {
     int32 novolunteers = 5;
     string startdate = 6;
     string enddate = 7;
-    string locationname = 8;
-    string locationline1 = 9;
-    string locationline2 = 10;
-    string locationpostal = 11;
-    repeated string media = 12;
-    repeated string tags = 13;
+    string starttime = 8;
+    string endtime = 9;
+    string duration = 10;
+    string locationname = 11;
+    string locationline1 = 12;
+    string locationline2 = 13;
+    string locationpostal = 14;
+    repeated string media = 15;
+    repeated string tags = 16;
 }
 
 message ProtoActivity {
@@ -46,12 +49,15 @@ message ProtoActivity {
     int32 novolunteers = 6;
     string startdate = 7;
     string enddate = 8;
-    string locationname = 9;
-    string locationline1 = 10;
-    string locationline2 = 11;
-    string locationpostal = 12;
-    repeated string media = 13;
-    repeated string tags = 14;
+    string starttime = 9;
+    string endtime = 10;
+    string duration = 11;
+    string locationname = 12;
+    string locationline1 = 13;
+    string locationline2 = 14;
+    string locationpostal = 15;
+    repeated string media = 16;
+    repeated string tags = 17;
 }
 
 message Activities {
@@ -76,12 +82,15 @@ message UpdateOneActivity {
     optional int32 novolunteers = 6;
     optional string startdate = 7;
     optional string enddate = 8;
-    optional string locationname = 9;
-    optional string locationline1 = 10;
-    optional string locationline2 = 11;
-    optional string locationpostal = 12;
-    repeated string media = 13;
-    repeated string tags = 14;
+    optional string starttime = 9;
+    optional string endtime = 10;
+    optional string duration = 11;
+    optional string locationname = 12;
+    optional string locationline1 = 13;
+    optional string locationline2 = 14;
+    optional string locationpostal = 15;
+    repeated string media = 16;
+    repeated string tags = 17;
 }
 
 // User activity

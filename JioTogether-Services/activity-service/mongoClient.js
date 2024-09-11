@@ -48,6 +48,18 @@ const ActivitySchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  enddate: {
+    type: String,
+    required: true,
+  },
+  endtime: {
+    type: String,
+    required: true,
+  },
+  duration: {
+    type: String,
+    required: true,
+  },
   locationname: {
     type: String,
     required: true,
