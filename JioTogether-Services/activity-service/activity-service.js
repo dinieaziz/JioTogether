@@ -1,6 +1,7 @@
 // Import the necessary modules
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
+import { ReflectionService } from '@grpc/reflection';
 import { Activity, UserActivity, connectDB } from "./mongoClient.js";
 
 const PROTO_PATH = "proto/activity.proto";
@@ -313,6 +314,9 @@ server.addService(activityProto.activity.ActivityService.service, {
 });
 
 // Start server
+const reflection = new ReflectionService(packageDefinition);
+reflection.addToServer(server);
+
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
   grpc.ServerCredentials.createInsecure(),
