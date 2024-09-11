@@ -139,11 +139,11 @@ void main() async {
     // final createdUserActivity = await activityService.createUserActivity(newUserActivity);
     // print('Created activity: $createdUserActivity');
 
-    final userActivity = await activityService.findAllUserActivities(userid: "66dc4997d63ef44b17f0689a");
-    print('Activity by user, 66dc4997d63ef44b17f0689a: \n$userActivity');
+    // final userActivity = await activityService.findAllUserActivities(userid: "66dc4997d63ef44b17f0689a");
+    // print('Activity by user, 66dc4997d63ef44b17f0689a: \n$userActivity');
 
-    final userActivities = await activityService.findAllUserActivities();
-    print('All activities: \n$userActivities');
+    // final userActivities = await activityService.findAllUserActivities();
+    // print('All activities: \n$userActivities');
 
     // final updatedUserActivity = await activityService.updateUserActivity(updateUserActivity);
     // print('Updated activity: \n$updatedUserActivity');
