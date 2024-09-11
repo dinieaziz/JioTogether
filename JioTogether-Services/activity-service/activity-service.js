@@ -330,6 +330,6 @@ server.bindAsync(
   `${SERVER_IP}:${PORT}`,
   credentials,
   () => {
-    console.log(`Server running at http://${SERVER_IP}:${PORT}`);
+    console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
 );
