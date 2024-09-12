@@ -1,3 +1,4 @@
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/models/singpass_user.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
@@ -38,7 +39,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<int> _getRole(userId) async {
-    final userService = UserService();
+    ClientChannel channel = await createChannel();
+    final userService = UserService(channel);
     try {
       ProtoUser user = await userService.findOneUser(userId);
 

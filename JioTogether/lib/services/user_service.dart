@@ -4,21 +4,11 @@ import 'grpc/user/user.pbgrpc.dart';
 
 class UserService {
   final ClientChannel channel;
+
   final UserServiceClient client;
 
-  UserService()
-      : channel = ClientChannel(
-          '192.168.1.199',
-          port: 5001,
-          options:
-              const ChannelOptions(credentials: ChannelCredentials.insecure()),
-        ),
-        client = UserServiceClient(ClientChannel(
-          '192.168.1.199',
-          port: 5001,
-          options:
-              const ChannelOptions(credentials: ChannelCredentials.insecure()),
-        ));
+  // Constructor accepts the initialized channel
+  UserService(this.channel) : client = UserServiceClient(channel);
 
   // Create User
   Future<ProtoUser> createUser(User request) async {

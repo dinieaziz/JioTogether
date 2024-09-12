@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 // Establish a MongoDB connection using Mongoose
 const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
 const DBNAME = 'tanzu';
-const COLLECTION = 'User';
+const USER_COLLECTION = 'User';
 
 // Mongooose connection
 export const connectDB = async () => {
@@ -80,9 +80,9 @@ const UserSchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: COLLECTION,  
+  collection: USER_COLLECTION,  
   versionKey: false,
 });
 
 // Create the User model
-export const User = mongoose.model(COLLECTION, UserSchema);
+export const User = mongoose.model(USER_COLLECTION, UserSchema);

@@ -1,12 +1,14 @@
 import mongoose from 'mongoose';
 
 // Establish a MongoDB connection using Mongoose
+const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
+const DBNAME = 'tanzu';
+const ACTIVITY_COLLECTION = 'Activity';
+const USERACTIVITY_COLLECTION = 'UserActivity';
+
 export const connectDB = async () => {
   try {
-    await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
-      user: "root",
-      pass: "abangbongba",
-    });
+    await mongoose.connect(`${MONGOURI}/${DBNAME}`);
     console.log("Connected to MongoDB");
   } catch (err) {
     console.error("Error connecting to MongoDB", err);
@@ -86,7 +88,7 @@ const ActivitySchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: 'Activity',
+  collection: ACTIVITY_COLLECTION,
   versionKey: false,
 });
 
@@ -119,13 +121,13 @@ const UserActivitySchema = new mongoose.Schema({
   }
 }, {
   timestamps: false,  
-  collection: 'UserActivity',
+  collection: USERACTIVITY_COLLECTION,
   versionKey: false,
 });
 
 
 // Create the Activity model
-export const Activity = mongoose.model('Activity', ActivitySchema);
+export const Activity = mongoose.model(ACTIVITY_COLLECTION, ActivitySchema);
 
 // Create the UserActivity model
-export const UserActivity = mongoose.model('UserActivity', UserActivitySchema);
+export const UserActivity = mongoose.model(USERACTIVITY_COLLECTION, UserActivitySchema);

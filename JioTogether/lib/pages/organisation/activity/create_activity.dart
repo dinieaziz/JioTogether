@@ -1,3 +1,4 @@
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/utils/check_login.dart';
@@ -9,6 +10,11 @@ import 'package:jio_together/pages/organisation/activity/manage_activity.dart'
     as manage_activity;
 import 'package:jio_together/services/grpc/activity/activity.pb.dart'
     as grpc_activity;
+import 'package:image_picker/image_picker.dart';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:intl/intl.dart';
 
 class CreateActivityPage extends StatefulWidget {
   const CreateActivityPage({super.key});
@@ -25,16 +31,21 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   // TextEditingControllers for each field
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
-  final TextEditingController _noParticipantsController =TextEditingController();
+  final TextEditingController _noParticipantsController =
+      TextEditingController();
   final TextEditingController _noVolunteersController = TextEditingController();
   final TextEditingController _startDateController = TextEditingController();
   final TextEditingController _endDateController = TextEditingController();
   final TextEditingController _startTimeController = TextEditingController();
   final TextEditingController _endTimeController = TextEditingController();
   final TextEditingController _locationNameController = TextEditingController();
-  final TextEditingController _locationLine1Controller = TextEditingController();
-  final TextEditingController _locationLine2Controller = TextEditingController();
-  final TextEditingController _locationPostalController = TextEditingController();
+  final TextEditingController _locationLine1Controller =
+      TextEditingController();
+  final TextEditingController _locationLine2Controller =
+      TextEditingController();
+  final TextEditingController _locationPostalController =
+      TextEditingController();
+  final TextEditingController _tagController = TextEditingController();
 
   @override
   void initState() {
@@ -42,57 +53,239 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     _checkLoginStatus();
   }
 
-Future<void> _handleCreateActivity() async {
-  final activityService = ActivityService();
+  // Define a list to hold selected images & Tags
+  List<XFile> _media = [];
+  List<String> _tags = [];
 
-  if (_formKey.currentState!.validate()) {
-    // Create a new Activity instance from form input
-    final newActivity = grpc_activity.Activity(
-      organiserid: '123435676',
-      name: _nameController.text,
-      description: _descriptionController.text,
-      noparticipants: int.parse(_noParticipantsController.text),
-      novolunteers: int.parse(_noVolunteersController.text),
-      startdate: _startDateController.text,
-      enddate: _endDateController.text,
-      locationname: _locationNameController.text,
-      locationline1: _locationLine1Controller.text,
-      locationline2: _locationLine2Controller.text,
-      locationpostal: _locationPostalController.text,
-      media: [],  
-      tags: ['tag1', 'tag2'],  
-    );
-      //Debug
-      print(_nameController.text);
-      print(_descriptionController.text);
-      print(_noParticipantsController.text);
-      print(_noVolunteersController.text);
-      print(_startDateController.text);
-      print(_endDateController.text);
-      print(_startTimeController.text);
-      print(_endTimeController.text);
-      print(_locationNameController.text);
-      print(_locationLine1Controller.text);
-      print(_locationLine2Controller.text);
-      print(_locationPostalController.text);
+  //Media Upload Function
+  // Function to pick images
+  Future<void> _pickImages() async {
+    final ImagePicker picker = ImagePicker();
+    final List<XFile>? selectedImages = await picker.pickMultiImage();
 
-    try {
-      // Call the activity creation service
-      final createdActivity = await activityService.createActivity(newActivity);
-      print('Created activity: $createdActivity');
-
-      // Redirect to the next page (e.g., ManageActivityPage)
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => const manage_activity.ManageActivityPage()),
-        (Route<dynamic> route) => false,
-      );
-    } catch (e) {
-      // Handle any errors during activity creation
-      print('Error creating activity: $e');
+    if (selectedImages != null) {
+      setState(() {
+        _media.addAll(selectedImages);
+      });
     }
   }
-}
+
+  // Function to convert image to base64
+  Future<String> _encodeImageToBase64(File image) async {
+    Uint8List imageBytes = await image.readAsBytes();
+    return base64Encode(imageBytes);
+  }
+
+  // Function to build media section
+  Widget _buildMediaSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          children: _media.map((image) {
+            return Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Image.file(
+                File(image.path),
+                width: 100,
+                height: 100,
+                fit: BoxFit.cover,
+              ),
+            );
+          }).toList(),
+        ),
+        ElevatedButton(
+          onPressed: _pickImages,
+          child: const Text(
+            'Upload Images',
+            style: TextStyle(fontSize: 16, color: Color(0xFFFF3F25)),
+          ),
+        ),
+      ],
+    );
+  }
+
+// Function to add a tag
+  void _addTag() {
+    if (_tagController.text.isNotEmpty) {
+      setState(() {
+        _tags.add(_tagController.text);
+        _tagController.clear();
+      });
+    }
+  }
+
+  // Function to build tags section
+  Widget _buildTagsSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Tags:',
+          style: TextStyle(color: Colors.black, fontSize: 16),
+        ),
+        const SizedBox(height: 8),
+        // Display existing tags
+        Wrap(
+          spacing: 8.0,
+          children: _tags.map((tag) {
+            return Chip(
+              label:
+                  Text(tag, style: const TextStyle(color: Color(0xFFFF3F25))),
+              backgroundColor: Colors.transparent, // No background color
+              shape: const StadiumBorder(
+                side: BorderSide(color: Color(0xFFFF3F25)),
+              ),
+              deleteIconColor: const Color(0xFFFF3F25),
+              onDeleted: () {
+                setState(() {
+                  _tags.remove(tag);
+                });
+              },
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 16),
+        // Input field to add a tag
+        Row(
+          children: [
+            Expanded(
+              child: TextFormField(
+                controller: _tagController,
+                decoration: InputDecoration(
+                  hintText: '*Add a tag',
+                  hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey), // Match hint text size and color
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(
+                      vertical: 12.0, horizontal: 16.0), // Match padding
+                ),
+                onFieldSubmitted: (value) {
+                  _addTag();
+                },
+              ),
+            ),
+            IconButton(
+              icon: const Icon(Icons.add),
+              color: Color(0xFFFF3F25),
+              onPressed: _addTag,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  // get duration time
+  String computeDuration(
+      String startDate, String startTime, String endDate, String endTime) {
+    try {
+      final startDateTimeString = '$startDate $startTime';
+      final endDateTimeString = '$endDate $endTime';
+      final dateTimeFormat = DateFormat('dd-MM-yyyy HH:mm');
+
+      final startDateTime = dateTimeFormat.parse(startDateTimeString);
+      final endDateTime = dateTimeFormat.parse(endDateTimeString);
+
+      // Calc duration
+      final duration = endDateTime.difference(startDateTime);
+      final hours = duration.inHours;
+      final minutes = duration.inMinutes % 60;
+
+      // Return a formatted duration string
+      return '${hours}h ${minutes}m';
+    } catch (e) {
+      print('Error computing duration: $e');
+      return 'Invalid duration';
+    }
+  }
+
+  Future<void> _handleCreateActivity() async {
+    ClientChannel channel = await createActivityChannel();
+    ActivityService activityService = ActivityService(channel);
+
+    if (_formKey.currentState!.validate()) {
+      // Convert images to base64
+      List<String> mediaBase64 = [];
+      for (var image in _media) {
+        File imageFile = File(image.path);
+        try {
+          String base64Image = await _encodeImageToBase64(imageFile);
+          mediaBase64.add(base64Image);
+        } catch (e) {
+          print('Error encoding image: $e');
+        }
+      }
+      // Extract date and time values to compute duration
+      final startDate = _startDateController.text;
+      final startTime = _startTimeController.text;
+      final endDate = _endDateController.text;
+      final endTime = _endTimeController.text;
+
+      // Compute duration
+      final duration = computeDuration(startDate, startTime, endDate, endTime);
+
+      // Create a new Activity instance from form input
+      final newActivity = grpc_activity.Activity(
+        organiserid: '123435676',
+        name: _nameController.text,
+        description: _descriptionController.text,
+        noparticipants: int.parse(_noParticipantsController.text),
+        novolunteers: int.parse(_noVolunteersController.text),
+        startdate: _startDateController.text,
+        enddate: _endDateController.text,
+        starttime: _startTimeController.text,
+        endtime: _endTimeController.text,
+        duration: duration,
+        locationname: _locationNameController.text,
+        locationline1: _locationLine1Controller.text,
+        locationline2: _locationLine2Controller.text,
+        locationpostal: _locationPostalController.text,
+        media: mediaBase64,
+        tags: _tags,
+      );
+
+      // Debugging output
+      // print(_nameController.text);
+      // print(_descriptionController.text);
+      // print(_noParticipantsController.text);
+      // print(_noVolunteersController.text);
+      // print(_startDateController.text);
+      // print(_endDateController.text);
+      // print(_startTimeController.text);
+      // print(_endTimeController.text);
+      // print(_locationNameController.text);
+      // print(_locationLine1Controller.text);
+      // print(_locationLine2Controller.text);
+      // print(_locationPostalController.text);
+      // print(duration);
+      //print('Sending activity with tags: ${_tags}');
+      // print('Media base64: ${mediaBase64}');
+
+      print('New Activity Object: ${newActivity}');
+
+      try {
+        // Call the activity creation service
+        final createdActivity =
+            await activityService.createActivity(newActivity);
+        print('Created activity: $createdActivity');
+
+        // Redirect to the next page (e.g., ManageActivityPage)
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+              builder: (context) => const manage_activity.ManageActivityPage()),
+          (Route<dynamic> route) => false,
+        );
+      } catch (e, stackTrace) {
+        // Handle any errors during activity creation
+        print('Error creating activity: $e');
+        print('Stack trace: $stackTrace');
+      }
+    }
+  }
 
   Future<void> _checkLoginStatus() async {
     String? userId = await getUserId();
@@ -233,7 +426,6 @@ Future<void> _handleCreateActivity() async {
                         ],
                       ),
                       const SizedBox(height: 16),
-
                       // Time Row
                       Row(
                         children: [
@@ -265,7 +457,6 @@ Future<void> _handleCreateActivity() async {
                         ],
                       ),
                       const SizedBox(height: 16),
-
                       // Location Name and Address
                       TextInput(
                         controller: _locationNameController,
@@ -311,8 +502,13 @@ Future<void> _handleCreateActivity() async {
                         hintText: '*Postal Code',
                         keyboardType: TextInputType.number,
                       ),
+                      // Add tags section
+                      const SizedBox(height: 16),
+                      _buildTagsSection(),
+                      // Add media section
+                      const SizedBox(height: 16),
+                      _buildMediaSection(),
                       const SizedBox(height: 64),
-
                       // Submit Button
                       Padding(
                         padding: const EdgeInsets.only(bottom: 12.0),

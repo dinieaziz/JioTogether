@@ -1,8 +1,10 @@
 // Import the necessary modules
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
+import { ReflectionService } from '@grpc/reflection';
 import { User, connectDB } from "./mongoClient.js";
 import jwt from "jsonwebtoken";
+import * as fs from 'fs';
 
 const PROTO_PATH = "proto/auth.proto";
 const SERVER_IP = "0.0.0.0";
@@ -17,6 +19,15 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
+const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+
+const credentials = grpc.ServerCredentials.createSsl(
+  ca,
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
 
 // Obtain the package
 const authProto = grpc.loadPackageDefinition(packageDefinition);
@@ -84,9 +95,12 @@ server.addService(authProto.auth.AuthService.service, {
 });
 
 // Start server
+const reflection = new ReflectionService(packageDefinition);
+reflection.addToServer(server);
+
 server.bindAsync(
     `${SERVER_IP}:${PORT}`,
-    grpc.ServerCredentials.createInsecure(),
+    credentials,
     () => {
       console.log(`Server running at http://${SERVER_IP}:${PORT}`);
     }

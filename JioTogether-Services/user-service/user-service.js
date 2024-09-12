@@ -2,6 +2,7 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
+import { ReflectionService } from '@grpc/reflection';
 // import crypto from 'crypto';
 // import axios from 'axios';
 import { generate_qr } from './utils/qr-service.js';
@@ -13,8 +14,10 @@ const SERVER_IP = "0.0.0.0";
 const PORT = 5001;
 const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
 const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+
 const credentials = grpc.ServerCredentials.createSsl(
-  null,
+  ca,
   [{ cert_chain: certificate, private_key: privateKey }],
   false
 );
@@ -207,6 +210,9 @@ server.addService(userProto.user.UserService.service, {
 });
 
 // Start server
+const reflection = new ReflectionService(packageDefinition);
+reflection.addToServer(server);
+
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
   credentials,
