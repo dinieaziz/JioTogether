@@ -10,15 +10,6 @@ const USERREWARD_PROTO_PATH = "proto/user_reward.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5003;
 
-// Load the .proto file for RewardService
-const rewardPackageDefinition = protoLoader.loadSync(REWARD_PROTO_PATH, {
-  keepCase: true,
-  longs: String,
-  enums: String,
-  defaults: true,
-  oneofs: true,
-});
-
 const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
 const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
 const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
@@ -29,6 +20,14 @@ const credentials = grpc.ServerCredentials.createSsl(
   false
 );
 
+// Load the .proto file for RewardService
+const rewardPackageDefinition = protoLoader.loadSync(REWARD_PROTO_PATH, {
+  keepCase: true,
+  longs: String,
+  enums: String,
+  defaults: true,
+  oneofs: true,
+});
 
 // Obtain the package
 const rewardProto = grpc.loadPackageDefinition(rewardPackageDefinition);
@@ -313,8 +312,8 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
 });
 
 // Start server
-const rewardreflection = new ReflectionService(rewardPackageDefinition);
-rewardreflection.addToServer(server);
+const reflectionService = new ReflectionService();
+reflectionService.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
