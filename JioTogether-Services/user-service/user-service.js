@@ -2,6 +2,7 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
+import { ReflectionService } from '@grpc/reflection';
 // import crypto from 'crypto';
 // import axios from 'axios';
 import { generate_qr } from './utils/qr-service.js';
@@ -209,6 +210,9 @@ server.addService(userProto.user.UserService.service, {
 });
 
 // Start server
+const reflection = new ReflectionService(packageDefinition);
+reflection.addToServer(server);
+
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
   credentials,
