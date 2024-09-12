@@ -11,6 +11,9 @@ import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
+import 'dart:convert';
+import 'dart:convert';
+import 'dart:typed_data';
 
 class Activity {
   final String id;
@@ -26,8 +29,7 @@ class Activity {
   final String locationLine1;
   final String locationLine2;
   final String locationPostal;
-  final Object media;
-  final Object tags;
+  final List<String> media;
 
   Activity({
     required this.id,
@@ -44,7 +46,6 @@ class Activity {
     required this.locationLine2,
     required this.locationPostal,
     required this.media,
-    required this.tags,
   });
 
   // Create a factory constructor to convert MongoDB data to Activity
@@ -63,8 +64,7 @@ class Activity {
       locationLine1: data['locationLine1'],
       locationLine2: data['locationLine2'],
       locationPostal: data['locationPostal'],
-      media: data['media'],
-      tags: data['tags'],
+      media: data['media'] != null ? List<String>.from(data['media']) : [],
     );
   }
 }
@@ -80,6 +80,7 @@ class ActivityCard extends StatelessWidget {
   final String endDate;
   final String startTime;
   final String endTime;
+  final List<String> media;
 
   const ActivityCard({
     required this.id,
@@ -92,6 +93,7 @@ class ActivityCard extends StatelessWidget {
     required this.endDate,
     required this.startTime,
     required this.endTime,
+    this.media = const [],
   });
 
   String formatDate(String dateStr) {
@@ -115,8 +117,21 @@ class ActivityCard extends StatelessWidget {
     }
   }
 
+// Method to decode base64 string to bytes
+  Uint8List? decodeBase64(String base64String) {
+    try {
+      return base64.decode(base64String);
+    } catch (e) {
+      print('Error decoding base64: $e');
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final imageBytes = media.isNotEmpty && media.first.isNotEmpty
+        ? decodeBase64(media.first)
+        : null;
     return Card(
       color: const Color(0xFFFFFEFD),
       child: Container(
@@ -124,15 +139,22 @@ class ActivityCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
         child: Row(
           children: [
-            // add img
+            // Display image if available, else a placeholder
             ClipRRect(
               borderRadius: BorderRadius.circular(8.0),
-              child: Image.asset(
-                'assets/activity_image.png',
-                height: 80,
-                width: 80,
-                fit: BoxFit.cover,
-              ),
+              child: imageBytes != null
+                  ? Image.memory(
+                      imageBytes,
+                      height: 80,
+                      width: 80,
+                      fit: BoxFit.cover,
+                    )
+                  : Image.asset(
+                      'assets/activity_image.png',
+                      height: 80,
+                      width: 80,
+                      fit: BoxFit.cover,
+                    ),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -203,22 +225,20 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
         Activity activity = Activity(
-          id: activityData.id,
-          name: activityData.name,
-          description: activityData.description,
-          noParticipant: activityData.noparticipants,
-          noVolunteers: activityData.novolunteers,
-          startDate: activityData.startdate,
-          endDate: activityData.enddate,
-          startTime: activityData.starttime,
-          endTime: activityData.endtime,
-          locationName: activityData.locationname,
-          locationLine1: activityData.locationline1,
-          locationLine2: activityData.locationline2,
-          locationPostal: activityData.locationpostal,
-          media: activityData.media,
-          tags: activityData.tags,
-        );
+            id: activityData.id,
+            name: activityData.name,
+            description: activityData.description,
+            noParticipant: activityData.noparticipants,
+            noVolunteers: activityData.novolunteers,
+            startDate: activityData.startdate,
+            endDate: activityData.enddate,
+            startTime: activityData.starttime,
+            endTime: activityData.endtime,
+            locationName: activityData.locationname,
+            locationLine1: activityData.locationline1,
+            locationLine2: activityData.locationline2,
+            locationPostal: activityData.locationpostal,
+            media: activityData.media ?? []);
         // Create ActivityCard widgets using the fetched data
         cards.add(
           ActivityCard(
@@ -232,9 +252,9 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
             endDate: activity.endDate,
             startTime: activity.startTime,
             endTime: activity.endTime,
+            media: activity.media, // Pass media here
           ),
         );
-        print(cards);
       }
       // Set the state with the fetched activities and stop loading
       if (mounted) {

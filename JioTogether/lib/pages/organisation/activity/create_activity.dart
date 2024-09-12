@@ -31,16 +31,20 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   // TextEditingControllers for each field
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
-  final TextEditingController _noParticipantsController =TextEditingController();
+  final TextEditingController _noParticipantsController =
+      TextEditingController();
   final TextEditingController _noVolunteersController = TextEditingController();
   final TextEditingController _startDateController = TextEditingController();
   final TextEditingController _endDateController = TextEditingController();
   final TextEditingController _startTimeController = TextEditingController();
   final TextEditingController _endTimeController = TextEditingController();
   final TextEditingController _locationNameController = TextEditingController();
-  final TextEditingController _locationLine1Controller = TextEditingController();
-  final TextEditingController _locationLine2Controller = TextEditingController();
-  final TextEditingController _locationPostalController = TextEditingController();
+  final TextEditingController _locationLine1Controller =
+      TextEditingController();
+  final TextEditingController _locationLine2Controller =
+      TextEditingController();
+  final TextEditingController _locationPostalController =
+      TextEditingController();
   final TextEditingController _tagController = TextEditingController();
 
   @override
@@ -207,10 +211,13 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       List<String> mediaBase64 = [];
       for (var image in _media) {
         File imageFile = File(image.path);
-        String base64Image = await _encodeImageToBase64(imageFile);
-        mediaBase64.add(base64Image);
+        try {
+          String base64Image = await _encodeImageToBase64(imageFile);
+          mediaBase64.add(base64Image);
+        } catch (e) {
+          print('Error encoding image: $e');
+        }
       }
-
       // Extract date and time values to compute duration
       final startDate = _startDateController.text;
       final startTime = _startTimeController.text;
@@ -254,11 +261,10 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       // print(_locationLine2Controller.text);
       // print(_locationPostalController.text);
       // print(duration);
-      // print('Sending activity with tags: ${_tags}');
+      //print('Sending activity with tags: ${_tags}');
       // print('Media base64: ${mediaBase64}');
 
       print('New Activity Object: ${newActivity}');
-
 
       try {
         // Call the activity creation service
