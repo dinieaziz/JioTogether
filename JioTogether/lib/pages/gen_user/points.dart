@@ -1,7 +1,10 @@
 // TODO: Points page
 
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/services/grpc/reward/reward.pb.dart';
+import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -22,6 +25,20 @@ class _PointsPageState extends State<PointsPage> {
     _checkLoginStatus();
   }
 
+  Future<void> _getRewards() async {
+    ClientChannel rewardsChannel = await createRewardChannel();
+    RewardService rewardService = RewardService(rewardsChannel);
+
+    try {
+      // Make the gRPC call to find all rewards
+      Rewards rewards = await rewardService.findAllRewards();
+      // Print the rewards
+      print(rewards);
+    } catch (e) {
+      print('Failed to get rewards');
+    }
+  }
+
   Future<void> _checkLoginStatus() async {
     String? userId = await getUserId();
 
@@ -33,6 +50,8 @@ class _PointsPageState extends State<PointsPage> {
         (Route<dynamic> route) => false,
       );
     }
+
+    await _getRewards();
   }
 
   @override

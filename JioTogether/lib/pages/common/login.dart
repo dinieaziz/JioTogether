@@ -1,3 +1,4 @@
+import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/models/singpass_user.dart';
@@ -6,6 +7,7 @@ import 'package:jio_together/pages/organisation/dashboard.dart';
 import 'package:jio_together/pages/common/register.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jio_together/services/auth_service.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
@@ -126,30 +128,66 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _handleLogin() async {
-    // TODO: Implement login logic
-
     // Disable buttons while processing
     setState(() {
       _enabledButtons = false;
     });
 
-    // Temporary user ID
-    final String organiserId = "66dc4997d63ef44b17f0689a";
-    final String genuserId = "66ddd464e130ed8d3d88606d";
+    createAuthChannel().then((channel) async {
+      final authService = AuthService(channel);
 
-    // Store the user ID in the app shared preferences
-    await setUserId(genuserId);
+      // Temporary user ID
+      final String organiserId = "66dc4997d63ef44b17f0689a";
+      final String genuserId = "66ddd464e130ed8d3d88606d";
 
-    int role = 1; // 1 for general user, 2 for admin
+      // Store the user ID in the app shared preferences
+      await setUserId(genuserId);
 
-    // Navigate to the home page based on user's role
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-          builder: (context) =>
-              role == 1 ? const ActivityListPage() : const DashboardPage()),
-      (Route<dynamic> route) => false,
-    );
+      int role = 1; // 1 for general user, 2 for admin
+
+      // Navigate to the home page based on user's role
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                role == 1 ? const ActivityListPage() : const DashboardPage()),
+        (Route<dynamic> route) => false,
+      );
+
+      // try {
+      //   final authToken = await authService.login(
+      //       _usernameController.text, _passwordController.text);
+
+      //   // Store the user ID in the app shared preferences
+      //   // Decode the token
+      //   final jwt = JWT.verify(authToken as String, SecretKey('abangbongba'));
+
+      //   // Access the userId from the token's payload
+      //   final userId = jwt.payload['userId'];
+
+      //   await setUserId(userId);
+
+      //   // Get the user's role
+      //   int role = await _getRole(userId);
+
+      //   // Navigate to the home page based on user's role
+      //   Navigator.pushAndRemoveUntil(
+      //     context,
+      //     MaterialPageRoute(
+      //         builder: (context) =>
+      //             role == 1 ? const ActivityListPage() : const DashboardPage()),
+      //     (Route<dynamic> route) => false,
+      //   );
+      // } catch (e) {
+      //   print('Login failed: $e');
+      //   // Show error message
+      // } finally {
+      //   // Enable buttons after processing
+      //   setState(() {
+      //     _enabledButtons = true;
+      //   });
+      // }
+    });
   }
 
   @override

@@ -46,3 +46,33 @@ Future<ClientChannel> createActivityChannel() async {
     ),
   );
 }
+
+Future<ClientChannel> createAuthChannel() async {
+  return ClientChannel(
+    'authentication-sit.apps.hackathon.cnasg.dellcsc.com',
+    port: 443,
+    options: ChannelOptions(
+      credentials: ChannelCredentials.secure(
+        onBadCertificate: (cert, host) {
+          // Print and bypass certificate validation
+          return true;
+        },
+      ),
+    ),
+  );
+}
+
+Future<ClientChannel> createRewardChannel() async {
+  return ClientChannel(
+    'points-rewards-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    port: 443,
+    options: ChannelOptions(
+      credentials: ChannelCredentials.secure(
+        onBadCertificate: (cert, host) {
+          // Print and bypass certificate validation
+          return true;
+        },
+      ),
+    ),
+  );
+}

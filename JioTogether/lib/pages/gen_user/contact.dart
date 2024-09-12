@@ -1,13 +1,33 @@
 // TODO: Contact page
 
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/pages/gen_user/activity_details.dart';
+import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/grpc/activity/activity.pb.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
+import 'package:url_launcher/url_launcher_string.dart';
+
+// Object to store description: keys are website, address, operating hours
+class ContactDescription {
+  String? website;
+  String? address;
+  String? operatingHours;
+
+  ContactDescription({this.website, this.address, this.operatingHours});
+}
+
 class ContactPage extends StatefulWidget {
-  const ContactPage({super.key});
+  final String organisationId;
+
+  const ContactPage({super.key, required this.organisationId});
 
   @override
   State<ContactPage> createState() {
@@ -16,10 +36,135 @@ class ContactPage extends StatefulWidget {
 }
 
 class _ContactPageState extends State<ContactPage> {
+  bool _isLoading = true;
+  ContactDescription? _contactDescription;
+  String? _name;
+  String? _contact;
+  String? _email;
+  String _currentTab = 'about';
+
+  List<ActivityCard> _activities = [];
+
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
+  }
+
+  // Format description
+  ContactDescription _formatDescription(String description) {
+    // Split by \n
+    List<String> lines = description.split('\n');
+
+    String? website;
+    String? address;
+    String? operatingHours;
+
+    // Check each line and split by colon
+    for (var line in lines) {
+      List<String> parts = line.split(':');
+
+      if (parts.length >= 2) {
+        if (parts[0].toLowerCase().contains('website')) {
+          // Join the rest of the parts
+          website = parts.sublist(1).join(':').trim();
+        } else if (parts[0].toLowerCase().contains('address')) {
+          address = parts.sublist(1).join(':').trim();
+        } else if (parts[0].toLowerCase().contains('operating')) {
+          operatingHours = parts.sublist(1).join(':').trim();
+        }
+      }
+    }
+
+    ContactDescription contactDescription = ContactDescription(
+      website: website,
+      address: address,
+      operatingHours: operatingHours,
+    );
+    return contactDescription;
+  }
+
+  Future<void> _fetchActivities() async {
+    try {
+      print('Fetching activities');
+      ClientChannel channel = await createActivityChannel();
+      Activities activities = await ActivityService(channel)
+          .findAllActivities(organiserid: widget.organisationId);
+
+      final activitiesList = activities.activities;
+
+      List<ActivityCard> cards = [];
+
+      // Iterating through the activities in the list
+      for (var activityData in activitiesList) {
+        cards.add(
+          ActivityCard(
+            id: activityData.id,
+            name: activityData.name,
+            location:
+                "${activityData.locationline1}, ${activityData.locationline2}",
+            postalCode: activityData.locationpostal,
+            noParticipant: activityData.noparticipants,
+            noVolunteers: activityData.novolunteers,
+            startDate: activityData.startdate,
+            endDate: activityData.enddate,
+            startTime: activityData.starttime,
+            endTime: activityData.endtime,
+            media: activityData.media,
+            // onClick: () {
+            //   Navigator.push(
+            //     context,
+            //     MaterialPageRoute(
+            //       builder: (context) => ActivityDetailsPage(
+            //         activityId: activityData.id,
+            //       ),
+            //     ),
+            //   );
+            // }
+          ),
+        );
+      }
+      // Set the state with the fetched activities and stop loading
+      if (mounted) {
+        setState(() {
+          _activities = List<ActivityCard>.from(cards);
+        });
+      }
+    } catch (e) {
+      print('Fetching activities failed: $e');
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _fetchOrganisationData() async {
+    try {
+      print('Fetching organisation data');
+      ClientChannel channel = await createChannel();
+
+      ProtoUser organisation =
+          await UserService(channel).findOneUser(widget.organisationId);
+      print(organisation.firstname);
+
+      print('Organisation data fetched: ${organisation.firstname}');
+
+      // Format description
+      ContactDescription contactDescription =
+          _formatDescription(organisation.description);
+
+      setState(() {
+        _name = organisation.firstname;
+        _contact = organisation.contact;
+        _email = organisation.email;
+        _contactDescription = contactDescription;
+      });
+
+      await _fetchActivities();
+    } catch (e) {
+      print('Fetching organisation failed: $e');
+    }
   }
 
   Future<void> _checkLoginStatus() async {
@@ -33,6 +178,42 @@ class _ContactPageState extends State<ContactPage> {
         (Route<dynamic> route) => false,
       );
     }
+
+    // Fetch organisation data
+    await _fetchOrganisationData();
+  }
+
+  Widget textWithIcon(String text, IconData icon, void Function()? onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12.0),
+        child: RichText(
+          text: TextSpan(
+            children: [
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Icon(
+                  icon,
+                  color: Theme.of(context).colorScheme.tertiary,
+                ),
+              ),
+              const WidgetSpan(
+                child: SizedBox(width: 10),
+              ),
+              TextSpan(
+                  text: text,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        decoration:
+                            onTap == null ? null : TextDecoration.underline,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 18,
+                      )),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -40,7 +221,7 @@ class _ContactPageState extends State<ContactPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Logout"),
+        child: TopNav(action: "Close"),
       ),
       body: Container(
         width: double.infinity,
@@ -52,6 +233,173 @@ class _ContactPageState extends State<ContactPage> {
           ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+        child: _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.only(bottom: 38, left: 42, right: 42),
+                    child: Text(
+                      _name ?? '',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          fontSize: 18),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Container(
+                      child: IntrinsicHeight(
+                          child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: () => setState(() {
+                          _currentTab = 'about';
+                        }),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            border: _currentTab == 'about'
+                                ? const Border(
+                                    bottom: BorderSide(
+                                      color: Color(0xFFFF3F25),
+                                      width: 1.5,
+                                    ),
+                                  )
+                                : null,
+                          ),
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 12),
+                          child: Text(
+                            "About",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                    color: _currentTab == 'about'
+                                        ? Theme.of(context).colorScheme.tertiary
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                    fontSize: 18),
+                          ),
+                        ),
+                      ),
+                      const VerticalDivider(
+                        color: Color(0xFFAEAEAE),
+                        endIndent: 10,
+                      ),
+                      GestureDetector(
+                        onTap: () => setState(() {
+                          _currentTab = 'events';
+                        }),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            border: _currentTab == 'events'
+                                ? const Border(
+                                    bottom: BorderSide(
+                                      color: Color(0xFFFF3F25),
+                                      width: 1.5,
+                                    ),
+                                  )
+                                : null,
+                          ),
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 12),
+                          child: Text(
+                            "Events",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                    color: _currentTab == 'events'
+                                        ? Theme.of(context).colorScheme.tertiary
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                    fontSize: 18),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ))),
+                  if (_currentTab == 'about') ...[
+                    const SizedBox(height: 38),
+                    Text(
+                      'Talk to someone',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18),
+                    ),
+                    const SizedBox(
+                      height: 24,
+                    ),
+                    _contactDescription?.operatingHours == null
+                        ? const SizedBox()
+                        : textWithIcon(
+                            _contactDescription?.operatingHours ?? '',
+                            Icons.schedule,
+                            null),
+                    _contactDescription?.address == null
+                        ? const SizedBox()
+                        : textWithIcon(_contactDescription?.address ?? '',
+                            Icons.home_outlined, () {
+                            launchUrlString(
+                              "https://www.google.com/maps/place/${_contactDescription!.address?.replaceAll(" ", "+")}",
+                            );
+                          }),
+                    _contact == null
+                        ? const SizedBox()
+                        : textWithIcon(_contact ?? '', Icons.call_outlined, () {
+                            launchUrlString("tel://$_contact");
+                          }),
+                    _contactDescription?.website == null
+                        ? const SizedBox()
+                        : textWithIcon(
+                            _contactDescription?.website ?? '', Icons.language,
+                            () {
+                            launchUrlString(
+                              _contactDescription?.website ?? '',
+                            );
+                          }),
+                    _email == null
+                        ? const SizedBox()
+                        : textWithIcon(_email ?? '', Icons.mail_outline, () {
+                            launchUrlString("mailto:$_email");
+                          }),
+                  ] else ...[
+                    if (_activities.length == 0) ...[
+                      const Spacer(flex: 1),
+                      Center(
+                        child: Text(
+                          "No upcoming activites!",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  fontSize: 18),
+                        ),
+                      ),
+                      const Spacer(flex: 3),
+                    ] else
+                      const SizedBox(height: 24),
+                    Flexible(
+                      child: ListView.builder(
+                        itemCount: _activities.length,
+                        itemBuilder: (context, index) {
+                          return _activities[index];
+                        },
+                      ),
+                    ),
+                  ],
+                ],
+              ),
       ),
     );
   }

@@ -25,6 +25,7 @@ class RewardService {
       // Make the gRPC call with the request object
       return await client.findAllRewards(Empty());
     } catch (e) {
+      print(e);
       throw const GrpcError.internal('Failed to find all rewards');
     }
   }
