@@ -17,6 +17,15 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
+const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+
+const credentials = grpc.ServerCredentials.createSsl(
+  ca,
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
 
 // Obtain the package
 const authProto = grpc.loadPackageDefinition(packageDefinition);
@@ -86,7 +95,7 @@ server.addService(authProto.auth.AuthService.service, {
 // Start server
 server.bindAsync(
     `${SERVER_IP}:${PORT}`,
-    grpc.ServerCredentials.createInsecure(),
+    credentials,
     () => {
       console.log(`Server running at http://${SERVER_IP}:${PORT}`);
     }

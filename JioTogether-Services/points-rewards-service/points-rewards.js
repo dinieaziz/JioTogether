@@ -2,6 +2,7 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { Reward, UserReward, User, connectDB } from "./mongoClient.js";
+import * as fs from 'fs';
 
 const REWARD_PROTO_PATH = "proto/reward.proto";
 const USERREWARD_PROTO_PATH = "proto/user_reward.proto";
@@ -16,6 +17,18 @@ const rewardPackageDefinition = protoLoader.loadSync(REWARD_PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
+
+const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+
+const credentials = grpc.ServerCredentials.createSsl(
+  ca,
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
+
+
 // Obtain the package
 const rewardProto = grpc.loadPackageDefinition(rewardPackageDefinition);
 
@@ -301,9 +314,9 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
 // Start server
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  grpc.ServerCredentials.createInsecure(),
+  credentials,
   () => {
-    console.log(`Server running at http://${SERVER_IP}:${PORT}`);
+    console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
 );
  
