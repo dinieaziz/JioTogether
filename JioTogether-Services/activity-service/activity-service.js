@@ -17,15 +17,14 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
-const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
-const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
-const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
-
+const privateKey = fs.readFileSync('tls/tls.key');
+const certificate = fs.readFileSync('tls/tls.crt');
 const credentials = grpc.ServerCredentials.createSsl(
-  ca,
+  null,
   [{ cert_chain: certificate, private_key: privateKey }],
   false
 );
+
 
 // Obtain the package
 const activityProto = grpc.loadPackageDefinition(packageDefinition);
@@ -329,8 +328,8 @@ reflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  credentials,
+  // credentials,
   () => {
-    console.log(`Server running at https://${SERVER_IP}:${PORT}`);
+    console.log(`Server running at http://${SERVER_IP}:${PORT}`);
   }
 );

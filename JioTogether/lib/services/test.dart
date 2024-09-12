@@ -1,12 +1,15 @@
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/utils/check_login.dart';
 
 void main() async {
-  final userService = UserService();
-  final activityService = ActivityService();
+  ClientChannel channel = await createChannel();
+  final userService = UserService(channel);
+  final activityService = ActivityService(channel);
 
   // Create a new User instance for testing
   final newUser = User(
@@ -53,6 +56,9 @@ void main() async {
     novolunteers: 8,
     startdate: '01-01-2024',
     enddate: '05-01-2024',
+    starttime: '12:00',
+    endtime: '17:00',
+    duration: '5 hours',
     locationname: 'Test Location2',
     locationline1: 'Test Address2',
     locationline2: 'Test Address2',
@@ -117,8 +123,8 @@ void main() async {
 
 
     /* Activity testing */
-    // final createdActivity = await activityService.createActivity(newActivity);
-    // print('Created activity: $createdActivity');
+    final createdActivity = await activityService.createActivity(newActivity);
+    print('Created activity: $createdActivity');
 
     // final activity = await activityService.findAllActivities(organiserid: "123435676");
     // print('Activity by organiser, 123435676: \n$activity');

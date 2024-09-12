@@ -42,10 +42,18 @@ class RewardServiceClient extends $grpc.Client {
       '/reward.RewardService/DeleteReward',
       ($0.OneReward value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $1.Empty.fromBuffer(value));
-  static final _$redeemReward = $grpc.ClientMethod<$0.RedeemOneReward, $0.UserReward>(
+  static final _$redeemReward = $grpc.ClientMethod<$0.RedeemRequest, $0.RedeemRespond>(
       '/reward.RewardService/RedeemReward',
-      ($0.RedeemOneReward value) => value.writeToBuffer(),
-      ($core.List<$core.int> value) => $0.UserReward.fromBuffer(value));
+      ($0.RedeemRequest value) => value.writeToBuffer(),
+      ($core.List<$core.int> value) => $0.RedeemRespond.fromBuffer(value));
+  static final _$getUserRewards = $grpc.ClientMethod<$0.UserRewardsRequest, $0.UserRewards>(
+      '/reward.RewardService/GetUserRewards',
+      ($0.UserRewardsRequest value) => value.writeToBuffer(),
+      ($core.List<$core.int> value) => $0.UserRewards.fromBuffer(value));
+  static final _$collectReward = $grpc.ClientMethod<$0.CollectRewardRequest, $0.RedeemRespond>(
+      '/reward.RewardService/CollectReward',
+      ($0.CollectRewardRequest value) => value.writeToBuffer(),
+      ($core.List<$core.int> value) => $0.RedeemRespond.fromBuffer(value));
 
   RewardServiceClient($grpc.ClientChannel channel,
       {$grpc.CallOptions? options,
@@ -73,8 +81,16 @@ class RewardServiceClient extends $grpc.Client {
     return $createUnaryCall(_$deleteReward, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.UserReward> redeemReward($0.RedeemOneReward request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.RedeemRespond> redeemReward($0.RedeemRequest request, {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$redeemReward, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UserRewards> getUserRewards($0.UserRewardsRequest request, {$grpc.CallOptions? options}) {
+    return $createUnaryCall(_$getUserRewards, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.RedeemRespond> collectReward($0.CollectRewardRequest request, {$grpc.CallOptions? options}) {
+    return $createUnaryCall(_$collectReward, request, options: options);
   }
 }
 
@@ -118,13 +134,27 @@ abstract class RewardServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.OneReward.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.RedeemOneReward, $0.UserReward>(
+    $addMethod($grpc.ServiceMethod<$0.RedeemRequest, $0.RedeemRespond>(
         'RedeemReward',
         redeemReward_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.RedeemOneReward.fromBuffer(value),
-        ($0.UserReward value) => value.writeToBuffer()));
+        ($core.List<$core.int> value) => $0.RedeemRequest.fromBuffer(value),
+        ($0.RedeemRespond value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UserRewardsRequest, $0.UserRewards>(
+        'GetUserRewards',
+        getUserRewards_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.UserRewardsRequest.fromBuffer(value),
+        ($0.UserRewards value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CollectRewardRequest, $0.RedeemRespond>(
+        'CollectReward',
+        collectReward_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.CollectRewardRequest.fromBuffer(value),
+        ($0.RedeemRespond value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.ProtoReward> createReward_Pre($grpc.ServiceCall call, $async.Future<$0.Reward> request) async {
@@ -147,8 +177,16 @@ abstract class RewardServiceBase extends $grpc.Service {
     return deleteReward(call, await request);
   }
 
-  $async.Future<$0.UserReward> redeemReward_Pre($grpc.ServiceCall call, $async.Future<$0.RedeemOneReward> request) async {
+  $async.Future<$0.RedeemRespond> redeemReward_Pre($grpc.ServiceCall call, $async.Future<$0.RedeemRequest> request) async {
     return redeemReward(call, await request);
+  }
+
+  $async.Future<$0.UserRewards> getUserRewards_Pre($grpc.ServiceCall call, $async.Future<$0.UserRewardsRequest> request) async {
+    return getUserRewards(call, await request);
+  }
+
+  $async.Future<$0.RedeemRespond> collectReward_Pre($grpc.ServiceCall call, $async.Future<$0.CollectRewardRequest> request) async {
+    return collectReward(call, await request);
   }
 
   $async.Future<$0.ProtoReward> createReward($grpc.ServiceCall call, $0.Reward request);
@@ -156,5 +194,7 @@ abstract class RewardServiceBase extends $grpc.Service {
   $async.Future<$0.ProtoReward> findOneReward($grpc.ServiceCall call, $0.OneReward request);
   $async.Future<$0.ProtoReward> updateReward($grpc.ServiceCall call, $0.UpdateOneReward request);
   $async.Future<$1.Empty> deleteReward($grpc.ServiceCall call, $0.OneReward request);
-  $async.Future<$0.UserReward> redeemReward($grpc.ServiceCall call, $0.RedeemOneReward request);
+  $async.Future<$0.RedeemRespond> redeemReward($grpc.ServiceCall call, $0.RedeemRequest request);
+  $async.Future<$0.UserRewards> getUserRewards($grpc.ServiceCall call, $0.UserRewardsRequest request);
+  $async.Future<$0.RedeemRespond> collectReward($grpc.ServiceCall call, $0.CollectRewardRequest request);
 }
