@@ -312,7 +312,7 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
 });
 
 // Start server
-const reflectionService = new ReflectionService();
+const reflectionService = new ReflectionService(rewardPackageDefinition);
 reflectionService.addToServer(server);
 
 server.bindAsync(
