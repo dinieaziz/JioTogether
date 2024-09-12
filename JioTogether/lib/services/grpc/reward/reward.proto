@@ -4,6 +4,7 @@ package reward;
 
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
 
 service RewardService {
     rpc CreateReward (Reward) returns (ProtoReward);
@@ -11,24 +12,28 @@ service RewardService {
     rpc FindOneReward (OneReward) returns (ProtoReward);
     rpc UpdateReward (UpdateOneReward) returns (ProtoReward);
     rpc DeleteReward (OneReward) returns (google.protobuf.Empty);
-    rpc RedeemReward (RedeemOneReward) returns (UserReward);
+
+    rpc RedeemReward (RedeemRequest) returns (RedeemRespond);
+    rpc GetUserRewards (UserRewardsRequest) returns (UserRewards);
+    rpc CollectReward (CollectRewardRequest) returns (RedeemRespond);
 }
 
+// Reward
 message Reward {
-    string Name = 1;
-    string Description = 2;
-    int32 Quantity = 3;
-    int32 AvailableQty = 4;
-    int32 Points = 5;
+    string name = 1;
+    string description = 2;
+    int32 quantity = 3;
+    int32 availableQuantity = 4;
+    string points = 5;
 }
 
 message ProtoReward {
-    int32 RewardID = 1;
-    string Name = 2;
-    string Description = 3;
-    int32 Quantity = 4;
-    int32 AvailableQty = 5;
-    int32 Points = 6;
+    string _id = 1;
+    string name = 2;
+    string description = 3;
+    int32 quantity = 4;
+    int32 availableQuantity = 5;
+    string points = 6;
 }
 
 message Rewards {
@@ -36,31 +41,51 @@ message Rewards {
 }
 
 message OneReward {
-    int32 RewardID = 1;
+    string _id = 1;
 }
 
 message UpdateOneReward {
-    int32 RewardID = 1;
-    optional string Name = 2;
-    optional string Description = 3;
-    optional int32 Quantity = 4;
-    optional int32 AvailableQty = 5;
-    optional int32 Points = 6;
+    string _id = 1;
+    optional string name = 2;
+    optional string description = 3;
+    optional int32 quantity = 4;
+    optional int32 availableQuantity = 5;
+    optional string points = 6;
 }
 
-message RedeemOneReward {
-    int32 UserID = 1;
-    int32 RewardID = 2;
-    google.protobuf.Timestamp Datetime = 3;
-    int32 Points = 4;
-    string Remarks = 5;
+// User reward
+message RedeemRequest {
+  string userid = 1;
+  string rewardid = 2;
+  string points = 3;
+  string status = 4;
+  string remarks = 5;
 }
 
-message UserReward {
-    int32 UserRewardID = 1;
-    int32 UserID = 2;
-    int32 RewardID = 3;
-    google.protobuf.Timestamp Datetime = 4;
-    int32 Points = 5;
-    string Remarks = 6;
+message RedeemRespond {
+  bool success = 1;
+  string message = 2;
+}
+
+message UserRewardsRequest {
+  string userid = 1;
+}   
+
+message ProtoUserReward {
+    string _id = 1;
+    string userid = 2;
+    string rewardid = 3;
+    string datetime = 4;
+    string points = 5;
+    string status = 6;
+    string remarks = 7;
+}
+
+message UserRewards {
+    repeated ProtoUserReward rewards = 1;
+}
+
+message CollectRewardRequest {
+    string userid = 1;
+    string rewardid = 2;
 }

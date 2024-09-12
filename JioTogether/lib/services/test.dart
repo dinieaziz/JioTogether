@@ -1,12 +1,15 @@
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/utils/check_login.dart';
 
 void main() async {
-  final userService = UserService();
-  final activityService = ActivityService();
+  ClientChannel channel = await createChannel();
+  final userService = UserService(channel);
+  final activityService = ActivityService(channel);
 
   // Create a new User instance for testing
   final newUser = User(

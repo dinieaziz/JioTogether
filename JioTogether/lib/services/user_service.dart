@@ -4,7 +4,6 @@ import 'grpc/user/user.pbgrpc.dart';
 
 class UserService {
   final ClientChannel channel;
-
   final UserServiceClient client;
 
   // Constructor accepts the initialized channel
