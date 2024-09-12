@@ -313,8 +313,10 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
 });
 
 // Start server
-const reflection = new ReflectionService(packageDefinition);
-reflection.addToServer(server);
+const rewardreflection = new ReflectionService(rewardPackageDefinition);
+rewardreflection.addToServer(server);
+const userrewardreflection = new ReflectionService(userRewardPackageDefinition);
+userrewardreflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
