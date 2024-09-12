@@ -27,6 +27,7 @@ class CreateActivityPage extends StatefulWidget {
 
 class _CreateActivityPageState extends State<CreateActivityPage> {
   final _formKey = GlobalKey<FormState>();
+  String? _userId;
 
   // TextEditingControllers for each field
   final TextEditingController _nameController = TextEditingController();
@@ -83,14 +84,30 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       children: [
         Wrap(
           children: _media.map((image) {
-            return Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Image.file(
-                File(image.path),
-                width: 100,
-                height: 100,
-                fit: BoxFit.cover,
-              ),
+            return Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Image.file(
+                    File(image.path),
+                    width: 100,
+                    height: 100,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: IconButton(
+                    icon: const Icon(Icons.remove_circle, color: Colors.red),
+                    onPressed: () {
+                      setState(() {
+                        _media.remove(image);
+                      });
+                    },
+                  ),
+                ),
+              ],
             );
           }).toList(),
         ),
@@ -203,6 +220,10 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   }
 
   Future<void> _handleCreateActivity() async {
+    if (_userId == null) {
+      print('User ID is null');
+      return;
+    }
     ClientChannel channel = await createActivityChannel();
     ActivityService activityService = ActivityService(channel);
 
@@ -229,7 +250,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
 
       // Create a new Activity instance from form input
       final newActivity = grpc_activity.Activity(
-        organiserid: '123435676',
+        organiserid: _userId!,
         name: _nameController.text,
         description: _descriptionController.text,
         noparticipants: int.parse(_noParticipantsController.text),
@@ -246,23 +267,6 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         media: mediaBase64,
         tags: _tags,
       );
-
-      // Debugging output
-      // print(_nameController.text);
-      // print(_descriptionController.text);
-      // print(_noParticipantsController.text);
-      // print(_noVolunteersController.text);
-      // print(_startDateController.text);
-      // print(_endDateController.text);
-      // print(_startTimeController.text);
-      // print(_endTimeController.text);
-      // print(_locationNameController.text);
-      // print(_locationLine1Controller.text);
-      // print(_locationLine2Controller.text);
-      // print(_locationPostalController.text);
-      // print(duration);
-      //print('Sending activity with tags: ${_tags}');
-      // print('Media base64: ${mediaBase64}');
 
       print('New Activity Object: ${newActivity}');
 
@@ -290,8 +294,13 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   Future<void> _checkLoginStatus() async {
     String? userId = await getUserId();
 
-    if (userId == null) {
-      // Navigate to the LoginPage and clear the navigation stack
+    if (userId != null) {
+      // Store the retrieved `userid` in the state
+      setState(() {
+        _userId = userId;
+      });
+    } else {
+      // Navigate to the LoginPage if not logged in
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const LoginPage()),

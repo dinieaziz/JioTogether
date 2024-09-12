@@ -1,5 +1,3 @@
-// AIzaSyDpSfEdgrQh2vrEidjB1f7X7RSc_RCXz28
-// AIzaSyBesfCKLgTgKIZTPVmJQwalsMi_DlO0V7c
 import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:grpc/grpc.dart';
