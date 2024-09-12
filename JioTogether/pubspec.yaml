@@ -28,8 +28,7 @@ dependencies:
   location: ^5.0.3
   google_maps_flutter: ^2.6.0
   geocoding: ^3.0.0
-
-
+  dart_jsonwebtoken: ^2.14.0
 
 dev_dependencies:
   flutter_test:
