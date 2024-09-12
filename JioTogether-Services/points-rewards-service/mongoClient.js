@@ -1,14 +1,23 @@
 import mongoose from 'mongoose';
 
 // Establish a MongoDB connection using Mongoose
+const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
+const DBNAME = 'tanzu';
+const USER_COLLECTION = 'User';
+const REWARD_COLLECTION = 'Reward';
+const USERREWARD_COLLECTION = 'UserReward';
+
 export const connectDB = async () => {
   try {
-    await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      user: root,
-      pass: abangbongba,
-    });
+    // await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
+    //   useNewUrlParser: true,
+    //   useUnifiedTopology: true,
+    //   user: root,
+    //   pass: abangbongba,
+    // });
+    // console.log("Connected to MongoDB");
+
+    await mongoose.connect(`${MONGOURI}/${DBNAME}`);
     console.log("Connected to MongoDB");
   } catch (err) {
     console.error("Error connecting to MongoDB", err);
@@ -44,7 +53,7 @@ const RewardSchema = new mongoose.Schema({
   }
 }, {
   timestamps: true,  
-  collection: 'Reward',
+  collection: REWARD_COLLECTION,
   versionKey: false,
 });
 
@@ -81,7 +90,7 @@ const UserRewardSchema = new mongoose.Schema({
   }
 }, {
   timestamps: true,  
-  collection: 'UserReward',
+  collection: USERREWARD_COLLECTION,
   versionKey: false,
 });
 
@@ -151,15 +160,15 @@ const UserSchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: 'User',
+  collection: USER_COLLECTION,
   versionKey: false,
 });
 
 // Create the Reward model
-export const Reward = mongoose.model('Reward', RewardSchema);
+export const Reward = mongoose.model(REWARD_COLLECTION, RewardSchema);
 
 // Create the Reward model
-export const UserReward = mongoose.model('UserReward', UserRewardSchema);
+export const UserReward = mongoose.model(USERREWARD_COLLECTION, UserRewardSchema);
 
 // Create the User model
-export const User = mongoose.model('User', UserSchema);
+export const User = mongoose.model(USER_COLLECTION, UserSchema);

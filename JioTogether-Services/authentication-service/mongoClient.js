@@ -1,12 +1,13 @@
 import mongoose from 'mongoose';
 
 // Establish a MongoDB connection using Mongoose
+const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
+const DBNAME = 'tanzu';
+const USER_COLLECTION = 'User';
+
 export const connectDB = async () => {
   try {
-    await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
-      user: root,
-      pass: abangbongba,
-    });
+    await mongoose.connect(`${MONGOURI}/${DBNAME}`);
     console.log("Connected to MongoDB");
   } catch (err) {
     console.error("Error connecting to MongoDB", err);
@@ -78,9 +79,9 @@ const UserSchema = new mongoose.Schema({
   },
 }, {
   timestamps: false,  
-  collection: 'User',
+  collection: USER_COLLECTION,
   versionKey: false,
 });
 
 // Create the User model
-export const User = mongoose.model('User', UserSchema);
+export const User = mongoose.model(USER_COLLECTION, UserSchema);
