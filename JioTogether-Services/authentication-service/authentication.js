@@ -3,6 +3,7 @@ import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
 import jwt from "jsonwebtoken";
+import * as fs from 'fs';
 
 const PROTO_PATH = "proto/auth.proto";
 const SERVER_IP = "0.0.0.0";
