@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package reward;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+service RewardService {
+    rpc CreateReward (Reward) returns (ProtoReward);
+    rpc FindAllRewards (google.protobuf.Empty) returns (Rewards);
+    rpc FindOneReward (OneReward) returns (ProtoReward);
+    rpc UpdateReward (UpdateOneReward) returns (ProtoReward);
+    rpc DeleteReward (OneReward) returns (google.protobuf.Empty);
+
+    rpc RedeemReward (RedeemRequest) returns (RedeemRespond);
+    rpc GetUserRewards (UserRewardsRequest) returns (UserRewards);
+    rpc CollectReward (CollectRewardRequest) returns (RedeemRespond);
+}
+
+// Reward
+message Reward {
+    string name = 1;
+    string description = 2;
+    int32 quantity = 3;
+    int32 availableQuantity = 4;
+    string points = 5;
+}
+
+message ProtoReward {
+    string _id = 1;
+    string name = 2;
+    string description = 3;
+    int32 quantity = 4;
+    int32 availableQuantity = 5;
+    string points = 6;
+}
+
+message Rewards {
+    repeated ProtoReward rewards = 1;
+}
+
+message OneReward {
+    string _id = 1;
+}
+
+message UpdateOneReward {
+    string _id = 1;
+    optional string name = 2;
+    optional string description = 3;
+    optional int32 quantity = 4;
+    optional int32 availableQuantity = 5;
+    optional string points = 6;
+}
+
+// User reward
+message RedeemRequest {
+  string userid = 1;
+  string rewardid = 2;
+  string points = 3;
+  string status = 4;
+  string remarks = 5;
+}
+
+message RedeemRespond {
+  bool success = 1;
+  string message = 2;
+}
+
+message UserRewardsRequest {
+  string userid = 1;
+}   
+
+message ProtoUserReward {
+    string _id = 1;
+    string userid = 2;
+    string rewardid = 3;
+    string datetime = 4;
+    string points = 5;
+    string status = 6;
+    string remarks = 7;
+}
+
+message UserRewards {
+    repeated ProtoUserReward rewards = 1;
+}
+
+message CollectRewardRequest {
+    string userid = 1;
+    string rewardid = 2;
+}

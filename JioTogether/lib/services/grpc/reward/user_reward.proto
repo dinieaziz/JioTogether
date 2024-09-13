@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package userReward;
+
+service userRewardService { 
+    rpc RedeemReward (RedeemRequest) returns (RedeemRespond);
+    rpc GetUserRewards (UserRewardsRequest) returns (UserRewards);
+    rpc CollectReward (CollectRewardRequest) returns (RedeemRespond);
+}
+
+message RedeemRequest {
+  string userid = 1;
+  string rewardid = 2;
+  string points = 3;
+  string status = 4;
+  string remarks = 5;
+}
+
+message RedeemRespond {
+  bool success = 1;
+  string message = 2;
+}
+
+message UserRewardsRequest {
+  string userid = 1;
+}   
+
+message ProtoUserReward {
+    string _id = 1;
+    string userid = 2;
+    string rewardid = 3;
+    string datetime = 4;
+    string points = 5;
+    string status = 6;
+    string remarks = 7;
+}
+
+message UserRewards {
+    repeated ProtoUserReward rewards = 1;
+}
+
+message CollectRewardRequest {
+    string userrewardid = 1;
+}

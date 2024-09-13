@@ -5,6 +5,7 @@ class TextInput extends StatelessWidget {
   final String? Function(String?)? validator;
   final int? maxLines;
   final int? maxLength;
+  final FocusNode? focusNode;
   final String hintText;
   final TextInputType keyboardType;
   final bool obscureText;
@@ -15,6 +16,7 @@ class TextInput extends StatelessWidget {
     required this.controller,
     required this.validator,
     required this.hintText,
+    this.focusNode,
     this.padding = const EdgeInsets.only(bottom: 8.0),
     this.maxLines = 1,
     this.obscureText = false,
@@ -27,6 +29,7 @@ class TextInput extends StatelessWidget {
     return Padding(
       padding: padding,
       child: TextFormField(
+        focusNode: focusNode,
         controller: controller,
         validator: validator,
         obscureText: obscureText,

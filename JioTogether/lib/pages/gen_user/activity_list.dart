@@ -416,14 +416,15 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
     if (activities == null) {
       // No activities
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     } else {
       for (int i = activities.activities.length - 1; i >= 0; i--) {
         ProtoActivity activity = activities.activities[i];
 
-        // TODO: Get nearest activities
         print(activity.name);
         String location = activity.locationname;
 
@@ -438,10 +439,12 @@ class _ActivityListPageState extends State<ActivityListPage> {
         //   ),
         // );
       }
-      setState(() {
-        _isLoading = false;
-        _cards = cards;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _cards = cards;
+        });
+      }
     }
   }
 
@@ -450,7 +453,10 @@ class _ActivityListPageState extends State<ActivityListPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Logout"),
+        child: TopNav(
+          action: "Logout",
+          secondaryAction: "My Rewards",
+        ),
       ),
       body: Container(
         width: double.infinity,

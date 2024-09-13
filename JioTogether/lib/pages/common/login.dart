@@ -33,6 +33,7 @@ class _LoginPageState extends State<LoginPage> {
   final _passwordController = TextEditingController();
 
   bool _enabledButtons = true;
+
   @override
   void initState() {
     super.initState();
@@ -133,60 +134,88 @@ class _LoginPageState extends State<LoginPage> {
       _enabledButtons = false;
     });
 
+    // // Temporary user ID
+    // final String organiserId = "66dc4997d63ef44b17f0689a";
+    // final String genuserId = "66dc499775c951f18419ddae";
+
+    // // Store the user ID in the app shared preferences
+    // await setUserId(genuserId);
+
+    // int role = 1; // 1 for general user, 2 for admin
+
+    // // Navigate to the home page based on user's role
+    // Navigator.pushAndRemoveUntil(
+    //   context,
+    //   MaterialPageRoute(
+    //       builder: (context) =>
+    //           role == 1 ? const ActivityListPage() : const DashboardPage()),
+    //   (Route<dynamic> route) => false,
+    // );
+
+    // return;
+
     createAuthChannel().then((channel) async {
       final authService = AuthService(channel);
 
-      // Temporary user ID
-      final String organiserId = "66dc4997d63ef44b17f0689a";
-      final String genuserId = "66ddd464e130ed8d3d88606d";
+      try {
+        final authToken = await authService.login(
+            _usernameController.text, _passwordController.text);
 
-      // Store the user ID in the app shared preferences
-      await setUserId(genuserId);
+        // Store the user ID in the app shared preferences
 
-      int role = 1; // 1 for general user, 2 for admin
+        // Decode the token
+        final jwt = JWT.verify(authToken.token, SecretKey('abangbongba'));
 
-      // Navigate to the home page based on user's role
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                role == 1 ? const ActivityListPage() : const DashboardPage()),
-        (Route<dynamic> route) => false,
-      );
+        // Access the userId from the token's payload
+        final userId = jwt.payload['userId'];
 
-      // try {
-      //   final authToken = await authService.login(
-      //       _usernameController.text, _passwordController.text);
+        await setUserId(userId);
 
-      //   // Store the user ID in the app shared preferences
-      //   // Decode the token
-      //   final jwt = JWT.verify(authToken as String, SecretKey('abangbongba'));
+        // Get the user's role
+        int role = await _getRole(userId);
 
-      //   // Access the userId from the token's payload
-      //   final userId = jwt.payload['userId'];
+        // Navigate to the home page based on user's role
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  role == 1 ? const ActivityListPage() : const DashboardPage()),
+          (Route<dynamic> route) => false,
+        );
+      } catch (e) {
+        // Show general dialog for login failure
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            backgroundColor: Theme.of(context).colorScheme.secondary,
+            title: Text('Login Failed 😔',
+                style: Theme.of(context).textTheme.bodyLarge),
+            content: Text(
+              "Unable to login. Please try again.",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
+            ),
+            actions: [
+              TextButton(
+                child: Text("OK"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          ),
+        );
 
-      //   await setUserId(userId);
-
-      //   // Get the user's role
-      //   int role = await _getRole(userId);
-
-      //   // Navigate to the home page based on user's role
-      //   Navigator.pushAndRemoveUntil(
-      //     context,
-      //     MaterialPageRoute(
-      //         builder: (context) =>
-      //             role == 1 ? const ActivityListPage() : const DashboardPage()),
-      //     (Route<dynamic> route) => false,
-      //   );
-      // } catch (e) {
-      //   print('Login failed: $e');
-      //   // Show error message
-      // } finally {
-      //   // Enable buttons after processing
-      //   setState(() {
-      //     _enabledButtons = true;
-      //   });
-      // }
+        print('Login failed: $e');
+        // Show error message
+      } finally {
+        // Enable buttons after processing
+        setState(() {
+          _enabledButtons = true;
+        });
+      }
     });
   }
 
@@ -374,6 +403,10 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                       onPressed: () => _launchURL(context)),
                                 ),
+
+                                const SizedBox(
+                                  height: 200,
+                                )
                               ],
                             ),
                           ),

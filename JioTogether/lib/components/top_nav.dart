@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
 import 'package:jio_together/utils/check_login.dart';
 
 class TopNav extends StatelessWidget {
   final String action;
+  final String? secondaryAction;
 
-  const TopNav({super.key, required this.action});
+  const TopNav({super.key, required this.action, this.secondaryAction});
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +19,14 @@ class TopNav extends StatelessWidget {
         return Icons.home_outlined;
       } else {
         return Icons.close;
+      }
+    }
+
+    secondaryIcon() {
+      if (secondaryAction == "My Rewards") {
+        return Icons.emoji_events_outlined;
+      } else {
+        return null;
       }
     }
 
@@ -37,6 +47,42 @@ class TopNav extends StatelessWidget {
                 style: Theme.of(context).textTheme.displayMedium,
               ),
               const Spacer(),
+              if (secondaryAction != null)
+                SizedBox(
+                  height: 140,
+                  child: IconButton(
+                    style: IconButton.styleFrom(
+                      padding: const EdgeInsets.all(12),
+                      shape: const CircleBorder(),
+                    ),
+                    icon: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(secondaryIcon()!,
+                            color: Theme.of(context).colorScheme.tertiary),
+                        Text(secondaryAction!,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                    fontSize: 10,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .tertiary)),
+                      ],
+                    ),
+                    onPressed: () async {
+                      if (secondaryAction == "My Rewards") {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const PointsPage()),
+                        );
+                      }
+                    },
+                  ),
+                ),
               SizedBox(
                 height: 140,
                 child: IconButton(
@@ -55,6 +101,7 @@ class TopNav extends StatelessWidget {
                               .textTheme
                               .labelMedium
                               ?.copyWith(
+                                  fontSize: 10,
                                   color:
                                       Theme.of(context).colorScheme.tertiary)),
                     ],

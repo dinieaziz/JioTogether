@@ -49,7 +49,7 @@ Future<ClientChannel> createActivityChannel() async {
 
 Future<ClientChannel> createAuthChannel() async {
   return ClientChannel(
-    'authentication-sit.apps.hackathon.cnasg.dellcsc.com',
+    'authentication-service-sit.apps.hackathon.cnasg.dellcsc.com',
     port: 443,
     options: ChannelOptions(
       credentials: ChannelCredentials.secure(
