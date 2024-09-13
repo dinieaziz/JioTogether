@@ -28,7 +28,7 @@ export const connectDB = async () => {
 const RewardSchema = new mongoose.Schema({
   id: {
     type: String, // UID for the reward
-    required: true,
+    required: false,
     unique: true,
   },
   name: {
