@@ -253,7 +253,7 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
       const userrewards = await UserReward.find({ userid: call.request.userid });
         
       if (userrewards) {
-        callback(null, { userrewards });
+        callback(null, { rewards: userrewards });
       } else {
         callback({
             code: grpc.status.NOT_FOUND,
@@ -281,13 +281,13 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
   // Update the rewards to set their status to 'CLAIMED'
   CollectReward: async (call, callback) => {
     try {
-      const { userid, rewardid } = call.request;
-      const reward = await UserReward.findOne({ userid: userid, rewardid: rewardid });
+      const { userRewardid } = call.request;
+      const userReward = await UserReward.findOne({ _id: userRewardid });
         
-      if (reward) {
-        if(reward.status !== "CLAIMED"){
-          reward.status = "CLAIMED";
-          await reward.save();
+      if (userReward) {
+        if(userReward.status !== "CLAIMED"){
+          userReward.status = "CLAIMED";
+          await userReward.save();
           callback(null, { success: true, message: "Reward claimed successfully" });
         } else {
           callback({
