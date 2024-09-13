@@ -1,0 +1,2581 @@
+[
+    {
+        "name": "Fei Yue Active Ageing Centre (Commonwealth)",
+        "address": "107 Commonwealth Crescent, #01-230, 140107",
+        "contact_number": "64712022",
+        "contact_email": "fy-hcaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 2.00pm - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Commonwealth) is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Nanyang)",
+        "address": "817 JURONG WEST STREET 81, 640817",
+        "contact_number": "98764801",
+        "contact_email": "aac.ny@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun and PH"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Nanyang) is a community-based care centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and enable them to age in place with dignity."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Woodlands East)",
+        "address": "691C WOODLANDS DRIVE 73, 733691",
+        "contact_number": "97466558",
+        "contact_email": "aac.we@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun and PH"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Woodlands East) is a community-based centre that provides a range of programmes and services to support seniors in maintaining their physical and mental well-being, staying socially engaged, and ageing actively."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Pioneer)",
+        "address": "662A JURONG WEST STREET 64, 641662",
+        "contact_number": "97440854",
+        "contact_email": "aac.pi@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun and PH"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Pioneer) is a community-based care centre that provides a range of programmes and services to support seniors in maintaining their physical and mental well-being, staying socially engaged, and ageing actively."
+    },
+    {
+        "name": "All Saints Silver Lifestyle Club @ Yishun Fern Grove",
+        "address": "674 YISHUN AVENUE 4, #01-11, 760674",
+        "contact_number": "80694699",
+        "contact_email": "enquiry@allsaintshome.org.sg",
+        "website": "https://allsaintshome.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holidays (Organisational activities may be held on selected Saturdays)"
+        ],
+        "description": "All Saints Silver Lifestyle Club @ Yishun Fern Grove appears to be a community-focused organization catering to the needs and interests of seniors, likely offering various activities, events, and services aimed at promoting active aging, social interaction, and overall well-being among its members."
+    },
+    {
+        "name": "All Saints Silver Lifestyle Club @ Yishun Central",
+        "address": "2 YISHUN AVENUE 9, #01-02, 768898",
+        "contact_number": "80573022",
+        "contact_email": "enquiry@allsaintshome.org.sg",
+        "website": "https://allsaintshome.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday (Organisational activities may be held on selected Saturdays)"
+        ],
+        "description": "All Saints Silver Lifestyle Club @ Yishun Central appears to be a senior-focused community organization in Singapore, likely providing social activities, support, and services for elderly residents in the Yishun area."
+    },
+    {
+        "name": "GoodLife Studio (Yishun Riverwalk)",
+        "address": "333B Yishun Street 31, Yishun Riverwalk, #01-183, 762333",
+        "contact_number": "97257226",
+        "contact_email": "goodlifestudio.north@montfortcare.org.sg",
+        "website": "https://montfortcare.org.sg/",
+        "operating_hours": [
+            "Mon-Fri: 9.00am to 6.00pm"
+        ],
+        "description": "GoodLife Studio (Yishun Riverwalk) is a community-based organization in Singapore that provides a range of activities and services for seniors, aiming to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "Brahm Centre @ Simei 227 - Branch",
+        "address": "148 SIMEI STREET 1, #01-121, 520148",
+        "contact_number": "97372074",
+        "contact_email": "josephine@brahmcentre.com",
+        "website": "https://brahmcentre.com/brahmcentresimei/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am \u2013 6.00pm"
+        ],
+        "description": "Brahm Centre @ Simei 227 - Branch is a non-profit organisation that provides mental wellness services, mindfulness and meditation classes, as well as dementia and caregiving support to the community in Singapore."
+    },
+    {
+        "name": "Thong Kheng Active Ageing Centre (Queenstown)",
+        "address": "3 Jalan Bukit Merah, #01-5070, 150003",
+        "contact_number": "62783966",
+        "contact_email": "aac@thongkheng.org.sg",
+        "website": "https://thongkheng.org",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm",
+            "Sat: 9.00am - 12.30pm"
+        ],
+        "description": "Thong Kheng Active Ageing Centre (Queenstown) is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in the Queenstown area of Singapore, aiming to promote active ageing and improve the quality of life for older adults."
+    },
+    {
+        "name": "THK AAC @ Chong Pang",
+        "address": "131 Yishun Street 11, #01-237, 760131",
+        "contact_number": "83686288",
+        "contact_email": "AAC.chongpang@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Chong Pang is a senior activity centre under the Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve the quality of life for seniors in the community."
+    },
+    {
+        "name": "Friends @ St Hilda\u2019s Link",
+        "address": "10 Jalan Batu, #01-06, 431010",
+        "contact_number": "63450054",
+        "contact_email": "AAC@sthildascsc.org.sg",
+        "website": "https://sthildascsc.org.sg/?page_id=539",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Friends @ St Hilda's Link is a voluntary welfare organisation that provides support and services to the elderly and disadvantaged in the community, with a focus on befriending and outreach programmes to alleviate social isolation and promote overall well-being."
+    },
+    {
+        "name": "THK AAC @ AMK 645",
+        "address": "645 Ang Mo Kio Avenue 6, #01-4937, 560645",
+        "contact_number": "65547298",
+        "contact_email": "aac.amk645@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ AMK 645 is a senior activity centre operated by Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve the well-being of seniors in the Ang Mo Kio community."
+    },
+    {
+        "name": "THK AAC @ Beo Crescent",
+        "address": "44 Beo Crescent, The Beo Crescent, #01-67, 160044",
+        "contact_number": "63763024",
+        "contact_email": "AAC.BC44@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "THK AAC @ Beo Crescent is a senior activity centre under the Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "THK AAC @ AMK 208",
+        "address": "208 Ang Mo Kio Ave 1, #01-1019, 560208",
+        "contact_number": "64562611",
+        "contact_email": "AAC.AMK208@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ AMK 208 is a senior activity centre under the Thye Hua Kwan Moral Charities umbrella, providing a range of services and activities for seniors in Ang Mo Kio, Singapore, to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "New Life Community Services Active Ageing Centre (Care) @Jelapang",
+        "address": "526 JELAPANG ROAD, PANGSHAN VALLEY, #01-71, 670526",
+        "contact_number": "85011125",
+        "contact_email": "jelapangaac@newlife.org.sg",
+        "website": "https://newlife.org.sg/what-we-do/silvercare/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am \u2013 5.00pm"
+        ],
+        "description": "New Life Community Services Active Ageing Centre (Care) @Jelapang is a community-based organisation in Singapore that provides care and support services to seniors, aiming to promote active ageing and improve their overall well-being through various programmes and activities."
+    },
+    {
+        "name": "PCF Sparkle Care Active Ageing Centre (Care) @ Yew Tee",
+        "address": "625 CHOA CHU KANG STREET 62, #01-206, 680625",
+        "contact_number": "80203305",
+        "contact_email": "aac.enquiry@pcf.org.sg",
+        "website": "https://www.pcf.org.sg/sparklecare/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "PCF Sparkle Care Active Ageing Centre (Care) @ Yew Tee is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "PCF Sparkle Care Active Ageing Centre (Care) @ Shunfu",
+        "address": "313 SHUNFU ROAD, #01-287, 570313",
+        "contact_number": "80203481",
+        "contact_email": "aac.enquiry@pcf.org.sg",
+        "website": "https://www.pcf.org.sg/sparklecare/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "PCF Sparkle Care Active Ageing Centre (Care) @ Shunfu is a community-based centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "PCF Sparkle Care Active Ageing Centre (Care) @ Eunos",
+        "address": "650 JALAN TENAGA, 410650",
+        "contact_number": "93651528",
+        "contact_email": "aac.enquiry@pcf.org.sg",
+        "website": "https://www.pcf.org.sg/sparklecare/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "PCF Sparkle Care Active Ageing Centre (Care) @ Eunos is a community-based organisation in Singapore that provides a range of services and activities to support the physical, emotional, and social well-being of seniors, promoting active ageing and enabling them to age in place with dignity."
+    },
+    {
+        "name": "PCF Sparkle Care Active Ageing Centre (Care) @ Braddell Heights",
+        "address": "307 SERANGOON AVENUE 2, #01-44, 550307",
+        "contact_number": "94791472",
+        "contact_email": "aac.enquiry@pcf.org.sg",
+        "website": "https://www.pcf.org.sg/sparklecare/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "PCF Sparkle Care Active Ageing Centre (Care) @ Braddell Heights is a community-based organisation in Singapore that provides a range of services and activities to support the physical, emotional, and social well-being of seniors, promoting active ageing and enabling them to age in place with dignity."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Bukit Batok West)",
+        "address": "439 Bukit Batok West Avenue 8, #02-01, 650439",
+        "contact_number": "69705829",
+        "contact_email": "aacc.bbw@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/locations/active-ageing-centre-care-bukit-batok-west",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Bukit Batok West) is a care centre that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "Kwong Wai Shiu Care @ McNair",
+        "address": "113 McNair Road, McNair Towers, #01-01, 321113",
+        "contact_number": "64221311",
+        "contact_email": "kwsc_mcnair@kwsh.org.sg",
+        "website": "https://www.kwsh.org.sg/en/ourservices/kwscare/",
+        "operating_hours": [
+            "Mon - Fri: 7.00am - 7.00pm"
+        ],
+        "description": "Kwong Wai Shiu Care @ McNair is a nursing home and healthcare facility in Singapore that provides a range of services, including residential care, rehabilitation, and community care, to seniors and individuals with disabilities, with a focus on delivering person-centred care and promoting active ageing."
+    },
+    {
+        "name": "Kwong Wai Shiu Care @ MacPherson",
+        "address": "82 Circuit Road, MacPherson Spring (MSCP), #01-02, 370082",
+        "contact_number": "64221335",
+        "contact_email": "kwsc_macpherson@kwsh.org.sg",
+        "website": "https://www.kwsh.org.sg/en/ourservices/kwscare/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Kwong Wai Shiu Care @ MacPherson is a community care centre that provides a range of services and programmes for seniors, including day care, rehabilitation, and social activities, with the aim of supporting their physical, emotional, and social well-being."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre @ Serangoon",
+        "address": "468 Hougang Avenue 8, #01-1510, 530468",
+        "contact_number": "69701269",
+        "contact_email": "serangoonaac@sunlove.org.sg",
+        "website": "https://sunlove.org.sg/senior-activity-centre-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "Sunlove Active Ageing Centre @ Serangoon is a social service organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "MWS Active Ageing Centre - GreenTops@Sims Place",
+        "address": "63 Sims Place, #01-227, 380063",
+        "contact_number": "67471786",
+        "contact_email": "mwsaacgt@mws.sg",
+        "website": "https://www.mws.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm"
+        ],
+        "description": "MWS Active Ageing Centre - GreenTops@Sims Place is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "MWS Active Ageing Centre - Fernvale Rivergrove",
+        "address": "473A Fernvale Street, #01-17, 791473",
+        "contact_number": "64817395",
+        "contact_email": "mwsaacfvr@mws.sg",
+        "website": "https://www.mws.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "MWS Active Ageing Centre - Fernvale Rivergrove is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Jalan Besar Active Ageing Centre",
+        "address": "811 French Road, #01-112, 200811",
+        "contact_number": "62941160",
+        "contact_email": "hsiayang_kgasac@hotmail.com",
+        "website": "",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "Jalan Besar Active Ageing Centre is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Yishun Greenwalk)",
+        "address": "317B Yishun Avenue 9, #01-284, 762317",
+        "contact_number": "62009659",
+        "contact_email": "yishungreenwalk@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Yishun Greenwalk) is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Sunshine Gardens)",
+        "address": "488B Choa Chu Kang Avenue 5, #01-145, 682488",
+        "contact_number": "69127800",
+        "contact_email": "sunshinegardens@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Sunshine Gardens) is a senior activity centre in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and community engagement."
+    },
+    {
+        "name": "Precious Active Ageing Centre (SkyTerrace@Dawson)",
+        "address": "93 Dawson Road, #01-02, 142093",
+        "contact_number": "62094170",
+        "contact_email": "skyterracedawson@preciousaac.com",
+        "website": "https://www.preciousaac.com/program-services",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (SkyTerrace@Dawson) is a community-based centre that provides a supportive environment for seniors to stay active, engaged, and connected with others, offering a range of programmes and activities that promote physical and mental well-being, social interaction, and lifelong learning."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Fajar Spring)",
+        "address": "454 Fajar Road, #01-582, 670454",
+        "contact_number": "64976703",
+        "contact_email": "fajarspring@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Fajar Spring) is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and enhancing their quality of life."
+    },
+    {
+        "name": "Active Global Ghim Moh Active Ageing Centre (Care)",
+        "address": "31A Ghim Moh Link, #01-11, 272031",
+        "contact_number": "98799341",
+        "contact_email": "lakshmi@activeglobalcaregiver.com",
+        "website": "https://www.activeglobalcaregiver.sg/",
+        "operating_hours": [
+            "Mon - Sun: 8.00am - 7.00pm"
+        ],
+        "description": "Active Global Ghim Moh Active Ageing Centre (Care) is a community-based organisation in Singapore that provides care and support services to seniors, aiming to promote active ageing and improve their overall well-being through various programmes and activities."
+    },
+    {
+        "name": "TOUCHpoint@AMK 433",
+        "address": "433 Ang Mo Kio Avenue 10, #01-1415, 560433",
+        "contact_number": "68046568",
+        "contact_email": "enabled.amk@touch.org.sg",
+        "website": "https://www.touch.org.sg/about-touch/our-services/touch-active-ageing-homepage",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "TOUCHpoint@AMK 433 is a community-based, multi-service centre that provides a range of services and programmes for residents in Ang Mo Kio, particularly the elderly, low-income families, and vulnerable individuals, aiming to promote social cohesion, support, and overall well-being."
+    },
+    {
+        "name": "THK AAC @ Toa Payoh 15",
+        "address": "15 Toa Payoh Lorong 7, #01-579, 310015",
+        "contact_number": "62516504",
+        "contact_email": "AAC.TP15@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Toa Payoh 15 is an activity centre for seniors under the Thye Hua Kwan Moral Charities, providing a range of programmes and services to support the physical, emotional, and social well-being of elderly residents in the community."
+    },
+    {
+        "name": "THK AAC @ AMK 257",
+        "address": "257 Ang Mo Kio Avenue 4, #01-67, 560257",
+        "contact_number": "64599139",
+        "contact_email": "AAC.AMK257@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ AMK 257 is a senior activity centre under the Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors in Ang Mo Kio, Singapore, to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "Hannah Active Ageing Centre",
+        "address": "21 Toh Yi Drive, #02-601, 590021",
+        "contact_number": "64634596",
+        "contact_email": "info@pcs.org.sg",
+        "website": "https://pcs.org.sg/services/seniors-services/active-ageing-centres/",
+        "operating_hours": [
+            "Mon \u2013 Fri: 8.30am \u2013 6.00pm",
+            "(Closed for lunch from 12.00pm \u2013 1.00pm)"
+        ],
+        "description": "Hannah Active Ageing Centre is a social service organisation in Singapore that aims to support the physical, emotional, and social well-being of seniors, enabling them to age actively and live fulfilling lives through various programmes and services."
+    },
+    {
+        "name": "MWS Wesley Active Ageing Centre - Jalan Berseh",
+        "address": "25 Jalan Berseh, #01-142, 200025",
+        "contact_number": "62980195",
+        "contact_email": "MWSwaac@mws.sg",
+        "website": "https://mws.sg/impact-areas/socially-isolated/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "MWS Wesley Active Ageing Centre - Jalan Berseh is a senior activity centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and community engagement."
+    },
+    {
+        "name": "MWS Active Ageing Centre - Golden Lily@Pasir Ris",
+        "address": "212A Pasir Ris Street 21, #01-616, 511212",
+        "contact_number": "84995017",
+        "contact_email": "MWSaacgl@mws.sg",
+        "website": "https://www.mws.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm"
+        ],
+        "description": "MWS Active Ageing Centre - Golden Lily@Pasir Ris is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Pasir Ris, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Lions Befrienders AAC @ Clementi 367/366",
+        "address": "366 Clementi Avenue 2, #01-527, 120366",
+        "contact_number": "66814025",
+        "contact_email": "LB_CLM366_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders AAC @ Clementi 367/366 is a senior activity centre that provides a range of services and activities for seniors, including social support, recreational activities, and educational programmes, aiming to promote active ageing, alleviate loneliness, and improve the overall well-being of seniors in the community."
+    },
+    {
+        "name": "CareElderly@Circuit",
+        "address": "35 Circuit Road, #01-432, 370035",
+        "contact_number": "67478782",
+        "contact_email": "CareElderly_Circuit@ccsscares.sg",
+        "website": "https://www.ccsscares.sg/careelderly/",
+        "operating_hours": [
+            "Mon, Tue, Thu, Fri: 9.00am - 5.30pm",
+            "Wed: 2.00pm - 5.30pm",
+            "Sat: 9.00am - 12.30pm"
+        ],
+        "description": "CareElderly@Circuit is a community outreach programme in Singapore that provides support and care services to vulnerable and isolated elderly residents living in HDB estates, with the aim of improving their quality of life and enabling them to age in place."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Ang Mo Kio 469",
+        "address": "469 Ang Mo Kio Ave 10, #01-940, 560469",
+        "contact_number": "64510898",
+        "contact_email": "seniorservice@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Ang Mo Kio 469 is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Ang Mo Kio 420",
+        "address": "420 Ang Mo Kio Ave 10, #01-1143, 560420",
+        "contact_number": "64535364",
+        "contact_email": "seniorservice@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Ang Mo Kio 420 is a community-based organization that provides a range of programs and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "SASCO@WestCoast AAC (Care)",
+        "address": "704 West Coast Road, #01-431, 120704",
+        "contact_number": "98389974",
+        "contact_email": "wcaac@sasco.org.sg",
+        "website": "https://sasco.org.sg/our-services/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am \u2013 5.30pm"
+        ],
+        "description": "SASCO@WestCoast AAC (Care) is a senior activity centre in Singapore that provides care and support services to vulnerable seniors, aiming to improve their quality of life and enable them to age in place within the community."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre @ Chai Chee",
+        "address": "31 Chai Chee Avenue, #01-150, 461031",
+        "contact_number": "68760153",
+        "contact_email": "chaicheeaac@sunlove.org.sg",
+        "website": "https://sunlove.org.sg/senior-activity-centre-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "Sunlove Active Ageing Centre @ Chai Chee is a community outreach and drop-in centre that provides social support, recreational activities, and basic care services to vulnerable seniors, with the aim of promoting active ageing and improving their overall well-being."
+    },
+    {
+        "name": "Orange Valley Active Ageing Centre@ Woodlands Peak",
+        "address": "302A Woodlands Street 31, #01-327, 731302",
+        "contact_number": "63621756",
+        "contact_email": "umajrm@orangevalley.sg",
+        "website": "https://orangevalley.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Orange Valley Active Ageing Centre@ Woodlands Peak is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and healthily."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Compassvale Ancilla)",
+        "address": "279C Sengkang East Ave, #01-541, 543279",
+        "contact_number": "63849711",
+        "contact_email": "compassvaleancilla@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Compassvale Ancilla) is a senior activity centre in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of older adults, promoting active ageing and community engagement."
+    },
+    {
+        "name": "TOUCHpoint@Yishun 436",
+        "address": "436 Yishun Avenue 11, #01-224, 760436",
+        "contact_number": "64814158",
+        "contact_email": "enabled.yishun436@touch.org.sg",
+        "website": "https://www.touch.org.sg/about-touch/our-services/touch-active-ageing-homepage",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "TOUCHpoint@Yishun 436 is a community-based, multi-service centre that provides a range of services and programmes for residents in the Yishun estate, with a focus on supporting low-income and vulnerable families, children, and seniors."
+    },
+    {
+        "name": "THK AAC @ Boon Lay",
+        "address": "190 Boon Lay Drive, #01-242, 640190",
+        "contact_number": "62643455",
+        "contact_email": "aac.boonlay@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Boon Lay is a senior activity centre operated by Thye Hua Kwan Moral Society, a voluntary welfare organisation in Singapore, providing a range of services and activities for seniors to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "THK AAC @ Bedok",
+        "address": "12 Bedok South Avenue 2, #01-610, 460012",
+        "contact_number": "62422483",
+        "contact_email": "aac.bedok@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Bedok is a senior activity centre under the Thye Hua Kwan Moral Society, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve the quality of life for seniors in the community."
+    },
+    {
+        "name": "Evergreen Circle Active Ageing Centre",
+        "address": "827A Tampines Street 81, #02-350, 521827",
+        "contact_number": "67866826",
+        "contact_email": "ecircleenquiry@pcs.org.sg",
+        "website": "https://pcs.org.sg/services/seniors-services/active-ageing-centres/",
+        "operating_hours": [
+            "Mon \u2013 Fri: 8.30am \u2013 6.00pm",
+            "(Closed for lunch from 12.00pm \u2013 1.00pm)"
+        ],
+        "description": "Evergreen Circle Active Ageing Centre is a community-based organisation in Singapore that aims to promote active ageing and improve the quality of life for seniors through a range of programmes and services, including social activities, educational workshops, exercise classes, and support services, to foster a sense of community and enable seniors to age with dignity and purpose."
+    },
+    {
+        "name": "Muhammadiyah Active Ageing Centre",
+        "address": "701B Yishun Avenue 5, Golden Palms, #02-612, 762701",
+        "contact_number": "62590968",
+        "contact_email": "msac@muhammadiyah.org.sg",
+        "website": "https://mhcc.muhammadiyah.org.sg/senior-activity-centre-yishun/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm"
+        ],
+        "description": "Muhammadiyah Active Ageing Centre is a social service organisation in Singapore that provides a range of programmes and services to support the health, social and emotional well-being of seniors, with a focus on promoting active ageing and community engagement."
+    },
+    {
+        "name": "Loving Heart Active Ageing Centre (318A Jurong East)",
+        "address": "318A Jurong East Ave 1, #02-308, 601318",
+        "contact_number": "68972646",
+        "contact_email": "aac@lovingheart.org.sg",
+        "website": "https://lovingheart.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.30pm"
+        ],
+        "description": "Loving Heart Active Ageing Centre is a social service organization that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in the community, with the aim of promoting active ageing and improving their quality of life."
+    },
+    {
+        "name": "Lions Befrienders AAC @Ang Mo Kio 318",
+        "address": "318 Ang Mo Kio Avenue 1, #01-1453, 560318",
+        "contact_number": "66814900",
+        "contact_email": "LB_AMK318_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders AAC @Ang Mo Kio 318 is a social service organisation that provides befriending and caring services to seniors, with the aim of alleviating loneliness and social isolation among the elderly in Singapore."
+    },
+    {
+        "name": "Lions Befrienders AAC @Tampines 434",
+        "address": "434 Tampines St 43, #01-77, 520434",
+        "contact_number": "66814928",
+        "contact_email": "lb_tpn434_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders Association Active Ageing Centre (AAC) at Tampines 434 is a social service organisation that provides a range of community-based services and programmes to support vulnerable seniors in Singapore, promoting active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "Lions Befrienders AAC @Clementi 420A",
+        "address": "420A Clementi Ave 1, #02-03, 121420",
+        "contact_number": "66814908",
+        "contact_email": "lb_clm420_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders AAC @Clementi 420A is a senior activity centre that provides a range of services and activities for seniors, including social support, recreational activities, and educational programmes, with the aim of promoting active ageing and alleviating social isolation among the elderly in the community."
+    },
+    {
+        "name": "Jia Ying Active Ageing Centre - Branch",
+        "address": "25 Hougang Ave 3, #01-442, 530025",
+        "contact_number": "62815025",
+        "contact_email": "enquiries@jiaying.org",
+        "website": "https://www.jiaying.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.30am \u2013 6.00pm"
+        ],
+        "description": "Jia Ying Active Ageing Centre - Branch is a social service organization in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and healthily."
+    },
+    {
+        "name": "Jia Ying Active Ageing Centre",
+        "address": "19 Hougang Ave 3, #01-187, 530019",
+        "contact_number": "62815025",
+        "contact_email": "enquiries@jiaying.org",
+        "website": "https://www.jiaying.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.30am \u2013 6.00pm"
+        ],
+        "description": "Jia Ying Active Ageing Centre is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Filos@Chai Chee",
+        "address": "22 CHAI CHEE ROAD, #01-538, 461022",
+        "contact_number": "62448107",
+        "contact_email": "info@filos.sg",
+        "website": "https://www.filos.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Filos Community Services at Chai Chee is a non-profit organization that provides a range of community services and programmes to support the needs of the elderly, low-income families, and individuals in need in the Chai Chee estate and surrounding areas."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Hougang)",
+        "address": "174A Hougang Ave 1, #01-1505, 531174",
+        "contact_number": "65380234",
+        "contact_email": "fy-hgaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Hougang) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Hougang, Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Holland Close)",
+        "address": "1 Holland Close, #02-115, 271001",
+        "contact_number": "67744044",
+        "contact_email": "fy-hcaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Holland Close) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Blossom Seeds Active Ageing Centre @ East Canberra",
+        "address": "105 Canberra Street, #02-01/06, 750105",
+        "contact_number": "98156389",
+        "contact_email": "activities@blossomseeds.sg",
+        "website": "https://www.blossomseeds.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Blossom Seeds Active Ageing Centre @ East Canberra is a community-based organization that aims to promote active ageing and improve the quality of life for seniors in Singapore, providing a range of programmes and services that foster social connections, physical activity, and mental well-being."
+    },
+    {
+        "name": "AWWA Active Ageing Centre",
+        "address": "123 Ang Mo Kio Avenue 6, #01-4011, 560123",
+        "contact_number": "65116690",
+        "contact_email": "contactus@awwa.org.sg",
+        "website": "https://www.awwa.org.sg/our-services/seniors/active-ageing-centre/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm"
+        ],
+        "description": "AWWA Active Ageing Centre is a social service organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and healthily."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Punggol 677B",
+        "address": "677B Punggol Drive, #01-774, 822677",
+        "contact_number": "69049817",
+        "contact_email": "Laichaihar@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Punggol 677B is a community-based organization that provides a range of programs and services to support the physical, emotional, and social well-being of seniors in Punggol, Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Ang Mo Kio 510",
+        "address": "510 Ang Mo Kio Ave 8, #01-2556, 560510",
+        "contact_number": "62511385",
+        "contact_email": "seniorservice@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Ang Mo Kio 510 is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Sengkang 182",
+        "address": "182 Rivervale Crescent, #01-311, 540182",
+        "contact_number": "63850260",
+        "contact_email": "annielim@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Sengkang 182 is a community-based organization that provides a range of programs and services to support the physical, emotional, and social well-being of seniors in Sengkang, Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Nee Soon East",
+        "address": "260 YISHUN STREET 22, #01-97, 760260",
+        "contact_number": "80212717",
+        "contact_email": "nseactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Nee Soon East is a centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Nee Soon Central",
+        "address": "766 YISHUN AVENUE 3, #01-295, 760766",
+        "contact_number": "80212721",
+        "contact_email": "nscactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Nee Soon Central is a centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Presbyterian Eldercare @ Potong Pasir",
+        "address": "108 POTONG PASIR AVENUE 1, #01-488, 350108",
+        "contact_number": "60118290",
+        "contact_email": "peppmdcenquiry@pcs.org.sg",
+        "website": "https://pcs.org.sg/services/seniors/active-ageing-centre/",
+        "operating_hours": [
+            "Mon \u2013 Fri: 8.30am \u2013 6.00pm",
+            "(Closed for lunch from 12.00pm to 1.00pm)"
+        ],
+        "description": "Presbyterian Eldercare @ Potong Pasir is a voluntary welfare organisation that provides a range of eldercare services to support the physical, emotional, and social well-being of seniors in Singapore, with a focus on serving the community in Potong Pasir and surrounding areas."
+    },
+    {
+        "name": "Active Global Telok Blangah Active Ageing Centre (Care)",
+        "address": "92 TELOK BLANGAH STREET 31, #01-255, 100092",
+        "contact_number": "65360086",
+        "contact_email": "lakshmi@activeglobalcaregiver.com",
+        "website": "https://www.activeglobalcaregiver.sg/",
+        "operating_hours": [
+            "Mon - Fri: 7.00am - 8.00pm",
+            "Sat, Sun & Public Holiday: 9.00am - 5.00pm"
+        ],
+        "description": "Active Global Telok Blangah Active Ageing Centre (Care) is a community-based organisation that provides care and support services to seniors in Singapore, aiming to promote active ageing and improve their overall well-being through various programmes and activities."
+    },
+    {
+        "name": "Tzu Chi SEEN @ Nanyang",
+        "address": "712B JURONG WEST STREET 71, #01-203, 642712",
+        "contact_number": "63559068",
+        "contact_email": "sac@tzuchi.org.sg",
+        "website": "https://www.tzuchi.org.sg/en/news-and-stories/local-news/active-aging-starts-with-seen/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "Tzu Chi SEEN @ Nanyang is a collegiate-based chapter of the Tzu Chi Foundation, a Buddhist humanitarian organization, operating in Nanyang Technological University, Singapore, with the aim of promoting community service, environmental conservation, and character development among its members and the community."
+    },
+    {
+        "name": "Active Global @ Fernvale Glades",
+        "address": "461C SENGKANG WEST WAY, 793461",
+        "contact_number": "65360086",
+        "contact_email": "lakshmi@activeglobalcaregiver.com",
+        "website": "https://www.activeglobalcaregiver.sg/",
+        "operating_hours": [
+            "Mon - Fri: 7.00am - 8.00pm",
+            "Sat, Sun and Public Holiday: 9.00am - 5.00pm"
+        ],
+        "description": "Active Global @ Fernvale Glades is a senior care centre in Singapore that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "St Luke\u2019s Eldercare Active Ageing Centre (Care) @ Chong Pang",
+        "address": "113 Yishun Ring Road, #01-457, 760113",
+        "contact_number": "80215194",
+        "contact_email": "cpcactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm"
+        ],
+        "description": "St Luke's Eldercare Active Ageing Centre (Care) @ Chong Pang is a senior activity centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Goodlife Studio (Bukit Purmei)",
+        "address": "108 Bukit Purmei Road, #01-105, 090108",
+        "contact_number": "62500244",
+        "contact_email": "GoodLife-BP@montfortcare.org.sg",
+        "website": "https://www.goodlife.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Goodlife Studio (Bukit Purmei) is a yoga and wellness studio in Singapore offering various yoga classes, workshops, and meditation sessions to promote physical, mental, and emotional well-being."
+    },
+    {
+        "name": "Goodlife Studio (Bedok)",
+        "address": "613A Bedok Reservoir Road, 471613",
+        "contact_number": "63123988",
+        "contact_email": "GoodlifeBD@montfortcare.org.sg",
+        "website": "https://www.goodlife.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Goodlife Studio (Bedok) is a yoga and wellness studio in Singapore that offers a variety of yoga classes, workshops, and meditation sessions for individuals of all levels, aiming to promote physical, mental, and emotional well-being."
+    },
+    {
+        "name": "Cornerstone@ChengSan Active Ageing Centre",
+        "address": "591A Ang Mo Kio Street 51, #01-35, 561591",
+        "contact_number": "69886967",
+        "contact_email": "senior@cornerstoneservices.org.sg",
+        "website": "https://www.cornerstoneservices.org.sg/senior-outreach",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "Cornerstone@ChengSan Active Ageing Centre is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Sarah Active Ageing Centre",
+        "address": "105 Jalan Bukit Merah, #02-1912, 160105",
+        "contact_number": "62712125",
+        "contact_email": "sarahenquiry@pcs.org.sg",
+        "website": "https://pcs.org.sg/services/seniors-services/active-ageing-centres/",
+        "operating_hours": [
+            "Mon \u2013 Fri: 8.30am \u2013 6.00pm",
+            "(Closed for lunch from 12.00pm \u2013 1.00pm)"
+        ],
+        "description": "Sarah Active Ageing Centre is a social service agency in Singapore that aims to support the physical, emotional, and social well-being of seniors, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "Martha Active Ageing Centre",
+        "address": "364 Upper Serangoon Road, #01-01, 530364",
+        "contact_number": "67026535",
+        "contact_email": "marthaenquiry@pcs.org.sg",
+        "website": "https://pcs.org.sg/services/seniors-services/active-ageing-centres/",
+        "operating_hours": [
+            "Mon \u2013 Fri: 8.30am \u2013 6.00pm",
+            "(Closed for lunch from 12.00pm \u2013 1.00pm)"
+        ],
+        "description": "Martha Active Ageing Centre is a social service organisation in Singapore that aims to promote active ageing and improve the quality of life for seniors through a range of programmes and services, including social activities, educational workshops, exercise classes, and support services."
+    },
+    {
+        "name": "Esther Active Ageing Centre",
+        "address": "61 Strathmore Avenue, #01-02, 141061",
+        "contact_number": "62514960",
+        "contact_email": "estherenquiry@pcs.org.sg",
+        "website": "https://pcs.org.sg/services/seniors-services/active-ageing-centres/",
+        "operating_hours": [
+            "Mon \u2013 Fri: 8.30am \u2013 6.00pm",
+            "(Closed for lunch from 12.00pm \u2013 1.00 pm)"
+        ],
+        "description": "Esther Active Ageing Centre is a non-profit organization in Singapore that aims to promote active ageing and improve the quality of life for seniors through a range of programmes and services, including social activities, educational workshops, exercise classes, and health screenings, with the goal of fostering a supportive community that enables seniors to stay physically, mentally, and socially active."
+    },
+    {
+        "name": "Goodlife Studio (Yishun)",
+        "address": "838 Yishun Street 81, #01-322, 760838",
+        "contact_number": "64848040",
+        "contact_email": "montfortcare.aac.yishun838@gmail.com",
+        "website": "https://www.montfortcare.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Goodlife Studio (Yishun) is a fitness studio in Singapore that offers a variety of group fitness classes, personal training, and wellness programs to promote a healthy and active lifestyle."
+    },
+    {
+        "name": "Goodlife Studio (Marine Parade)",
+        "address": "15 Marine Terrace, #01-18, 440015",
+        "contact_number": "64450570",
+        "contact_email": "contact@goodlife.org.sg",
+        "website": "https://www.goodlife.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Goodlife Studio (Marine Parade) is a yoga and wellness studio in Singapore that offers a variety of yoga classes, workshops, and meditation sessions for individuals of all levels, aiming to promote physical, mental, and emotional well-being."
+    },
+    {
+        "name": "Lions Befrienders AAC @Bendemeer 32",
+        "address": "32 Bendemeer Road, #01-799, 330032",
+        "contact_number": "66814904",
+        "contact_email": "LB_BDR32_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders Association Active Ageing Centre (AAC) at Bendemeer is a social service organisation that provides a range of community-based services and programmes to support the physical, emotional, and social well-being of seniors in Singapore, with the aim of promoting active ageing and alleviating social isolation among the elderly."
+    },
+    {
+        "name": "Lions Befrienders AAC @Mei Ling 150",
+        "address": "150 Mei Ling Street, #01-53, 141150",
+        "contact_number": "66814916",
+        "contact_email": "lb_mel150_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders AAC @Mei Ling 150 is a social service organisation that provides support and care to vulnerable seniors in Singapore, with a focus on active ageing, befriending, and community engagement."
+    },
+    {
+        "name": "Lions Befrienders AAC @Ghim Moh 18",
+        "address": "18 Ghim Moh Road, #01-115, 270018",
+        "contact_number": "66814912",
+        "contact_email": "lb_ghm018_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders AAC @Ghim Moh 18 is a social service organisation that provides care and support to seniors, with a focus on active ageing, befriending, and community engagement, aiming to enhance the well-being and quality of life of the elderly in Singapore."
+    },
+    {
+        "name": "St. Andrew's Active Ageing Centre (Care) Dover",
+        "address": "4 DOVER ROAD, 130004",
+        "contact_number": "98209109",
+        "contact_email": "aac_dover@sasc.org.sg",
+        "website": "https://www.samh.org.sg/st-andrews-senior-care/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "St. Andrew's Active Ageing Centre (Care) Dover is a social service organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, with a focus on promoting active ageing and community engagement."
+    },
+    {
+        "name": "Stroke Support Station Ltd @ Jurong Point",
+        "address": "1 JURONG WEST CENTRAL 2, #06-01, 648886",
+        "contact_number": "64733500",
+        "contact_email": "aac.boonlay@s3.org.sg",
+        "website": "https://www.s3.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.30pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "Stroke Support Station Ltd at Jurong Point is a non-profit organization in Singapore that provides rehabilitation services and support to stroke survivors and their caregivers, aiming to help them regain independence and reintegrate into the community."
+    },
+    {
+        "name": "GoodLife Studio (Tiong Bahru)",
+        "address": "10B BOON TIONG ROAD, #01-539, 164010",
+        "contact_number": "85220537",
+        "contact_email": "goodlifestudio.south@montfortcare.org.sg",
+        "website": "https://montfortcare.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am to 6.00pm"
+        ],
+        "description": "GoodLife Studio (Tiong Bahru) is a yoga and wellness studio in Singapore that offers a variety of yoga classes, workshops, and private sessions for individuals of all levels, aiming to promote physical, mental, and emotional well-being."
+    },
+    {
+        "name": "Loving Heart Multi-Service Centre",
+        "address": "210 JURONG EAST STREET 21, #01-389, 600210",
+        "contact_number": "68974766",
+        "contact_email": "aac@lovingheart.org.sg",
+        "website": "https://www.lovingheart.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.30pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Loving Heart Multi-Service Centre is a voluntary welfare organisation in Singapore that provides a range of services and programmes to support vulnerable individuals and families, including children, youth, and seniors, with the aim of promoting their well-being and empowering them to lead fulfilling lives."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Boon Lay)",
+        "address": "179 BOON LAY DRIVE, #01-448, 640179",
+        "contact_number": "65604368",
+        "contact_email": "aac.bl@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Boon Lay) is a community-based care centre that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "St. Andrew's Active Ageing Centre (Care) Bedok South",
+        "address": "152A BEDOK SOUTH ROAD, #02-01, 461152",
+        "contact_number": "63200516",
+        "contact_email": "sasc_bedoksouth@sasc.org.sg",
+        "website": "https://www.samh.org.sg/st-andrews-senior-care/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St. Andrew's Active Ageing Centre (Care) Bedok South is a social service organisation that provides care and support to seniors, enabling them to age actively and live independently in the community through a range of programmes and services."
+    },
+    {
+        "name": "St. Andrew's Active Ageing Centre (Care) Bedok North",
+        "address": "223 BEDOK NORTH DRIVE, #04-01, 460223",
+        "contact_number": "63200517",
+        "contact_email": "sasc_bedoknorth@sasc.org.sg",
+        "website": "https://www.samh.org.sg/st-andrews-senior-care/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St. Andrew's Active Ageing Centre (Care) Bedok North is a social service organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in the Bedok North community, enabling them to age actively and live independently."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Northshore",
+        "address": "417 NORTHSHORE DRIVE, #01-03, 820417",
+        "contact_number": "86850772",
+        "contact_email": "nshactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Northshore is a social service organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Anchorvale",
+        "address": "353 ANCHORVALE LANE, #01-01, 540353",
+        "contact_number": "86851462",
+        "contact_email": "achactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Anchorvale is a senior activity centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "FaithActs (Margaret Drive)",
+        "address": "40A MARGARET DRIVE, #01-07, 141040",
+        "contact_number": "63397611",
+        "contact_email": "info@faithacts.org.sg",
+        "website": "https://www.faithacts.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "FaithActs is a non-profit community service organization that provides support and services to vulnerable populations, including low-income families, at-risk youths, and the elderly, with the aim of empowering them to overcome challenges and achieve stability and self-sufficiency."
+    },
+    {
+        "name": "Lentor Health AAC(Care)@TLR",
+        "address": "51 LENTOR AVENUE, 786876",
+        "contact_number": "92769318",
+        "contact_email": "aac.tlr@lentorhealth.com",
+        "website": "https://lentorhealth.com",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "Lentor Health AAC(Care)@TLR appears to be a healthcare organization in Singapore that provides adult day care and rehabilitation services, likely catering to the needs of elderly and individuals requiring care and support."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre (Care) @ Ang Mo Kio",
+        "address": "557 ANG MO KIO AVENUE 10, #01-1874, 560557",
+        "contact_number": "64521422",
+        "contact_email": "angmokioscc@sunlove.org.sg",
+        "website": "https://www.sunlove.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm",
+            "Sat: 8.00am - 12.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "Sunlove Active Ageing Centre (Care) @ Ang Mo Kio is a social service organisation that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being among the elderly in the community."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Hougang",
+        "address": "126 HOUGANG AVENUE 1, #01-1506, 530126",
+        "contact_number": "80213979",
+        "contact_email": "hgcactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Hougang is a social service agency that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to enable them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Golden Years",
+        "address": "831 HOUGANG CENTRAL, #01-502, 530831",
+        "contact_number": "80214269",
+        "contact_email": "gycactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Golden Years is a senior activity centre in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Clementi",
+        "address": "602 CLEMENTI WEST STREET 1, #01-25, 120602",
+        "contact_number": "80217902",
+        "contact_email": "cmcactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Clementi is a senior activity centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in the community, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Changkat",
+        "address": "350 TAMPINES STREET 33, #01-438, 520350",
+        "contact_number": "80213130",
+        "contact_email": "ckcactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Changkat is a senior activity centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Bukit Timah",
+        "address": "310 CLEMENTI AVENUE 4, #01-263, 120310",
+        "contact_number": "80215143",
+        "contact_email": "btcactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Bukit Timah is a care centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Ayer Rajah",
+        "address": "150A PANDAN GARDENS, #01-01, 609342",
+        "contact_number": "80214270",
+        "contact_email": "arcactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Ayer Rajah is a community outreach and day care centre that provides social and recreational activities, as well as support services, to seniors in the Ayer Rajah area, aiming to promote active ageing, social interaction, and overall well-being among the elderly."
+    },
+    {
+        "name": "St Luke's ElderCare Active Ageing Centre (Care) @ Bishan",
+        "address": "152B BISHAN STREET 11, #01-271, 572152",
+        "contact_number": "98472243",
+        "contact_email": "bshactiveageing@slec.org.sg",
+        "website": "https://www.slec.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "St Luke's ElderCare Active Ageing Centre (Care) @ Bishan is a day care centre that provides social and recreational activities, as well as support services, to seniors in Singapore, aiming to promote active ageing, social interaction, and overall well-being among the elderly."
+    },
+    {
+        "name": "SNM AAC (Care)@Woodlands",
+        "address": "861 WOODLANDS STREET 83, #01-170, 730861",
+        "contact_number": "69559539",
+        "contact_email": "friends@snm.org.sg",
+        "website": "https://sreenarayanamission.org/our-services/senior-care-centre/",
+        "operating_hours": [
+            "Mon-Fri: 9.00am - 5.30pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "SNM AAC (Care)@Woodlands is a day care centre for seniors in Singapore, providing a range of services and activities to support the physical, emotional, and social well-being of elderly individuals, with a focus on those with dementia and other age-related conditions."
+    },
+    {
+        "name": "Sheng Hong Active Ageing Centre (Care) @ Sennett",
+        "address": "175 MACPHERSON ROAD, 348537",
+        "contact_number": "62390933",
+        "contact_email": "aah@shenghong.org.sg",
+        "website": "https://shenghong.org.sg/active-ageing-hub/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "Sheng Hong Active Ageing Centre (Care) @ Sennett is a social service organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, with the aim of promoting active ageing and improving their quality of life."
+    },
+    {
+        "name": "Ren Ci AAC (Care) @ Bukit Batok St. 52",
+        "address": "31 BUKIT BATOK STREET 52, 659251",
+        "contact_number": "66652005",
+        "contact_email": "bb_friends@renci.org.sg",
+        "website": "https://www.renci.org.sg/Our-Services/Nursing-Home/-Friends-Ren-Ci",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.30pm",
+            "Closed on Sat, Sun & Public Holiday",
+            "(Half day on eve of PH)"
+        ],
+        "description": "Ren Ci AAC (Anglican Active Ageing Centre) @ Bukit Batok St. 52 is a day care centre for seniors, providing a range of services and activities to support their physical, emotional, and social well-being, with the aim of enabling them to age actively and independently in the community."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Tampines)",
+        "address": "1 TAMPINES STREET 22, #01-02, 529367",
+        "contact_number": "94572665",
+        "contact_email": "SDC-Tampines_AAP@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Tampines) is a centre that provides care and support services for seniors, aiming to promote active ageing and improve their overall well-being through various activities, programmes, and services."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Pasir Ris Central)",
+        "address": "112 PASIR RIS STREET 11, #01-657, 510112",
+        "contact_number": "82922681",
+        "contact_email": "SDC-PasirRis_AAP@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Pasir Ris Central) is a centre that provides care and support services for seniors, aiming to promote active ageing and improve their overall well-being through various activities, programmes, and services."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Marsiling)",
+        "address": "172 WOODLANDS STREET 13, #01-315, 730172",
+        "contact_number": "82922504",
+        "contact_email": "SDC-Marsiling_AAP@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sat, Sun and Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Marsiling) is a day care centre that provides care and support services to seniors, enabling them to remain active, healthy, and engaged in their community."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Heartbeat @ Bedok)",
+        "address": "11 BEDOK NORTH STREET 1, #02-02, 469662",
+        "contact_number": "94884573",
+        "contact_email": "SDC-Bedok_AAP@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Heartbeat @ Bedok) is a centre that provides care and support services for seniors, aiming to promote active ageing and improve their overall well-being through various activities, programmes, and services."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Wisma Geylang Serai)",
+        "address": "1 ENGKU AMAN TURN, #03-04, 408528",
+        "contact_number": "94884575",
+        "contact_email": "SDC-GeylangSerai_AAP@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) at Wisma Geylang Serai is a centre that provides care and support services for seniors, aiming to promote active ageing and improve their overall well-being through various activities, programmes, and services."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Bukit Merah Silat)",
+        "address": "141 JALAN BUKIT MERAH, #01-1172, 160141",
+        "contact_number": "82922677",
+        "contact_email": "SDC-Silat_APP@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/services/social-activities",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: For events only",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Bukit Merah Silat) is a care centre that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "Kwong Wai Shiu Care @ Potong Pasir",
+        "address": "51 POTONG PASIR AVENUE 1, 358400",
+        "contact_number": "68560063",
+        "contact_email": "david_wong@kwsh.org.sg",
+        "website": "https://www.kwsh.org.sg/en/contactus/kwshptp/",
+        "operating_hours": [
+            "Mon - Fri: 7.00am - 7.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "Kwong Wai Shiu Care @ Potong Pasir is a community care centre that provides a range of healthcare and social services to seniors and vulnerable individuals in the community, aiming to support their physical, emotional, and social well-being."
+    },
+    {
+        "name": "Hua Mei AAC (Care) @ ComSA Whampoa",
+        "address": "300 WHAMPOA DRIVE, 327737",
+        "contact_number": "66619539",
+        "contact_email": "comsa_cd@tsaofoundation.org",
+        "website": "https://tsaofoundation.org/towards-successful-ageing/comsa/about-comsa",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "Hua Mei AAC (Active Ageing Centre) @ ComSA Whampoa is a community outreach programme that provides care and support services to seniors, enabling them to age in place within the community, and aims to promote active ageing through various activities and programmes."
+    },
+    {
+        "name": "Adventist Nursing and Rehabilitation Centre",
+        "address": "128 PENDING ROAD, #01-328, 670128",
+        "contact_number": "67600266",
+        "contact_email": "administrator@anrc.org.sg",
+        "website": "https://www.anrc.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5:30pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "Adventist Nursing and Rehabilitation Centre is a Christian healthcare organisation in Singapore that provides a range of services including nursing care, rehabilitation, and therapy to individuals in need, with a focus on holistic care and support for the physical, emotional, and spiritual well-being of its clients."
+    },
+    {
+        "name": "SNM AAC@ Race Course",
+        "address": "394 RACE COURSE ROAD, 218649",
+        "contact_number": "69559555",
+        "contact_email": "snmcp@snm.org.sg",
+        "website": "https://sreenarayanamission.org/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00 pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "Singapore National Malay Organisation Athletes' Achievement Awards Ceremony at Race Course, however I couldn't find any information about the organisation \"SNM AAC@ Race Course\" in Singapore, I found a possible match that might be close, but I couldn't confirm it."
+    },
+    {
+        "name": "House of Joy Tampines GreenWeave",
+        "address": "610 TAMPINES NORTH DRIVE 1, #01-01, 520610",
+        "contact_number": "88312721",
+        "contact_email": "hojtampinesgreenweave@chcsa.org.sg",
+        "website": "https://www.chcsa.org.sg/house-of-joy",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm",
+            "Sat: 9:30am - 12:30pm (Volunteer Befriending Programme)"
+        ],
+        "description": "House of Joy is a non-profit organization that provides a community-based after-school programme for children and youth from disadvantaged backgrounds, offering a safe and supportive environment for them to learn, grow, and develop life skills."
+    },
+    {
+        "name": "House of Joy Mountbatten",
+        "address": "12 PINE CLOSE, #01-85, 391012",
+        "contact_number": "63488019",
+        "contact_email": "hojmountbatten@chcsa.org.sg",
+        "website": "https://www.chcsa.org.sg/house-of-joy",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm",
+            "Sat: 9:30am - 12:30pm (Volunteer Befriending Programme)"
+        ],
+        "description": "House of Joy Mountbatten is a non-profit organization in Singapore that provides a safe and supportive environment for vulnerable individuals, including the elderly and those with intellectual disabilities, offering them care, companionship, and opportunities for social interaction and personal growth."
+    },
+    {
+        "name": "FRCS Active Ageing Centre",
+        "address": "386 BUKIT BATOK WEST AVENUE 5, #01-348, 650386",
+        "contact_number": "88860545",
+        "contact_email": "ecc@frcs.sg",
+        "website": "https://frcs.sg/ecc/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat & Sun: Closed"
+        ],
+        "description": "The FRCS Active Ageing Centre is a community-based organisation in Singapore that aims to promote active ageing and support the well-being of seniors through a range of programmes and services, including social activities, educational workshops, and health and wellness initiatives."
+    },
+    {
+        "name": "FaithActs (Commonwealth Drive)",
+        "address": "50 COMMONWEALTH DRIVE, #01-506, 142050",
+        "contact_number": "63397611",
+        "contact_email": "info@faithacts.org.sg",
+        "website": "https://www.faithacts.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "FaithActs is a non-profit community service organization that provides support and services to vulnerable populations, including low-income families, at-risk youths, and the elderly, with the aim of empowering them to overcome challenges and achieve stability and self-sufficiency."
+    },
+    {
+        "name": "ECONLIFE! Hub @ Yung Kuang",
+        "address": "175B YUNG KUANG ROAD, #01-27, 612175",
+        "contact_number": "62512533",
+        "contact_email": "elh.ykg@econhealthcare.com",
+        "website": "https://www.econhealthcare.com",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm (Alternate)"
+        ],
+        "description": "ECONLIFE! Hub @ Yung Kuang is a community-based organisation that aims to provide support and resources to low-income families and individuals in Singapore, focusing on areas such as education, employment, and social welfare."
+    },
+    {
+        "name": "BCARE AAC @ Compassvale",
+        "address": "287A COMPASSVALE CRESCENT, #01-151, 541287",
+        "contact_number": "66100802",
+        "contact_email": "sac_admin@bcare.org.sg",
+        "website": "https://www.bcare.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 8.30am - 12.30pm",
+            "Closed on Sun & Public Holiday"
+        ],
+        "description": "BCARE AAC @ Compassvale is a day activity centre that provides care and support services to adults with autism, helping them to develop life skills, social skills, and independence through various activities and programmes."
+    },
+    {
+        "name": "Adventist Active Centre @ Kallang Trivista",
+        "address": "8 UPPER BOON KENG ROAD, #01-02, 380008",
+        "contact_number": "69044688",
+        "contact_email": "cchoo@adventistactive.sg",
+        "website": "https://adventisthome.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "The Adventist Active Centre @ Kallang Trivista is a community-based centre operated by the Seventh-day Adventist Church in Singapore, offering a range of activities, services, and programs focused on promoting holistic wellness, community engagement, and spiritual growth for people of all ages."
+    },
+    {
+        "name": "Adventist Active Centre @ Golden Peony",
+        "address": "530A JURONG WEST AVENUE 1, #01-907, 641530",
+        "contact_number": "63345322",
+        "contact_email": "pzlin@adventistactive.sg",
+        "website": "https://adventisthome.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "The Adventist Active Centre @ Golden Peony is a community-based organization in Singapore that provides holistic programs and services for seniors, focusing on physical, emotional, and spiritual well-being, with the goal of promoting healthy ageing and enhancing the quality of life for older adults."
+    },
+    {
+        "name": "Adventist Active Centre @ Golden Clover",
+        "address": "196 KIM KEAT AVENUE, #01-506, 310196",
+        "contact_number": "92959518",
+        "contact_email": "gchong@adventistactive.sg",
+        "website": "https://adventisthome.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm",
+            "Closed on Sat, Sun & Public Holiday"
+        ],
+        "description": "The Adventist Active Centre @ Golden Clover is a community-based organization in Singapore that provides a range of activities, services, and programs for people of all ages, with a focus on promoting holistic wellness, community engagement, and spiritual growth, in line with the values and principles of the Seventh-day Adventist Church."
+    },
+    {
+        "name": "Fajar Road AAC",
+        "address": "406 FAJAR ROAD, #01-295, 670406",
+        "contact_number": "63704162",
+        "contact_email": "fy-fjaac@fycs.org",
+        "website": "https://www.fycs.org",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fajar Road AAC, also known as Ang Mo Kio - Admiralty Constituency's Fajar Road Activity Centre for Seniors or Fajar Road Active Ageing Committee, appears to be a community-focused organization in Singapore that aims to support the well-being and engagement of seniors through various activities and services."
+    },
+    {
+        "name": "Orange Valley Active Ageing Centre (Care) @ Alkaff Crescent",
+        "address": "115C ALKAFF CRESCENT, ALKAFF LAKEVIEW, #03-01, 343115",
+        "contact_number": "64994689",
+        "contact_email": "aaccac@orangevalley.sg",
+        "website": "https://orangevalley.sg/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Orange Valley Active Ageing Centre (Care) @ Alkaff Crescent is a care centre that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being among the elderly in Singapore."
+    },
+    {
+        "name": "Active Ageing Centre (Care) @ Teck Whye Vista",
+        "address": "153 JALAN TECK WHYE, #03-151, 680153",
+        "contact_number": "90936887",
+        "contact_email": "senior@reach.org.sg",
+        "website": "https://reach.org.sg/",
+        "operating_hours": [
+            "Mon - Wed & Fri: 9.00am - 5.30pm",
+            "Thu: 1.30pm - 5.30pm"
+        ],
+        "description": "Active Ageing Centre (Care) @ Teck Whye Vista is a community-based centre that provides care and support services to seniors, enabling them to age actively and healthily within their community."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Jurong Central Plaza)",
+        "address": "493 Jurong West Street 41, #02-01, 640493",
+        "contact_number": "62563671",
+        "contact_email": "aacc.jcp@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) at Jurong Central Plaza is a senior-focused care centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their overall quality of life."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Limbang Green)",
+        "address": "574 Choa Chu Kang Street 52, #01-296, 680574",
+        "contact_number": "66619499",
+        "contact_email": "fy-lgaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Limbang Green) is a community outreach and social service agency that aims to support the elderly in Singapore, providing them with a range of services and activities to promote active ageing, social interaction, and overall well-being."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Punggol 206A",
+        "address": "206A Punggol Place, #01-2030, 821206",
+        "contact_number": "69049965",
+        "contact_email": "Bryantan@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Punggol 206A is a community-based organization that provides a range of programs and services to support the physical, emotional, and social well-being of seniors in Punggol, Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre WL569A",
+        "address": "569A Champions Way, #01-346, 731569",
+        "contact_number": "65703547",
+        "contact_email": "wl.aac569a@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre WL569A is a senior-focused organization in Singapore that aims to promote active ageing and improve the quality of life for seniors through various programs and services, including social activities, educational workshops, and health and wellness initiatives."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Care) (Kampung Admiralty)",
+        "address": "676 Woodlands Drive 71, #06-01, 730676",
+        "contact_number": "68708500",
+        "contact_email": "aacc.ka@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Care) (Kampung Admiralty) is a senior-focused care centre that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre @ Marsiling",
+        "address": "3 Marsiling Road, #01-5137, 730003",
+        "contact_number": "63676615",
+        "contact_email": "marsilingaac@sunlove.org.sg",
+        "website": "https://sunlove.org.sg/senior-activity-centre-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm"
+        ],
+        "description": "Sunlove Active Ageing Centre @ Marsiling is a community outreach and drop-in centre that provides social support, recreational activities, and basic care services to vulnerable seniors in the Marsiling estate, aiming to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Teck Whye extension)",
+        "address": "165A Teck Whye Crescent, #01-331, 681165",
+        "contact_number": "63809155",
+        "contact_email": "fy-twaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Teck Whye extension) is a community outreach and support service for seniors, providing a range of programmes and activities to promote active ageing, social interaction, and overall well-being among older adults in the community."
+    },
+    {
+        "name": "Vanguard Active Ageing Centre (Care) @ Senja",
+        "address": "50 Woodlands Road, Senja Care Home, #03-01, 677726",
+        "contact_number": "63216413",
+        "contact_email": "aac_senja@vanguardhealthcare.com.sg",
+        "website": "https://www.carehome.com.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Vanguard Active Ageing Centre (Care) @ Senja is a community care organization in Singapore that provides a range of services and activities to support the physical, emotional, and social well-being of seniors, enabling them to age actively and live independently in the community."
+    },
+    {
+        "name": "REACH Senior Centre @ Bukit Gombak Vista",
+        "address": "377A Bukit Batok Street 31, #01-24, 651377",
+        "contact_number": "94310354",
+        "contact_email": "senior@reach.org.sg",
+        "website": "https://reach.org.sg/",
+        "operating_hours": [
+            "Mon - Wed & Fri: 9.00am - 5.30pm",
+            "Thu: 1.30pm - 5.30pm"
+        ],
+        "description": "REACH Senior Centre @ Bukit Gombak Vista is a community outreach and support centre that provides social support, recreational activities, and health services to seniors in the Bukit Gombak area, aiming to promote active ageing and improve the overall well-being of older adults."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Bukit Batok extension)",
+        "address": "210A Bukit Batok Street 21, #01-294, 651210",
+        "contact_number": "65614404",
+        "contact_email": "fy-bbaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Bukit Batok extension) is a community outreach and support service that aims to promote active ageing and improve the quality of life for seniors in the Bukit Batok area, providing a range of programmes and services to support their physical, emotional, and social well-being."
+    },
+    {
+        "name": "REACH Senior Centre @ Bukit Batok",
+        "address": "417 Bukit Batok West Avenue 4, #01-284, 650417",
+        "contact_number": "92977508",
+        "contact_email": "senior@reach.org.sg",
+        "website": "https://reach.org.sg/",
+        "operating_hours": [
+            "Mon - Wed & Fri: 9.00am - 5.30pm",
+            "Thu: 1.30pm - 5.30pm"
+        ],
+        "description": "REACH Senior Centre @ Bukit Batok is a community-based organisation that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being among older adults in the Bukit Batok community."
+    },
+    {
+        "name": "THK AAC @ Bukit Batok",
+        "address": "235 Bukit Batok East Avenue 5, Gombak Gardens, #01-21, 650235",
+        "contact_number": "65665303",
+        "contact_email": "AAC.BukitBatok@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Bukit Batok is a day activity centre for adults with disabilities, providing a range of programmes and services to support their social, emotional, and physical well-being, with the aim of promoting independence, social integration, and quality of life."
+    },
+    {
+        "name": "SASCO@Compassvale",
+        "address": "274B/C Compassvale Bow, Compassvale Helm, #01-521/01-509, 542274",
+        "contact_number": "87781474",
+        "contact_email": "cvaac@sasco.org.sg",
+        "website": "https://www.sasco.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm"
+        ],
+        "description": "SASCO@Compassvale is a Senior Activity Centre (SAC) in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and community engagement."
+    },
+    {
+        "name": "HNF Wellness Club@Buangkok Active Ageing Centre (Care)",
+        "address": "999 Buangkok Crescent, 530999",
+        "contact_number": "68545059",
+        "contact_email": "aac.buangkok@hnf.org.sg",
+        "website": "https://www.hnf.org.sg/services/hnf-wellnesscentres/",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "HNF Wellness Club@Buangkok Active Ageing Centre (Care) is a community-based organisation in Singapore that aims to promote active ageing and wellness among seniors, providing a supportive environment for social interaction, physical activity, and mental stimulation."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre (TP62B)",
+        "address": "62B Toa Payoh Lorong 4, #02-121, 312062",
+        "contact_number": "62580503",
+        "contact_email": "tp.aac62b@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre (TP62B) is a senior-focused organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of older adults, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre - Care (TP261A)",
+        "address": "261A Toa Payoh East (Apex), #01-03, 311261",
+        "contact_number": "69711199",
+        "contact_email": "scctpe@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre - Care (TP261A) is a senior activity centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre (TP170)",
+        "address": "170 Lorong 1 Toa Payoh, #01-1102, 310170",
+        "contact_number": "63527930",
+        "contact_email": "tp.aac170@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre (TP170) is a social service agency that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre (TP149)",
+        "address": "149 Lor 1 Toa Payoh, #01-963, 310149",
+        "contact_number": "62583122",
+        "contact_email": "tp.aac149@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre (TP149) is a social service agency that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre - Care (TP131)",
+        "address": "131 Lor 1 Toa Payoh, Toa Payoh Crest, #01-01, 310131",
+        "contact_number": "62555182",
+        "contact_email": "tp.aacc131@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre - Care (TP131) is a social service organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and live fulfilling lives."
+    },
+    {
+        "name": "Brahm Centre @ Simei 227",
+        "address": "227 Simei Street 4, #01-50, 520227",
+        "contact_number": "97372074",
+        "contact_email": "josephine@brahmcentre.com",
+        "website": "https://brahmcentre.com/brahmcentresimei/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 5.00pm"
+        ],
+        "description": "Brahm Centre @ Simei 227 is a non-profit organisation that provides mental wellness services, including counselling and mindfulness programmes, to promote emotional well-being and resilience in the community."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre (TP5)",
+        "address": "5 Lorong 7 Toa Payoh, #01-131, 310005",
+        "contact_number": "62587922",
+        "contact_email": "tp.sac5@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre (TP5) is a senior-focused organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of older adults, aiming to promote active ageing and community engagement."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Taman Jurong)",
+        "address": "118A Corporation Drive, 611118",
+        "contact_number": "62616563",
+        "contact_email": "aac.tamanjurong@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Taman Jurong) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially engaged, to promote healthy and active ageing."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Pasir Ris 476A",
+        "address": "476A Pasir Ris Drive 6, #01-618, 511476",
+        "contact_number": "62468002",
+        "contact_email": "seniorservice@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Pasir Ris 476A is a community-based organization that provides a range of programs and services to support the physical, emotional, and social well-being of seniors in Pasir Ris, promoting active ageing and community engagement."
+    },
+    {
+        "name": "THK AAC @ Taman Jurong",
+        "address": "337D Tah Ching Road, #01-01, 610337",
+        "contact_number": "67951185",
+        "contact_email": "aac.tamanjurong@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac/",
+        "operating_hours": [
+            "Mon & Thu: 8.30am - 8.30pm",
+            "Tue, Wed & Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Taman Jurong is a day activity centre for adults with disabilities, providing a range of programmes and services to support their social, emotional, and physical well-being, with the aim of promoting independence, social integration, and quality of life."
+    },
+    {
+        "name": "Anglican Senior Centre (PEACE-Connect@8)",
+        "address": "8 North Bridge Road, #01-4102, 190008",
+        "contact_number": "63920460",
+        "contact_email": "aac_pecco@sacs.org.sg",
+        "website": "https://sacs.org.sg/senior-services/active-ageing-centres.html",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "Anglican Senior Centre (PEACE-Connect@8) is a non-profit organisation in Singapore that provides care and support services to seniors, with the aim of promoting their physical, emotional, and social well-being, and enabling them to age with dignity and purpose."
+    },
+    {
+        "name": "Anglican Senior Centre (PEACE-Connect@5)",
+        "address": "5 Beach Road, #02-4943, 190005",
+        "contact_number": "62914156",
+        "contact_email": "aac_pecco@sacs.org.sg",
+        "website": "https://sacs.org.sg/senior-services/active-ageing-centres.html",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "The Anglican Senior Centre (PEACE-Connect@5) is a non-profit organisation in Singapore that provides care and support services to seniors, with the aim of promoting their physical, emotional, and social well-being, and enabling them to age with dignity and purpose."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Sin Ming 410",
+        "address": "410 Sin Ming Ave, #01-119, 570410",
+        "contact_number": "62515010",
+        "contact_email": "seniorservice@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Sin Ming 410 is a community-based organization in Singapore that provides a range of programs and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "REACH Senior Centre @ Jalan Membina",
+        "address": "26B Jalan Membina, #01-188, 165026",
+        "contact_number": "94310161",
+        "contact_email": "senior@reach.org.sg",
+        "website": "https://reach.org.sg/services/senior-service/",
+        "operating_hours": [
+            "Mon - Wed & Fri: 9.00am - 5.30pm",
+            "Thu: 1.30pm - 5.30pm"
+        ],
+        "description": "REACH Senior Centre @ Jalan Membina is a community outreach centre that provides social support, recreational activities, and care services to seniors living in the Bukit Merah and Tiong Bahru areas of Singapore, aiming to promote active ageing, social interaction, and overall well-being among the elderly."
+    },
+    {
+        "name": "THK AAC @ Indus 79",
+        "address": "79 Indus Road, #01-451, 161079",
+        "contact_number": "62763283",
+        "contact_email": "AAC.Indus79@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Indus 79 is a senior activity centre under Thye Hua Kwan Moral Charities, providing support and care services to vulnerable seniors in Singapore, promoting active ageing and enhancing their quality of life."
+    },
+    {
+        "name": "THK AAC @ Bukit Merah View (Henderson)",
+        "address": "93 Henderson Road, #01-210, 150093",
+        "contact_number": "62764761",
+        "contact_email": "AAC.HDS93@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Bukit Merah View (Henderson) is an activity centre for seniors under the Thye Hua Kwan Moral Charities, providing a range of services and activities to support the physical, emotional, and social well-being of elderly residents in the community."
+    },
+    {
+        "name": "Moral Active Ageing Centre @ Redhill",
+        "address": "89/90 Redhill Close, #01-448, 150089",
+        "contact_number": "64765873",
+        "contact_email": "enquiries.sac@chkmps.org.sg",
+        "website": "https://www.chkmps.org.sg/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Moral Active Ageing Centre @ Redhill is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Moral Active Ageing Centre @ Kaki Bukit",
+        "address": "544 Bedok North Street 3, #01-1340, 460544",
+        "contact_number": "64486247",
+        "contact_email": "enquiries.sac@chkmps.org.sg",
+        "website": "https://www.chkmps.org.sg/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "The Moral Active Ageing Centre @ Kaki Bukit is a community-based organization that aims to promote active ageing and improve the quality of life for seniors in Singapore, providing a range of activities, services, and support to foster social connections, physical well-being, and mental stimulation."
+    },
+    {
+        "name": "Lions Befrienders AAC @ Clementi 344",
+        "address": "344 Clementi Avenue 5, #01-132, 120344",
+        "contact_number": "66814976",
+        "contact_email": "LB_CLM344_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders AAC @ Clementi 344 is a senior activity centre that provides a range of services and activities for seniors, including social support, recreational activities, and educational programmes, aiming to promote active ageing and alleviate social isolation among the elderly."
+    },
+    {
+        "name": "Vanguard Active Ageing Centre (Care) @ Woodlands",
+        "address": "2 Woodlands Rise, Woodlands Care Home, 737749",
+        "contact_number": "80281631",
+        "contact_email": "aac_woodlands@vanguardhealthcare.com.sg",
+        "website": "https://www.carehome.com.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Vanguard Active Ageing Centre (Care) @ Woodlands is a social service organisation that provides care and support services to seniors in Singapore, aiming to promote active ageing and improve their overall well-being through various programmes and activities."
+    },
+    {
+        "name": "TRANS FOCUS Active Ageing Centre",
+        "address": "3 Toh Yi Drive, #01-189, 590003",
+        "contact_number": "64678191",
+        "contact_email": "transfocus@trans.org.sg",
+        "website": "https://www.trans.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5:00pm"
+        ],
+        "description": "TRANS FOCUS Active Ageing Centre is a senior-focused organisation in Singapore that aims to promote active ageing and improve the quality of life for seniors through various programmes and services, including social activities, educational workshops, and health and wellness initiatives."
+    },
+    {
+        "name": "THK AAC @ Fengshan 114",
+        "address": "114 Bedok North Street 2, #01-240, 460114",
+        "contact_number": "62456993",
+        "contact_email": "thksacfengshan114@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Fengshan 114 is a senior activity centre under the Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "THK AAC @ Fengshan 101",
+        "address": "101 Bedok North Avenue 4, #01-1958, 460101",
+        "contact_number": "62082653",
+        "contact_email": "thksacfengshan101@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Fengshan 101 is a senior activity centre under the Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Mt. Faber)",
+        "address": "76 Telok Blangah Drive, #01-252, 100076",
+        "contact_number": "65904370",
+        "contact_email": "aac.mf@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing/locations",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Mt. Faber) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially engaged, to promote healthy and successful ageing."
+    },
+    {
+        "name": "MWS Active Ageing Centre - Teck Ghee Vista",
+        "address": "307D Ang Mo Kio Avenue 1, #01-01, 564307",
+        "contact_number": "66840341",
+        "contact_email": "MWSaactgv@mws.sg",
+        "website": "https://www.mws.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "MWS Active Ageing Centre - Teck Ghee Vista is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "ECONLIFE! Hub",
+        "address": "327A Anchorvale Road, #01-344, 541327",
+        "contact_number": "63854946",
+        "contact_email": "elh.skg@econhealthcare.com",
+        "website": "https://www.econhealthcare.com/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Alternate Sat: 9.00am - 1.00pm"
+        ],
+        "description": "ECONLIFE! Hub is a social enterprise in Singapore that aims to empower individuals, especially those from disadvantaged backgrounds, through financial literacy, entrepreneurship, and life skills training, to improve their economic well-being and quality of life."
+    },
+    {
+        "name": "Allkin Active Ageing Centre @ Sin Ming 25",
+        "address": "25 Sin Ming Road, 570025",
+        "contact_number": "64555236",
+        "contact_email": "irisneo@allkin.org.sg",
+        "website": "https://www.allkin.org.sg/services/active-ageing-centres",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Allkin Active Ageing Centre @ Sin Ming 25 is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and enabling them to age in place with dignity and independence."
+    },
+    {
+        "name": "Geylang East Active Ageing Centre",
+        "address": "98 Aljunied Crescent, #01-411, 380098",
+        "contact_number": "68426643",
+        "contact_email": "jayau@geha.org.sg",
+        "website": "https://www.geha.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 1.00pm"
+        ],
+        "description": "Geylang East Active Ageing Centre is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "THK AAC @ Bukit Merah View",
+        "address": "118 Bukit Merah View, #02-101, 150118",
+        "contact_number": "62764761",
+        "contact_email": "aac.bmv118@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Bukit Merah View is a senior activity centre operated by Thye Hua Kwan Moral Society, a voluntary welfare organisation in Singapore, providing a range of services and activities for seniors to promote active ageing, social interaction, and community engagement."
+    },
+    {
+        "name": "The Salvation Army Peacehaven Bedok Arena",
+        "address": "187 Bedok North Street 4, #01-02, 460187",
+        "contact_number": "65819225",
+        "contact_email": "bedok.aac@smm.salvationarmy.org",
+        "website": "https://www.salvationarmy.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 7.00am - 7.00pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "The Salvation Army Peacehaven Bedok Arena is a nursing home and day rehabilitation centre that provides a range of services and programmes for the elderly, including residential care, day care, rehabilitation, and dementia care, with a focus on promoting physical, emotional, and spiritual well-being."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre @ Whampoa Dew",
+        "address": "78 Lorong Limau, #01-79, 320078",
+        "contact_number": "69256370",
+        "contact_email": "whampoadewaac@sunlove.org.sg",
+        "website": "https://sunlove.org.sg/senior-activity-centre-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "Sunlove Active Ageing Centre @ Whampoa Dew is a community outreach and day care centre that provides a range of services and activities for seniors, aiming to promote active ageing, social interaction, and overall well-being among the elderly in Singapore."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre @ Golden Saffron",
+        "address": "764B Woodlands Circle, #01-208, 732764",
+        "contact_number": "64622032",
+        "contact_email": "goldensaffronaac@sunlove.org.sg",
+        "website": "https://sunlove.org.sg/senior-activity-centre-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm"
+        ],
+        "description": "Sunlove Active Ageing Centre @ Golden Saffron is a senior-focused organisation in Singapore that aims to promote active ageing and improve the quality of life for seniors through various programmes and services, including social activities, exercise classes, and educational workshops."
+    },
+    {
+        "name": "Sunlove Active Ageing Centre @ Depot Heights",
+        "address": "102A Depot Road, #01-659, 101102",
+        "contact_number": "62520018",
+        "contact_email": "depotheightsaac@sunlove.org.sg",
+        "website": "https://sunlove.org.sg/senior-activity-centre-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm"
+        ],
+        "description": "Sunlove Active Ageing Centre @ Depot Heights is a senior activity centre in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and community engagement."
+    },
+    {
+        "name": "Anglican Senior Centre (Yishun)",
+        "address": "426A Yishun Ave 11, #01-74, 761426",
+        "contact_number": "62572588",
+        "contact_email": "asc_yishun@sacs.org.sg",
+        "website": "https://sacs.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "The Anglican Senior Centre (Yishun) is a voluntary welfare organisation that provides a range of services and programmes to support the physical, emotional, and social well-being of seniors in Singapore, with a focus on those living in the northern region, particularly in Yishun."
+    },
+    {
+        "name": "Anglican Senior Centre (Woodlands)",
+        "address": "572A Woodlands Ave 1, #01-800, 731572",
+        "contact_number": "69571745",
+        "contact_email": "asc_woodlands@sacs.org.sg",
+        "website": "https://sacs.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "The Anglican Senior Centre (Woodlands) is a social service organisation in Singapore that provides care and support to seniors, offering a range of services including day care, dementia care, and rehabilitation programmes to promote their physical, emotional, and social well-being."
+    },
+    {
+        "name": "Anglican Senior Centre (Tampines)",
+        "address": "117 Tampines Street 11, Golden Carnation, #01-516, 521117",
+        "contact_number": "65883536",
+        "contact_email": "asc_tampines@sacs.org.sg",
+        "website": "https://sacs.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "The Anglican Senior Centre (Tampines) is a voluntary welfare organisation that provides a range of services and programmes to support the physical, emotional, and social well-being of seniors in Singapore, with the aim of enabling them to age with dignity and independence."
+    },
+    {
+        "name": "Anglican Senior Centre (Havelock)",
+        "address": "51 Havelock Road, Havelock View, #01-25, 161051",
+        "contact_number": "66940967",
+        "contact_email": "asc_havelock@sacs.org.sg",
+        "website": "https://sacs.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "The Anglican Senior Centre (Havelock) is a voluntary welfare organisation that provides a range of services and programmes to support the physical, emotional, and social well-being of seniors in Singapore, with the aim of enabling them to age with dignity and independence."
+    },
+    {
+        "name": "Anglican Senior Centre (Jurong West)",
+        "address": "499 Jurong West Street 41, #01-812, 640499",
+        "contact_number": "65630343",
+        "contact_email": "asc_jurongwest@sacs.org.sg",
+        "website": "https://sacs.org.sg/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 4.00pm"
+        ],
+        "description": "The Anglican Senior Centre (Jurong West) is a voluntary welfare organisation that provides a range of services and programmes to support the physical, emotional, and social well-being of seniors in Singapore, with the aim of enabling them to age with dignity and independence."
+    },
+    {
+        "name": "SASCO@Khatib",
+        "address": "813 Yishun Ring Rd, #01-01, 760813",
+        "contact_number": "98349450",
+        "contact_email": "ktaac@sasco.org.sg",
+        "website": "https://www.sasco.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm"
+        ],
+        "description": "SASCO@Khatib is a Senior Activity Centre (SAC) in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and community engagement."
+    },
+    {
+        "name": "Tembusu Active Ageing Centre",
+        "address": "3 Eunos Crescent, #01-2585, 400003",
+        "contact_number": "67421321",
+        "contact_email": "tembusureferrals@4s.org.sg",
+        "website": "https://www.4s.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Tembusu Active Ageing Centre is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and healthily."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Redhill)",
+        "address": "71 Redhill Road, #01-29, 150071",
+        "contact_number": "64738557",
+        "contact_email": "aac.rh@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Redhill) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially engaged, to promote healthy and active ageing."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Bukit Merah View)",
+        "address": "117 Bukit Merah View, #01-205, 151117",
+        "contact_number": "62504069",
+        "contact_email": "aac.bmv@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Bukit Merah View) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially engaged, to promote healthy and active ageing."
+    },
+    {
+        "name": "MWS Active Ageing Centre - Kebun Baru",
+        "address": "180 Ang Mo Kio Ave 5, #01-2980, 560180",
+        "contact_number": "62384136",
+        "contact_email": "mwsaackb@mws.sg",
+        "website": "https://www.mws.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "MWS Active Ageing Centre - Kebun Baru is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "MWS Charis ACE Active Ageing Centre - Geylang East",
+        "address": "125 Geylang East Ave 1, #01-05, 381125",
+        "contact_number": "68420497",
+        "contact_email": "MWScaceaac@mws.sg",
+        "website": "https://www.mws.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 5.00pm"
+        ],
+        "description": "MWS Charis ACE Active Ageing Centre - Geylang East is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, enabling them to age actively and healthily."
+    },
+    {
+        "name": "Brahm Centre @ Macpherson",
+        "address": "55 Pipit Road, #01-01, 370055",
+        "contact_number": "67411131",
+        "contact_email": "info@brahmcentre.com",
+        "website": "https://brahmcentre.com",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 5.00pm"
+        ],
+        "description": "Brahm Centre @ Macpherson is a charity that aims to promote happier and healthier living through mindfulness, education and community programmes, with a focus on serving the needs of adults and seniors in the Macpherson community."
+    },
+    {
+        "name": "CareElderly@Golden Ginger",
+        "address": "149A Serangoon North Ave 1, #06-01, 551149",
+        "contact_number": "69063571",
+        "contact_email": "CareElderly_GoldenGinger@ccsscares.sg",
+        "website": "https://www.ccsscares.sg/careelderly/",
+        "operating_hours": [
+            "Mon, Tue, Thu, Fri: 9.00am - 5.30pm",
+            "Wed: 2.00pm - 5.30pm",
+            "Sat: 9.00am - 12.30pm"
+        ],
+        "description": "CareElderly@Golden Ginger is likely a social service organization or initiative in Singapore that focuses on providing care and support to elderly individuals, possibly with a specific emphasis on those residing in the Golden Ginger area or community."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre TP106",
+        "address": "106 Toa Payoh Lorong 1, #01-349, 310106",
+        "contact_number": "62667423",
+        "contact_email": "tp.sac106@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre TP106 is a community-based organization that provides a range of services and activities to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Care Corner Active Ageing Centre WL16",
+        "address": "16 Marsiling Lane, #01-195, 730016",
+        "contact_number": "62193767",
+        "contact_email": "wl.sac16@carecorner.org.sg",
+        "website": "https://www.carecorner.org.sg/services/active-ageing/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Care Corner Active Ageing Centre WL16 is a senior-focused organization in Singapore that provides a range of services and activities to support the physical, emotional, and social well-being of older adults, aiming to promote active ageing and enhance their quality of life."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Hougang Dewcourt)",
+        "address": "376C Hougang St 32, #01-32, 533376",
+        "contact_number": "62024699",
+        "contact_email": "fy-hdaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Hougang Dewcourt) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Hougang, Singapore, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Bukit Batok)",
+        "address": "183 Bukit Batok West Ave 8, #01-101, 650183",
+        "contact_number": "65614404",
+        "contact_email": "fy-bbaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Bukit Batok) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in the Bukit Batok community, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Limbang)",
+        "address": "536 Choa Chu Kang Street 51, #01-142, 680536",
+        "contact_number": "66590616",
+        "contact_email": "fy-lbaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Limbang) is a senior-focused organization that provides a range of services and activities to support the physical, emotional, and social well-being of older adults in the community, aiming to promote active ageing and improve their overall quality of life."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Senja)",
+        "address": "634B Senja Road, #02-227, 672634",
+        "contact_number": "63519555",
+        "contact_email": "fy-sjaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Senja) is a community outreach and support service that aims to promote active ageing and improve the quality of life for seniors in Singapore, providing a range of programmes and services to support their physical, emotional, and social well-being."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Serangoon)",
+        "address": "223A Serangoon Avenue 4, #01-217, 551223",
+        "contact_number": "63456567",
+        "contact_email": "fy-sraac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Serangoon) is a community outreach and support service that aims to promote active ageing and improve the quality of life for seniors in the Serangoon area, providing a range of programmes and services to support their physical, emotional, and social well-being."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Teck Whye)",
+        "address": "9 Teck Whye Lane, #01-268, 680009",
+        "contact_number": "68936606",
+        "contact_email": "fy-twaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Teck Whye) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Lions Befrienders AAC @Tampines 499C",
+        "address": "499C Tampines Ave 9, #01-256, 523499",
+        "contact_number": "66814924",
+        "contact_email": "lb_tpn499C_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders Association Active Ageing Centre (AAC) at Tampines 499C is a social service organisation that provides a range of services and activities for seniors, aiming to promote active ageing, alleviate social isolation, and enhance their overall well-being."
+    },
+    {
+        "name": "Lions Befrienders AAC @Tampines 494E",
+        "address": "494E Tampines St 43, #01-544, 525494",
+        "contact_number": "66814940",
+        "contact_email": "lb_tpnsac494e_grp@lb.org.sg",
+        "website": "https://www.lionsbefrienders.org.sg/activeageingcentre/",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm"
+        ],
+        "description": "Lions Befrienders Association Active Ageing Centre (AAC) at Tampines 494E is a social service organisation that provides a range of services and activities for seniors, aiming to promote active ageing, alleviate social isolation, and support the physical and emotional well-being of the elderly in the community."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Bukit Merah)",
+        "address": "117 Jalan Bukit Merah, #01-1683, 160117",
+        "contact_number": "62732969",
+        "contact_email": "aac.bmv@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Bukit Merah) is a community-based care centre that provides a range of programmes and services to support seniors in maintaining their physical and mental well-being, staying socially engaged, and living independently in the community."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Lengkok Bahru)",
+        "address": "57 Lengkok Bahru, #01-491, 151057",
+        "contact_number": "64733387",
+        "contact_email": "aac.lb@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Lengkok Bahru) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially connected, as they age."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Telok Blangah)",
+        "address": "41 Telok Blangah Rise, #01-373, 090041",
+        "contact_number": "62733297",
+        "contact_email": "aac.tb@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Telok Blangah) is a community-based care centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Whampoa)",
+        "address": "116 Jalan Tenteram, #01-06, 320116",
+        "contact_number": "65904289",
+        "contact_email": "aac.whampoa@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Whampoa) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially engaged, to promote healthy and successful ageing."
+    },
+    {
+        "name": "THK AAC @ Cassia",
+        "address": "52 Cassia Crecent, #01-155, 390052",
+        "contact_number": "69172849",
+        "contact_email": "chuamuilian@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Cassia is a day activity centre for adults with intellectual disabilities, providing a supportive environment for socialisation, skills training, and community integration."
+    },
+    {
+        "name": "THK AAC @ Kaki Bukit",
+        "address": "509B Bedok North Street 3, #02-157, 462509",
+        "contact_number": "62416691",
+        "contact_email": "aac.kkb@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Kaki Bukit is a senior activity centre operated by Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "THK AAC @ MacPherson",
+        "address": "90 Pipit Road, #01-103, 370090",
+        "contact_number": "67456696",
+        "contact_email": "AAC.Macpherson@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ MacPherson is a senior activity centre under the Thye Hua Kwan Moral Society, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "THK AAC @ Telok Blangah Crescent",
+        "address": "3 Telok Blangah Crescent, #01-504, 090003",
+        "contact_number": "62761216",
+        "contact_email": "lohsohwah@thkmc.org.sg",
+        "website": "https://www.thkmc.org.sg/services_detail/thk-aac-sac/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm"
+        ],
+        "description": "THK AAC @ Telok Blangah Crescent is a senior activity centre operated by Thye Hua Kwan Moral Charities, providing a range of services and activities for seniors, including social support, recreational activities, and educational programmes, to promote active ageing and improve their overall well-being."
+    },
+    {
+        "name": "TOUCHpoint@Wellington 513",
+        "address": "513 Wellington Circle, Wellington Vale, #01-34, 750513",
+        "contact_number": "64818232",
+        "contact_email": "Enabled.wellington@touch.org.sg",
+        "website": "https://www.touch.org.sg/about-touch/our-services/touch-active-ageing-homepage",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "TOUCHpoint@Wellington 513, also known as TOUCH Community Services, is a non-profit charitable organization in Singapore that provides a range of community services, including counseling, family support, and children and youth programs, with the aim of strengthening families and promoting holistic well-being."
+    },
+    {
+        "name": "TOUCHpoint@Yishun 162",
+        "address": "162 Yishun Street 11, #01-270, 760162",
+        "contact_number": "62570540",
+        "contact_email": "enabled.yishun162@touch.org.sg",
+        "website": "https://www.touch.org.sg/about-touch/our-services/touch-active-ageing-homepage",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "TOUCHpoint@Yishun 162 is a community-based, multi-service centre that provides a range of services and programmes for residents in the Yishun estate, with a focus on supporting low-income and vulnerable families, children, and seniors."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Sunshine Court)",
+        "address": "476C Choa Chu Kang Ave 5, #01-43, 683476",
+        "contact_number": "63340180",
+        "contact_email": "fy-scaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Sunshine Court) is a centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "NTUC Health Active Ageing Centre (Marsiling)",
+        "address": "180A Marsiling Road, #01-2208, 731180",
+        "contact_number": "62503634",
+        "contact_email": "aac.marsiling@ntuchealth.sg",
+        "website": "https://ntuchealth.sg/active-ageing",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "NTUC Health Active Ageing Centre (Marsiling) is a community-based centre that provides a range of programmes and services to support seniors in staying physically and mentally active, as well as socially engaged, to promote healthy and successful ageing."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Punggol Emerald)",
+        "address": "264A Punggol Way, #01-306, 821264",
+        "contact_number": "64435363",
+        "contact_email": "punggolemerald@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Punggol Emerald) is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Tampines Greenwood)",
+        "address": "868C Tampines Ave 8, #01-560, 523868",
+        "contact_number": "63845110",
+        "contact_email": "tampinesgreenwood@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Tampines Greenwood) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Tampines, Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Treegrove@Woodlands)",
+        "address": "887 Woodlands Drive 50, #01-01, 730887",
+        "contact_number": "66845386",
+        "contact_email": "treegrovewoodlands@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Treegrove@Woodlands) is a community-based organisation in Singapore that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors, promoting active ageing and empowering them to age with dignity and purpose."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Buangkok Green)",
+        "address": "582A Buangkok Green, #02-540, 531582",
+        "contact_number": "69142166",
+        "contact_email": "fy-bgaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am \u2013 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Buangkok Green) is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Chong Hua Tong Active Ageing Centre",
+        "address": "47 Owen Road, #01-251, 210047",
+        "contact_number": "62943448",
+        "contact_email": "steven.loo@chttth.org",
+        "website": "",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.00pm"
+        ],
+        "description": "Chong Hua Tong Active Ageing Centre is a social service organisation in Singapore that aims to promote active ageing and support the well-being of seniors, providing a range of programmes and services to engage, empower, and care for the elderly."
+    },
+    {
+        "name": "Fei Yue Active Ageing Centre (Brickland)",
+        "address": "809A Choa Chu Kang Avenue 1, #01-628, 681809",
+        "contact_number": "69506322",
+        "contact_email": "fy-blaac@fycs.org",
+        "website": "https://fycs.org/active-ageing-centres/",
+        "operating_hours": [
+            "Mon - Fri: 9.30am - 6.00pm"
+        ],
+        "description": "Fei Yue Active Ageing Centre (Brickland) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Chinatown Active Ageing Centre (Banda)",
+        "address": "5 Banda Street, #03-68, 050005",
+        "contact_number": "62251490",
+        "contact_email": "banda@chinatownaac.org.sg",
+        "website": "www.kasac.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Chinatown Active Ageing Centre (Banda) is a community-based organisation that aims to promote active ageing and improve the quality of life for seniors in Singapore, particularly those residing in the Chinatown area, through various programmes and services that foster social interaction, physical activity, and mental stimulation."
+    },
+    {
+        "name": "Chinatown Active Ageing Centre (Chin Swee)",
+        "address": "51 Chin Swee Road, #04-83, 160051",
+        "contact_number": "65333202",
+        "contact_email": "chinswee@chinatownaac.org.sg",
+        "website": "www.kasac.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Chinatown Active Ageing Centre (Chin Swee) is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Singapore, with a focus on promoting active ageing and community engagement."
+    },
+    {
+        "name": "Chinatown Active Ageing Centre (Jalan Kukoh)",
+        "address": "8 Jalan Kukoh, #04-35, 162008",
+        "contact_number": "67321286",
+        "contact_email": "jalankukoh@chinatownaac.org.sg",
+        "website": "www.kasac.org.sg",
+        "operating_hours": [
+            "Mon - Fri: 9.00am - 6.00pm",
+            "Sat: 9.00am - 1.00pm"
+        ],
+        "description": "Chinatown Active Ageing Centre (Jalan Kukoh) is a community-based centre that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors living in the Chinatown area, aiming to promote active ageing and improve their quality of life."
+    },
+    {
+        "name": "Kwong Wai Shiu Care @ St George",
+        "address": "25 St George\u2019s Lane, 320025",
+        "contact_number": "64221333",
+        "contact_email": "kwsc_stgeorge@kwsh.org.sg",
+        "website": "https://www.kwsh.org.sg/en/ourservices/kwscare/",
+        "operating_hours": [
+            "Mon - Fri: 7.00am - 7.00pm"
+        ],
+        "description": "Kwong Wai Shiu Care @ St George is a community care centre in Singapore that provides a range of services and programmes for seniors, including day care, rehabilitation, and social activities, with the aim of supporting their physical, emotional, and social well-being."
+    },
+    {
+        "name": "Precious Active Ageing Centre (Punggol Ripples)",
+        "address": "211B Punggol Walk, #01-627, 822211",
+        "contact_number": "64441053",
+        "contact_email": "punggolripples@preciousaac.com",
+        "website": "https://www.preciousaac.com/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 6.00pm"
+        ],
+        "description": "Precious Active Ageing Centre (Punggol Ripples) is a community-based organisation that provides a range of programmes and services to support the physical, emotional, and social well-being of seniors in Punggol, Singapore, promoting active ageing and fostering a sense of community and belonging among its members."
+    },
+    {
+        "name": "TOUCHpoint@Geylang Bahru",
+        "address": "61 Geylang Bahru, #01-3293, 330061",
+        "contact_number": "62975818",
+        "contact_email": "Enabled.geylangbahru@touch.org.sg",
+        "website": "https://www.touch.org.sg/about-touch/our-services/touch-active-ageing-homepage",
+        "operating_hours": [
+            "Mon - Fri: 8.00am - 5.00pm"
+        ],
+        "description": "TOUCHpoint@Geylang Bahru is a community-based, multi-service centre that provides a range of services and programmes to support the needs of children, youth, families, and seniors in the Geylang Bahru community, with the aim of building strong and resilient families and promoting community cohesion."
+    },
+    {
+        "name": "Tzu Chi SEEN @ Bukit Batok",
+        "address": "230A Bukit Batok Street 21, #02-423, 651230",
+        "contact_number": "63559066",
+        "contact_email": "sac@tzuchi.org.sg",
+        "website": "https://www.tzuchi.org.sg/en/our-missions/medicine/seniors-engagement-and-enabling-node-seen/",
+        "operating_hours": [
+            "Mon - Fri: 8.30am - 5.30pm",
+            "Sat: 8.30am - 12.30pm",
+            "(Closed on Sunday and Public Holidays)"
+        ],
+        "description": "Tzu Chi SEEN @ Bukit Batok is a community-based organization that provides support and care to the elderly, offering a range of services and activities to promote their physical, emotional, and social well-being, with the goal of enabling them to age in place with dignity and independence."
+    }
+]
