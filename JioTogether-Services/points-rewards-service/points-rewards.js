@@ -281,8 +281,8 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
   // Update the rewards to set their status to 'CLAIMED'
   CollectReward: async (call, callback) => {
     try {
-      const { userRewardid } = call.request;
-      const userReward = await UserReward.findOne({ _id: userRewardid });
+      const { userrewardid } = call.request;
+      const userReward = await UserReward.findOne({ _id: userrewardid });
         
       if (userReward) {
         if(userReward.status !== "CLAIMED"){

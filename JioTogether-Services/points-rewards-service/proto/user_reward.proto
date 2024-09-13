@@ -44,6 +44,5 @@ message UserRewards {
 }
 
 message CollectRewardRequest {
-    string userid = 1;
-    string rewardid = 2;
+    string userrewardid = 1;
 }
