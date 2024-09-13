@@ -2,8 +2,6 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/services/grpc/reward/user_reward.pbgrpc.dart';
 import 'package:jio_together/services/grpc/reward/reward.pbgrpc.dart';
 import 'grpc/protobuf/empty.pb.dart';
-import 'grpc/reward/reward.pbgrpc.dart';
-import 'grpc/reward/user_reward.pbgrpc.dart';
 
 class RewardService {
   final ClientChannel channel;
@@ -30,7 +28,6 @@ class RewardService {
       // Make the gRPC call with the request object
       return await rewardClient.findAllRewards(Empty());
     } catch (e) {
-      print(e);
       throw const GrpcError.internal('Failed to find all rewards');
     }
   }
@@ -66,13 +63,9 @@ class RewardService {
   // Find one user activity by ID
   Future<UserRewards> getUserRewards(UserRewardsRequest request) async {
     try {
-      print("request");
       UserRewards result = await _userRewardClient.getUserRewards(request);
-
-      print(result);
       return result;
     } catch (e) {
-      print(e);
       throw const GrpcError.internal('Failed to find one user activity');
     }
   }
@@ -80,7 +73,6 @@ class RewardService {
   // Update user activity by ID
   Future<RedeemRespond> collectReward(CollectRewardRequest request) async {
     try {
-      print(request);
       return await _userRewardClient.collectReward(request);
     } catch (e) {
       throw const GrpcError.internal('Failed to update user activity');

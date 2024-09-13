@@ -1,13 +1,275 @@
-// TODO: Points page
+import 'dart:convert';
 
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/services/grpc/reward/reward.pb.dart';
+import 'package:jio_together/pages/gen_user/points_redeem.dart';
+import 'package:jio_together/pages/gen_user/view_qr.dart';
+import 'package:jio_together/services/grpc/reward/index.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
+
+class RedeemableRewardCard extends StatelessWidget {
+  final String id;
+  final String name;
+  final int points;
+  final int availableQty;
+  final int qty;
+
+  const RedeemableRewardCard({
+    super.key,
+    required this.id,
+    required this.name,
+    required this.points,
+    required this.availableQty,
+    required this.qty,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color:
+          availableQty == 0 ? const Color(0xFFC7C7C7) : const Color(0xFFFFFEFD),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        splashColor: const Color(0xFFAEAEAE),
+        onTap: availableQty != 0
+            ? () {
+                // Navigate to new page
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => RedemptionPage(
+                      rewardId: id,
+                    ),
+                  ),
+                );
+              }
+            : null,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: availableQty == 0
+                          ? const Color(0xFFAEAEAE)
+                          : const Color(0xFFFF3F25),
+                      fontWeight: FontWeight.w500,
+                    ),
+              ),
+              const SizedBox(height: 12),
+              Text('$points points',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                      color: availableQty == 0
+                          ? const Color(0xFFAEAEAE)
+                          : const Color(0xFF0C1619))),
+              Text('$availableQty of $qty available',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                      color: availableQty == 0
+                          ? const Color(0xFFAEAEAE)
+                          : const Color(0xFF0C1619))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class UserRewardCard extends StatelessWidget {
+  final String name;
+  final String status;
+  final String dateTime;
+
+  const UserRewardCard({
+    super.key,
+    required this.name,
+    required this.status,
+    required this.dateTime,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Color pillColor = status == "CLAIMED"
+        ? const Color(0xFFBCF2BA)
+        : status == "PENDING"
+            ? const Color(0xFFD9D9D9)
+            : const Color(0xFFFFA6A6);
+
+    Color expiredTextColor = const Color(0xFFAEAEAE);
+    bool isExpired = status == "EXPIRED";
+
+    String formattedStatus = status.toLowerCase();
+    formattedStatus =
+        formattedStatus[0].toUpperCase() + formattedStatus.substring(1);
+
+    if (formattedStatus == "Claimed") {
+      formattedStatus = "Redeemed";
+    }
+
+    return Card(
+      color: status == "EXPIRED"
+          ? const Color(0xFFEBEBEB)
+          : const Color(0xFFFFFEFD),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              name,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: isExpired
+                        ? expiredTextColor
+                        : Theme.of(context).colorScheme.tertiary,
+                    fontWeight: FontWeight.w500,
+                  ),
+            ),
+            const SizedBox(height: 2),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: pillColor,
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              child: Text(
+                formattedStatus,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.onPrimary),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              "Expires on $dateTime",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: isExpired
+                      ? expiredTextColor
+                      : Theme.of(context).colorScheme.onPrimary,
+                  fontSize: 16),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HistoryCard extends StatelessWidget {
+  final String name;
+  final String points;
+  final String remarks;
+
+  const HistoryCard(
+      {super.key,
+      required this.name,
+      required this.points,
+      required this.remarks});
+
+  @override
+  Widget build(BuildContext context) {
+    var historyDetails = jsonDecode(remarks);
+
+    Color pillColor = historyDetails["action"] == "Volunteer"
+        ? const Color(0xFFBCF2BA)
+        : historyDetails["action"] == "Participant"
+            ? const Color(0xFFD9D9D9)
+            : const Color(0xFFFFA6A6);
+
+    IconData icon = historyDetails["action"] == "Volunteer"
+        ? Icons.volunteer_activism
+        : historyDetails["action"] == "Participant"
+            ? Icons.person
+            : historyDetails["action"] == "Review"
+                ? Icons.thumb_up
+                : Icons.sell;
+
+    return Card(
+      margin:
+          const EdgeInsets.only(bottom: 12, left: 4.0, right: 4.0, top: 4.0),
+      color: Colors.transparent,
+      elevation: 0,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+        child: Row(
+          children: [
+            Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey[400]!,
+                        blurRadius: 5.0,
+                      ),
+                    ]),
+                child: Center(
+                  child: Icon(
+                    icon,
+                    color: Theme.of(context).colorScheme.tertiary,
+                  ),
+                )),
+            const Spacer(flex: 1),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  historyDetails["activity"],
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 16),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  historyDetails["date"],
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 16),
+                ),
+                const SizedBox(height: 2),
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: pillColor,
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  child: Text(
+                    historyDetails["action"],
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        fontSize: 12,
+                        color: Theme.of(context).colorScheme.onPrimary),
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(flex: 4),
+            Text(
+              points,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimary,
+                  fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class PointsPage extends StatefulWidget {
   const PointsPage({super.key});
@@ -19,23 +281,143 @@ class PointsPage extends StatefulWidget {
 }
 
 class _PointsPageState extends State<PointsPage> {
+  bool _isLoading = true;
+  int _points = -1;
+
+  List<RedeemableRewardCard> _redeemableCards = [];
+  List<UserRewardCard> _userRewardCards = [];
+  List<HistoryCard> _historyCards = [];
+
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
   }
 
-  Future<void> _getRewards() async {
-    ClientChannel rewardsChannel = await createRewardChannel();
-    RewardService rewardService = RewardService(rewardsChannel);
-
+  Future<void> _getRewards(RewardService rewardService) async {
     try {
-      // Make the gRPC call to find all rewards
+      // Find all rewards
       Rewards rewards = await rewardService.findAllRewards();
-      // Print the rewards
-      print(rewards);
+      List<RedeemableRewardCard> cards = [];
+
+      for (int i = rewards.rewards.length - 1; i >= 0; i--) {
+        ProtoReward reward = rewards.rewards[i];
+
+        cards.add(
+          RedeemableRewardCard(
+            id: reward.id,
+            name: reward.name,
+            points: int.parse(reward.points),
+            availableQty: reward.availableQuantity,
+            qty: reward.quantity,
+          ),
+        );
+
+        cards.sort((a, b) {
+          if (a.availableQty == 0 && b.availableQty != 0) {
+            return 1;
+          } else if (a.availableQty != 0 && b.availableQty == 0) {
+            return -1;
+          } else {
+            return a.points.compareTo(b.points);
+          }
+        });
+
+        if (mounted) {
+          setState(() {
+            _redeemableCards = cards;
+          });
+        }
+      }
     } catch (e) {
       print('Failed to get rewards');
+    }
+  }
+
+  Future<void> _getUserRewards(
+      RewardService rewardService, String userId) async {
+    try {
+      // Make the gRPC call to find all rewards
+      UserRewards userReward = await rewardService
+          .getUserRewards(UserRewardsRequest(userid: userId));
+
+      List<UserRewardCard> userRewardsCards = [];
+      List<HistoryCard> historyCards = [];
+
+      // Create a cache for rewards
+      Map<String, ProtoReward> rewardIdCache = {};
+
+      for (int i = userReward.rewards.length - 1; i >= 0; i--) {
+        // We have the rewards id, now we need to get the reward name
+
+        // Get the reward details
+        late ProtoReward rewardDetails;
+
+        //Check if the reward is in the cache
+        if (!rewardIdCache.containsKey(userReward.rewards[i].rewardid)) {
+          rewardDetails =
+              await rewardService.findOneReward(userReward.rewards[i].rewardid);
+          rewardIdCache[userReward.rewards[i].rewardid] = rewardDetails;
+        } else {
+          rewardDetails = rewardIdCache[userReward.rewards[i].rewardid]!;
+        }
+
+        userRewardsCards.add(
+          UserRewardCard(
+            name: rewardDetails.name,
+            status: userReward.rewards[i].status,
+            dateTime: userReward.rewards[i].datetime,
+          ),
+        );
+
+        historyCards.add(
+          HistoryCard(
+            name: rewardDetails.name,
+            points: userReward.rewards[i].points,
+            remarks: userReward.rewards[i].remarks,
+          ),
+        );
+      }
+
+      // Sort the userRewardsCards by status
+      // Define priority for each status
+      final Map<String, int> statusPriority = {
+        "PENDING": 1,
+        "CLAIMED": 2,
+        "EXPIRED": 3,
+      };
+
+      // Sort userRewardsCards based on status priority
+      userRewardsCards.sort((a, b) {
+        return statusPriority[a.status]!.compareTo(statusPriority[b.status]!);
+      });
+
+      if (mounted) {
+        setState(() {
+          _userRewardCards = userRewardsCards;
+          _historyCards = historyCards;
+        });
+      }
+    } catch (e) {
+      print('Failed to get rewards');
+    }
+  }
+
+  Future<void> _getUser(String userId) async {
+    ClientChannel userChannel = await createChannel();
+    UserService userService = UserService(userChannel);
+    try {
+      // Make the gRPC call to user
+      ProtoUser user = await userService.findOneUser(userId);
+
+      // set state of points
+      setState(() {
+        _points = user.points;
+      });
+
+      print(user.id);
+    } catch (e) {
+      print('Failed to get user');
     }
   }
 
@@ -49,9 +431,23 @@ class _PointsPageState extends State<PointsPage> {
         MaterialPageRoute(builder: (context) => const LoginPage()),
         (Route<dynamic> route) => false,
       );
+      return;
     }
 
-    await _getRewards();
+    ClientChannel rewardsChannel = await createRewardChannel();
+    RewardService rewardService = RewardService(rewardsChannel);
+
+    await Future.wait([
+      _getUser(userId),
+      _getRewards(rewardService),
+      _getUserRewards(rewardService, userId),
+    ]);
+
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   @override
@@ -59,7 +455,7 @@ class _PointsPageState extends State<PointsPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Logout"),
+        child: TopNav(action: "Cancel"),
       ),
       body: Container(
         width: double.infinity,
@@ -70,7 +466,201 @@ class _PointsPageState extends State<PointsPage> {
             end: Alignment.bottomCenter,
           ),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+              child: Text(
+                "Rewards",
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 38),
+              ),
+            ),
+            Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+              child: Text(
+                "Redeem rewards with your points!",
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 20),
+              ),
+            ),
+            const SizedBox(height: 20),
+            _isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : Expanded(
+                    child: SingleChildScrollView(
+                        child: Container(
+                      decoration: const BoxDecoration(color: Colors.white),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 28.0, vertical: 0.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Current points header
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 0.0, vertical: 20.0),
+                            child: Row(
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text("Current Points",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium
+                                            ?.copyWith(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onPrimary,
+                                                fontSize: 20)),
+                                    Text(_points.toString(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium
+                                            ?.copyWith(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .tertiary,
+                                                fontSize: 20)),
+                                  ],
+                                ),
+                                const Spacer(),
+                                Container(
+                                    height: 85,
+                                    width: 85,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: Colors.white,
+                                      ),
+                                      borderRadius: BorderRadius.circular(3),
+                                    ),
+                                    padding: const EdgeInsets.all(0),
+                                    child: Center(
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                            padding: const EdgeInsets.all(0),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            backgroundColor: Colors.white),
+                                        onPressed: () => {
+                                          // Navigate to the QR page
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const ViewQRPage(),
+                                            ),
+                                          ),
+                                        },
+                                        child: Column(
+                                          children: [
+                                            const Spacer(flex: 10),
+                                            Icon(
+                                              Icons.qr_code,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .tertiary,
+                                            ),
+                                            const Spacer(flex: 1),
+                                            Text(
+                                              "My QR",
+                                              maxLines: 1,
+                                              overflow: TextOverflow.visible,
+                                              softWrap: false,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelMedium
+                                                  ?.copyWith(
+                                                      color: Theme.of(context)
+                                                          .colorScheme
+                                                          .tertiary),
+                                            ),
+                                            const Spacer(flex: 10),
+                                          ],
+                                        ),
+                                      ),
+                                    ))
+                              ],
+                            ),
+                          ),
+
+                          // Header for redeemable rewards
+                          Text(
+                            "Redeemable Rewards",
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.onPrimary,
+                                    fontSize: 20),
+                          ),
+                          const SizedBox(height: 8),
+                          // Redeemable cards
+                          SingleChildScrollView(
+                            child: Column(
+                              children: _redeemableCards,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+
+                          const SizedBox(height: 18),
+                          // Header for my rewards
+                          Text(
+                            "My Rewards",
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.onPrimary,
+                                    fontSize: 20),
+                          ),
+                          const SizedBox(height: 8),
+
+                          SingleChildScrollView(
+                            child: Column(
+                              children: _userRewardCards,
+                            ),
+                          ),
+
+                          // My rewards cards
+                          const SizedBox(height: 24),
+
+                          // Header for history
+                          Text(
+                            "My Points History",
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.onPrimary,
+                                    fontSize: 20),
+                          ),
+
+                          // History cards
+                          SingleChildScrollView(
+                            child: Column(
+                              children: _historyCards,
+                            ),
+                          ),
+                          const SizedBox(height: 38),
+                        ],
+                      ),
+                    )),
+                  )
+          ],
+        ),
       ),
     );
   }
