@@ -10,15 +10,15 @@ import * as fs from 'fs';
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5001;
-// const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
-// const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
-// const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
 
-// const credentials = grpc.ServerCredentials.createSsl(
-//   ca,
-//   [{ cert_chain: certificate, private_key: privateKey }],
-//   false
-// );
+const credentials = grpc.ServerCredentials.createSsl(
+  ca,
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
@@ -216,8 +216,8 @@ reflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  // credentials,
-  grpc.ServerCredentials.createInsecure(),
+  credentials,
+  //grpc.ServerCredentials.createInsecure(),
   () => {
     console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
