@@ -166,23 +166,25 @@ class DisplayPictureScreenState extends State<DisplayPictureScreen> {
     setState(() {
       _isUploading = true;
     });
+
+    Map<String, dynamic>? response;
     try {
-      // TODO: AI Service down for now
-      // final response = await AiService().parseImage(File(widget.imagePath));
-      // print(response);
+      response = await AiService().parseImage(File(widget.imagePath));
     } catch (e) {
       print(e);
     } finally {
-      setState(() {
-        _isUploading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isUploading = false;
+        });
+      }
     }
 
     if (widget.fromCamera != null) {
       Navigator.pop(context);
     }
 
-    Navigator.pop(context, {'recylable': "test"});
+    Navigator.pop(context, response);
   }
 
   @override

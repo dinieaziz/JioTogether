@@ -2,17 +2,20 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
-import { ReflectionService } from '@grpc/reflection';
-import { generate_qr } from './utils/qr-service.js';
-import { bucket_uploadImage, bucket_downloadImageToBuffer } from './utils/gridFS-service.js';
-import * as fs from 'fs';
+import { ReflectionService } from "@grpc/reflection";
+import { generate_qr } from "./utils/qr-service.js";
+import {
+  bucket_uploadImage,
+  bucket_downloadImageToBuffer,
+} from "./utils/gridFS-service.js";
+import * as fs from "fs";
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5001;
-const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
-const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
-const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+const privateKey = fs.readFileSync("/opt/app-root/src/tls/tls.key");
+const certificate = fs.readFileSync("/opt/app-root/src/tls/tls.crt");
+const ca = fs.readFileSync("/opt/app-root/src/tls/ca.crt");
 
 const credentials = grpc.ServerCredentials.createSsl(
   ca,
@@ -33,11 +36,13 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
 const userProto = grpc.loadPackageDefinition(packageDefinition);
 
 // MongoDB connection
-connectDB().then(() => {
-   console.log("MongoDB connection successful");
- }).catch((err) => {
-   console.error("MongoDB connection failed", err);
- });
+connectDB()
+  .then(() => {
+    console.log("MongoDB connection successful");
+  })
+  .catch((err) => {
+    console.error("MongoDB connection failed", err);
+  });
 
 // Implement your gRPC service
 const server = new grpc.Server();
@@ -52,9 +57,12 @@ server.addService(userProto.user.UserService.service, {
       // Create the user in MongoDB
       const createResponse = await User.create(newUser);
       const createdUser = createResponse.toObject();
-      
+
       // Generate QR Code
-      const { file_name, temp_file, hash } = await generate_qr(createdUser._id, createdUser.username);
+      const { file_name, temp_file, hash } = await generate_qr(
+        createdUser._id,
+        createdUser.username
+      );
 
       // Upload QR Code image to GridFS
       await bucket_uploadImage(temp_file, file_name);
@@ -105,15 +113,15 @@ server.addService(userProto.user.UserService.service, {
 
       // Filters to the query by userid or qrhash
       if (userid) {
-        query._id = userid; 
+        query._id = userid;
       }
       if (qrhash) {
         query.qrhash = qrhash;
       }
 
       // Find user based on the query
-      const user = await User.findOne();
-      
+      const user = await User.findOne(query);
+
       if (user) {
         callback(null, user.toObject());
       } else {
@@ -173,20 +181,20 @@ server.addService(userProto.user.UserService.service, {
       const _id = call.request._id;
       const result = await User.deleteOne({ _id: _id });
       if (result.deletedCount > 0) {
-         callback(null, null);
+        callback(null, null);
       } else {
-         callback({
-           code: grpc.status.NOT_FOUND,
-           details: "User not found",
-         });
+        callback({
+          code: grpc.status.NOT_FOUND,
+          details: "User not found",
+        });
       }
-   } catch (error) {
+    } catch (error) {
       console.error("Error deleting user:", error);
       callback({
         code: grpc.status.INTERNAL,
         details: "Internal server error",
       });
-   }
+    }
   },
 
   // Get QR Code by file name
@@ -196,9 +204,8 @@ server.addService(userProto.user.UserService.service, {
 
       // Call the download function to get file as Buffer
       const fileBuffer = await bucket_downloadImageToBuffer(file_name);
-      
-      callback(null, { file: fileBuffer} );
 
+      callback(null, { file: fileBuffer });
     } catch (error) {
       console.error("Error finding QR Code: ", error);
       callback({
@@ -207,7 +214,6 @@ server.addService(userProto.user.UserService.service, {
       });
     }
   },
-
 });
 
 // Start server
@@ -222,4 +228,3 @@ server.bindAsync(
     console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
 );
- 

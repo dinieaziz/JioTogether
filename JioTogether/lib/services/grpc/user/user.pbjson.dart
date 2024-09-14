@@ -181,3 +181,27 @@ final $typed_data.Uint8List loginRequestDescriptor = $convert.base64Decode(
     'CgxMb2dpblJlcXVlc3QSGgoIdXNlcm5hbWUYASABKAlSCHVzZXJuYW1lEhoKCHBhc3N3b3JkGA'
     'IgASgJUghwYXNzd29yZA==');
 
+@$core.Deprecated('Use qRFileRequestDescriptor instead')
+const QRFileRequest$json = {
+  '1': 'QRFileRequest',
+  '2': [
+    {'1': 'qrfile', '3': 1, '4': 1, '5': 9, '10': 'qrfile'},
+  ],
+};
+
+/// Descriptor for `QRFileRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List qRFileRequestDescriptor = $convert.base64Decode(
+    'Cg1RUkZpbGVSZXF1ZXN0EhYKBnFyZmlsZRgBIAEoCVIGcXJmaWxl');
+
+@$core.Deprecated('Use qRFileResponseDescriptor instead')
+const QRFileResponse$json = {
+  '1': 'QRFileResponse',
+  '2': [
+    {'1': 'file', '3': 1, '4': 1, '5': 12, '10': 'file'},
+  ],
+};
+
+/// Descriptor for `QRFileResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List qRFileResponseDescriptor = $convert.base64Decode(
+    'Cg5RUkZpbGVSZXNwb25zZRISCgRmaWxlGAEgASgMUgRmaWxl');
+

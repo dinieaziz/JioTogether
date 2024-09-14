@@ -3,8 +3,10 @@ from config import *
 import pickle, os, json, hashlib, re, requests, uuid, zipfile
 import datetime
 import smtplib
-from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from email.mime.base import MIMEBase
+from email import encoders
 from email.header import Header
 from email.utils import formataddr
 
@@ -21,10 +23,7 @@ def load_from_pickle(file_path):
     return loaded_data
 
 # Function to send an email
-def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[]):
-    # Example usage:
-    # send_email('recipient@example.com', 'Test Subject', 'Test Message', cc_emails=['cc@example.com'], bcc_emails=['bcc@example.com'])
-    
+def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], attachment_file=None, file_name=None):
     # Set email header
     msg = MIMEMultipart()
     msg['From'] = formataddr((str(Header(SOURCE_EMAIL_NAME, 'utf-8')), SOURCE_EMAIL))
@@ -44,6 +43,16 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[]):
 
     # Set email message
     msg.attach(MIMEText(message + email_footer, 'html'))
+
+    # Attach file if provided
+    if attachment_file:
+        with open(attachment_file, 'rb') as file:
+            part = MIMEBase('application', 'octet-stream')
+            part.set_payload(file.read())
+            encoders.encode_base64(part)
+            part.add_header('Content-Disposition', f'attachment; filename={file_name}')
+            msg.attach(part)
+
     text = msg.as_string()
 
     try:
@@ -61,6 +70,7 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[]):
         server.sendmail(SOURCE_EMAIL, all_recipients, text)
         email_sent = True
     except Exception as error:
+        print(f"Error sending email: {error}")  # Log the error for debugging
         email_sent = False
     finally:
         # Close server regardless of whether the email was sent successfully or not

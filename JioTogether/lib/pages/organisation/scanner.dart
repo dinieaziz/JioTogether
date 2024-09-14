@@ -79,7 +79,7 @@ class _ScannerPageState extends State<ScannerPage> {
       /* Update user-reward */
 
       ClientChannel rewardChannel = await createRewardChannel();
-      RewardService rewardService = RewardService(channel);
+      RewardService rewardService = RewardService(rewardChannel);
 
       // Retrieve the activity details for description
       ProtoActivity activity =

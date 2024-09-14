@@ -30,14 +30,16 @@ class UserServiceClient extends $grpc.Client {
       '/user.UserService/FindAllUsers',
       ($1.Empty value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.Users.fromBuffer(value));
-  static final _$findOneUser = $grpc.ClientMethod<$0.FindUserRequest, $0.ProtoUser>(
-      '/user.UserService/FindOneUser',
-      ($0.FindUserRequest value) => value.writeToBuffer(),
-      ($core.List<$core.int> value) => $0.ProtoUser.fromBuffer(value));
-  static final _$updateUser = $grpc.ClientMethod<$0.UpdateOneUser, $0.ProtoUser>(
-      '/user.UserService/UpdateUser',
-      ($0.UpdateOneUser value) => value.writeToBuffer(),
-      ($core.List<$core.int> value) => $0.ProtoUser.fromBuffer(value));
+  static final _$findOneUser =
+      $grpc.ClientMethod<$0.FindUserRequest, $0.ProtoUser>(
+          '/user.UserService/FindOneUser',
+          ($0.FindUserRequest value) => value.writeToBuffer(),
+          ($core.List<$core.int> value) => $0.ProtoUser.fromBuffer(value));
+  static final _$updateUser =
+      $grpc.ClientMethod<$0.UpdateOneUser, $0.ProtoUser>(
+          '/user.UserService/UpdateUser',
+          ($0.UpdateOneUser value) => value.writeToBuffer(),
+          ($core.List<$core.int> value) => $0.ProtoUser.fromBuffer(value));
   static final _$deleteUser = $grpc.ClientMethod<$0.OneUser, $1.Empty>(
       '/user.UserService/DeleteUser',
       ($0.OneUser value) => value.writeToBuffer(),
@@ -46,35 +48,50 @@ class UserServiceClient extends $grpc.Client {
       '/user.UserService/Login',
       ($0.LoginRequest value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.OneUser.fromBuffer(value));
+  static final _$getQRCode =
+      $grpc.ClientMethod<$0.QRFileRequest, $0.QRFileResponse>(
+          '/user.UserService/GetQRCode',
+          ($0.QRFileRequest value) => value.writeToBuffer(),
+          ($core.List<$core.int> value) => $0.QRFileResponse.fromBuffer(value));
 
   UserServiceClient($grpc.ClientChannel channel,
       {$grpc.CallOptions? options,
       $core.Iterable<$grpc.ClientInterceptor>? interceptors})
-      : super(channel, options: options,
-        interceptors: interceptors);
+      : super(channel, options: options, interceptors: interceptors);
 
-  $grpc.ResponseFuture<$0.ProtoUser> createUser($0.User request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.ProtoUser> createUser($0.User request,
+      {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$createUser, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.Users> findAllUsers($1.Empty request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.Users> findAllUsers($1.Empty request,
+      {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$findAllUsers, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.ProtoUser> findOneUser($0.FindUserRequest request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.ProtoUser> findOneUser($0.FindUserRequest request,
+      {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$findOneUser, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.ProtoUser> updateUser($0.UpdateOneUser request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.ProtoUser> updateUser($0.UpdateOneUser request,
+      {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$updateUser, request, options: options);
   }
 
-  $grpc.ResponseFuture<$1.Empty> deleteUser($0.OneUser request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$1.Empty> deleteUser($0.OneUser request,
+      {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$deleteUser, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.OneUser> login($0.LoginRequest request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.OneUser> login($0.LoginRequest request,
+      {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$login, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.QRFileResponse> getQRCode($0.QRFileRequest request,
+      {$grpc.CallOptions? options}) {
+    return $createUnaryCall(_$getQRCode, request, options: options);
   }
 }
 
@@ -125,36 +142,62 @@ abstract class UserServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.LoginRequest.fromBuffer(value),
         ($0.OneUser value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.QRFileRequest, $0.QRFileResponse>(
+        'GetQRCode',
+        getQRCode_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.QRFileRequest.fromBuffer(value),
+        ($0.QRFileResponse value) => value.writeToBuffer()));
   }
 
-  $async.Future<$0.ProtoUser> createUser_Pre($grpc.ServiceCall call, $async.Future<$0.User> request) async {
+  $async.Future<$0.ProtoUser> createUser_Pre(
+      $grpc.ServiceCall call, $async.Future<$0.User> request) async {
     return createUser(call, await request);
   }
 
-  $async.Future<$0.Users> findAllUsers_Pre($grpc.ServiceCall call, $async.Future<$1.Empty> request) async {
+  $async.Future<$0.Users> findAllUsers_Pre(
+      $grpc.ServiceCall call, $async.Future<$1.Empty> request) async {
     return findAllUsers(call, await request);
   }
 
-  $async.Future<$0.ProtoUser> findOneUser_Pre($grpc.ServiceCall call, $async.Future<$0.FindUserRequest> request) async {
+  $async.Future<$0.ProtoUser> findOneUser_Pre(
+      $grpc.ServiceCall call, $async.Future<$0.FindUserRequest> request) async {
     return findOneUser(call, await request);
   }
 
-  $async.Future<$0.ProtoUser> updateUser_Pre($grpc.ServiceCall call, $async.Future<$0.UpdateOneUser> request) async {
+  $async.Future<$0.ProtoUser> updateUser_Pre(
+      $grpc.ServiceCall call, $async.Future<$0.UpdateOneUser> request) async {
     return updateUser(call, await request);
   }
 
-  $async.Future<$1.Empty> deleteUser_Pre($grpc.ServiceCall call, $async.Future<$0.OneUser> request) async {
+  $async.Future<$1.Empty> deleteUser_Pre(
+      $grpc.ServiceCall call, $async.Future<$0.OneUser> request) async {
     return deleteUser(call, await request);
   }
 
-  $async.Future<$0.OneUser> login_Pre($grpc.ServiceCall call, $async.Future<$0.LoginRequest> request) async {
+  $async.Future<$0.OneUser> login_Pre(
+      $grpc.ServiceCall call, $async.Future<$0.LoginRequest> request) async {
     return login(call, await request);
   }
 
-  $async.Future<$0.ProtoUser> createUser($grpc.ServiceCall call, $0.User request);
-  $async.Future<$0.Users> findAllUsers($grpc.ServiceCall call, $1.Empty request);
-  $async.Future<$0.ProtoUser> findOneUser($grpc.ServiceCall call, $0.FindUserRequest request);
-  $async.Future<$0.ProtoUser> updateUser($grpc.ServiceCall call, $0.UpdateOneUser request);
-  $async.Future<$1.Empty> deleteUser($grpc.ServiceCall call, $0.OneUser request);
-  $async.Future<$0.OneUser> login($grpc.ServiceCall call, $0.LoginRequest request);
+  $async.Future<$0.QRFileResponse> getQRCode_Pre(
+      $grpc.ServiceCall call, $async.Future<$0.QRFileRequest> request) async {
+    return getQRCode(call, await request);
+  }
+
+  $async.Future<$0.ProtoUser> createUser(
+      $grpc.ServiceCall call, $0.User request);
+  $async.Future<$0.Users> findAllUsers(
+      $grpc.ServiceCall call, $1.Empty request);
+  $async.Future<$0.ProtoUser> findOneUser(
+      $grpc.ServiceCall call, $0.FindUserRequest request);
+  $async.Future<$0.ProtoUser> updateUser(
+      $grpc.ServiceCall call, $0.UpdateOneUser request);
+  $async.Future<$1.Empty> deleteUser(
+      $grpc.ServiceCall call, $0.OneUser request);
+  $async.Future<$0.OneUser> login(
+      $grpc.ServiceCall call, $0.LoginRequest request);
+  $async.Future<$0.QRFileResponse> getQRCode(
+      $grpc.ServiceCall call, $0.QRFileRequest request);
 }
