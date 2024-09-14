@@ -77,7 +77,7 @@ class _DashboardPageState extends State<DashboardPage> {
     // Get user data
     try {
       ClientChannel channel = await createChannel();
-      user = await UserService(channel).findOneUser(userId);
+      user = await UserService(channel).findOneUser(qrhash: userId);
 
       if (user != null) {
         setState(() {

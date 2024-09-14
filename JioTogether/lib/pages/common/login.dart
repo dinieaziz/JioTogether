@@ -45,7 +45,7 @@ class _LoginPageState extends State<LoginPage> {
     ClientChannel channel = await createChannel();
     final userService = UserService(channel);
     try {
-      ProtoUser user = await userService.findOneUser(userId);
+      ProtoUser user = await userService.findOneUser(id: userId);
 
       return user.role;
     } catch (e) {

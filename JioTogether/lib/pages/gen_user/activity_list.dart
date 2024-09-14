@@ -288,7 +288,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
       print('Fetching user data');
       ClientChannel channel = await createChannel();
 
-      ProtoUser user = await UserService(channel).findOneUser(userId);
+      ProtoUser user = await UserService(channel).findOneUser(id: userId);
       print(user.firstname);
       setState(() {
         _name = user.firstname;

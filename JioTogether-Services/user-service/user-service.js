@@ -94,7 +94,7 @@ server.addService(userProto.user.UserService.service, {
     }
   },
 
-  // Find one user by ID
+  // Find one user by ID or QR Hash
   FindOneUser: async (call, callback) => {
     try {
       // Extract the optional parameters from the request
@@ -111,12 +111,8 @@ server.addService(userProto.user.UserService.service, {
         query.qrhash = qrhash;
       }
 
-      console.log("Query: ", query);
-
       // Find user based on the query
       const user = await User.findOne();
-
-      console.log("User found: ", user);
       
       if (user) {
         callback(null, user.toObject());

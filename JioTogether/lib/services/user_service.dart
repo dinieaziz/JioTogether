@@ -27,7 +27,7 @@ class UserService {
     }
   }
 
-  // Find one user by ID
+  // Find one user by ID or QR hash
   Future<ProtoUser> findOneUser({String? id, String? qrhash}) async {
     try {
       // Create a request object and set the optional parameters if provided

@@ -408,7 +408,7 @@ class _PointsPageState extends State<PointsPage> {
     UserService userService = UserService(userChannel);
     try {
       // Make the gRPC call to user
-      ProtoUser user = await userService.findOneUser(userId);
+      ProtoUser user = await userService.findOneUser(id: userId);
 
       // set state of points
       setState(() {
