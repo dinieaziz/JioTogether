@@ -1,7 +1,11 @@
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
+import 'package:jio_together/services/grpc/reward/reward.pb.dart'
+    as grpc_rewards;
+import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -32,10 +36,22 @@ class _CreateRewardsPageState extends State<CreateRewardsPage> {
   Future<void> _handleCreateRewards() async {
     if (_formKey.currentState!.validate()) {
       // Create the reward
-      print(_nameController.text);
-      print(_descriptionController.text);
-      print(_quantityController.text);
-      print(_pointsController.text);
+      ClientChannel channel = await createRewardChannel();
+      ;
+      try {
+        final rewardService = RewardService(channel);
+        await rewardService.createReward(grpc_rewards.Reward(
+          name: _nameController.text,
+          description: _descriptionController.text,
+          quantity: int.parse(_quantityController.text),
+          availableQuantity: int.parse(_quantityController.text),
+          points: "-${_pointsController.text}",
+        ));
+      } catch (e) {
+        print('Error creating reward: $e');
+      } finally {
+        channel.shutdown();
+      }
 
       // Redirect to the next page
       Navigator.pushAndRemoveUntil(
