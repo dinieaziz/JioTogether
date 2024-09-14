@@ -59,11 +59,6 @@ const RewardSchema = new mongoose.Schema({
 
 // Define the UserReward schema
 const UserRewardSchema = new mongoose.Schema({
-  id: {
-    type: String, // UID for the UserReward
-    required: true,
-    unique: true,
-  },
   userid: {
     type: String, // Reference to the User
     required: true,
@@ -148,15 +143,15 @@ const UserSchema = new mongoose.Schema({
   },
   qrhash: {
     type: String,
-    required: true,
+    required: false,
   },
   qrfile: {
     type: String,
-    required: true,
+    required: false,
   },
   description: {
     type: String,
-    required: true,
+    required: false,
   },
 }, {
   timestamps: false,  
