@@ -65,6 +65,7 @@ class _DashboardPageState extends State<DashboardPage> {
   ProtoUser? user;
 
   String _organisation = "";
+  String _greeting = "";
 
   @override
   void initState() {
@@ -116,6 +117,25 @@ class _DashboardPageState extends State<DashboardPage> {
         MaterialPageRoute(builder: (context) => const LoginPage()),
         (Route<dynamic> route) => false,
       );
+    }
+
+    TimeOfDay currentTime = TimeOfDay.now();
+    String greeting;
+    // Set greetings based on hour of the day
+    if (currentTime.hour >= 5 && currentTime.hour < 12) {
+      greeting = 'Good Morning';
+    } else if (currentTime.hour >= 12 && currentTime.hour < 17) {
+      greeting = 'Good Afternoon';
+    } else if (currentTime.hour >= 17 && currentTime.hour < 21) {
+      greeting = 'Good Evening';
+    } else {
+      greeting = 'Late night owl 🦉';
+    }
+
+    if (mounted) {
+      setState(() {
+        _greeting = greeting;
+      });
     }
   }
 
@@ -305,14 +325,14 @@ class _DashboardPageState extends State<DashboardPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Text(
-              "Hi Jane", // TODO: Replace with user's name
+              _greeting,
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
                   ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
             ),
             Text(
-              "From $_organisation",
+              _organisation,
               style: Theme.of(context).textTheme.labelLarge,
             ),
             Text(

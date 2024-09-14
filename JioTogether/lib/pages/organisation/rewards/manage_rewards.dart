@@ -1,10 +1,13 @@
 import 'dart:ui';
 
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/create_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
+import 'package:jio_together/services/grpc/reward/reward.pb.dart';
+import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -24,59 +27,6 @@ class Reward {
     required this.points,
   });
 }
-
-// Temp mock objects for Reward class
-final List<Reward> rewards = [
-  Reward(
-    name: '\$10 Fairprice Voucher',
-    description: '\$10 Fairprice Voucher',
-    quantity: 10,
-    availableQty: 5,
-    points: 100,
-  ),
-  Reward(
-    name: '\$10 Fairprice Voucher',
-    description: '\$10 Fairprice Voucher',
-    quantity: 10,
-    availableQty: 5,
-    points: 100,
-  ),
-  Reward(
-    name: '\$10 Fairprice Voucher',
-    description: '\$10 Fairprice Voucher',
-    quantity: 10,
-    availableQty: 5,
-    points: 100,
-  ),
-  Reward(
-    name: '\$10 Fairprice Voucher',
-    description: '\$10 Fairprice Voucher',
-    quantity: 10,
-    availableQty: 5,
-    points: 100,
-  ),
-  Reward(
-    name: '\$10 Fairprice Voucher',
-    description: '\$10 Fairprice Voucher',
-    quantity: 10,
-    availableQty: 0,
-    points: 100,
-  ),
-  Reward(
-    name: '\$10 CapitaMall Voucher',
-    description: '\$10 CapitaMall Voucher',
-    quantity: 5,
-    availableQty: 2,
-    points: 200,
-  ),
-  Reward(
-    name: '\$20 Fairprice Voucher',
-    description: '\$20 Fairprice Voucher',
-    quantity: 8,
-    availableQty: 8,
-    points: 150,
-  )
-];
 
 class RewardCard extends StatelessWidget {
   final String name;
@@ -149,23 +99,44 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
   }
 
   void _fetchAllRewardsEntries() async {
-    List<RewardCard> cards = [];
-    // TODO
+    try {
+      // Fetch rewards from the database
+      List<RewardCard> cards = [];
+      ClientChannel channel = await createRewardChannel();
 
-    for (int i = rewards.length - 1; i >= 0; i--) {
-      cards.add(
-        RewardCard(
-          name: rewards[i].name,
-          availableQty: rewards[i].availableQty,
-          qty: rewards[i].quantity,
-        ),
-      );
-    }
-    if (mounted) {
-      setState(() {
-        _cards = List<RewardCard>.from(cards);
-        _isLoading = false;
+      final rewardService = RewardService(channel);
+      Rewards rewards = await rewardService.findAllRewards();
+
+      for (int i = rewards.rewards.length - 1; i >= 0; i--) {
+        cards.add(
+          RewardCard(
+            name: rewards.rewards[i].name,
+            availableQty: rewards.rewards[i].availableQuantity,
+            qty: rewards.rewards[i].quantity,
+          ),
+        );
+      }
+
+      // Sort cards first by availableQty (move availableQty == 0 to the end)
+      // and then by name in alphabetical order
+      cards.sort((a, b) {
+        if (a.availableQty == 0 && b.availableQty != 0) {
+          return 1;
+        } else if (a.availableQty != 0 && b.availableQty == 0) {
+          return -1;
+        } else {
+          return a.name.compareTo(b.name);
+        }
       });
+
+      if (mounted) {
+        setState(() {
+          _cards = List<RewardCard>.from(cards);
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print(e);
     }
   }
 
@@ -323,7 +294,7 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                                         ),
                                       ),
                                       child: Text(
-                                        "Scan QR Code",
+                                        "Redeem reward",
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall
