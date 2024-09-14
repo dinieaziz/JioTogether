@@ -135,6 +135,10 @@ def parse_activity():
       print(json.dumps(response, indent=4))
       return jsonify(response)
 
+@app.route('/')
+def index():
+  return "HELLO LIONEL SIM! This is the AI service for JioTogether."
+
 if __name__ == '__main__':
   # Start Flask app
   app.run(host=FLASK_HOST, port=FLASK_PORT, threaded=FLASK_THREADED, debug=FLASK_DEBUG)
