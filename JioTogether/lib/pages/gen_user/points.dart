@@ -354,21 +354,24 @@ class _PointsPageState extends State<PointsPage> {
         late ProtoReward rewardDetails;
 
         //Check if the reward is in the cache
-        if (!rewardIdCache.containsKey(userReward.rewards[i].rewardid)) {
-          rewardDetails =
-              await rewardService.findOneReward(userReward.rewards[i].rewardid);
-          rewardIdCache[userReward.rewards[i].rewardid] = rewardDetails;
-        } else {
-          rewardDetails = rewardIdCache[userReward.rewards[i].rewardid]!;
-        }
+        if (userReward.rewards[i].rewardid != "") {
+          // Vouchers
+          if (!rewardIdCache.containsKey(userReward.rewards[i].rewardid)) {
+            rewardDetails = await rewardService
+                .findOneReward(userReward.rewards[i].rewardid);
+            rewardIdCache[userReward.rewards[i].rewardid] = rewardDetails;
+          } else {
+            rewardDetails = rewardIdCache[userReward.rewards[i].rewardid]!;
+          }
 
-        userRewardsCards.add(
-          UserRewardCard(
-            name: rewardDetails.name,
-            status: userReward.rewards[i].status,
-            dateTime: userReward.rewards[i].datetime,
-          ),
-        );
+          userRewardsCards.add(
+            UserRewardCard(
+              name: rewardDetails.name,
+              status: userReward.rewards[i].status,
+              dateTime: userReward.rewards[i].datetime,
+            ),
+          );
+        }
 
         historyCards.add(
           HistoryCard(
@@ -495,44 +498,45 @@ class _PointsPageState extends State<PointsPage> {
                 ? const Center(child: CircularProgressIndicator())
                 : Expanded(
                     child: SingleChildScrollView(
-                        child: Container(
-                      decoration: const BoxDecoration(color: Colors.white),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 28.0, vertical: 0.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Current points header
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 0.0, vertical: 20.0),
-                            child: Row(
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text("Current Points",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelMedium
-                                            ?.copyWith(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .onPrimary,
-                                                fontSize: 20)),
-                                    Text(_points.toString(),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelMedium
-                                            ?.copyWith(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .tertiary,
-                                                fontSize: 20)),
-                                  ],
-                                ),
-                                const Spacer(),
-                                Container(
+                      child: Container(
+                        decoration: const BoxDecoration(color: Colors.white),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 28.0, vertical: 0.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Current points header
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 0.0, vertical: 20.0),
+                              child: Row(
+                                children: [
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text("Current Points",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium
+                                              ?.copyWith(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .onPrimary,
+                                                  fontSize: 20)),
+                                      Text(_points.toString(),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelMedium
+                                              ?.copyWith(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .tertiary,
+                                                  fontSize: 20)),
+                                    ],
+                                  ),
+                                  const Spacer(),
+                                  Container(
                                     height: 85,
                                     width: 85,
                                     decoration: BoxDecoration(
@@ -543,121 +547,128 @@ class _PointsPageState extends State<PointsPage> {
                                     ),
                                     padding: const EdgeInsets.all(0),
                                     child: Center(
-                                      child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                            padding: const EdgeInsets.all(0),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
+                                      child: SizedBox.expand(
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                              padding: const EdgeInsets.all(0),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                              ),
+                                              backgroundColor: Colors.white),
+                                          onPressed: () => {
+                                            // Navigate to the QR page
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    const ViewQRPage(),
+                                              ),
                                             ),
-                                            backgroundColor: Colors.white),
-                                        onPressed: () => {
-                                          // Navigate to the QR page
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  const ViewQRPage(),
-                                            ),
+                                          },
+                                          child: Column(
+                                            children: [
+                                              const Spacer(flex: 10),
+                                              Icon(
+                                                Icons.qr_code,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .tertiary,
+                                              ),
+                                              const Spacer(flex: 1),
+                                              Text(
+                                                "My QR",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.visible,
+                                                softWrap: false,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelMedium
+                                                    ?.copyWith(
+                                                        color: Theme.of(context)
+                                                            .colorScheme
+                                                            .tertiary),
+                                              ),
+                                              const Spacer(flex: 10),
+                                            ],
                                           ),
-                                        },
-                                        child: Column(
-                                          children: [
-                                            const Spacer(flex: 10),
-                                            Icon(
-                                              Icons.qr_code,
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .tertiary,
-                                            ),
-                                            const Spacer(flex: 1),
-                                            Text(
-                                              "My QR",
-                                              maxLines: 1,
-                                              overflow: TextOverflow.visible,
-                                              softWrap: false,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .labelMedium
-                                                  ?.copyWith(
-                                                      color: Theme.of(context)
-                                                          .colorScheme
-                                                          .tertiary),
-                                            ),
-                                            const Spacer(flex: 10),
-                                          ],
                                         ),
                                       ),
-                                    ))
-                              ],
+                                    ),
+                                  )
+                                ],
+                              ),
                             ),
-                          ),
 
-                          // Header for redeemable rewards
-                          Text(
-                            "Redeemable Rewards",
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(
-                                    color:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    fontSize: 20),
-                          ),
-                          const SizedBox(height: 8),
-                          // Redeemable cards
-                          SingleChildScrollView(
-                            child: Column(
-                              children: _redeemableCards,
+                            // Header for redeemable rewards
+                            Text(
+                              "Redeemable Rewards",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontSize: 20),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-
-                          const SizedBox(height: 18),
-                          // Header for my rewards
-                          Text(
-                            "My Rewards",
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(
-                                    color:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    fontSize: 20),
-                          ),
-                          const SizedBox(height: 8),
-
-                          SingleChildScrollView(
-                            child: Column(
-                              children: _userRewardCards,
+                            const SizedBox(height: 8),
+                            // Redeemable cards
+                            SingleChildScrollView(
+                              child: Column(
+                                children: _redeemableCards,
+                              ),
                             ),
-                          ),
+                            const SizedBox(height: 8),
 
-                          // My rewards cards
-                          const SizedBox(height: 24),
-
-                          // Header for history
-                          Text(
-                            "My Points History",
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(
-                                    color:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    fontSize: 20),
-                          ),
-
-                          // History cards
-                          SingleChildScrollView(
-                            child: Column(
-                              children: _historyCards,
+                            const SizedBox(height: 18),
+                            // Header for my rewards
+                            Text(
+                              "My Rewards",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontSize: 20),
                             ),
-                          ),
-                          const SizedBox(height: 38),
-                        ],
+                            const SizedBox(height: 8),
+
+                            SingleChildScrollView(
+                              child: Column(
+                                children: _userRewardCards,
+                              ),
+                            ),
+
+                            // My rewards cards
+                            const SizedBox(height: 24),
+
+                            // Header for history
+                            Text(
+                              "My Points History",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontSize: 20),
+                            ),
+
+                            // History cards
+                            SingleChildScrollView(
+                              child: Column(
+                                children: _historyCards,
+                              ),
+                            ),
+                            const SizedBox(height: 38),
+                          ],
+                        ),
                       ),
-                    )),
+                    ),
                   )
           ],
         ),

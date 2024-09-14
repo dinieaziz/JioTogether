@@ -77,7 +77,7 @@ class _DashboardPageState extends State<DashboardPage> {
     // Get user data
     try {
       ClientChannel channel = await createChannel();
-      user = await UserService(channel).findOneUser(qrhash: userId);
+      user = await UserService(channel).findOneUser(id: userId);
 
       if (user != null) {
         setState(() {
@@ -145,10 +145,11 @@ class _DashboardPageState extends State<DashboardPage> {
 
     ClientChannel channel = await createActivityChannel();
     ActivityService activityService = ActivityService(channel);
-    final activities = await activityService.findAllActivities();
+    final activities =
+        await activityService.findAllActivities(organiserid: organisationId);
 
     final now = DateTime.now();
-    final formatter = DateFormat('yyyy-MM-dd');
+    final formatter = DateFormat('dd-MM-yyyy');
 
     for (var activity in activities.activities) {
       final startDate = formatter.parse(activity.startdate);
