@@ -43,15 +43,6 @@ class UserService {
         request.qrhash = qrhash;
       }
 
-      print("Request:");
-      print(request);
-
-      // Make the gRPC call with the request object
-      final ProtoUser response = await client.findOneUser(request);
-
-      print("Respons:");
-      print(response);
-
       return await client.findOneUser(request);
     } catch (e) {
       throw GrpcError.internal('Failed to find one user: $e');

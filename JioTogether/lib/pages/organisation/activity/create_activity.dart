@@ -312,7 +312,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     }
   }
 
-  Future<void> openCamera(BuildContext context) async {
+  Future<Map<String, dynamic>?> openCamera(BuildContext context) async {
     WidgetsFlutterBinding.ensureInitialized();
 
     final cameras = await availableCameras();
@@ -321,28 +321,34 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     print('First camera: ${cameras.length}');
 
     if (context.mounted) {
-      final result = await Navigator.of(context).push(
+      Map<String, dynamic>? result = await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => CameraPage(camera: firstCamera),
         ),
       );
+
+      return result;
     }
+    return null;
   }
 
-  Future<void> _pickSingleImage() async {
+  Future<Map<String, dynamic>?> _pickSingleImage() async {
     final ImagePicker picker = ImagePicker();
     final XFile? selectedImage =
         await picker.pickImage(source: ImageSource.gallery);
 
     if (selectedImage != null) {
-      Navigator.of(context).push(
+      Map<String, dynamic>? result = await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => DisplayPictureScreen(
             imagePath: selectedImage.path,
           ),
         ),
       );
+
+      return result;
     }
+    return null;
   }
 
   void showScanPopup({required BuildContext context}) {
@@ -368,13 +374,32 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
           child: const Text("Cancel"),
         ),
       ),
-    ).then((String? value) {
+    ).then((String? value) async {
+      Map<String, dynamic>? result;
       if (value == 'camera') {
         if (mounted) {
-          openCamera(context);
+          result = await openCamera(context);
         }
       } else if (value == 'upload') {
-        _pickSingleImage();
+        result = await _pickSingleImage();
+      }
+
+      if (result != null) {
+        // Cast tags to List<String>
+        List<String> tags =
+            (result['tags'] as List).map((item) => item.toString()).toList();
+        _nameController.text = result['name'] ?? "";
+        _descriptionController.text = result['description'] ?? "";
+        _startDateController.text = result['startdate'] ?? "";
+        _endDateController.text = result['enddate'] ?? "";
+        _startTimeController.text = result['starttime'] ?? "";
+        _endTimeController.text = result['endtime'] ?? "";
+        _locationNameController.text = result['locationname'] ?? "";
+        _locationLine1Controller.text = result['locationline1'] ?? "";
+        _locationLine2Controller.text = result['locationline2'] ?? "";
+        _locationPostalController.text = result['locationpostal'] ?? "";
+        _tags = tags;
+        // Handle the result
       }
     });
   }
