@@ -217,7 +217,7 @@ reflection.addToServer(server);
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
   credentials,
-  //grpc.ServerCredentials.createInsecure(),
+  //grpc.ServerCredentials.createInsecure()
   () => {
     console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
