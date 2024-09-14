@@ -12,6 +12,7 @@ service UserService {
     rpc FindOneUser (OneUser) returns (ProtoUser);
     rpc UpdateUser (UpdateOneUser) returns (ProtoUser);
     rpc DeleteUser (OneUser) returns (google.protobuf.Empty);
+    rpc GetQRCode (QRCodeRequest) returns (QRCodeResponse);
 }
 
 message User {
@@ -73,4 +74,12 @@ message UpdateOneUser {
     optional string qrhash = 13;
     optional string qrfile = 14;
     optional string description = 15;
+}
+
+message QRCodeRequest {
+  string qrfile = 1;
+}
+
+message QRCodeResponse {
+  bytes file = 1;
 }

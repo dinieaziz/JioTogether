@@ -16,13 +16,16 @@ RUN apt-get update -y
 # Step 4: Copy package files and install dependencies
 COPY package*.json ./
 
-# Step 5: Install dependencies
+# Step 5: Copy the utils folder
+COPY ../utils ./utils
+
+# Step 6: Install dependencies
 RUN npm install
 
-# Step 6: Copy the rest of the code
+# Step 7: Copy the rest of the code
 COPY . .
 
-# Step 7: Expose the port
+# Step 8: Expose the port
 EXPOSE 5001
 
 # Step 7: Define entrypoint

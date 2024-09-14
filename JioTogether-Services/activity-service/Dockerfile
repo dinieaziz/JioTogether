@@ -16,6 +16,9 @@ RUN apt-get update -y
 # Step 4: Copy package files and install dependencies
 COPY package*.json ./
 
+# Step 5: Copy the file in utils folder
+COPY ../utils/gridFS-service.js ./utils
+
 # Step 5: Install dependencies
 RUN npm install
 
