@@ -4,14 +4,17 @@ The AI service provides a suite of machine learning enabled services, including:
     - Automated extraction of activity fields from an image of an event invitation
 - User Parsing (TO BE ADDED)
     - Automated extraction of user fields from an image of an identity document
+- Analytics
+    - Provides insights on organised activities, user rates and rewards to organisations
 
 This microservice is deployed using a Python Flask server, with the following exposed endpoints:
 - `/parse-activity` 
     - Endpoint used to parse an activity
 - `/parse-user`
     - Endpoint used to parse a user
+- `/get-insights` 
+    - Endpoint used to get insights for activities, users and rewards
     
-
 <ins>Activity Parsing Function</ins>
 
 This function is responsible for extracting the details of an activity, from a given image. It comprises of both an OCR (Optical Character Recognition) and Natural Language Processing (NLP) component, used to extract text from images, and identify/parse relevant information from the extracted text respectively.
@@ -103,6 +106,19 @@ Expected Output:
 }
 ```
 </blockquote>
+
+<ins> Analytics Service </ins>
+
+The analytics service is used to provide insights to organisations on activities, users, and rewards. It serves to fill the gaps in existing workflows of care organisations, as there is a lack in visibility on activities that seniors are interested in. Activity attendance tracking is also performed manually (e.g for KPI fulfillments) by centre staff, which places added administrative burden on these care centres.
+
+This microservice is deployed using a Python Flask server, with the following exposed endpoint:
+
+It accepts a request containing the organisation's `username` and returns the following output:
+```
+{
+    ???
+}
+```
 
 ### Directory Structure
 ```

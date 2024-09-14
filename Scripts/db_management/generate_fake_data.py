@@ -21,17 +21,18 @@ def generate_fake_users(n=100):
         firstname = fake.first_name()
         lastname = fake.last_name()
         username = f"{firstname.lower()}{random.randint(1, 1000)}"
-        user_id = fake.uuid4()
-        dob = fake.date_of_birth(minimum_age=18, maximum_age=90).strftime('%Y-%m-%d')  # Convert to string
+        # user_id = fake.uuid4()
+        dob = fake.date_of_birth(minimum_age=18, maximum_age=90).strftime('%d-%m-%Y')  # Convert to string
         role = random.choice([1, 2]) if i < n - 1 else 2 
         points = random.randint(0, 5000)
-        qrhash = generate_qrhash(user_id, username)
+        qrhash = generate_qrhash("random", username)
         interests = [fake.word() for _ in range(random.randint(1, 5))]  # Random topics of interest
         description = fake.text() if role == 2 else ""
         user = {
-            "_id": user_id,
+            # "_id": user_id,
             "username": username,
-            "Name": {"firstname": firstname, "lastname": lastname},
+            "firstname": firstname, 
+            "lastname": lastname,
             "dob": dob,
             "email": fake.email(),
             "contact": fake.phone_number(),
@@ -51,13 +52,13 @@ def generate_fake_users(n=100):
 def generate_fake_activities(n=50, organiser_ids=[]):
     activities = []
     for _ in range(n):
-        organiserid = random.choice(organiser_ids)
+        organiserid = str(random.choice(organiser_ids))
         start_date_obj = fake.date_this_year(before_today=True, after_today=False)
-        start_date = start_date_obj.strftime('%Y-%m-%d')  # Convert to string for storing
+        start_date = start_date_obj.strftime('%d-%m-%Y')  # Convert to string for storing
         end_date_obj = start_date_obj + datetime.timedelta(days=random.randint(0, 10))
-        end_date = end_date_obj.strftime('%Y-%m-%d')  # Convert to string for storing
+        end_date = end_date_obj.strftime('%d-%m-%Y')  # Convert to string for storing
         activity = {
-            "_id": fake.uuid4(),
+            # "_id": fake.uuid4(),
             "organiserid": organiserid,
             "name": fake.sentence(nb_words=5),
             "description": fake.text(),
@@ -68,12 +69,10 @@ def generate_fake_activities(n=50, organiser_ids=[]):
             "starttime": fake.time(),
             "endtime": fake.time(),
             "duration": random.randint(1, 5),
-            "location": {
-                "locationname": fake.company(),
-                "locationline1": fake.street_address(),
-                "locationline2": fake.secondary_address(),
-                "locationpostal": fake.postcode()
-            },
+            "locationname": fake.company(),
+            "locationline1": fake.street_address(),
+            "locationline2": fake.secondary_address(),
+            "locationpostal": fake.postcode(),
             "media": [fake.file_name() for _ in range(random.randint(1, 3))],
             "tags": [fake.word() for _ in range(random.randint(1, 5))]
         }
@@ -85,11 +84,11 @@ def generate_fake_rewards(n=20):
     rewards = []
     for _ in range(n):
         reward = {
-            "_id": fake.uuid4(),
+            # "_id": fake.uuid4(),
             "name": fake.word(),
             "description": fake.text(),
             "quantity": random.randint(10, 100),
-            "availableqty": random.randint(0, 100),
+            "availableQuantity": random.randint(0, 100),
             "points": random.randint(50, 1000),
         }
         rewards.append(reward)
@@ -101,10 +100,10 @@ def generate_fake_user_activity(n=200, user_ids=[], activity_ids=[]):
     for _ in range(n):
         status = random.choice([0, 1, 2, 3])
         user_activity = {
-            "_id": fake.uuid4(),
-            "userid": random.choice(user_ids),
-            "activityid": random.choice(activity_ids),
-            "datetime": fake.date_time_this_year().strftime('%Y-%m-%d %H:%M:%S'),
+            # "_id": fake.uuid4(),
+            "userid": str(random.choice(user_ids)),
+            "activityid": str(random.choice(activity_ids)),
+            "datetime": fake.date_time_this_year().strftime('%d-%m-%Y %H:%M:%S'),
             "status": status,
             "rating": random.randint(1, 5) if status == 3 else None,  # Only rate completed activities
         }
@@ -115,14 +114,14 @@ def generate_fake_user_activity(n=200, user_ids=[], activity_ids=[]):
 def generate_fake_user_rewards(n=100, user_ids=[], reward_ids=[]):
     user_rewards = []
     for _ in range(n):
-        reward_id = random.choice(reward_ids + [None])  # Sometimes, no reward redeemed
-        status = random.choice([0, 1, 2])
+        reward_id = str(random.choice(reward_ids))
+        status = random.choice(['PENDING', 'CLAIMED', 'EXPIRED'])
         points = random.randint(-500, 500)
         user_reward = {
-            "_id": fake.uuid4(),
-            "userid": random.choice(user_ids),
+            # "_id": fake.uuid4(),
+            "userid": str(random.choice(user_ids)),
             "rewardid": reward_id,
-            "datetime": fake.date_time_this_year().strftime('%Y-%m-%d %H:%M:%S'),
+            "datetime": fake.date_time_this_year().strftime('%d-%m-%Y %H:%M:%S'),
             "points": points,
             "status": status,
             "remarks": fake.sentence(),
@@ -139,20 +138,20 @@ def generate_fake_data():
     
     # Generate activities with some users as organisers
     organisers = [user['_id'] for user in db.User.find({"role": 2})]
-    generate_fake_activities(50, organiser_ids=organisers)
+    generate_fake_activities(150, organiser_ids=organisers)
     activities = db.Activity.find()
     activity_ids = [activity['_id'] for activity in activities]
     
     # Generate rewards
-    generate_fake_rewards(20)
+    generate_fake_rewards(50)
     rewards = db.Reward.find()
     reward_ids = [reward['_id'] for reward in rewards]
     
     # Generate user-activity history
-    generate_fake_user_activity(200, user_ids=user_ids, activity_ids=activity_ids)
+    generate_fake_user_activity(300, user_ids=user_ids, activity_ids=activity_ids)
     
     # Generate user-reward history
-    generate_fake_user_rewards(100, user_ids=user_ids, reward_ids=reward_ids)
+    generate_fake_user_rewards(200, user_ids=user_ids, reward_ids=reward_ids)
 
 # Run the fake data generation
 generate_fake_data()

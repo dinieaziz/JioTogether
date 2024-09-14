@@ -1,11 +1,27 @@
+from utils import *
 from flask import Flask, request, jsonify
 from openai import OpenAI
 from flask_cors import CORS
-from utils import *
+from bson import ObjectId
+import pymongo
+import pandas as pd
 
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 CORS(app)
+
+# Connect to MongoDB
+client = pymongo.MongoClient(CONN_URL)
+db = client[DATABASE]
+# user_collection = db['User']
+# activity_collection = db['Activity']
+# reward_collection = db['Reward']
+# user_activity_collection = db['UserActivity']
+# user_reward_collection = db['UserReward']
+
+@app.route('/')
+def index():
+  return "HELLO LIONEL SIM! This is the AI service for JioTogether."
 
 @app.route('/parse-activity', methods=['POST'])
 def parse_activity():
@@ -135,9 +151,99 @@ def parse_activity():
       print(json.dumps(response, indent=4))
       return jsonify(response)
 
-@app.route('/')
-def index():
-  return "HELLO LIONEL SIM! This is the AI service for JioTogether."
+@app.route('/get-insights', methods=['POST'])
+def get_insights():
+  # Initialise response
+  response = {
+    'status': False,
+    'data': None,
+    'message': "Erroneous response"
+  }
+    
+  # Parse inputs
+  org_username = request.form.get("username")
+  if not org_username:
+      response['message'] = "No username provided!"
+      return jsonify(response)
+  else:
+    # Find user
+    user = db.User.find_one({"username": org_username})
+    if not user:
+        response['message'] = "Invalid username provided!"
+        return jsonify(response)
+    elif user['role'] == 1:
+        response['message'] = "Non-organisation user!"
+        return jsonify(response)
+    
+    # Get organisation ID
+    org_id = str(user["_id"])
+    
+    """ Get records from database """
+    # Get all activities associated with the organisation
+    list_activities = list(db.Activity.find({}))
+    # list_activities = list(db.Activity.find({'organiserid': org_id})) # Filter activities by organiser ID
+    list_activity_id = [str(activity["_id"]) for activity in list_activities]
+
+    # Get all associated user_activity records
+    list_normal_users = [str(user["_id"]) for user in db.User.find({"role": 1})]
+    list_user_activity = list(db.UserActivity.find({'activityid': {'$in': list_activity_id}, 'userid': {'$in': list_normal_users}}))
+    list_user_id = [ObjectId(user_activity["userid"]) for user_activity in list_user_activity]
+
+    # Get all associated users
+    list_users = list(db.User.find({'_id': {'$in': list_user_id}}))
+
+    # Get rewards
+    list_rewards = list(db.Reward.find({}))
+    list_user_reward = list(db.UserReward.find({}))
+
+    """ Convert into dataframes """
+    df_activity = pd.DataFrame(list_activities)
+    df_user = pd.DataFrame(list_users)
+    df_user_activity = pd.DataFrame(list_user_activity)
+    df_reward = pd.DataFrame(list_rewards)
+    df_user_reward = pd.DataFrame(list_user_reward)
+
+    # Preprocess activity
+    df_activity['address'] = df_activity['locationline1'].str.strip() + ', ' + df_activity['locationline2'].str.strip() + ', ' + df_activity['locationpostal'].str.strip()
+    df_activity['location'] = df_activity['locationname'].str.strip()
+    df_activity['activityid'] = df_activity['_id']
+    df_activity['participantcapacity'] = df_activity['noparticipants']
+    df_activity['volunteercapacity'] = df_activity['novolunteers']
+    df_activity = df_activity[['activityid', 'organiserid', 'name', 'description', 'duration', 'startdate', 'starttime', 'enddate', 'endtime', 'location', 'address', 'participantcapacity', 'volunteercapacity']]
+
+    # Preprocess user
+    df_user['name'] = df_user['firstname'].str.strip() + ' ' + df_user['lastname'].str.strip()
+    df_user['interests'] = df_user['interests'].apply(lambda x: ', '.join(x))
+    df_user['userid'] = df_user['_id']
+    df_user = df_user[['userid', 'username', 'name', 'dob', 'email', 'contact', 'interests']]
+
+    # Preprocess reward
+    df_reward['rewardid'] = df_reward['_id']
+    df_reward['available'] = df_reward['availableQuantity']
+    df_reward = df_reward[['rewardid', 'name', 'description', 'quantity', 'available', 'points']]
+
+    # Preprocess user-activity
+    df_user_activity['status'] = df_user_activity['status'].replace({0: 'cancelled',1: 'reserved',2: 'volunteered',3: 'attended'})
+    df_user_activity = df_user_activity[['userid', 'activityid', 'status', 'rating']]
+
+    # Preprocess user-reward
+    df_user_reward['status'] = df_user_reward['status'].replace({'PENDING': 'redeemed', 'CLAIMED': 'collected', 'EXPIRED': 'expired'})
+    df_user_reward = df_user_reward[['userid', 'rewardid', 'status', 'datetime']]
+
+    # ANALYTICS HERE
+    pass
+    
+    # Update response
+    response['status'] = True
+    response['data'] = {}
+    response['message'] = "Successfully generated insights"
+    
+    # Email organisation
+    # send_email(SOURCE_EMAIL, org_username, "JioTogether Insights", "Please find the insights for your organisation attached below.")
+    
+    # Return response
+    print(json.dumps(response, indent=4))
+    return jsonify(response)
 
 if __name__ == '__main__':
   # Start Flask app
