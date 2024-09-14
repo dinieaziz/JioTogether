@@ -9,5 +9,14 @@ FLASK_PORT = "5004"                                                 # Flask port
 FLASK_THREADED = True                                               # Flask threaded option
 FLASK_DEBUG = True                                                  # Flask debug option
 
+# MongoDB
+CONN_URL = "mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net"
+DATABASE = "testing"
+
+# Email
+SOURCE_EMAIL = 'teamjiotogether@gmail.com'
+SOURCE_EMAIL_NAME = 'JioTogether (Team 343)'
+SOURCE_EMAIL_PASSWORD = 'vifnjwzbcfqdcdtr'
+
 # Folders
 UPLOAD_FOLDER = './uploads'

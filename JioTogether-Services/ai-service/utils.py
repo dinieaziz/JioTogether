@@ -1,6 +1,12 @@
 # Functions and variables shared by all programs in the folder
-import pickle, os, json, hashlib, re, requests, uuid, zipfile
 from config import *
+import pickle, os, json, hashlib, re, requests, uuid, zipfile
+import datetime
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from email.header import Header
+from email.utils import formataddr
 
 """ Functions """
 # Function to serialise an object into a pickle file
@@ -14,6 +20,53 @@ def load_from_pickle(file_path):
         loaded_data = pickle.load(file)
     return loaded_data
 
+# Function to send an email
+def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[]):
+    # Example usage:
+    # send_email('recipient@example.com', 'Test Subject', 'Test Message', cc_emails=['cc@example.com'], bcc_emails=['bcc@example.com'])
+    
+    # Set email header
+    msg = MIMEMultipart()
+    msg['From'] = formataddr((str(Header(SOURCE_EMAIL_NAME, 'utf-8')), SOURCE_EMAIL))
+    msg['To'] = recipient_email
+    msg['Subject'] = subject
+
+    # Add CC recipients if provided
+    if cc_emails:
+        msg['Cc'] = ', '.join(cc_emails)
+
+    # Add BCC recipients if provided
+    if bcc_emails:
+        msg['Bcc'] = ', '.join(bcc_emails)
+
+    # Set email footer
+    email_footer = f"<br><br><hr><p><i>An automated message sent by JioTogether on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}</i></p>"
+
+    # Set email message
+    msg.attach(MIMEText(message + email_footer, 'html'))
+    text = msg.as_string()
+
+    try:
+        # Start SMTP server
+        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server.starttls()
+        # Login to server
+        server.login(SOURCE_EMAIL, SOURCE_EMAIL_PASSWORD)
+        # Send email
+        all_recipients = [recipient_email]
+        if cc_emails:
+            all_recipients.extend(cc_emails)
+        if bcc_emails:
+            all_recipients.extend(bcc_emails)
+        server.sendmail(SOURCE_EMAIL, all_recipients, text)
+        email_sent = True
+    except Exception as error:
+        email_sent = False
+    finally:
+        # Close server regardless of whether the email was sent successfully or not
+        server.quit()
+        return email_sent
+    
 # Function to calculate the SHA256 hash of a file or string
 def get_hash(object):
     # Calculate hash of string
