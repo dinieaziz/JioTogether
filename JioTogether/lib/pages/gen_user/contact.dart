@@ -1,9 +1,6 @@
-// TODO: Contact page
-
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/pages/gen_user/activity_details.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';

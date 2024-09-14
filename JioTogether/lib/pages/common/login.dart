@@ -1,21 +1,15 @@
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/text_input.dart';
-import 'package:jio_together/models/singpass_user.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
 import 'package:jio_together/pages/common/register.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:jio_together/services/auth_service.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'dart:async';
-
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -75,56 +69,6 @@ class _LoginPageState extends State<LoginPage> {
                 role == 1 ? const ActivityListPage() : const DashboardPage()),
         (Route<dynamic> route) => false,
       );
-    }
-  }
-
-  // MIGHT REMOVE
-  static const MYINFO_AUTH_BASE_URL = "http://192.168.1.199:3001/";
-  void _launchURL(BuildContext context) async {
-    // Present the dialog to the user
-    try {
-      final result = await FlutterWebAuth2.authenticate(
-          url: MYINFO_AUTH_BASE_URL, callbackUrlScheme: "jiotogether");
-
-      // Extract token from resulting url
-      final authCode = Uri.parse(result).queryParameters['authCode'];
-      final sid = Uri.parse(result).queryParameters['sid'];
-
-      if (authCode != null && sid != null) {
-        final response = await http.post(
-          Uri.parse('${MYINFO_AUTH_BASE_URL}getPersonData'),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-          },
-          body: jsonEncode(<String, String>{
-            'authCode': authCode,
-            'sid': sid,
-          }),
-        );
-
-        final user = SingpassUser.fromJson(
-            jsonDecode(response.body) as Map<String, dynamic>);
-
-        print("name: " + user.name.value);
-        print("nric: " + user.uinfin.value);
-        print("dob:" + user.dob.value);
-        print("email: " + user.email.value);
-        print("race: " + user.race.desc);
-        print("sex: " + user.sex.desc);
-        print("nationality: " + user.nationality.desc);
-        print("mobileno: " + user.mobileno.nbr.value);
-        print("area code: " + user.mobileno.areacode.value);
-        print("country: " + user.regadd.country.desc);
-        print("unit: " + user.regadd.unit.value);
-        print("street: " + user.regadd.street.value);
-        print("block: " + user.regadd.block.value);
-        print("postal: " + user.regadd.postal.value);
-        print("floor: " + user.regadd.floor.value);
-        print("building: " + user.regadd.building.value);
-        print("housing type: " + user.housingtype.desc);
-      }
-    } catch (e) {
-      print(e);
     }
   }
 
@@ -372,16 +316,6 @@ class _LoginPageState extends State<LoginPage> {
                                           ),
                                     ),
                                   ),
-                                ),
-
-                                SizedBox(
-                                  width: double.infinity,
-                                  height: 90.0,
-                                  child: IconButton(
-                                      icon: SvgPicture.asset(
-                                        'assets/myinfo.svg',
-                                      ),
-                                      onPressed: () => _launchURL(context)),
                                 ),
 
                                 const SizedBox(
