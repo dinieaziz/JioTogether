@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:grpc/grpc.dart';
+import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/organisation/rewards/redeem_reward.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pbgrpc.dart';
+import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/reward_service.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -38,49 +43,82 @@ class _ScannerPageState extends State<ScannerPage> {
     ClientChannel channel = await createActivityChannel();
     ActivityService activityService = ActivityService(channel);
 
+    ClientChannel userChannel = await createChannel();
+    UserService userService = UserService(userChannel);
+
     // First we retrieve the corresponding user activity
-    ProtoUserActivity? userActivity;
-    // ProtoUserActivity userActivity = await activityService.findOneUserActivity();
+    // TODO: Register
 
-    // If the user activity does not exist, we create a new one
-    if (userActivity == null) {
-      await activityService.createUserActivity(UserActivity(
-        userid: barcode,
+    try {
+      // Find user based on barcode
+      ProtoUser user = await userService.findOneUser(qrhash: barcode);
+
+      UserActivities userActivity = await activityService.findAllUserActivities(
+        userid: user.id,
         activityid: widget.activityId,
-        status: 3,
-        rating: -1,
-      ));
-    } else {
-      // Else we update the existing user activity
-      await activityService.updateUserActivity(UpdateOneUserActivity(
-        id: userActivity.id,
-        status: 3,
-      ));
-    }
+      );
 
-    /* Update user-reward */
-    // RewardService rewardService = RewardService();
-
-    // Retrieve the activity details for description
-    // ProtoActivity activity = await activityService.findOneActivity(widget.activityId!);
-
-    // Create a new user reward based on the user activity's inital status
-    // await rewardService.createUserReward(UserReward(
-    //   userid: barcode,
-    //   points: userActivity.status == 2 ? 20 : 10,
-    //   status: 0,
-    //   remarks: "${activity.name} - ${DateFormat('dd-MM-yyyy').format(now)} (${userActivity.status == 2 ? 'Volunteered' : 'Attended'})",
-    // ));
-
-    setState(() {
-      _registerSuccess = true;
-    });
-
-    Future.delayed(const Duration(milliseconds: 1300), () {
-      if (mounted && Navigator.canPop(context)) {
-        Navigator.of(context).pop();
+      // If the user activity does not exist, we create a new one
+      if (userActivity.useractivities.isEmpty) {
+        print("Empty");
+        await activityService.createUserActivity(UserActivity(
+          userid: user.id,
+          activityid: widget.activityId,
+          status: 3,
+          rating: -1,
+        ));
+      } else {
+        // Else we update the existing user activity
+        print("Not Empty");
+        await activityService.updateUserActivity(UpdateOneUserActivity(
+          id: userActivity.useractivities.first.id,
+          status: 3,
+        ));
       }
-    });
+
+      /* Update user-reward */
+
+      ClientChannel rewardChannel = await createRewardChannel();
+      RewardService rewardService = RewardService(channel);
+
+      // Retrieve the activity details for description
+      ProtoActivity activity =
+          await activityService.findOneActivity(widget.activityId!);
+
+      // Form remarks
+      String _action = userActivity.useractivities.first.status == 2
+          ? 'Volunteer'
+          : 'Participant';
+
+      String _currDate = DateFormat('dd MMM y').format(DateTime.now());
+      String _remarks =
+          '{"action":"$_action","date":"$_currDate","activity":"${activity.name}"}';
+
+      // Create a new user reward based on the user activity's inital status
+      await rewardService.redeemReward(RedeemRequest(
+        userid: user.id,
+        rewardid: "",
+        points: userActivity.useractivities.first.status == 2 ? "+20" : "+10",
+        status: "",
+        remarks: _remarks,
+      ));
+
+      if (mounted) {
+        setState(() {
+          _registerSuccess = true;
+        });
+      }
+
+      Future.delayed(const Duration(milliseconds: 1300), () {
+        if (mounted && Navigator.canPop(context)) {
+          Navigator.of(context).pop();
+        }
+      });
+    } catch (e) {
+      print('Error registering participant: $e');
+    } finally {
+      channel.shutdown();
+    }
   }
 
   void _redeemReward(String barcode) async {
@@ -164,7 +202,7 @@ class _ScannerPageState extends State<ScannerPage> {
                             String value = scannedBarcodes.first.displayValue ??
                                 'No display value.';
 
-                            if (value.length == 9) {
+                            if (value.length == 64) {
                               if (mounted) {
                                 WidgetsBinding.instance
                                     .addPostFrameCallback((_) {

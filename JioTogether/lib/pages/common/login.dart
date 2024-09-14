@@ -134,26 +134,6 @@ class _LoginPageState extends State<LoginPage> {
       _enabledButtons = false;
     });
 
-    // // Temporary user ID
-    // final String organiserId = "66dc4997d63ef44b17f0689a";
-    // final String genuserId = "66dc499775c951f18419ddae";
-
-    // // Store the user ID in the app shared preferences
-    // await setUserId(genuserId);
-
-    // int role = 1; // 1 for general user, 2 for admin
-
-    // // Navigate to the home page based on user's role
-    // Navigator.pushAndRemoveUntil(
-    //   context,
-    //   MaterialPageRoute(
-    //       builder: (context) =>
-    //           role == 1 ? const ActivityListPage() : const DashboardPage()),
-    //   (Route<dynamic> route) => false,
-    // );
-
-    // return;
-
     createAuthChannel().then((channel) async {
       final authService = AuthService(channel);
 

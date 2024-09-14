@@ -1,0 +1,85 @@
+import 'dart:io';
+
+import 'package:path/path.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+class AiService {
+  // ignore: constant_identifier_names
+  static const String BASE_URL =
+      'https://ai-service-sit.apps.hackathon.cnasg.dellcsc.com';
+
+  Future<ParseResponse?> parseImage(File image) async {
+    final Uri uri = Uri.parse("$BASE_URL/parse-activity");
+
+    // Open a bytestream
+    http.ByteStream stream = http.ByteStream(image.openRead().cast());
+
+    // Get file length
+    int length = await image.length();
+
+    http.MultipartRequest request = http.MultipartRequest("POST", uri);
+
+    // Multipart that takes file
+    var multipartFile = http.MultipartFile('image', stream, length,
+        filename: basename(image.path));
+
+    // Add file to multipart
+    request.files.add(multipartFile);
+
+    // Send
+    final streamedResponse = await request.send();
+
+    String body = await streamedResponse.stream.bytesToString();
+
+    print(body);
+    // Convert the body to JSON
+    return ParseResponse.fromJson(jsonDecode(body) as Map<String, dynamic>);
+  }
+}
+
+/**
+ * response = {
+        'status': True,
+        'data': {
+            "name": "",
+            "description": "",
+            "startdate": "",
+            "enddate": "",
+            "starttime": "",
+            "endtime": "",
+            "duration": "",
+            "locationname": "",
+            "locationline1": "",
+            "locationline2": "",
+            "locationpostal": "",
+            "tags": []
+          },
+        'message': "Successfully parsed activity"
+      }
+ */
+
+class ParseResponse {
+  final String status;
+  final String message;
+  final String data;
+
+  const ParseResponse({
+    required this.status,
+    required this.data,
+    required this.message,
+  });
+
+  factory ParseResponse.fromJson(Map<String, dynamic> json) {
+    return switch (json) {
+      {
+        'status': String status,
+        'message': String message,
+        'data': String data,
+      } =>
+        ParseResponse(status: status, data: data, message: message),
+      _ =>
+        throw const FormatException('Failed to load classification response.'),
+    };
+  }
+}

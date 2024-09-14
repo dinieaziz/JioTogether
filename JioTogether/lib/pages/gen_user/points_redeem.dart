@@ -67,14 +67,19 @@ class _RedemptionPageState extends State<RedemptionPage> {
     final rewardService = RewardService(channel);
 
     try {
+      String? userId = await getUserId();
+
       // Get the current date
       DateTime now = DateTime.now();
       DateFormat formatter = DateFormat('d MMM y');
       String formattedDate = formatter.format(now);
 
+      print(widget.rewardId);
+      print(userId);
+
       final rewardDetails = await rewardService.redeemReward(
         RedeemRequest(
-            userid: '1',
+            userid: userId,
             rewardid: widget.rewardId,
             points: "-$_points",
             status: "PENDING",
@@ -192,7 +197,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                     ),
                   ),
                   const Spacer(flex: 3),
-                  SizedBox()
+                  const SizedBox()
                 ],
               ),
       ),

@@ -1,5 +1,8 @@
+import 'package:camera/camera.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
+import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:jio_together/services/activity_service.dart';
@@ -309,6 +312,73 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     }
   }
 
+  Future<void> openCamera(BuildContext context) async {
+    WidgetsFlutterBinding.ensureInitialized();
+
+    final cameras = await availableCameras();
+    final firstCamera = cameras.first;
+
+    print('First camera: ${cameras.length}');
+
+    if (context.mounted) {
+      final result = await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => CameraPage(camera: firstCamera),
+        ),
+      );
+    }
+  }
+
+  Future<void> _pickSingleImage() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? selectedImage =
+        await picker.pickImage(source: ImageSource.gallery);
+
+    if (selectedImage != null) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => DisplayPictureScreen(
+            imagePath: selectedImage.path,
+          ),
+        ),
+      );
+    }
+  }
+
+  void showScanPopup({required BuildContext context}) {
+    showCupertinoModalPopup<String>(
+      context: context,
+      builder: (BuildContext context) => CupertinoActionSheet(
+        title: const Text("Upload activity Image"),
+        message: const Text(
+            "You can upload a flyer or poster for your activity to populate this page"),
+        actions: <Widget>[
+          CupertinoActionSheetAction(
+            child: const Text("Camera"),
+            onPressed: () => Navigator.pop(context, 'camera'),
+          ),
+          CupertinoActionSheetAction(
+            child: const Text("Upload from Gallery"),
+            onPressed: () => Navigator.pop(context, 'upload'),
+          ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          isDefaultAction: true,
+          onPressed: () => Navigator.pop(context, null),
+          child: const Text("Cancel"),
+        ),
+      ),
+    ).then((String? value) {
+      if (value == 'camera') {
+        if (mounted) {
+          openCamera(context);
+        }
+      } else if (value == 'upload') {
+        _pickSingleImage();
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -329,11 +399,65 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Create New Activity",
-              textAlign: TextAlign.start,
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
+            Row(children: [
+              Text(
+                "Create New Activity",
+                textAlign: TextAlign.start,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const Spacer(),
+              Container(
+                  height: 65,
+                  width: 65,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Colors.white,
+                    ),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                  padding: const EdgeInsets.all(0),
+                  child: Center(
+                      child: SizedBox.expand(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.all(0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          backgroundColor: Colors.white),
+                      // onPressed: () => openCamera(context),
+                      onPressed: () => showScanPopup(
+                        context: context,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Spacer(flex: 10),
+                          Icon(
+                            Icons.grain,
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
+                          const Spacer(flex: 1),
+                          Text(
+                            "Scan",
+                            maxLines: 1,
+                            overflow: TextOverflow.visible,
+                            softWrap: false,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary),
+                          ),
+                          const Spacer(flex: 10),
+                        ],
+                      ),
+                    ),
+                  )))
+            ]),
             const SizedBox(height: 36),
             Expanded(
               child: SingleChildScrollView(
