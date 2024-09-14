@@ -6,7 +6,7 @@ import { ReflectionService } from '@grpc/reflection';
 // import crypto from 'crypto';
 // import axios from 'axios';
 import { generate_qr } from './utils/qr-service.js';
-import { bucket_uploadImage } from './utils/gridFS-service.js';
+import { bucket_uploadImage, bucket_downloadImageToBuffer } from './utils/gridFS-service.js';
 import * as fs from 'fs';
 
 const PROTO_PATH = "proto/user.proto";
@@ -55,41 +55,8 @@ server.addService(userProto.user.UserService.service, {
       const createResponse = await User.create(newUser);
       const createdUser = createResponse.toObject();
       
-      /*
-      // Generate QR Code by calling the Express API
-      const qrResponse = await axios.post(
-        'http://localhost:5003/generate-qr',
-        {
-          id: createdUser._id,
-          username: createdUser.username,
-        },
-        {
-          headers: {
-            'Content-Type': 'application/json'
-          }
-        }
-      );
-
-      if (qrResponse.status !== 200) {
-        throw new Error('Failed to generate QR code');
-      }
-
-      // Parse the response to get qrfile
-      const qrData = qrResponse.data;
-      const qrFile = qrData.filename;
-      
-      // Generate qrhash based on the user's id and username (same logic as in Express)
-      const qrHash = crypto.createHash('sha256').update(createdUser._id + createdUser.username).digest('hex');
-
-      // Update the user with qrhash and qrfile
-      await User.updateOne(
-        { _id: createdUser._id },
-        { $set: { qrhash: qrHash, qrfile: qrFile } }
-      );
-      */
-      
       // Generate QR Code
-      const { file_name, temp_file, qrHash } = await generate_qr(createdUser._id, createdUser.username);
+      const { file_name, temp_file, hash } = await generate_qr(createdUser._id, createdUser.username);
 
       // Upload QR Code image to GridFS
       await bucket_uploadImage(temp_file, file_name);
@@ -97,7 +64,7 @@ server.addService(userProto.user.UserService.service, {
       // Update the created user
       await User.updateOne(
         { _id: createdUser._id },
-        { $set: { qrhash: qrHash, qrfile: file_name } }
+        { $set: { qrhash: hash, qrfile: file_name } }
       );
 
       // Send back the updated user
@@ -207,6 +174,26 @@ server.addService(userProto.user.UserService.service, {
       });
    }
   },
+
+  // Get QR Code by ID
+  GetQRCode: async (call, callback) => {
+    try {
+      const file_name = call.request.qrfile;
+
+      // Call the download function to get file as Buffer
+      const fileBuffer = await bucket_downloadImageToBuffer(file_name);
+      
+      callback(null, { file: fileBuffer} );
+
+    } catch (error) {
+      console.error("Error finding QR Code: ", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: `Error finding QR Code: ${error.message}`,
+      });
+    }
+  },
+
 });
 
 // Start server

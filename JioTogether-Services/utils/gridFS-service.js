@@ -49,3 +49,30 @@ export async function bucket_uploadImage(file, file_name) {
         throw new Error('Failed to upload image'); // Re-throwing the error for upstream handling
     }
 }
+
+export async function bucket_downloadImageToBuffer(file_name) {
+    try {
+        const chunks = [];
+
+        // Open a download stream using the file name
+        const downloadStream = bucket.openDownloadStreamByName(file_name);
+
+        return await new Promise((resolve, reject) => {
+            downloadStream.on('data', (chunk) => {
+                chunks.push(chunk);
+            });
+
+            downloadStream.on('end', () => {
+                resolve(Buffer.concat(chunks)); // Return the entire file as a Buffer
+            });
+
+            downloadStream.on('error', (err) => {
+                console.error('Error downloading from GridFS:', err);
+                reject(err);
+            });
+        });
+    } catch (err) {
+        console.error('Failed to download image:', err);
+        throw new Error('Failed to download image');
+    }
+}
