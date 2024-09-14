@@ -98,7 +98,7 @@ def generate_fake_rewards(n=20):
 def generate_fake_user_activity(n=200, user_ids=[], activity_ids=[]):
     user_activities = []
     for _ in range(n):
-        status = random.choice([0, 1, 2, 3])
+        status = random.choice([1, 2, 3])
         user_activity = {
             # "_id": fake.uuid4(),
             "userid": str(random.choice(user_ids)),
@@ -132,13 +132,13 @@ def generate_fake_user_rewards(n=100, user_ids=[], reward_ids=[]):
 # Generate fake data and insert into MongoDB
 def generate_fake_data():
     # Generate users first
-    generate_fake_users(100)
+    generate_fake_users(200)
     users = db.User.find()
     user_ids = [user['_id'] for user in users]
     
     # Generate activities with some users as organisers
     organisers = [user['_id'] for user in db.User.find({"role": 2})]
-    generate_fake_activities(150, organiser_ids=organisers)
+    generate_fake_activities(50, organiser_ids=organisers)
     activities = db.Activity.find()
     activity_ids = [activity['_id'] for activity in activities]
     
@@ -148,7 +148,7 @@ def generate_fake_data():
     reward_ids = [reward['_id'] for reward in rewards]
     
     # Generate user-activity history
-    generate_fake_user_activity(300, user_ids=user_ids, activity_ids=activity_ids)
+    generate_fake_user_activity(700, user_ids=user_ids, activity_ids=activity_ids)
     
     # Generate user-reward history
     generate_fake_user_rewards(200, user_ids=user_ids, reward_ids=reward_ids)
