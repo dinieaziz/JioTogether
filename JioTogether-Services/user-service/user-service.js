@@ -3,8 +3,6 @@ import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
 import { ReflectionService } from '@grpc/reflection';
-// import crypto from 'crypto';
-// import axios from 'axios';
 import { generate_qr } from './utils/qr-service.js';
 import { bucket_uploadImage, bucket_downloadImageToBuffer } from './utils/gridFS-service.js';
 import * as fs from 'fs';
@@ -12,15 +10,15 @@ import * as fs from 'fs';
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5001;
-const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
-const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
-const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+// const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+// const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+// const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
 
-const credentials = grpc.ServerCredentials.createSsl(
-  ca,
-  [{ cert_chain: certificate, private_key: privateKey }],
-  false
-);
+// const credentials = grpc.ServerCredentials.createSsl(
+//   ca,
+//   [{ cert_chain: certificate, private_key: privateKey }],
+//   false
+// );
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
@@ -99,7 +97,27 @@ server.addService(userProto.user.UserService.service, {
   // Find one user by ID
   FindOneUser: async (call, callback) => {
     try {
-      const user = await User.findOne({ _id: call.request._id });
+      // Extract the optional parameters from the request
+      const { userid, qrhash } = call.request;
+
+      // Create a query object
+      let query = {};
+
+      // Filters to the query by userid or qrhash
+      if (userid) {
+        query._id = userid; 
+      }
+      if (qrhash) {
+        query.qrhash = qrhash;
+      }
+
+      console.log("Query: ", query);
+
+      // Find user based on the query
+      const user = await User.findOne();
+
+      console.log("User found: ", user);
+      
       if (user) {
         callback(null, user.toObject());
       } else {
@@ -202,7 +220,8 @@ reflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  credentials,
+  // credentials,
+  grpc.ServerCredentials.createInsecure(),
   () => {
     console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }

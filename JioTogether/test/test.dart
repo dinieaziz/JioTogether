@@ -7,7 +7,7 @@ import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 
 void main() async {
-  ClientChannel channel = await createChannel();
+  ClientChannel channel = await createLocalChannel();
   final userService = UserService(channel);
   final activityService = ActivityService(channel);
 
@@ -107,8 +107,8 @@ void main() async {
     // final createdUser = await userService.createUser(newUser);
     // print('Created user: $createdUser');
 
-    // final oneUser = await userService.findOneUser("66dc945d2f6cd2e185dec7ed");
-    // print('One user: \n$oneUser');
+    final oneUser = await userService.findOneUser(qrhash: "CODE12345");
+    print('One user: \n$oneUser');
 
     // final updatedUser = await userService.updateUser(updateUser);
     // print('Updated user: \n$updatedUser');
@@ -123,8 +123,8 @@ void main() async {
 
 
     /* Activity testing */
-    final createdActivity = await activityService.createActivity(newActivity);
-    print('Created activity: $createdActivity');
+    // final createdActivity = await activityService.createActivity(newActivity);
+    // print('Created activity: $createdActivity');
 
     // final activity = await activityService.findAllActivities(organiserid: "123435676");
     // print('Activity by organiser, 123435676: \n$activity');

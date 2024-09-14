@@ -523,6 +523,70 @@ class Users extends $pb.GeneratedMessage {
   $core.List<ProtoUser> get users => $_getList(0);
 }
 
+class FindUserRequest extends $pb.GeneratedMessage {
+  factory FindUserRequest({
+    $core.String? userid,
+    $core.String? qrhash,
+  }) {
+    final $result = create();
+    if (userid != null) {
+      $result.userid = userid;
+    }
+    if (qrhash != null) {
+      $result.qrhash = qrhash;
+    }
+    return $result;
+  }
+  FindUserRequest._() : super();
+  factory FindUserRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FindUserRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FindUserRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'userid')
+    ..aOS(2, _omitFieldNames ? '' : 'qrhash')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FindUserRequest clone() => FindUserRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FindUserRequest copyWith(void Function(FindUserRequest) updates) => super.copyWith((message) => updates(message as FindUserRequest)) as FindUserRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FindUserRequest create() => FindUserRequest._();
+  FindUserRequest createEmptyInstance() => create();
+  static $pb.PbList<FindUserRequest> createRepeated() => $pb.PbList<FindUserRequest>();
+  @$core.pragma('dart2js:noInline')
+  static FindUserRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FindUserRequest>(create);
+  static FindUserRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get userid => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set userid($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasUserid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUserid() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get qrhash => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set qrhash($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasQrhash() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearQrhash() => clearField(2);
+}
+
 class OneUser extends $pb.GeneratedMessage {
   factory OneUser({
     $core.String? id,

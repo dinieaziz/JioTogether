@@ -9,7 +9,7 @@ import "google/protobuf/struct.proto";
 service UserService {
     rpc CreateUser (User) returns (ProtoUser);
     rpc FindAllUsers (google.protobuf.Empty) returns (Users);
-    rpc FindOneUser (OneUser) returns (ProtoUser);
+    rpc FindOneUser (FindUserRequest) returns (ProtoUser);
     rpc UpdateUser (UpdateOneUser) returns (ProtoUser);
     rpc DeleteUser (OneUser) returns (google.protobuf.Empty);
     rpc Login (LoginRequest) returns (OneUser);
@@ -52,6 +52,11 @@ message ProtoUser {
 
 message Users {
     repeated ProtoUser users = 1;
+}
+
+message FindUserRequest {
+  string userid = 1;
+  string qrhash = 2;
 }
 
 message OneUser {

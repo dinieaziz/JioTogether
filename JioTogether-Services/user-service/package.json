@@ -13,14 +13,13 @@
     "@grpc/grpc-js": "^1.11.2",
     "@grpc/proto-loader": "^0.7.13",
     "@grpc/reflection": "^1.0.4",
-    "axios": "^1.7.7",
+    "crypto": "^1.0.1",
     "express": "^4.19.2",
+    "gridfs-stream": "^1.1.1",
     "mongodb": "^6.8.0",
     "mongoose": "^8.6.1",
+    "qrcode": "^1.5.4",
     "sequelize": "^6.37.1",
-    "uuid": "^9.0.1",
-    "crypto": "^1.0.1",
-    "gridfs-stream": "^1.1.1",
-    "qrcode": "^1.5.4"
+    "uuid": "^9.0.1"
   }
 }

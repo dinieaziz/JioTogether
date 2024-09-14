@@ -28,9 +28,31 @@ class UserService {
   }
 
   // Find one user by ID
-  Future<ProtoUser> findOneUser(String id) async {
+  Future<ProtoUser> findOneUser({String? id, String? qrhash}) async {
     try {
-      return await client.findOneUser(OneUser()..id = id);
+      // Create a request object and set the optional parameters if provided
+      final request = FindUserRequest();
+
+      // Set the activity ID if provided
+      if (id != null) {
+        request.userid = id;
+      }
+
+      // Set the user ID if provided
+      if (qrhash != null) {
+        request.qrhash = qrhash;
+      }
+
+      print("Request:");
+      print(request);
+      
+      // Make the gRPC call with the request object
+      final ProtoUser response = await client.findOneUser(request);
+      
+      print("Respons:");
+      print(response);
+
+      return await client.findOneUser(request);
     } catch (e) {
       throw GrpcError.internal('Failed to find one user: $e');
     }
