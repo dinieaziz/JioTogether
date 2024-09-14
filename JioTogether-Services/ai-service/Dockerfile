@@ -15,8 +15,8 @@ COPY . .
 EXPOSE 5004
 
 # Set environment variables
-# ENV FLASK_APP=app.py
+ENV FLASK_APP=app.py
 
 # Run the Flask application
-CMD ["python", "./app.py"]
-# CMD ["flask", "run", "--host=0.0.0.0", "--port=5004"]
+# CMD ["python", "./app.py"]
+CMD ["flask", "run", "--host=0.0.0.0", "--port=5004"]
