@@ -89,6 +89,20 @@ const Users$json = {
 final $typed_data.Uint8List usersDescriptor = $convert.base64Decode(
     'CgVVc2VycxIlCgV1c2VycxgBIAMoCzIPLnVzZXIuUHJvdG9Vc2VyUgV1c2Vycw==');
 
+@$core.Deprecated('Use findUserRequestDescriptor instead')
+const FindUserRequest$json = {
+  '1': 'FindUserRequest',
+  '2': [
+    {'1': 'userid', '3': 1, '4': 1, '5': 9, '10': 'userid'},
+    {'1': 'qrhash', '3': 2, '4': 1, '5': 9, '10': 'qrhash'},
+  ],
+};
+
+/// Descriptor for `FindUserRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List findUserRequestDescriptor = $convert.base64Decode(
+    'Cg9GaW5kVXNlclJlcXVlc3QSFgoGdXNlcmlkGAEgASgJUgZ1c2VyaWQSFgoGcXJoYXNoGAIgAS'
+    'gJUgZxcmhhc2g=');
+
 @$core.Deprecated('Use oneUserDescriptor instead')
 const OneUser$json = {
   '1': 'OneUser',

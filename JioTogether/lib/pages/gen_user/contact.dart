@@ -145,7 +145,7 @@ class _ContactPageState extends State<ContactPage> {
       ClientChannel channel = await createChannel();
 
       ProtoUser organisation =
-          await UserService(channel).findOneUser(widget.organisationId);
+          await UserService(channel).findOneUser(id: widget.organisationId);
       print(organisation.firstname);
 
       print('Organisation data fetched: ${organisation.firstname}');

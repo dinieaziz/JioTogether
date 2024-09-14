@@ -9,10 +9,10 @@ import "google/protobuf/struct.proto";
 service UserService {
     rpc CreateUser (User) returns (ProtoUser);
     rpc FindAllUsers (google.protobuf.Empty) returns (Users);
-    rpc FindOneUser (OneUser) returns (ProtoUser);
+    rpc FindOneUser (FindUserRequest) returns (ProtoUser);
     rpc UpdateUser (UpdateOneUser) returns (ProtoUser);
     rpc DeleteUser (OneUser) returns (google.protobuf.Empty);
-    rpc GetQRCode (QRCodeRequest) returns (QRCodeResponse);
+    rpc Login (LoginRequest) returns (OneUser);
 }
 
 message User {
@@ -54,6 +54,11 @@ message Users {
     repeated ProtoUser users = 1;
 }
 
+message FindUserRequest {
+  string userid = 1;
+  string qrhash = 2;
+}
+
 message OneUser {
     string _id = 1;
 }
@@ -76,10 +81,7 @@ message UpdateOneUser {
     optional string description = 15;
 }
 
-message QRCodeRequest {
-  string qrfile = 1;
-}
-
-message QRCodeResponse {
-  bytes file = 1;
+message LoginRequest {
+    string username = 1;    
+    string password = 2; 
 }

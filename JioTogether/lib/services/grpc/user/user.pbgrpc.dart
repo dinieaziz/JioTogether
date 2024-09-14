@@ -30,9 +30,9 @@ class UserServiceClient extends $grpc.Client {
       '/user.UserService/FindAllUsers',
       ($1.Empty value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.Users.fromBuffer(value));
-  static final _$findOneUser = $grpc.ClientMethod<$0.OneUser, $0.ProtoUser>(
+  static final _$findOneUser = $grpc.ClientMethod<$0.FindUserRequest, $0.ProtoUser>(
       '/user.UserService/FindOneUser',
-      ($0.OneUser value) => value.writeToBuffer(),
+      ($0.FindUserRequest value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.ProtoUser.fromBuffer(value));
   static final _$updateUser = $grpc.ClientMethod<$0.UpdateOneUser, $0.ProtoUser>(
       '/user.UserService/UpdateUser',
@@ -61,7 +61,7 @@ class UserServiceClient extends $grpc.Client {
     return $createUnaryCall(_$findAllUsers, request, options: options);
   }
 
-  $grpc.ResponseFuture<$0.ProtoUser> findOneUser($0.OneUser request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$0.ProtoUser> findOneUser($0.FindUserRequest request, {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$findOneUser, request, options: options);
   }
 
@@ -97,12 +97,12 @@ abstract class UserServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $1.Empty.fromBuffer(value),
         ($0.Users value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.OneUser, $0.ProtoUser>(
+    $addMethod($grpc.ServiceMethod<$0.FindUserRequest, $0.ProtoUser>(
         'FindOneUser',
         findOneUser_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.OneUser.fromBuffer(value),
+        ($core.List<$core.int> value) => $0.FindUserRequest.fromBuffer(value),
         ($0.ProtoUser value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.UpdateOneUser, $0.ProtoUser>(
         'UpdateUser',
@@ -135,7 +135,7 @@ abstract class UserServiceBase extends $grpc.Service {
     return findAllUsers(call, await request);
   }
 
-  $async.Future<$0.ProtoUser> findOneUser_Pre($grpc.ServiceCall call, $async.Future<$0.OneUser> request) async {
+  $async.Future<$0.ProtoUser> findOneUser_Pre($grpc.ServiceCall call, $async.Future<$0.FindUserRequest> request) async {
     return findOneUser(call, await request);
   }
 
@@ -153,7 +153,7 @@ abstract class UserServiceBase extends $grpc.Service {
 
   $async.Future<$0.ProtoUser> createUser($grpc.ServiceCall call, $0.User request);
   $async.Future<$0.Users> findAllUsers($grpc.ServiceCall call, $1.Empty request);
-  $async.Future<$0.ProtoUser> findOneUser($grpc.ServiceCall call, $0.OneUser request);
+  $async.Future<$0.ProtoUser> findOneUser($grpc.ServiceCall call, $0.FindUserRequest request);
   $async.Future<$0.ProtoUser> updateUser($grpc.ServiceCall call, $0.UpdateOneUser request);
   $async.Future<$1.Empty> deleteUser($grpc.ServiceCall call, $0.OneUser request);
   $async.Future<$0.OneUser> login($grpc.ServiceCall call, $0.LoginRequest request);
