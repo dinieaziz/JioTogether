@@ -17,7 +17,7 @@ RUN apt-get update -y
 COPY package*.json ./
 
 # Step 5: Copy the utils folder
-COPY ../utils ./utils
+COPY ./utils ./utils
 
 # Step 6: Install dependencies
 RUN npm install
