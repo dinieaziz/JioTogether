@@ -175,7 +175,7 @@ server.addService(userProto.user.UserService.service, {
    }
   },
 
-  // Get QR Code by ID
+  // Get QR Code by file name
   GetQRCode: async (call, callback) => {
     try {
       const file_name = call.request.qrfile;

@@ -3,6 +3,7 @@ import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { ReflectionService } from '@grpc/reflection';
 import { Activity, UserActivity, connectDB } from "./mongoClient.js";
+import { bucket_uploadImage, bucket_downloadImageToBuffer } from './utils/gridFS-service.js';
 import * as fs from 'fs';
 
 const PROTO_PATH = "proto/activity.proto";

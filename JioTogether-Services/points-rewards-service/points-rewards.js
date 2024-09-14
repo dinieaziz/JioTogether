@@ -189,6 +189,8 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
       }
 
       // Check if user has enough points
+      console.log("User", user);
+      console.log("User points before redemption: ", user.points);
       if(transact_points > 0 && user.points < transact_points){
         callback({
           code: grpc.status.FAILED_PRECONDITION,
@@ -198,6 +200,7 @@ server.addService(userRewardProto.userReward.userRewardService.service, {
 
       // Transact points from user's account
       user.points += transact_points;
+      console.log("User points after redemption: ", user.points);
       await user.save();
 
       // Find the reward by the id
