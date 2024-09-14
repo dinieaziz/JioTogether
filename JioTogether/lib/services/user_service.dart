@@ -45,10 +45,10 @@ class UserService {
 
       print("Request:");
       print(request);
-      
+
       // Make the gRPC call with the request object
       final ProtoUser response = await client.findOneUser(request);
-      
+
       print("Respons:");
       print(response);
 
@@ -93,12 +93,11 @@ class UserService {
     }
   }
 
-  // // Login user
-  // Future<LoginResponse> login(ServiceCall call, LoginRequest request) {
-  //    try {
-  //     return client.login(request);
-  //   } catch (e) {
-  //     throw const GrpcError.internal('Failed to delete user');
-  //   }
-  // }
+  Future<QRFileResponse> getQRCode(QRFileRequest request) async {
+    try {
+      return await client.getQRCode(request);
+    } catch (e) {
+      throw const GrpcError.internal('Failed to get QR code');
+    }
+  }
 }

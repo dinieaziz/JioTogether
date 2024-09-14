@@ -1,6 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 
 class ViewQRPage extends StatefulWidget {
@@ -13,10 +18,47 @@ class ViewQRPage extends StatefulWidget {
 }
 
 class _ViewQRPageState extends State<ViewQRPage> {
+  bool _isLoading = true;
+  Uint8List? _qrCode;
+
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
+  }
+
+  Future<void> _retrieveQRCode() async {
+    ClientChannel userChannel = await createChannel();
+
+    UserService userService = UserService(userChannel);
+
+    try {
+      // Create the request
+      final ProtoUser user =
+          await userService.findOneUser(id: await getUserId());
+
+      // Call the RPC method
+      final response =
+          await userService.getQRCode(QRFileRequest(qrfile: user.qrfile));
+
+      // Return the file bytes
+      Uint8List qrCode = Uint8List.fromList(response.file);
+
+      if (mounted) {
+        setState(() {
+          _qrCode = qrCode;
+        });
+      }
+    } catch (e) {
+      print("Error retrieving QR code: $e");
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+      await userChannel.shutdown();
+    }
   }
 
   Future<void> _checkLoginStatus() async {
@@ -32,7 +74,7 @@ class _ViewQRPageState extends State<ViewQRPage> {
       return;
     }
 
-    // TODO: Retrieve QR code
+    await _retrieveQRCode();
   }
 
   @override
@@ -63,6 +105,18 @@ class _ViewQRPageState extends State<ViewQRPage> {
                     color: Theme.of(context).colorScheme.tertiary,
                   ),
             ),
+            const Spacer(
+              flex: 1,
+            ),
+            Center(
+              child: _isLoading
+                  ? const CircularProgressIndicator()
+                  : _qrCode == null
+                      ? Text("Error loading QR code",
+                          style: Theme.of(context).textTheme.bodyLarge)
+                      : Image.memory(_qrCode!),
+            ),
+            const Spacer(flex: 2),
           ],
         ),
       ),

@@ -941,6 +941,106 @@ class LoginRequest extends $pb.GeneratedMessage {
   void clearPassword() => clearField(2);
 }
 
+class QRFileRequest extends $pb.GeneratedMessage {
+  factory QRFileRequest({
+    $core.String? qrfile,
+  }) {
+    final $result = create();
+    if (qrfile != null) {
+      $result.qrfile = qrfile;
+    }
+    return $result;
+  }
+  QRFileRequest._() : super();
+  factory QRFileRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory QRFileRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'QRFileRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'qrfile')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  QRFileRequest clone() => QRFileRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  QRFileRequest copyWith(void Function(QRFileRequest) updates) => super.copyWith((message) => updates(message as QRFileRequest)) as QRFileRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static QRFileRequest create() => QRFileRequest._();
+  QRFileRequest createEmptyInstance() => create();
+  static $pb.PbList<QRFileRequest> createRepeated() => $pb.PbList<QRFileRequest>();
+  @$core.pragma('dart2js:noInline')
+  static QRFileRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<QRFileRequest>(create);
+  static QRFileRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get qrfile => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set qrfile($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasQrfile() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearQrfile() => clearField(1);
+}
+
+class QRFileResponse extends $pb.GeneratedMessage {
+  factory QRFileResponse({
+    $core.List<$core.int>? file,
+  }) {
+    final $result = create();
+    if (file != null) {
+      $result.file = file;
+    }
+    return $result;
+  }
+  QRFileResponse._() : super();
+  factory QRFileResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory QRFileResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'QRFileResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'user'), createEmptyInstance: create)
+    ..a<$core.List<$core.int>>(1, _omitFieldNames ? '' : 'file', $pb.PbFieldType.OY)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  QRFileResponse clone() => QRFileResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  QRFileResponse copyWith(void Function(QRFileResponse) updates) => super.copyWith((message) => updates(message as QRFileResponse)) as QRFileResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static QRFileResponse create() => QRFileResponse._();
+  QRFileResponse createEmptyInstance() => create();
+  static $pb.PbList<QRFileResponse> createRepeated() => $pb.PbList<QRFileResponse>();
+  @$core.pragma('dart2js:noInline')
+  static QRFileResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<QRFileResponse>(create);
+  static QRFileResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get file => $_getN(0);
+  @$pb.TagNumber(1)
+  set file($core.List<$core.int> v) { $_setBytes(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasFile() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFile() => clearField(1);
+}
+
 
 const _omitFieldNames = $core.bool.fromEnvironment('protobuf.omit_field_names');
 const _omitMessageNames = $core.bool.fromEnvironment('protobuf.omit_message_names');
