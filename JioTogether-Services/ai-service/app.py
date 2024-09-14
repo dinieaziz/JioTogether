@@ -141,4 +141,5 @@ def index():
 
 if __name__ == '__main__':
   # Start Flask app
-  app.run(host=FLASK_HOST, port=FLASK_PORT, threaded=FLASK_THREADED, debug=FLASK_DEBUG)
+  app.run(port=FLASK_PORT, host=FLASK_HOST)
+  # app.run(host=FLASK_HOST, port=FLASK_PORT, threaded=FLASK_THREADED, debug=FLASK_DEBUG)
