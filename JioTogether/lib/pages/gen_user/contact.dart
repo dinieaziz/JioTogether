@@ -110,28 +110,27 @@ class _ContactPageState extends State<ContactPage> {
               endTime: activityData.endtime,
               media: activityData.media,
               onClick: () {
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (context) => ActivityDetailsPage(
-                //       id: activityData.id,
-                //       name: activityData.name,
-                //       location: activityData.locationname,
-                //       postalCode: activityData.locationpostal,
-                //       noParticipant: activityData.noparticipants,
-                //       noVolunteers: activityData.novolunteers,
-                //       startDate: activityData.startdate,
-                //       endDate: activityData.enddate,
-                //       startTime: activityData.starttime,
-                //       endTime: activityData.endtime,
-                //       media: activityData.media,
-                //       tags: activityData.tags,
-                //       distance: activityData.distance,
-                //       organiserId: widget.organisationId,
-                //       description: activityData.description,
-                //     ),
-                //   ),
-                // );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ActivityDetailsPage(
+                      id: activityData.id,
+                      name: activityData.name,
+                      location: activityData.locationname,
+                      postalCode: activityData.locationpostal,
+                      noParticipant: activityData.noparticipants,
+                      noVolunteers: activityData.novolunteers,
+                      startDate: activityData.startdate,
+                      endDate: activityData.enddate,
+                      startTime: activityData.starttime,
+                      endTime: activityData.endtime,
+                      media: activityData.media,
+                      tags: activityData.tags,
+                      organiserId: widget.organisationId,
+                      description: activityData.description,
+                    ),
+                  ),
+                );
               }),
         );
       }

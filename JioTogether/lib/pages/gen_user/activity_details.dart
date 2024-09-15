@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
+import 'package:jio_together/pages/gen_user/contact.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -13,6 +14,8 @@ import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
 import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:geolocator/geolocator.dart';
 
 // Method to decode base64 string to bytes
 Uint8List? decodeBase64(String base64String) {
@@ -23,22 +26,6 @@ Uint8List? decodeBase64(String base64String) {
     return null;
   }
 }
-
-// class UserActivity {
-//   final String userId;
-//   final String activityId;
-//   final Timestamp dateTime;
-//   final int status;
-//   final int rating;
-
-//   UserActivity({
-//     required this.userId,
-//     required this.activityId,
-//     required this.dateTime,
-//     required this.status,
-//     required this.rating,
-//   });
-// }
 
 class ActivityDetailsPage extends StatefulWidget {
   final String id;
@@ -53,7 +40,6 @@ class ActivityDetailsPage extends StatefulWidget {
   final String endTime;
   final List<String> media;
   final List<String> tags;
-  final double distance;
   final String organiserId;
   final String description;
 
@@ -71,7 +57,6 @@ class ActivityDetailsPage extends StatefulWidget {
       required this.endTime,
       required this.media,
       required this.tags,
-      required this.distance,
       required this.organiserId,
       required this.description});
 
@@ -103,6 +88,49 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       );
     }
   }
+
+// Method to get current location and navigate using Google Maps
+Future<void> _openGoogleMaps(String postalCode) async {
+  try {
+    // Check if location services are enabled
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      print('Location services are disabled.');
+      return;
+    }
+
+    // Check location permission
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        print('Location permission denied.');
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      print('Location permissions are permanently denied.');
+      return;
+    }
+
+    // Get current position
+    Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high);
+
+    // Google Maps URL with navigation from current location
+    String googleMapsUrl =
+        'https://www.google.com/maps/dir/?api=1&origin=${position.latitude},${position.longitude}&destination=$postalCode&travelmode=driving';
+
+    if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
+      await launchUrl(Uri.parse(googleMapsUrl));
+    } else {
+      print('Could not launch the map.');
+    }
+  } catch (e) {
+    print('Error: $e');
+  }
+}
 
   //get firstname by organisation id
   Future<void> _fetchOrganiserDetails() async {
@@ -188,17 +216,71 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
           await activityService.createUserActivity(newUserActivity);
       print('Created UserActivity: $createdUserActivity');
 
-      // Optionally show a confirmation message
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(status == 1
-                ? 'RSVP successful!'
-                : 'Volunteer registration successful!')),
+      // Show success dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              status == 1
+                  ? "RSVP Successful"
+                  : "Volunteer Registration Successful",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onPrimary),
+            ),
+            content: Text(
+              status == 1
+                  ? 'You have successfully RSVPed for the event!'
+                  : 'You have successfully signed up as a volunteer!',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onPrimary),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                  Navigator.of(context).pop();
+                },
+                child: const Text('Continue',
+                    style: TextStyle(fontWeight: FontWeight.w500)),
+              ),
+            ],
+          );
+        },
       );
     } catch (e) {
       print('Error creating UserActivity: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to complete the action')),
+
+      // Show failure dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              "Error",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onPrimary),
+            ),
+            content: Text(
+              'Failed to complete the action. Please try again later.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onPrimary),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                },
+                child: const Text('OK',
+                    style: TextStyle(fontWeight: FontWeight.w500)),
+              ),
+            ],
+          );
+        },
       );
     }
   }
@@ -211,7 +293,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Logout"),
+        child: TopNav(action: "Cancel"),
       ),
       body: Container(
         width: double.infinity,
@@ -259,7 +341,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => ActivityListPage()),
+                            builder: (context) => ContactPage(organisationId: widget.organiserId,)),
                       );
                     },
                     child: Text(
@@ -310,6 +392,35 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
               Text(
                 "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
                 style: const TextStyle(fontSize: 16, color: Colors.black),
+              ),
+              const SizedBox(height: 16.0),
+
+              // Location section
+              const Text(
+                "Location",
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black),
+              ),
+              Text(
+                widget.location,
+                style: const TextStyle(fontSize: 16, color: Colors.black),
+              ),
+              InkWell(
+                onTap: () => _openGoogleMaps(widget.postalCode),
+                child: Row(
+                  children: const [
+                    Text(
+                      'View Map',
+                      style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue),
+                    ),
+                    Icon(Icons.arrow_forward, color: Colors.blue),
+                  ],
+                ),
               ),
               const SizedBox(height: 16.0),
 

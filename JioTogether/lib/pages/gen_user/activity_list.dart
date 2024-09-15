@@ -135,7 +135,6 @@ class ActivityCard extends StatelessWidget {
       String endTime,
       List<String> media,
       List<String> tags,
-      double distance,
       String organiserId,
       String description) onClick;
 
@@ -207,7 +206,6 @@ class ActivityCard extends StatelessWidget {
             endTime,
             media,
             tags,
-            distance,
             organiserId,
             description),
         child: Card(
@@ -426,7 +424,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
                 endTime,
                 media,
                 tags,
-                distance,
                 organiserid,
                 description) {
               print('Activity clicked:');
@@ -442,7 +439,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
               print('End Time: $endTime');
               print('Media: $media');
               print('Tags from list page: $tags');
-              print('Distance: $distance km');
               print('Organiser ID: $organiserid');
               Navigator.push(
                 context,
@@ -460,7 +456,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       endTime: endTime,
                       media: media,
                       tags: tags,
-                      distance: distance,
                       organiserId: organiserid,
                       description: description),
                 ),
@@ -550,7 +545,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
       }
     }
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -595,9 +589,26 @@ class _ActivityListPageState extends State<ActivityListPage> {
             ),
             const SizedBox(height: 16),
             _isLoading
-                ? Container(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: const CircularProgressIndicator(),
+                ? Expanded(
+                    child: Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const CircularProgressIndicator(),
+                          const SizedBox(height: 16),
+                          Text(
+                            "Finding nearest activities near you",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Colors.grey,
+                                  fontSize: 16,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
                   )
                 : Expanded(
                     child: SingleChildScrollView(
@@ -605,7 +616,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                         children: _cards,
                       ),
                     ),
-                  )
+                  ),
           ],
         ),
       ),
