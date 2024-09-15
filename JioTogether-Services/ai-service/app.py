@@ -15,6 +15,10 @@ CORS(app)
 client = pymongo.MongoClient(CONN_URL)
 db = client[DATABASE]
 
+@app.route('/')
+def home():
+    return "JioTogether AI Service!"
+
 @app.route('/parse-activity', methods=['POST'])
 def parse_activity():
   # Initialise response
