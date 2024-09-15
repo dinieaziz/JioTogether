@@ -2,7 +2,6 @@ import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/common/register_interests.dart';
 import 'package:flutter/material.dart';
 
-// TODO: Validation for email and password
 class RegisterPage extends StatefulWidget {
   const RegisterPage({Key key = const Key('defaultKey')}) : super(key: key);
 
@@ -219,7 +218,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 80.0),
+                                const SizedBox(height: 200.0),
                               ],
                             ),
                           ),
