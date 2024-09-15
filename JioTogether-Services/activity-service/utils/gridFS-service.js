@@ -12,43 +12,42 @@ const db = client.db(DBNAME);
 const bucket = new mongodb.GridFSBucket(db); // For qr image upload
 
 // DB Upload Image
-export async function bucket_uploadImage(file, file_name) {
+export async function bucket_uploadImage(files) {
     try {
-        // Create a readable stream from the file
-        const readStream = fs.createReadStream(file);
+        const uploadPromises = files.map(({ base64String, file_name }) => {
+            return new Promise((resolve, reject) => {
+                // Convert the base64 string to a buffer
+                const fileBuffer = Buffer.from(base64String, 'base64');
 
-        // Create an upload stream to GridFS
-        const uploadStream = bucket.openUploadStream(file_name);
+                // Create an upload stream to GridFS
+                const uploadStream = bucket.openUploadStream(file_name);
 
-        // Pipe the read stream to the upload stream
-        readStream.pipe(uploadStream);
+                // Write the buffer data directly to the upload stream
+                uploadStream.end(fileBuffer);
 
-        // Return a promise that resolves when the upload is finished
-        await new Promise((resolve, reject) => {
-            uploadStream.on('finish', () => {
-                // Remove temporary file
-                fs.unlink(file, (err) => {
-                    if (err) {
-                        console.error('Error deleting file:', err);
-                        reject(err); // Reject the promise if deletion fails
-                    } else {
-                        resolve(); // Resolve the promise if deletion is successful
-                    }
+                // Handle stream events
+                uploadStream.on('finish', () => {
+                    console.log(`File ${file_name} uploaded successfully`);
+                    resolve();
                 });
-            });
 
-            uploadStream.on('error', (err) => {
-                console.error('Error uploading to GridFS:', err);
-                reject(err); // Reject the promise if upload fails
+                uploadStream.on('error', (err) => {
+                    console.error(`Error uploading ${file_name} to GridFS:`, err);
+                    reject(err);
+                });
             });
         });
 
-        console.log('File uploaded and deleted successfully');
+        // Wait for all files to upload
+        await Promise.all(uploadPromises);
+
+        console.log('File uploaded successfully');
     } catch (err) {
         console.error('Failed to upload image:', err);
         throw new Error('Failed to upload image'); // Re-throwing the error for upstream handling
     }
 }
+
 
 export async function bucket_downloadImageToBuffer(file_name) {
     try {

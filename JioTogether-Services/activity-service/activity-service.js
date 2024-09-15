@@ -55,6 +55,7 @@ server.addService(activityProto.activity.ActivityService.service, {
     try {
       let newActivity = call.request;
       const createResponse = await Activity.create(newActivity);
+      
       callback(null, { _id: createResponse._id.toString() });
     } catch (error) {
       console.error("Error creating activity:", error);
