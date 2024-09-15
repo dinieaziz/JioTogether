@@ -7,10 +7,14 @@ import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/check_login.dart';
 import 'package:jio_together/services/grpc/reward/index.dart';
 
+import 'dart:math' as math;
+
 class RedemptionPage extends StatefulWidget {
   final String rewardId;
+  final int availablePoints;
 
-  const RedemptionPage({super.key, required this.rewardId});
+  const RedemptionPage(
+      {super.key, required this.rewardId, required this.availablePoints});
 
   @override
   State<RedemptionPage> createState() {
@@ -24,12 +28,41 @@ class _RedemptionPageState extends State<RedemptionPage> {
   String _qty = '';
   String _availableQty = '';
   int _points = 0;
+  int _maximumRedeemable = 0;
+
   bool _isLoading = true;
+  bool _isRedeeming = false;
+
+  final _amountController = TextEditingController();
+  bool _addButtonDisabled = true;
+  bool _subtractButtonDisabled = false;
+  String? _errorText;
 
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
+
+    _amountController.addListener(() {
+      _validateNumberInput();
+      setState(() {
+        _subtractButtonDisabled =
+            (int.tryParse(_amountController.text) ?? 0) <= 1;
+        _addButtonDisabled =
+            (int.tryParse(_amountController.text) ?? 0) >= _maximumRedeemable;
+      });
+    });
+  }
+
+  void _validateNumberInput() {
+    String input = _amountController.text;
+    int? value = int.tryParse(input);
+
+    if (value == null || value < 1 || value > _maximumRedeemable) {
+      _errorText = 'Please enter a number between 1 and $_maximumRedeemable';
+    } else {
+      _errorText = null;
+    }
   }
 
   Future<void> _getRewardDetails() async {
@@ -42,8 +75,6 @@ class _RedemptionPageState extends State<RedemptionPage> {
         widget.rewardId,
       );
 
-      print(rewardDetails);
-
       if (mounted) {
         setState(() {
           _name = rewardDetails.name;
@@ -51,6 +82,14 @@ class _RedemptionPageState extends State<RedemptionPage> {
           _qty = rewardDetails.quantity.toString();
           _availableQty = rewardDetails.availableQuantity.toString();
           _points = int.parse(rewardDetails.points);
+          _maximumRedeemable = math.min(widget.availablePoints ~/ _points.abs(),
+              rewardDetails.availableQuantity);
+          _amountController.text = _maximumRedeemable.toString();
+
+          _subtractButtonDisabled = _maximumRedeemable <= 1;
+          _addButtonDisabled =
+              int.parse(_amountController.text) >= _maximumRedeemable;
+
           _isLoading = false;
         });
       }
@@ -62,9 +101,16 @@ class _RedemptionPageState extends State<RedemptionPage> {
   }
 
   Future<void> _redeemReward() async {
+    if (mounted) {
+      setState(() {
+        _isRedeeming = true;
+      });
+    }
     ClientChannel channel = await createRewardChannel();
 
     final rewardService = RewardService(channel);
+
+    final numberOfRedemptions = int.parse(_amountController.text);
 
     try {
       String? userId = await getUserId();
@@ -74,21 +120,79 @@ class _RedemptionPageState extends State<RedemptionPage> {
       DateFormat formatter = DateFormat('d MMM y');
       String formattedDate = formatter.format(now);
 
-      print(widget.rewardId);
-      print(userId);
+      final request = RedeemRequest(
+          userid: userId,
+          rewardid: widget.rewardId,
+          points: "$_points",
+          status: "PENDING",
+          remarks:
+              '{"action":"Redemption","date":"$formattedDate","activity": "$_name"}');
+      for (int i = 0; i < numberOfRedemptions; i++) {
+        await rewardService.redeemReward(request);
+      }
 
-      final rewardDetails = await rewardService.redeemReward(
-        RedeemRequest(
-            userid: userId,
-            rewardid: widget.rewardId,
-            points: "-$_points",
-            status: "PENDING",
-            remarks:
-                '{"action":"Redemption","date":"$formattedDate","activity": "$_name"}'),
-      );
+      if (mounted) {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text("Redemption",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onPrimary)),
+              content: Text(
+                "Redemption successful! 🤸🏻",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary),
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.pop(context, "redeemed");
+                  },
+                  child: const Text('Continue',
+                      style: TextStyle(fontWeight: FontWeight.w500)),
+                ),
+              ],
+            );
+          },
+        );
+      }
     } catch (e) {
-      print('Error getting reward details: $e');
+      if (mounted) {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text("Redemption",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onPrimary)),
+              content: Text(
+                "Something went wrong, try again later.",
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary),
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: const Text('Continue',
+                      style: TextStyle(fontWeight: FontWeight.w500)),
+                ),
+              ],
+            );
+          },
+        );
+      }
     } finally {
+      setState(() {
+        _isRedeeming = false;
+      });
       channel.shutdown();
     }
   }
@@ -115,91 +219,179 @@ class _RedemptionPageState extends State<RedemptionPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Cancel"),
-      ),
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+    return GestureDetector(
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: Scaffold(
+        appBar: const PreferredSize(
+          preferredSize: Size.fromHeight(120),
+          child: TopNav(action: "Cancel"),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    textAlign: TextAlign.start,
-                    _name,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.tertiary,
+        body: Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+          child: _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      textAlign: TextAlign.start,
+                      _name,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.tertiary,
+                          ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '$_points points',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '$_availableQty of $_qty available',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                    ),
+                    const Spacer(flex: 2),
+                    Text(
+                      _description,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          fontSize: 20),
+                    ),
+                    const Spacer(flex: 1),
+                    Text(
+                      "Kindly visit your nearest redemption counter to redeem your physical vouchers.",
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          fontSize: 20),
+                    ),
+                    const Spacer(flex: 5),
+                    Text(
+                      "Redeem",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            decoration: TextDecoration.underline,
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
+                    ),
+                    const Spacer(flex: 1),
+                    Row(
+                      children: [
+                        IconButton(
+                          padding: const EdgeInsets.all(12),
+                          onPressed: _subtractButtonDisabled
+                              ? null
+                              : () {
+                                  _amountController.text =
+                                      (int.parse(_amountController.text) - 1)
+                                          .toString();
+                                },
+                          icon: const Icon(Icons.remove),
                         ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '$_points points',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '$_availableQty of $_qty available',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
-                  ),
-                  const Spacer(flex: 2),
-                  Text(
-                    _description,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        fontSize: 20),
-                  ),
-                  const Spacer(flex: 1),
-                  Text(
-                    "Kindly visit your nearest redemption counter to redeem your physical vouchers.",
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        fontSize: 20),
-                  ),
-                  const Spacer(flex: 10),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 60.0,
-                    child: ElevatedButton(
-                      onPressed: () => {
-                        _redeemReward(),
-                      },
-                      style: ElevatedButton.styleFrom(
-                        elevation: 5,
-                        backgroundColor: Theme.of(context).colorScheme.tertiary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        "Redeem",
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Colors.white,
+                        SizedBox(
+                          width: 80,
+                          child: TextField(
+                            controller: _amountController,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12.0, vertical: 8.0),
                             ),
+                            keyboardType: TextInputType.number,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: _addButtonDisabled
+                              ? null
+                              : () {
+                                  _amountController.text =
+                                      (int.parse(_amountController.text) + 1)
+                                          .toString();
+                                },
+                          padding: const EdgeInsets.all(12),
+                          icon: const Icon(Icons.add),
+                        ),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.tertiary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: _addButtonDisabled
+                              ? null
+                              : () {
+                                  _amountController.text =
+                                      _maximumRedeemable.toString();
+                                },
+                          child: Text(
+                            "Max",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      _errorText ?? '',
+                      style: const TextStyle(color: Colors.red, fontSize: 14),
+                    ),
+                    const Spacer(flex: 1),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 60.0,
+                      child: ElevatedButton(
+                        onPressed: _errorText == null
+                            ? (_isRedeeming ? null : _redeemReward)
+                            : null,
+                        style: ElevatedButton.styleFrom(
+                          elevation: 5,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.tertiary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: _isRedeeming
+                            ? const Center(
+                                child: CircularProgressIndicator(
+                                    color: Colors.white),
+                              )
+                            : Text(
+                                "Redeem",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      color: Colors.white,
+                                    ),
+                              ),
                       ),
                     ),
-                  ),
-                  const Spacer(flex: 3),
-                  const SizedBox()
-                ],
-              ),
+                    const Spacer(flex: 3),
+                    const SizedBox()
+                  ],
+                ),
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:grpc/grpc.dart';
+import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/points_redeem.dart';
@@ -19,6 +20,7 @@ class RedeemableRewardCard extends StatelessWidget {
   final int points;
   final int availableQty;
   final int qty;
+  final int availablePoints;
 
   const RedeemableRewardCard({
     super.key,
@@ -27,27 +29,40 @@ class RedeemableRewardCard extends StatelessWidget {
     required this.points,
     required this.availableQty,
     required this.qty,
+    required this.availablePoints,
   });
 
   @override
   Widget build(BuildContext context) {
+    bool sufficientPoints = (points <= availablePoints);
+
     return Card(
-      color:
-          availableQty == 0 ? const Color(0xFFC7C7C7) : const Color(0xFFFFFEFD),
+      color: availableQty == 0 || !sufficientPoints
+          ? const Color(0xFFC7C7C7)
+          : const Color(0xFFFFFEFD),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         splashColor: const Color(0xFFAEAEAE),
-        onTap: availableQty != 0
-            ? () {
+        onTap: availableQty != 0 && sufficientPoints
+            ? () async {
                 // Navigate to new page
-                Navigator.push(
+                final outcome = await Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => RedemptionPage(
-                      rewardId: id,
-                    ),
+                        rewardId: id, availablePoints: availablePoints),
                   ),
                 );
+
+                if (outcome == "redeemed") {
+                  // Refresh the page
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const PointsPage(),
+                    ),
+                  );
+                }
               }
             : null,
         child: Container(
@@ -61,25 +76,46 @@ class RedeemableRewardCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: availableQty == 0
                           ? const Color(0xFFAEAEAE)
-                          : const Color(0xFFFF3F25),
+                          : sufficientPoints
+                              ? const Color(0xFFFF3F25)
+                              : const Color(0xFF0C1619),
                       fontWeight: FontWeight.w500,
                     ),
               ),
               const SizedBox(height: 12),
-              Text('$points points',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              RichText(
+                  text: TextSpan(
+                      style: DefaultTextStyle.of(context).style,
+                      children: <TextSpan>[
+                    TextSpan(
+                        text: '$points points',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                            color: availableQty == 0
+                                ? const Color(0xFFAEAEAE)
+                                : const Color(0xFF0C1619))),
+                    if (!sufficientPoints && availableQty != 0)
+                      TextSpan(
+                          text: " (Insufficient points)",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color:
+                                      Theme.of(context).colorScheme.tertiary)),
+                  ])),
+              Text(
+                '$availableQty of $qty available',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w500,
                       fontSize: 16,
                       color: availableQty == 0
                           ? const Color(0xFFAEAEAE)
-                          : const Color(0xFF0C1619))),
-              Text('$availableQty of $qty available',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                      color: availableQty == 0
-                          ? const Color(0xFFAEAEAE)
-                          : const Color(0xFF0C1619))),
+                          : const Color(0xFF0C1619),
+                    ),
+              ),
             ],
           ),
         ),
@@ -154,7 +190,9 @@ class UserRewardCard extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              "Expires on $dateTime",
+              status == "EXPIRED"
+                  ? "Expired  on $dateTime"
+                  : "Expires on $dateTime",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: isExpired
                       ? expiredTextColor
@@ -169,15 +207,10 @@ class UserRewardCard extends StatelessWidget {
 }
 
 class HistoryCard extends StatelessWidget {
-  final String name;
   final String points;
   final String remarks;
 
-  const HistoryCard(
-      {super.key,
-      required this.name,
-      required this.points,
-      required this.remarks});
+  const HistoryCard({super.key, required this.points, required this.remarks});
 
   @override
   Widget build(BuildContext context) {
@@ -307,9 +340,10 @@ class _PointsPageState extends State<PointsPage> {
           RedeemableRewardCard(
             id: reward.id,
             name: reward.name,
-            points: int.parse(reward.points),
+            points: int.parse(reward.points).abs(),
             availableQty: reward.availableQuantity,
             qty: reward.quantity,
+            availablePoints: _points,
           ),
         );
 
@@ -364,18 +398,34 @@ class _PointsPageState extends State<PointsPage> {
             rewardDetails = rewardIdCache[userReward.rewards[i].rewardid]!;
           }
 
+          // Parse the date string to a DateTime object
+          DateTime dateTime = DateTime.parse(userReward.rewards[i].datetime);
+
+          DateTime expiryDate = DateTime(
+            dateTime.year,
+            dateTime.month + 6,
+            dateTime.day,
+          );
+
+          // Format the date to the desired format
+          DateFormat formatter = DateFormat('dd MMM yyyy');
+          String formattedDate = formatter.format(expiryDate);
+
+          userReward.rewards[i].status = expiryDate.isBefore(DateTime.now())
+              ? "EXPIRED"
+              : userReward.rewards[i].status;
+
           userRewardsCards.add(
             UserRewardCard(
               name: rewardDetails.name,
               status: userReward.rewards[i].status,
-              dateTime: userReward.rewards[i].datetime,
+              dateTime: formattedDate,
             ),
           );
         }
 
         historyCards.add(
           HistoryCard(
-            name: rewardDetails.name,
             points: userReward.rewards[i].points,
             remarks: userReward.rewards[i].remarks,
           ),
@@ -417,8 +467,6 @@ class _PointsPageState extends State<PointsPage> {
       setState(() {
         _points = user.points;
       });
-
-      print(user.id);
     } catch (e) {
       print('Failed to get user');
     }
@@ -440,8 +488,10 @@ class _PointsPageState extends State<PointsPage> {
     ClientChannel rewardsChannel = await createRewardChannel();
     RewardService rewardService = RewardService(rewardsChannel);
 
+    // We wait for this first so that we can get the user's points
+    await _getUser(userId);
+
     await Future.wait([
-      _getUser(userId),
       _getRewards(rewardService),
       _getUserRewards(rewardService, userId),
     ]);
