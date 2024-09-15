@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path/path.dart';
 import 'package:http/http.dart' as http;
@@ -42,6 +43,25 @@ class AiService {
       Map<String, dynamic> dataMap = jsonDecode(dataString);
 
       return dataMap;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<String?> getInsights(String username, String email) async {
+    final Uri uri = Uri.parse("$BASE_URL/get-insights");
+
+    try {
+      http.Response response =
+          await http.post(uri, body: {'username': username, 'email': email});
+
+      Map<String, dynamic> decodedResponse = jsonDecode(response.body);
+
+      if (!decodedResponse['status']) {
+        return null;
+      }
+
+      return decodedResponse['data'];
     } catch (e) {
       return null;
     }
