@@ -11,7 +11,7 @@ FLASK_DEBUG = True                                                  # Flask debu
 
 # MongoDB
 CONN_URL = "mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net"
-DATABASE = "testing"
+DATABASE = "tanzu"
 
 # Email
 SOURCE_EMAIL = 'teamjiotogether@gmail.com'
