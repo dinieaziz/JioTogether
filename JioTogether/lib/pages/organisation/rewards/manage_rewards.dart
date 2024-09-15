@@ -182,7 +182,9 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
               Text(
                 textAlign: TextAlign.start,
                 "Manage Rewards",
-                style: Theme.of(context).textTheme.bodyLarge,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
               ),
               const SizedBox(height: 18),
               _isLoading

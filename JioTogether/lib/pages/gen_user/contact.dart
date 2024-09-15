@@ -1,6 +1,7 @@
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/pages/gen_user/activity_details.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
@@ -96,29 +97,42 @@ class _ContactPageState extends State<ContactPage> {
       for (var activityData in activitiesList) {
         cards.add(
           ActivityCard(
-            id: activityData.id,
-            name: activityData.name,
-            location:
-                "${activityData.locationline1}, ${activityData.locationline2}",
-            postalCode: activityData.locationpostal,
-            noParticipant: activityData.noparticipants,
-            noVolunteers: activityData.novolunteers,
-            startDate: activityData.startdate,
-            endDate: activityData.enddate,
-            startTime: activityData.starttime,
-            endTime: activityData.endtime,
-            media: activityData.media,
-            // onClick: () {
-            //   Navigator.push(
-            //     context,
-            //     MaterialPageRoute(
-            //       builder: (context) => ActivityDetailsPage(
-            //         activityId: activityData.id,
-            //       ),
-            //     ),
-            //   );
-            // }
-          ),
+              id: activityData.id,
+              name: activityData.name,
+              location:
+                  "${activityData.locationline1}, ${activityData.locationline2}",
+              postalCode: activityData.locationpostal,
+              noParticipant: activityData.noparticipants,
+              noVolunteers: activityData.novolunteers,
+              startDate: activityData.startdate,
+              endDate: activityData.enddate,
+              startTime: activityData.starttime,
+              endTime: activityData.endtime,
+              media: activityData.media,
+              onClick: () {
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder: (context) => ActivityDetailsPage(
+                //       id: activityData.id,
+                //       name: activityData.name,
+                //       location: activityData.locationname,
+                //       postalCode: activityData.locationpostal,
+                //       noParticipant: activityData.noparticipants,
+                //       noVolunteers: activityData.novolunteers,
+                //       startDate: activityData.startdate,
+                //       endDate: activityData.enddate,
+                //       startTime: activityData.starttime,
+                //       endTime: activityData.endtime,
+                //       media: activityData.media,
+                //       tags: activityData.tags,
+                //       distance: activityData.distance,
+                //       organiserId: widget.organisationId,
+                //       description: activityData.description,
+                //     ),
+                //   ),
+                // );
+              }),
         );
       }
       // Set the state with the fetched activities and stop loading

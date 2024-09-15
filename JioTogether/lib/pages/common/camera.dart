@@ -120,11 +120,10 @@ class CameraPageState extends State<CameraPage> {
 
                               if (!context.mounted) return;
 
-                              await Navigator.of(context).push(
+                              await Navigator.of(context).pushReplacement(
                                 MaterialPageRoute(
                                   builder: (context) => DisplayPictureScreen(
                                     imagePath: image.path,
-                                    fromCamera: true,
                                   ),
                                 ),
                               );
@@ -148,10 +147,7 @@ class CameraPageState extends State<CameraPage> {
 }
 
 class DisplayPictureScreen extends StatefulWidget {
-  final bool? fromCamera;
-
-  const DisplayPictureScreen(
-      {super.key, required this.imagePath, this.fromCamera});
+  const DisplayPictureScreen({super.key, required this.imagePath});
 
   final String imagePath;
 
@@ -178,10 +174,6 @@ class DisplayPictureScreenState extends State<DisplayPictureScreen> {
           _isUploading = false;
         });
       }
-    }
-
-    if (widget.fromCamera != null) {
-      Navigator.pop(context);
     }
 
     Navigator.pop(context, response);

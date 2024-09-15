@@ -165,15 +165,29 @@ class _ScannerPageState extends State<ScannerPage> {
   void _redeemReward(String barcode) async {
     if (_scanned) return; // Prevent multiple registrations
 
-    if (mounted && Navigator.canPop(context)) {
-      setState(() {
-        _scanned = true;
-      });
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (context) => RedeemRewardPage(userId: barcode),
-        ),
-      );
+    // Find the user based on barcode
+    ClientChannel userChannel = await createChannel();
+    UserService userService = UserService(userChannel);
+
+    try {
+      ProtoUser user = await userService.findOneUser(qrhash: barcode);
+      final userid = user.id;
+      final name = user.firstname;
+
+      if (mounted && Navigator.canPop(context)) {
+        setState(() {
+          _scanned = true;
+        });
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+            builder: (context) => RedeemRewardPage(userId: userid, name: name),
+          ),
+        );
+      }
+    } catch (e) {
+      print('Error redeeming reward: $e');
+    } finally {
+      userChannel.shutdown();
     }
   }
 
