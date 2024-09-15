@@ -6,7 +6,7 @@ import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
 import 'dart:convert';
@@ -87,7 +87,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
 
   //get firstname by organisation id
   Future<void> _fetchOrganiserDetails() async {
-    ClientChannel channel = await createChannel();
+    ClientChannel channel = await createUserChannel();
     final userService = UserService(channel);
     try {
       print('hello testing id\n');

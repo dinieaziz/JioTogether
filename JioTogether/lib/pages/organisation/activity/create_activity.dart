@@ -4,7 +4,7 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';

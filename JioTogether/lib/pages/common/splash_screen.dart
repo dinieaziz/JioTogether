@@ -1,7 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/pages/gen_user/activity_list.dart';
+import 'package:jio_together/pages/organisation/dashboard.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
+import 'package:jio_together/utils/helper.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({Key key = const Key('defaultKey')}) : super(key: key);
@@ -13,6 +19,12 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
+  @override
+  void initState() {
+    super.initState();
+    _checkLoginStatus();
+  }
+
   void showLanguageSelector(
       {required BuildContext context, required Widget child}) {
     showCupertinoModalPopup<String>(
@@ -53,6 +65,39 @@ class _OnboardingPageState extends State<OnboardingPage> {
         ),
       ),
     );
+  }
+
+  Future<int> _getRole(userId) async {
+    ClientChannel channel = await createUserChannel();
+    final userService = UserService(channel);
+    try {
+      ProtoUser user = await userService.findOneUser(id: userId);
+
+      return user.role;
+    } catch (e) {
+      print('Fetching user failed: $e');
+    }
+    return 0;
+  }
+
+  Future<void> _checkLoginStatus() async {
+    // Your async logic here
+    String? userId = await getUserId();
+
+    if (userId != null) {
+      int role = await _getRole(userId.toString());
+
+      if (role == 0) return;
+
+      // Navigate to the
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                role == 1 ? const ActivityListPage() : const DashboardPage()),
+        (Route<dynamic> route) => false,
+      );
+    }
   }
 
   @override

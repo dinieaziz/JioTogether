@@ -2,14 +2,13 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
-import 'package:jio_together/components/activity_card_gen_user.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
@@ -37,48 +36,46 @@ class Activity {
   final String locationLine2;
   final String locationPostal;
   final List<String> media;
-  final List <String> tags;
+  final List<String> tags;
   final String organiserid;
 
-  Activity({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.noParticipant,
-    required this.noVolunteers,
-    required this.startDate,
-    required this.endDate,
-    required this.startTime,
-    required this.endTime,
-    required this.locationName,
-    required this.locationLine1,
-    required this.locationLine2,
-    required this.locationPostal,
-    required this.media,
-    required this.tags,
-    required this.organiserid
-  });
+  Activity(
+      {required this.id,
+      required this.name,
+      required this.description,
+      required this.noParticipant,
+      required this.noVolunteers,
+      required this.startDate,
+      required this.endDate,
+      required this.startTime,
+      required this.endTime,
+      required this.locationName,
+      required this.locationLine1,
+      required this.locationLine2,
+      required this.locationPostal,
+      required this.media,
+      required this.tags,
+      required this.organiserid});
 
   // Create a factory constructor to convert MongoDB data to Activity
   factory Activity.fromMap(Map<String, dynamic> data) {
     return Activity(
-      id: data['_id']['\$oid'],
-      name: data['name'],
-      description: data['description'],
-      noParticipant: data['noParticipant'],
-      noVolunteers: data['noVolunteers'],
-      startDate: data['startDate'],
-      endDate: data['endDate'],
-      startTime: data['startTime'],
-      endTime: data['endTime'],
-      locationName: data['locationName'],
-      locationLine1: data['locationLine1'],
-      locationLine2: data['locationLine2'],
-      locationPostal: data['locationPostal'],
-      media: data['media'] != null ? List<String>.from(data['media']) : [],
-      tags: data['tags'] != null ? List<String>.from(data['tags']): [],
-      organiserid: data['organiserId']
-    );
+        id: data['_id']['\$oid'],
+        name: data['name'],
+        description: data['description'],
+        noParticipant: data['noParticipant'],
+        noVolunteers: data['noVolunteers'],
+        startDate: data['startDate'],
+        endDate: data['endDate'],
+        startTime: data['startTime'],
+        endTime: data['endTime'],
+        locationName: data['locationName'],
+        locationLine1: data['locationLine1'],
+        locationLine2: data['locationLine2'],
+        locationPostal: data['locationPostal'],
+        media: data['media'] != null ? List<String>.from(data['media']) : [],
+        tags: data['tags'] != null ? List<String>.from(data['tags']) : [],
+        organiserid: data['organiserId']);
   }
 }
 
@@ -140,8 +137,7 @@ class ActivityCard extends StatelessWidget {
       List<String> tags,
       double distance,
       String organiserId,
-      String description
-      ) onClick;
+      String description) onClick;
 
   const ActivityCard(
       {required this.id,
@@ -199,22 +195,21 @@ class ActivityCard extends StatelessWidget {
         : null;
     return InkWell(
         onTap: () => onClick(
-              id,
-              name,
-              location,
-              postalCode,
-              noParticipant,
-              noVolunteers,
-              startDate,
-              endDate,
-              startTime,
-              endTime,
-              media,
-              tags,
-              distance,
-              organiserId,
-              description
-            ),
+            id,
+            name,
+            location,
+            postalCode,
+            noParticipant,
+            noVolunteers,
+            startDate,
+            endDate,
+            startTime,
+            endTime,
+            media,
+            tags,
+            distance,
+            organiserId,
+            description),
         child: Card(
           color: const Color(0xFFFFFEFD),
           child: Container(
@@ -336,7 +331,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
     // Get user data
     try {
       print('Fetching user data');
-      ClientChannel channel = await createChannel();
+      ClientChannel channel = await createUserChannel();
 
       ProtoUser user = await UserService(channel).findOneUser(id: userId);
       print(user.firstname);
@@ -359,7 +354,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
     try {
       print('Fetching activities');
-      
 
       ClientChannel channel = await createActivityChannel();
       ActivityService activityService = ActivityService(channel);
@@ -467,8 +461,8 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       media: media,
                       tags: tags,
                       distance: distance,
-                      organiserId:organiserid,
-                      description:description),
+                      organiserId: organiserid,
+                      description: description),
                 ),
               );
             },

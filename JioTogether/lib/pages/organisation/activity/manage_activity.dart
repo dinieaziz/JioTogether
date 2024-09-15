@@ -5,7 +5,7 @@ import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/create_activity.dart';
 import 'package:jio_together/pages/organisation/activity/delete_activity.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -80,7 +80,7 @@ class ActivityCard extends StatelessWidget {
   final String startTime;
   final String endTime;
   final List<String> media;
-  final void Function () onClick;
+  final void Function() onClick;
 
   const ActivityCard(
       {required this.id,
@@ -135,57 +135,58 @@ class ActivityCard extends StatelessWidget {
     return InkWell(
         onTap: onClick,
         child: Card(
-      color: const Color(0xFFFFFEFD),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
-        child: Row(
-          children: [
-            // Display image if available, else a placeholder
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8.0),
-              child: imageBytes != null
-                  ? Image.memory(
-                      imageBytes,
-                      height: 80,
-                      width: 80,
-                      fit: BoxFit.cover,
-                    )
-                  : Image.asset(
-                      'assets/activity_image.png',
-                      height: 80,
-                      width: 80,
-                      fit: BoxFit.cover,
-                    ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: const Color(0xFFFF3F25),
-                          fontWeight: FontWeight.w500,
+          color: const Color(0xFFFFFEFD),
+          child: Container(
+            width: double.infinity,
+            padding:
+                const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+            child: Row(
+              children: [
+                // Display image if available, else a placeholder
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8.0),
+                  child: imageBytes != null
+                      ? Image.memory(
+                          imageBytes,
+                          height: 80,
+                          width: 80,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.asset(
+                          'assets/activity_image.png',
+                          height: 80,
+                          width: 80,
+                          fit: BoxFit.cover,
                         ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: const Color(0xFFFF3F25),
+                              fontWeight: FontWeight.w500,
+                            ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${formatDate(startDate)}\n${formatTime(startTime)} - ${formatTime(endTime)}',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: const Color(0xFF0C1619),
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16,
+                            ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${formatDate(startDate)}\n${formatTime(startTime)} - ${formatTime(endTime)}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: const Color(0xFF0C1619),
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-    ));
+          ),
+        ));
   }
 }
 
@@ -254,8 +255,10 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
             endDate: activity.endDate,
             startTime: activity.startTime,
             endTime: activity.endTime,
-            media: activity.media,// Pass media here
-            onClick: () {print('Navigating to Edit Page....');}, 
+            media: activity.media, // Pass media here
+            onClick: () {
+              print('Navigating to Edit Page....');
+            },
           ),
         );
       }

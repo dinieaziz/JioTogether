@@ -6,7 +6,7 @@ import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 
 class ViewQRPage extends StatefulWidget {
   const ViewQRPage({super.key});
@@ -28,7 +28,7 @@ class _ViewQRPageState extends State<ViewQRPage> {
   }
 
   Future<void> _retrieveQRCode() async {
-    ClientChannel userChannel = await createChannel();
+    ClientChannel userChannel = await createUserChannel();
 
     UserService userService = UserService(userChannel);
 

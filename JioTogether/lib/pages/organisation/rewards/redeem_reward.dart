@@ -1,12 +1,10 @@
-import "dart:math" as math;
-
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/grpc/reward/reward.pb.dart';
 import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
@@ -200,6 +198,10 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
 
       if (rewardCountMap.isEmpty) {
         // Show a message that there are no rewards
+        setState(() {
+          _isLoading = false;
+        });
+
         showDialog(
           context: context,
           builder: (BuildContext context) {
@@ -226,6 +228,7 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
                   onPressed: () {
                     Navigator.of(context).pop();
                     Navigator.of(context).pop();
+                    Navigator.of(context).pop();
                   },
                   child: const Text('Continue',
                       style: TextStyle(fontWeight: FontWeight.w500)),
@@ -239,14 +242,12 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
       }
 
       for (var rewardId in rewardCountMap.keys) {
-        userRedemptionCards.add(UserRedemptionCard(
-          controller: rewardControllerMap[rewardId]!,
-          reward: rewardDetailsMap[rewardId]!,
-          // We take the minimum of the pending rewards and available quantity
-          // to prevent the user from redeeming more than the available quantity
-          count: math.min(rewardCountMap[rewardId]!,
-              rewardDetailsMap[rewardId]!.availableQuantity),
-        ));
+        userRedemptionCards.add(
+          UserRedemptionCard(
+              controller: rewardControllerMap[rewardId]!,
+              reward: rewardDetailsMap[rewardId]!,
+              count: rewardCountMap[rewardId]!),
+        );
       }
 
       setState(() {

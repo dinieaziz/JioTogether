@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 
 class TopNav extends StatelessWidget {
   final String action;

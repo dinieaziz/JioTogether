@@ -9,7 +9,7 @@ import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScannerPage extends StatefulWidget {
@@ -43,7 +43,7 @@ class _ScannerPageState extends State<ScannerPage> {
     ClientChannel channel = await createActivityChannel();
     ActivityService activityService = ActivityService(channel);
 
-    ClientChannel userChannel = await createChannel();
+    ClientChannel userChannel = await createUserChannel();
     UserService userService = UserService(userChannel);
 
     // First we retrieve the corresponding user activity
@@ -166,7 +166,7 @@ class _ScannerPageState extends State<ScannerPage> {
     if (_scanned) return; // Prevent multiple registrations
 
     // Find the user based on barcode
-    ClientChannel userChannel = await createChannel();
+    ClientChannel userChannel = await createUserChannel();
     UserService userService = UserService(userChannel);
 
     try {

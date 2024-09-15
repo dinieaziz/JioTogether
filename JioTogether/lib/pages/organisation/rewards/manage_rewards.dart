@@ -8,7 +8,7 @@ import 'package:jio_together/pages/organisation/rewards/create_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/services/grpc/reward/reward.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 

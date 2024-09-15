@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/reward_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/grpc/reward/index.dart';
 
 import 'dart:math' as math;
@@ -326,6 +326,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                           padding: const EdgeInsets.all(12),
                           icon: const Icon(Icons.add),
                         ),
+                        const Spacer(),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             elevation: 5,

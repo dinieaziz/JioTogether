@@ -5,7 +5,7 @@ import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 
 Map<String, bool> interests = {
   'Cooking': false,
@@ -150,7 +150,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     final String lastName = widget.fullName.split(' ').sublist(1).join(' ');
 
     // Initialize the service
-    ClientChannel channel = await createChannel();
+    ClientChannel channel = await createUserChannel();
     UserService userService = UserService(channel);
 
     // Create a request object for creating a user

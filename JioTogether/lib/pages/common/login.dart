@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:jio_together/services/auth_service.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'dart:async';
 
 class LoginPage extends StatefulWidget {
@@ -36,7 +36,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<int> _getRole(userId) async {
-    ClientChannel channel = await createChannel();
+    ClientChannel channel = await createUserChannel();
     final userService = UserService(channel);
     try {
       ProtoUser user = await userService.findOneUser(id: userId);

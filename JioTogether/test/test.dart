@@ -4,7 +4,7 @@ import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 
 void main() async {
   ClientChannel channel = await createLocalChannel();
@@ -13,39 +13,37 @@ void main() async {
 
   // Create a new User instance for testing
   final newUser = User(
-    username: 'iShowMeat1',
-    firstname: 'Darren1',
-    lastname: 'Watkins1',
-    dob: '01-01-2000',
-    email: 'ishow@meat.com',
-    contact: '98765432',
-    password: 'Testest1',
-    role: 1,
-    points: 100,
-    referralid: 'REF12345',
-    interests: null,
-    qrfile: 'HASH12345',
-    qrhash: 'CODE12345',
-    description: 'I am a meat lover'
-  );
+      username: 'iShowMeat1',
+      firstname: 'Darren1',
+      lastname: 'Watkins1',
+      dob: '01-01-2000',
+      email: 'ishow@meat.com',
+      contact: '98765432',
+      password: 'Testest1',
+      role: 1,
+      points: 100,
+      referralid: 'REF12345',
+      interests: null,
+      qrfile: 'HASH12345',
+      qrhash: 'CODE12345',
+      description: 'I am a meat lover');
 
   final updateUser = UpdateOneUser(
-    id: "66dc945d2f6cd2e185dec7ed",
-    username: 'iShowMeat',
-    firstname: 'Darren',
-    lastname: 'Watkins',
-    dob: '01-01-2000',
-    email: 'ishow@meat.com',
-    contact: '98765432',
-    password: 'Testest1',
-    role: 1,
-    points: 20,
-    referralid: 'REF12345',
-    interests: ['streaming', 'barking'],
-    qrfile: 'HASH12345',
-    qrhash: 'CODE12345',
-    description: 'SIIIIUUUUUUUU'
-  );
+      id: "66dc945d2f6cd2e185dec7ed",
+      username: 'iShowMeat',
+      firstname: 'Darren',
+      lastname: 'Watkins',
+      dob: '01-01-2000',
+      email: 'ishow@meat.com',
+      contact: '98765432',
+      password: 'Testest1',
+      role: 1,
+      points: 20,
+      referralid: 'REF12345',
+      interests: ['streaming', 'barking'],
+      qrfile: 'HASH12345',
+      qrhash: 'CODE12345',
+      description: 'SIIIIUUUUUUUU');
 
   // Create a new Activity instance for testing
   final newActivity = Activity(
@@ -118,9 +116,8 @@ void main() async {
 
     // final allUsers = await userService.findAllUsers();
     // print('$allUsers');
-    
-    // await userService.deleteUser("66dc945d2f6cd2e185dec7ed");
 
+    // await userService.deleteUser("66dc945d2f6cd2e185dec7ed");
 
     /* Activity testing */
     // final createdActivity = await activityService.createActivity(newActivity);
@@ -139,7 +136,6 @@ void main() async {
     // print('$allActivities');
 
     // await activityService.deleteActivity("66dd2bbe219c9418d873a144");
-
 
     /* UserActivity testing */
     // final createdUserActivity = await activityService.createUserActivity(newUserActivity);

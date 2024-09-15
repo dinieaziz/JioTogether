@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
@@ -10,13 +9,12 @@ import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
-import 'package:jio_together/pages/organisation/view_insights.dart';
 import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/ai-service.dart';
+import 'package:jio_together/services/ai_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
@@ -81,7 +79,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<ProtoUser?> _fetchUserData(userId) async {
     // Get user data
-    ClientChannel channel = await createChannel();
+    ClientChannel channel = await createUserChannel();
     try {
       user = await UserService(channel).findOneUser(id: userId);
 

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:jio_together/components/top_nav.dart';
-import 'package:jio_together/services/ai-service.dart';
+import 'package:jio_together/services/ai_service.dart';
 
 class CameraPage extends StatefulWidget {
   const CameraPage({

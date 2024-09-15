@@ -10,7 +10,7 @@ import 'package:jio_together/services/grpc/reward/index.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
@@ -457,7 +457,7 @@ class _PointsPageState extends State<PointsPage> {
   }
 
   Future<void> _getUser(String userId) async {
-    ClientChannel userChannel = await createChannel();
+    ClientChannel userChannel = await createUserChannel();
     UserService userService = UserService(userChannel);
     try {
       // Make the gRPC call to user
