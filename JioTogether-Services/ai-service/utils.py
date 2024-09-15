@@ -1,8 +1,10 @@
 # Functions and variables shared by all programs in the folder
-from config import *
 import pickle, os, json, hashlib, re, requests, uuid, zipfile
 import datetime
 import smtplib
+from config import *
+from openpyxl import Workbook
+from openpyxl.styles import Font, Border, Side, PatternFill, Alignment
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
@@ -117,3 +119,38 @@ def upload_asset(input, description):
 
     response.raise_for_status()
     return uuid.UUID(asset_id)
+
+# Function to adjust cell width for excel sheets
+def adjust_sheet_width(worksheet):
+    # Set the zoom level
+    worksheet.sheet_view.zoomScale = 120
+    
+    thin_border = Border(left=Side(style='thin'),
+                        right=Side(style='thin'),
+                        top=Side(style='thin'),
+                        bottom=Side(style='thin'))
+    
+    # Get max width for each column
+    dict_max_width = {}
+    for col in worksheet.iter_cols():
+        max_length = 0
+        for cell in col:
+            try:
+                if len(str(cell.value).strip()) > max_length:
+                    max_length = len(cell.value)
+            except:
+                pass
+        dict_max_width[col[0].column_letter] = max_length
+
+    # Apply cell formatting
+    for row in worksheet.iter_rows(min_row=1, max_row=worksheet.max_row, min_col=1, max_col=worksheet.max_column):
+        for cell in row:
+            if(cell.value is not None):
+                cell.border = thin_border  # Apply the thin border to each cell
+                cell.alignment = Alignment(horizontal='left')
+                
+    # Adjust column width based on max width
+    for column in worksheet.columns:
+        for cell in column:
+            worksheet.column_dimensions[cell.column_letter].width = dict_max_width[cell.column_letter]
+        

@@ -107,24 +107,15 @@ Expected Output:
 ```
 </blockquote>
 
-<ins> Analytics Service </ins>
+<ins> Analytics Function </ins>
 
-The analytics service is used to provide insights to organisations on activities, users, and rewards. It serves to fill the gaps in existing workflows of care organisations, as there is a lack in visibility on activities that seniors are interested in. Activity attendance tracking is also performed manually (e.g for KPI fulfillments) by centre staff, which places added administrative burden on these care centres.
+The analytics function is used to provide insights to organisations on their activities, user engagement. It serves to fill the gaps in existing workflows of care organisations, where there is a lack of visibility on activities that seniors are interested in. Activity attendance tracking is also currently performed manually (e.g for KPI fulfillments) by centre staff, which places added administrative burden on these care centres.
 
-This microservice is deployed using a Python Flask server, with the following exposed endpoint:
-
-It accepts a request containing the organisation's `username` and returns the following output:
-```
-{
-    ???
-}
-```
+It accepts a request containing the organisation's `username`, and a specified `email` to send the results to. Upon processing, it returns a base64 encoded excel file containing the insights gathered.
 
 ### Directory Structure
 ```
 Dockerfile
-
-data/ (contains exported models and serialised files)
 
 uploads/ (contains user-uploaded images)
 

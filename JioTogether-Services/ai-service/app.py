@@ -3,8 +3,7 @@ from flask import Flask, request, jsonify
 from openai import OpenAI
 from flask_cors import CORS
 from bson import ObjectId
-from openpyxl import Workbook
-from openpyxl.styles import Font, Border, Side, PatternFill
+import base64
 import pymongo
 import pandas as pd
 
@@ -15,15 +14,6 @@ CORS(app)
 # Connect to MongoDB
 client = pymongo.MongoClient(CONN_URL)
 db = client[DATABASE]
-# user_collection = db['User']
-# activity_collection = db['Activity']
-# reward_collection = db['Reward']
-# user_activity_collection = db['UserActivity']
-# user_reward_collection = db['UserReward']
-
-@app.route('/')
-def index():
-  return "HELLO LIONEL SIM! This is the AI service for JioTogether."
 
 @app.route('/parse-activity', methods=['POST'])
 def parse_activity():
@@ -164,8 +154,12 @@ def get_insights():
     
   # Parse inputs
   org_username = request.form.get("username")
+  recipient_email = request.form.get("email")
   if not org_username:
       response['message'] = "No username provided!"
+      return jsonify(response)
+  if not recipient_email:
+      response['message'] = "No email provided!"
       return jsonify(response)
   else:
     # Find user
@@ -179,8 +173,9 @@ def get_insights():
     
     # Get organisation ID
     org_id = str(user["_id"])
-        
-    # Get all activities associated with the organisation
+    
+    """ Get database records """
+    # Get Activity Records associated with the organisation
     list_activities = list(db.Activity.find({}))
     # list_activities = list(db.Activity.find({'organiserid': org_id})) # Filter activities by organiser ID
     list_activity_id = [str(activity["_id"]) for activity in list_activities]
@@ -197,7 +192,7 @@ def get_insights():
     list_rewards = list(db.Reward.find({}))
     list_user_reward = list(db.UserReward.find({}))
 
-    """ Convert into dataframes """
+    # Convert into dataframes
     df_activity = pd.DataFrame(list_activities)
     df_user = pd.DataFrame(list_users)
     df_user_activity = pd.DataFrame(list_user_activity)
@@ -245,7 +240,7 @@ def get_insights():
     df_user_reward['status'] = df_user_reward['status'].replace({'PENDING': 'redeemed', 'CLAIMED': 'collected', 'EXPIRED': 'expired'})
     df_user_reward = df_user_reward[['userid', 'rewardid', 'status', 'datetime']]
 
-    """ User Engagement """
+    """ User Engagement Analytics """
     # Get activity specific statistics
     activity_stats = df_user_activity.groupby('activityid').agg(
         reserved=('status', lambda x: (x == 'reserved').sum()),
@@ -279,21 +274,16 @@ def get_insights():
     df_activity['volunteer_rate'] = (df_activity['volunteer_rate'] * 100).round(2)
 
     # Fill any NaN values resulting from division with 0
-    df_activity.fillna({
-        'participation_rate': 0,
-        'attendance_rate': 0,
-        'no_show_rate': 0,
-        'volunteer_rate': 0
-    }, inplace=True)
+    df_activity.fillna({'participation_rate': 0, 'attendance_rate': 0, 'no_show_rate': 0, 'volunteer_rate': 0 }, inplace=True)
 
     # Clean up column order
-    df_activity = df_activity[['organiserid', 'activityid', 'name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
+    df_activity = df_activity[['activityid', 'name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
 
     # Prepare final activity dataframes
     df_activity.sort_values(by='activityid', inplace=True) # Default sort by activity ID
     all_activities = df_activity.copy()
-    high_engagement_activities = df_activity.sort_values(by=['participation_rate', 'rating', 'attendance_rate', 'volunteer_rate', 'no_show_rate'], ascending=[False, False, False, False, True])
-    top_rated_activities = df_activity.sort_values(by='rating', ascending=False)
+    popular_activities = df_activity.sort_values(by=['participation_rate', 'rating', 'attendance_rate', 'volunteer_rate', 'no_show_rate'], ascending=[False, False, False, False, True]).head(20)
+    top_rated_activities = df_activity.sort_values(by='rating', ascending=False).head(20)
     
     dict_activities = {}
     for activity_id in df_user_activity['activityid'].unique():
@@ -304,12 +294,17 @@ def get_insights():
         df_user['userid'] = df_user['userid'].astype(str)
         user_records['userid'] = user_records['userid'].astype(str)
         user_records = user_records.merge(df_user, how='left', left_on='userid', right_on='userid')
-        user_records = user_records[['datetime', 'status', 'rating', 'username', 'name', 'dob', 'email', 'contact', 'interests']]
+        user_records = user_records[['status', 'datetime', 'rating', 'username', 'name', 'dob', 'email', 'contact', 'interests']]
         dict_activity['records'] = user_records
         # Get activity data
         activity_data = df_activity[df_activity['activityid'] == activity_id].copy()[['name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
         for i in activity_data.columns:
-            dict_activity[i] = str(activity_data[i].values[0])
+            value = activity_data[i].values[0]
+            if isinstance(value, float):
+                dict_activity[i] = f"{value:.2f}"  # Format float to 2 decimal places
+            else:
+                dict_activity[i] = str(value)
+                
         dict_activities[activity_id] = dict_activity
 
     # Styles
@@ -320,69 +315,73 @@ def get_insights():
                             top=Side(style='thin'),
                             bottom=Side(style='thin'))
 
-    # Create a new Excel writer using openpyxl
-    file_name = f"{datetime.datetime.now().strftime("%d_%b_%Y_%H_%M_%S_report")}.xlsx"
+    """ Export to excel report """
+    hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime("%H %M %S")}".encode()).hexdigest()
+    file_name = f"{datetime.datetime.now().strftime("%d_%b_%Y")}_{hash[:10]}.xlsx"
     export_filename = f'{UPLOAD_FOLDER}/{file_name}'
+    user_fullname = user['firstname'].strip() + ' ' + user['lastname'].strip('')
+    user_fullname = user_fullname.strip()
+    subheader = f"JioTogether Insights Report for {user_fullname}, generated on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}"
     with pd.ExcelWriter(export_filename, engine='openpyxl') as writer:      
-        # Write 'All Activities' DataFrame to Excel
-        all_activities.to_excel(writer, sheet_name='All Activities', index=False)
-        worksheet = writer.sheets['All Activities']
-
-        # Apply formatting for 'All Activities'
-        for cell in worksheet[1]:  # Header row
+        # Write 'Activity Records' DataFrame to Excel
+        all_activities.to_excel(writer, sheet_name='Activity Records', index=False, startrow=4)        
+        worksheet = writer.sheets['Activity Records']
+        adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=1, column=1, value="Activity Records")
+        text_cell.font = Font(bold=True, size=14)
+        text_cell = worksheet.cell(row=2, column=1, value="Full record of all activities.")
+        text_cell.font = Font(italic=True)
+        text_cell = worksheet.cell(row=3, column=1, value=subheader)
+        text_cell.font = Font(italic=True)
+        
+        # Apply formatting for 'Activity Records'
+        for cell in worksheet[5]:  # Header row
             cell.fill = primary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
         
-        for row in worksheet.iter_rows(min_row=1, max_row=worksheet.max_row, min_col=1, max_col=worksheet.max_column):
-            for cell in row:
-                cell.border = thin_border  # Apply the thin border to each cell
-                max_length = max(len(str(cell.value)), 0)  # Get max length of the content
-                adjusted_width = max_length + 10  # Add extra space for visibility
-                worksheet.column_dimensions[cell.column_letter].width = adjusted_width
-
         # Write 'High Engagement Activities' DataFrame to Excel
-        high_engagement_activities.to_excel(writer, sheet_name='High Engagement Activities', index=False)
-        worksheet = writer.sheets['High Engagement Activities']
+        popular_activities.to_excel(writer, sheet_name='Popular Activities', index=False, startrow=4)
+        worksheet = writer.sheets['Popular Activities']
+        adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=1, column=1, value="Popular Activities")
+        text_cell.font = Font(bold=True, size=14)
+        text_cell = worksheet.cell(row=2, column=1, value="Top 20 activities, based on user ratings, participation, attendance, and volunteer rates.")
+        text_cell.font = Font(italic=True)
+        text_cell = worksheet.cell(row=3, column=1, value=subheader)
+        text_cell.font = Font(italic=True)
         
         # Apply formatting for 'High Engagement Activities'
-        for cell in worksheet[1]:  # Header row
+        for cell in worksheet[5]:  # Header row
             cell.fill = primary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
         
-        for row in worksheet.iter_rows(min_row=1, max_row=worksheet.max_row, min_col=1, max_col=worksheet.max_column):
-            for cell in row:
-                cell.border = thin_border  # Apply the thin border to each cell
-                max_length = max(len(str(cell.value)), 0)  # Get max length of the content
-                adjusted_width = max_length + 10  # Add extra space for visibility
-                worksheet.column_dimensions[cell.column_letter].width = adjusted_width
-
-        # Write 'Top Rated Activities' DataFrame to Excel
-        top_rated_activities.to_excel(writer, sheet_name='Top Rated Activities', index=False)
-        worksheet = writer.sheets['Top Rated Activities']
+        # Write 'Top Activities' DataFrame to Excel
+        top_rated_activities.to_excel(writer, sheet_name='Top Activities', index=False, startrow=4)
+        worksheet = writer.sheets['Top Activities']
+        adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=1, column=1, value="Top Activities")
+        text_cell.font = Font(bold=True, size=14)
+        text_cell = worksheet.cell(row=2, column=1, value="Top 20 activities, based on highest average user ratings.")
+        text_cell.font = Font(italic=True)
+        text_cell = worksheet.cell(row=3, column=1, value=subheader)
+        text_cell.font = Font(italic=True)
         
-        # Apply formatting for 'Top Rated Activities'
-        for cell in worksheet[1]:  # Header row
+        # Apply formatting for 'Top Activities'
+        for cell in worksheet[5]:  # Header row
             cell.fill = primary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
-        
-        for row in worksheet.iter_rows(min_row=1, max_row=worksheet.max_row, min_col=1, max_col=worksheet.max_column):
-            for cell in row:
-                cell.border = thin_border  # Apply the thin border to each cell
-                max_length = max(len(str(cell.value)), 0)  # Get max length of the content
-                adjusted_width = max_length + 10  # Add extra space for visibility
-                worksheet.column_dimensions[cell.column_letter].width = adjusted_width
         
         # Loop over each activity in dict_activities
         for activity_id, activity_info in dict_activities.items():
             # Create a new sheet for each activity
             sheet_name = activity_id
-            
+                        
             # Fetch the activity metadata
             metadata = {
-                'Activity': activity_info['name'],
+                'ID': activity_id,
                 'Location': activity_info['location'],
                 'Tags': activity_info['tags'],
                 'Start Date': activity_info['startdate'],
@@ -394,10 +393,10 @@ def get_insights():
                 'Participant Capacity': activity_info['participantcapacity'],
                 'Total Reserved': activity_info['reserved'],
                 'Total Attendees': activity_info['attended'],
-                'Total No-Show (reserved but did not attend)': activity_info['noshow'],
+                'Total No-Shows': activity_info['noshow'],
                 'Participation Rate (%)': activity_info['participation_rate'],
                 'Attendance Rate (%)': activity_info['attendance_rate'],
-                'No Show Rate (%)': activity_info['no_show_rate'],
+                'No-Show Rate (%)': activity_info['no_show_rate'],
                 'Volunteer Capacity': activity_info['volunteercapacity'],
                 'Total Volunteered': activity_info['volunteered'],
                 'Volunteer Rate (%)': activity_info['volunteer_rate']
@@ -407,58 +406,57 @@ def get_insights():
             metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
             
             # Write metadata to the sheet without headers
-            metadata_df.to_excel(writer, sheet_name=sheet_name, index=False, startrow=0, header=False)
+            metadata_df.to_excel(writer, sheet_name=sheet_name, index=False, startrow=4, header=False)
             
             # Fetch the user records DataFrame
             user_records_df = activity_info['records']
-
-            cell_to_modify = worksheet.cell(row=len(metadata_df) + 1, column=1)
-            cell_to_modify.value = f"Report generated on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}"
-            cell_to_modify.font = Font(italic=True)  # Set the font to italic
+            user_records_df.fillna({'rating': 'NA'}, inplace=True)
             
-            # Write user records DataFrame below the metadata
-            user_records_start_row = len(metadata_df) + 2
-            user_records_df.to_excel(writer, sheet_name=sheet_name, index=False, startrow=user_records_start_row)
-
             # Access the worksheet to apply any formatting
             worksheet = writer.sheets[sheet_name]
+                        
+            # Write user records DataFrame below the metadata
+            user_records_start_row = len(metadata_df) + 6
+            user_records_df.to_excel(writer, sheet_name=sheet_name, index=False, startrow=user_records_start_row)
+            adjust_sheet_width(worksheet)
+            
+            # Add text
+            text_cell = worksheet.cell(row=1, column=1, value=f"Activity Report ({activity_info['name']})")
+            text_cell.font = Font(bold=True, size=14)
+            text_cell = worksheet.cell(row=2, column=1, value=subheader)
+            text_cell.font = Font(italic=True)
+            text_cell = worksheet.cell(row=4, column=1, value="Activity Info")
+            text_cell.font = Font(bold=True, size=14)
+            text_cell = worksheet.cell(row=user_records_start_row, column=1, value="User Records")
+            text_cell.font = Font(bold=True, size=14)
             
             # Bold the metadata keys (first column in the first few rows)
             for row in range(len(metadata_df)):
-                cell = worksheet.cell(row=row + 1, column=1)  # +1 to account for 1-based index
+                cell = worksheet.cell(row=row + 5, column=1)  # +1 to account for 1-based index
                 cell.font = Font(bold=True)
                 cell.fill = primary_fill
                 cell.border = thin_border
                 
-            # Bold the user records headers and highlight in yellow
+            # Bold the user records headers and highlight
             user_records_header_row = user_records_start_row + 1
             for cell in worksheet[user_records_header_row]:  # User records headers below metadata
                 cell.font = Font(bold=True)
-                cell.fill = secondary_fill  # Apply yellow fill to header
+                cell.fill = secondary_fill
                 cell.border = thin_border
-                
-            # Adjust column widths to fit the content
-            for column in worksheet.columns:
-                max_length = 0
-                column_letter = column[0].column_letter  # Get the column letter (e.g., 'A', 'B')
-                for cell in column:
-                    try:
-                        max_length = max(max_length, len(str(cell.value)))  # Get the length of the content
-                    except:
-                        pass
-                adjusted_width = max_length + 2  # Add extra space to make it visually cleaner
-                worksheet.column_dimensions[column_letter].width = adjusted_width
 
     # Update response
+    with open(export_filename, 'rb') as file:
+        encoded_string = base64.b64encode(file.read()).decode('utf-8')
+    
     response['status'] = True
-    response['data'] = {}
+    response['data'] = encoded_string
     response['message'] = "Successfully generated insights"
     
     # Email organisation (static email for now)
-    send_email("ptrpfa@gmail.com", "JioTogether Insights", f"Hello! Your organisation ({org_username}) insights are attached!", attachment_file=export_filename, file_name=file_name)
+    send_email(recipient_email, "JioTogether Insights Report", f"Hi {org_username},<br><br>Attached is your organisation's user engagement and activity insights report!<br><br>Cheers,<br>JioTogether (Team 343)", attachment_file=export_filename, file_name=file_name)
     
     # Return response
-    print(json.dumps(response, indent=4))
+    # print(json.dumps(response, indent=4))
     return jsonify(response)
 
 if __name__ == '__main__':
