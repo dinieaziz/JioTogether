@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/text_input.dart';
@@ -8,12 +9,12 @@ import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
 Map<String, bool> interests = {
-  'Cooking': false,
-  'Sewing': false,
-  'Tai Chi': false,
-  'Swimming': false,
-  'Chess': false,
-  'Gardening': false
+  translate('interests.interests.cooking'): false,
+  translate('interests.interests.sewing'): false,
+  translate('interests.interests.taichi'): false,
+  translate('interests.interests.swimming'): false,
+  translate('interests.interests.chess'): false,
+  translate('interests.interests.gardening'): false
 };
 
 class InterestPill extends StatefulWidget {
@@ -93,9 +94,11 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).colorScheme.secondary,
-        title: Text(success
-            ? 'Registration complete!'
-            : 'Registration failed, please try again'),
+        title: Text(
+          success
+              ? translate("interests.form.submit.success")
+              : translate("interests.form.submit.fail"),
+        ),
         // content: const Text('You have successfully registered!'),
         actions: <Widget>[
           TextButton(
@@ -116,7 +119,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                     }),
                     Navigator.pop(context),
                   },
-            child: const Text('OK'),
+            child: Text(translate("button.ok")),
           ),
         ],
       ),
@@ -146,8 +149,13 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     // First name is everything before the first space
     final String firstName = widget.fullName.split(' ')[0];
 
+    String lastName = " ";
     // Last name is everything after the first space
-    final String lastName = widget.fullName.split(' ').sublist(1).join(' ');
+    if (widget.fullName.split(' ').length > 1) {
+      // If there is only one word in the name
+      // Set the last name to be the same as the first name
+      lastName = widget.fullName.split(' ').sublist(1).join(' ');
+    }
 
     // Initialize the service
     ClientChannel channel = await createUserChannel();
@@ -173,9 +181,6 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
       await setUserId(newUser.id);
 
       completeRegister(true);
-
-      // Handle the success
-      print('User created');
     } catch (e) {
       // Handle the error
       completeRegister(false);
@@ -185,6 +190,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
 
   pickDate({required BuildContext context}) async {
     DateTime? pickedDate = await showDatePicker(
+      locale: Localizations.localeOf(context),
       context: context,
       lastDate: DateTime.now(),
       firstDate: DateTime(2015),
@@ -199,7 +205,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
         context: context,
         builder: (context) => AlertDialog(
               backgroundColor: Theme.of(context).colorScheme.secondary,
-              title: Text('Final details...',
+              title: Text(translate('interests.form.title'),
                   style: Theme.of(context).textTheme.bodyLarge),
               content: Stack(
                 clipBehavior: Clip.none,
@@ -216,7 +222,8 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                             controller: _contactController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Please enter your contact number';
+                                return translate(
+                                    'interests.form.error.contact');
                               }
                               return null;
                             },
@@ -236,7 +243,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                   ?.copyWith(color: const Color(0xFFAEAEAE)),
                               fillColor: const Color(0xFFFFFFFF),
                               filled: true,
-                              hintText: 'Contact Number',
+                              hintText: translate('interests.form.contact'),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide: const BorderSide(
@@ -257,7 +264,8 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                 controller: _dobController,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Please select your date of birth';
+                                    return translate(
+                                        'interests.form.error.dob');
                                   }
                                   return null;
                                 },
@@ -277,7 +285,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                           color: const Color(0xFFAEAEAE)),
                                   fillColor: const Color(0xFFFFFFFF),
                                   filled: true,
-                                  hintText: 'Date of Birth',
+                                  hintText: translate('interests.form.dob'),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                     borderSide: const BorderSide(
@@ -305,7 +313,10 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
-                              child: Text("Register",
+                              child: Text(
+                                  translate(
+                                    "button.register",
+                                  ),
                                   style:
                                       Theme.of(context).textTheme.bodyMedium),
                             ),
@@ -383,14 +394,14 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4.0),
                       child: Text(
-                        "Interests",
+                        translate("interests.title"),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 20.0),
                       child: Text(
-                        "Select your favourite interests",
+                        translate("interests.message"),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: Theme.of(context).colorScheme.primary,
                             ),
@@ -422,7 +433,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                       validator: (value) {
                         return null;
                       },
-                      hintText: 'Referral Code (optional)',
+                      hintText: translate("interests.form.referral"),
                     ),
 
                     Padding(
@@ -439,7 +450,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: Text("Register",
+                          child: Text(translate("button.register"),
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyMedium
@@ -468,7 +479,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                             ),
                           ),
                           child: Text(
-                            "Back",
+                            translate("button.back"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

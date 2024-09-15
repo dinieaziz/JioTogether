@@ -415,13 +415,16 @@ class _PointsPageState extends State<PointsPage> {
               ? "EXPIRED"
               : userReward.rewards[i].status;
 
-          userRewardsCards.add(
-            UserRewardCard(
-              name: rewardDetails.name,
-              status: userReward.rewards[i].status,
-              dateTime: formattedDate,
-            ),
-          );
+          if (jsonDecode(userReward.rewards[i].remarks)["action"] ==
+              "Redemption") {
+            userRewardsCards.add(
+              UserRewardCard(
+                name: rewardDetails.name,
+                status: userReward.rewards[i].status,
+                dateTime: formattedDate,
+              ),
+            );
+          }
         }
 
         historyCards.add(

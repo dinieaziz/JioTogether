@@ -1,22 +1,139 @@
 {
   "language": {
     "name": {
-      "en": "英文",
+      "en": "英语",
       "zh": "普通话",
       "ms": "马来语",
       "ta": "泰米尔语"
     },
     "selection": {
       "title": "选择语言",
-      "message": "请选择您的首选语言"
+      "message": "请选择您偏好的语言"
     },
     "form": {
-      "message": "请选择您的首选语言",
+      "message": "选择您偏好的语言",
       "submit": "开始"
     }
   },
-  "button": {
-    "submit": "提交",
+  "nav": {
+    "rewards": "我的奖励",
+    "home": "首页",
+    "logout": "登出",
     "cancel": "取消"
+  },
+  "home": {
+    "title": "您好 ",
+    "message": "您想参加什么活动？",
+    "nearby": "附近的活动"
+  },
+  "rewards": {
+    "title": "奖励",
+    "message": "用您的积分兑换奖励！",
+    "current": "当前积分",
+    "qr": "我的二维码",
+    "redeemable": "可兑换的奖励",
+    "myrewards": {
+      "title": "我的奖励",
+      "status": {
+        "redeemed": "已兑换",
+        "pending": "待处理",
+        "expired": "已过期"
+      },
+      "expires": "有效期至",
+      "expired": "过期于"
+    },
+    "history": {
+      "title": "我的积分记录",
+      "status": {
+        "Participant": "参与者",
+        "Volunteer": "志愿者",
+        "Review": "评价"
+      }
+    },
+    "points": "积分",
+    "of": "的",
+    "available": "可用"
+  },
+  "contact": {
+    "about": {
+      "title": "关于",
+      "talk": "与某人交谈",
+      "contact": "联系AIC/AAC或应用支持"
+    },
+    "events": {
+      "title": "活动",
+      "upcoming": "即将举行的活动",
+      "past": "往期活动"
+    }
+  },
+  "login": {
+    "title": "登录",
+    "form": {
+      "username": "用户名",
+      "password": "密码",
+      "error": {
+        "username": "请输入您的用户名",
+        "password": "请输入您的密码"
+      }
+    }
+  },
+  "register": {
+    "title": "注册",
+    "form": {
+      "fullname": "*全名",
+      "email": "*电子邮箱",
+      "password": "*密码",
+      "confirm": "*确认密码",
+      "error": {
+        "fullname": "请输入您的全名",
+        "email": "请输入您的邮箱",
+        "validemail": "请输入有效的邮箱",
+        "password": "请输入您的密码",
+        "confirm": "请确认您的密码",
+        "match": "密码不匹配"
+      }
+    }
+  },
+  "interests": {
+    "title": "兴趣",
+    "message": "选择您喜欢的兴趣",
+    "interests": {
+      "cooking": "烹饪",
+      "sewing": "缝纫",
+      "taichi": "太极",
+      "swimming": "游泳",
+      "gardening": "园艺",
+      "chess": "国际象棋"
+    },
+    "form": {
+      "title": "最后的详细信息...",
+      "referral": "推荐码（可选)",
+      "contact": "联系电话",
+      "dob": "出生日期",
+      "complete": "注册完成！",
+      "error": {
+        "contact": "请输入您的联系电话",
+        "dob": "请输入您的出生日期"
+      },
+      "submit": {
+        "success": "注册完成！",
+        "fail": "注册失败，请重试"
+      }
+    }
+  },
+  "button": {
+    "enter": "进入",
+    "cancel": "取消",
+    "createaccount": "创建账户",
+    "next": "下一步",
+    "login": "登录",
+    "register": "注册",
+    "back": "返回",
+    "rsvp": "预约",
+    "volunteer": "志愿者",
+    "registerattendance": "注册出席",
+    "registered": "已注册",
+    "redeem": "兑换",
+    "ok": "确定"
   }
 }

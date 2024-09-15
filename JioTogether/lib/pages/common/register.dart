@@ -1,3 +1,4 @@
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/common/register_interests.dart';
 import 'package:flutter/material.dart';
@@ -94,7 +95,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     Padding(
                       padding: const EdgeInsets.only(top: 32.0, left: 50.0),
                       child: Text(
-                        "Register",
+                        translate("register.title"),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
@@ -115,13 +116,12 @@ class _RegisterPageState extends State<RegisterPage> {
                                   controller: _fullNameController,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Please enter your full name';
-                                    } else if (value.split(' ').length < 2) {
-                                      return 'Please enter both first and last name';
+                                      return translate(
+                                          "register.form.error.fullname");
                                     }
                                     return null;
                                   },
-                                  hintText: 'Full name',
+                                  hintText: translate("register.form.fullname"),
                                 ),
 
                                 // Email
@@ -129,13 +129,15 @@ class _RegisterPageState extends State<RegisterPage> {
                                   controller: _emailController,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Please enter your email';
+                                      return translate(
+                                          "register.form.error.email");
                                     } else if (!_isValidEmail(value)) {
-                                      return 'Please enter a valid email';
+                                      return translate(
+                                          "register.form.error.validemail");
                                     }
                                     return null;
                                   },
-                                  hintText: 'Email',
+                                  hintText: translate("register.form.email"),
                                 ),
 
                                 // Password
@@ -144,11 +146,12 @@ class _RegisterPageState extends State<RegisterPage> {
                                   obscureText: true,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Please enter your password';
+                                      return translate(
+                                          "register.form.error.password");
                                     }
                                     return null;
                                   },
-                                  hintText: 'Password',
+                                  hintText: translate("register.form.password"),
                                 ),
 
                                 // Confirm Password
@@ -158,14 +161,16 @@ class _RegisterPageState extends State<RegisterPage> {
                                   obscureText: true,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Please confirm your password';
+                                      return translate(
+                                          "register.form.error.confirm");
                                     } else if (value !=
                                         _passwordController.text) {
-                                      return 'Passwords do not match';
+                                      return translate(
+                                          "register.form.error.match");
                                     }
                                     return null;
                                   },
-                                  hintText: 'Confirm Password',
+                                  hintText: translate("register.form.confirm"),
                                 ),
 
                                 // Next button
@@ -185,7 +190,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                               BorderRadius.circular(12),
                                         ),
                                       ),
-                                      child: Text("Next",
+                                      child: Text(translate("button.next"),
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium),
@@ -206,7 +211,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                       ),
                                     ),
                                     child: Text(
-                                      "Log In",
+                                      translate("button.login"),
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodyMedium
