@@ -7,9 +7,11 @@ import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/utils/check_login.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
-import 'dart:convert';
+import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 
 // Method to decode base64 string to bytes
 Uint8List? decodeBase64(String base64String) {
@@ -20,6 +22,22 @@ Uint8List? decodeBase64(String base64String) {
     return null;
   }
 }
+
+// class UserActivity {
+//   final String userId;
+//   final String activityId;
+//   final Timestamp dateTime;
+//   final int status;
+//   final int rating;
+
+//   UserActivity({
+//     required this.userId,
+//     required this.activityId,
+//     required this.dateTime,
+//     required this.status,
+//     required this.rating,
+//   });
+// }
 
 class ActivityDetailsPage extends StatefulWidget {
   final String id;
@@ -130,6 +148,57 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     } catch (e) {
       print('Error parsing time: $e');
       return timeStr;
+    }
+  }
+
+  Future<void> _handleUserActivity(int status) async {
+    try {
+      // Get the user ID, ensure the user is logged in.
+      String? userId = await getUserId();
+      if (userId == null) {
+        // Navigate to login if not logged in
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const LoginPage()),
+          (Route<dynamic> route) => false,
+        );
+        return;
+      }
+
+      // Establish gRPC connection
+      ClientChannel channel = await createActivityChannel();
+      final activityService = ActivityService(channel);
+
+      // Create a new gRPC UserActivity instance
+      final newUserActivity = UserActivity(
+        userid: userId,
+        activityid: widget.id,
+        datetime: Timestamp.fromDateTime(DateTime.now()),
+        status: status,
+        rating:
+            123, // Status passed as a parameter (1 for RSVP, 0 for Volunteer)
+      );
+
+      print('Testing New User Activity: ');
+      print(newUserActivity);
+
+      // Call gRPC to create the UserActivity
+      final createdUserActivity =
+          await activityService.createUserActivity(newUserActivity);
+      print('Created UserActivity: $createdUserActivity');
+
+      // Optionally show a confirmation message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(status == 1
+                ? 'RSVP successful!'
+                : 'Volunteer registration successful!')),
+      );
+    } catch (e) {
+      print('Error creating UserActivity: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to complete the action')),
+      );
     }
   }
 
@@ -274,10 +343,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
               // RSVP and Volunteer Buttons
               Row(
                 children: [
+                  // RSVP Button
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        // RSVP action
+                        _handleUserActivity(1); // Status 1 for RSVP
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
@@ -294,7 +364,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        // Volunteer action
+                        _handleUserActivity(0); // Status 0 for Volunteer
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
