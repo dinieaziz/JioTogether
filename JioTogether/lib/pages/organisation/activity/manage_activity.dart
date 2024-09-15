@@ -1,5 +1,4 @@
 import 'dart:ui';
-
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
@@ -81,20 +80,21 @@ class ActivityCard extends StatelessWidget {
   final String startTime;
   final String endTime;
   final List<String> media;
+  final void Function () onClick;
 
-  const ActivityCard({
-    required this.id,
-    required this.name,
-    required this.location,
-    required this.postalCode,
-    required this.noParticipant,
-    required this.noVolunteers,
-    required this.startDate,
-    required this.endDate,
-    required this.startTime,
-    required this.endTime,
-    this.media = const [],
-  });
+  const ActivityCard(
+      {required this.id,
+      required this.name,
+      required this.location,
+      required this.postalCode,
+      required this.noParticipant,
+      required this.noVolunteers,
+      required this.startDate,
+      required this.endDate,
+      required this.startTime,
+      required this.endTime,
+      this.media = const [],
+      required this.onClick});
 
   String formatDate(String dateStr) {
     try {
@@ -132,7 +132,9 @@ class ActivityCard extends StatelessWidget {
     final imageBytes = media.isNotEmpty && media.first.isNotEmpty
         ? decodeBase64(media.first)
         : null;
-    return Card(
+    return InkWell(
+        onTap: onClick,
+        child: Card(
       color: const Color(0xFFFFFEFD),
       child: Container(
         width: double.infinity,
@@ -183,7 +185,7 @@ class ActivityCard extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -252,7 +254,8 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
             endDate: activity.endDate,
             startTime: activity.startTime,
             endTime: activity.endTime,
-            media: activity.media, // Pass media here
+            media: activity.media,// Pass media here
+            onClick: () {print('Navigating to Edit Page....');}, 
           ),
         );
       }
@@ -370,6 +373,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                                 content: Text("${card.name} deleted"),
                                 action: SnackBarAction(
                                   label: "Undo",
+                                  textColor: Colors.white,
                                   onPressed: () {
                                     setState(() {
                                       _cards.insert(index, card);
@@ -419,6 +423,36 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
+                                // SizedBox(
+                                //   height: 50,
+                                //   width: 160,
+                                //   child: TextButton(
+                                //     onPressed: () => Navigator.push(
+                                //       context,
+                                //       MaterialPageRoute(
+                                //         builder: (context) =>
+                                //             const CreateActivityPage(),
+                                //       ),
+                                //     ),
+                                //     style: TextButton.styleFrom(
+                                //       shape: RoundedRectangleBorder(
+                                //         borderRadius: BorderRadius.circular(8),
+                                //       ),
+                                //     ),
+                                //     child: Text(
+                                //       "Create New",
+                                //       style: Theme.of(context)
+                                //           .textTheme
+                                //           .bodySmall
+                                //           ?.copyWith(
+                                //               color: const Color(0xFF0C1619),
+                                //               fontWeight: FontWeight.w500,
+                                //               fontSize: 16),
+                                //     ),
+                                //   ),
+                                // ),
+                                // const Divider(
+                                //     color: Color(0xFFDCDCDC), height: 4),
                                 SizedBox(
                                   height: 50,
                                   width: 160,
@@ -436,37 +470,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                                       ),
                                     ),
                                     child: Text(
-                                      "Create New",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
-                                              color: const Color(0xFF0C1619),
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 16),
-                                    ),
-                                  ),
-                                ),
-                                const Divider(
-                                    color: Color(0xFFDCDCDC), height: 4),
-                                SizedBox(
-                                  height: 50,
-                                  width: 160,
-                                  child: TextButton(
-                                    onPressed: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const CreateActivityPage(),
-                                      ),
-                                    ),
-                                    style: TextButton.styleFrom(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      "Delete Activity",
+                                      "Create Activity",
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall

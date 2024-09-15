@@ -33,6 +33,7 @@ class ActivityDetailsPage extends StatefulWidget {
   final String startTime;
   final String endTime;
   final List<String> media;
+  final List<String> tags;
   final double distance;
   final String organiserId;
   final String description;
@@ -50,6 +51,7 @@ class ActivityDetailsPage extends StatefulWidget {
       required this.startTime,
       required this.endTime,
       required this.media,
+      required this.tags,
       required this.distance,
       required this.organiserId,
       required this.description});
@@ -110,7 +112,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     }
   }
 
-    String formatDate(String dateStr) {
+  String formatDate(String dateStr) {
     try {
       DateTime date = DateFormat('dd-MM-yyyy').parse(dateStr);
       String formattedDate = DateFormat('d MMMM, EEEE').format(date);
@@ -238,6 +240,33 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
               Text(
                 "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
                 style: const TextStyle(fontSize: 16, color: Colors.black),
+              ),
+              const SizedBox(height: 16.0),
+
+              // Tags
+              const Text(
+                "Tags",
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black),
+              ),
+              const SizedBox(height: 8.0),
+
+              // Display tags as chips (pill-shaped tags)
+              Wrap(
+                spacing: 8.0, // Space between chips
+                runSpacing: 4.0, // Space between rows of chips
+                children: widget.tags.map((tag) {
+                  return Chip(
+                    label: Text(tag),
+                    backgroundColor:
+                        Colors.grey[200], // Background color of the chip
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20.0), // Pill-shaped
+                    ),
+                  );
+                }).toList(),
               ),
 
               const SizedBox(height: 32.0),

@@ -37,6 +37,7 @@ class Activity {
   final String locationLine2;
   final String locationPostal;
   final List<String> media;
+  final List <String> tags;
   final String organiserid;
 
   Activity({
@@ -54,6 +55,7 @@ class Activity {
     required this.locationLine2,
     required this.locationPostal,
     required this.media,
+    required this.tags,
     required this.organiserid
   });
 
@@ -74,6 +76,7 @@ class Activity {
       locationLine2: data['locationLine2'],
       locationPostal: data['locationPostal'],
       media: data['media'] != null ? List<String>.from(data['media']) : [],
+      tags: data['tags'] != null ? List<String>.from(data['tags']): [],
       organiserid: data['organiserId']
     );
   }
@@ -118,6 +121,7 @@ class ActivityCard extends StatelessWidget {
   final String startTime;
   final String endTime;
   final List<String> media;
+  final List<String> tags;
   final double distance;
   final String organiserId;
   final String description;
@@ -133,6 +137,7 @@ class ActivityCard extends StatelessWidget {
       String startTime,
       String endTime,
       List<String> media,
+      List<String> tags,
       double distance,
       String organiserId,
       String description
@@ -150,6 +155,7 @@ class ActivityCard extends StatelessWidget {
       required this.startTime,
       required this.endTime,
       this.media = const [],
+      this.tags = const [],
       required this.distance,
       required this.onClick,
       required this.organiserId,
@@ -204,6 +210,7 @@ class ActivityCard extends StatelessWidget {
               startTime,
               endTime,
               media,
+              tags,
               distance,
               organiserId,
               description
@@ -352,6 +359,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
     try {
       print('Fetching activities');
+      
 
       ClientChannel channel = await createActivityChannel();
       ActivityService activityService = ActivityService(channel);
@@ -363,6 +371,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
       print(currentPosition);
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
+        print('Data fetched from MongoDB: $activityData');
         Activity activity = Activity(
             id: activityData.id,
             name: activityData.name,
@@ -378,6 +387,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
             locationLine2: activityData.locationline2,
             locationPostal: activityData.locationpostal,
             media: activityData.media ?? [],
+            tags: activityData.tags ?? [],
             organiserid: activityData.organiserid);
 
         // Get the coordinates of the activity based on postal code
@@ -406,6 +416,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
             startTime: activity.startTime,
             endTime: activity.endTime,
             media: activity.media,
+            tags: activity.tags,
             distance: distanceInKm,
             organiserId: activity.organiserid,
             description: activity.description,
@@ -420,6 +431,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                 startTime,
                 endTime,
                 media,
+                tags,
                 distance,
                 organiserid,
                 description) {
@@ -435,6 +447,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
               print('Start Time: $startTime');
               print('End Time: $endTime');
               print('Media: $media');
+              print('Tags from list page: $tags');
               print('Distance: $distance km');
               print('Organiser ID: $organiserid');
               Navigator.push(
@@ -452,6 +465,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       startTime: startTime,
                       endTime: endTime,
                       media: media,
+                      tags: tags,
                       distance: distance,
                       organiserId:organiserid,
                       description:description),
