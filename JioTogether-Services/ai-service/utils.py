@@ -56,7 +56,8 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], a
             msg.attach(part)
 
     text = msg.as_string()
-
+    # Initialise server
+    server = None
     try:
         # Start SMTP server
         server = smtplib.SMTP('smtp.gmail.com', 587)
