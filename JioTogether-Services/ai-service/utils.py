@@ -59,8 +59,8 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], a
 
     try:
         # Start SMTP server
-        server = smtplib.SMTP('smtp.gmail.com', 587)
-        server.starttls()
+        server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
+    
         # Login to server
         server.login(SOURCE_EMAIL, SOURCE_EMAIL_PASSWORD)
         # Send email
