@@ -15,8 +15,124 @@
       "submit": "Get started"
     }
   },
-  "button": {
-    "submit": "Submit",
+  "nav": {
+    "rewards": "My Rewards",
+    "home": "Home",
+    "logout": "Logout",
     "cancel": "Cancel"
+  },
+  "home": {
+    "title": "Hi ",
+    "message": "What activity would you like to participate in?",
+    "nearby": "Nearby Activities"
+  },
+  "rewards": {
+    "title": "Rewards",
+    "message": "Redeem rewards with your points!",
+    "current": "Current Points",
+    "qr": "My QR",
+    "redeemable": "Redeemable Rewards",
+    "myrewards": {
+      "title": "My Rewards",
+      "status": {
+        "redeemed": "Redeemed",
+        "pending": "Pending",
+        "expired": "Expired"
+      },
+      "expires": "Expires on",
+      "expired": "Expired on"
+    },
+    "history": {
+      "title": "My Points History",
+      "status": {
+        "Participant": "Participant",
+        "Volunteer": "Volunteer",
+        "Review": "Review"
+      }
+    },
+    "points": "points",
+    "of": "of",
+    "available": "available"
+  },
+  "contact": {
+    "about": {
+      "title": "About",
+      "talk": "Talk to someone",
+      "contact": "Contact for AIC/AAC or app support"
+    },
+    "events": {
+      "title": "Events",
+      "upcoming": "Upcoming Events",
+      "past": "Past Events"
+    }
+  },
+  "login": {
+    "title": "Log in",
+    "form": {
+      "username": "Username",
+      "password": "Password",
+      "error": {
+        "username": "Please enter your username",
+        "password": "Please enter your password"
+      }
+    }
+  },
+  "register": {
+    "title": "Register",
+    "form": {
+      "fullname": "*Full Name",
+      "email": "*Email",
+      "password": "*Password",
+      "confirm": "*Confirm Password",
+      "error": {
+        "fullname": "Please enter your full name",
+        "email": "Please enter your email",
+        "validemail": "Please enter a valid email",
+        "password": "Please enter your password",
+        "confirm": "Please confirm your password",
+        "match": "Passwords do not match"
+      }
+    }
+  },
+  "interests": {
+    "title": "Interests",
+    "message": "Select your favourite interests",
+    "interests": {
+      "cooking": "Cooking",
+      "sewing": "Sewing",
+      "taichi": "Tai Chi",
+      "swimming": "Swimming",
+      "gardening": "Gardening",
+      "chess": "Chess"
+    },
+    "form": {
+      "title": "Final Details...",
+      "referral": "Referral Code",
+      "contact": "Contact number",
+      "dob": "Date of Birth",
+      "error": {
+        "contact": "Please enter your contact number",
+        "dob": "Please enter your date of birth"
+      },
+      "submit": {
+        "success": "Registration complete!",
+        "fail": "Registration failed, please try again"
+      }
+    }
+  },
+  "button": {
+    "cancel": "Cancel",
+    "enter": "Enter",
+    "createaccount": "Create an account",
+    "next": "Next",
+    "login": "Log in",
+    "register": "Register",
+    "back": "Back",
+    "rsvp": "RSVP",
+    "volunteer": "Volunteer",
+    "registerattendance": "Register Attendance",
+    "registered": "Registered",
+    "redeem": "Redeem",
+    "ok": "Ok"
   }
 }

@@ -1,4 +1,5 @@
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
@@ -208,7 +209,7 @@ class _LoginPageState extends State<LoginPage> {
                     Padding(
                       padding: const EdgeInsets.only(left: 50.0, top: 24.0),
                       child: Text(
-                        "Log In",
+                        translate('login.title'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
@@ -229,11 +230,12 @@ class _LoginPageState extends State<LoginPage> {
                                   padding: const EdgeInsets.all(0.0),
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Please enter your username';
+                                      return translate(
+                                          'login.form.error.username');
                                     }
                                     return null;
                                   },
-                                  hintText: 'Username',
+                                  hintText: translate('login.form.username'),
                                 ),
                                 TextInput(
                                   controller: _passwordController,
@@ -242,11 +244,12 @@ class _LoginPageState extends State<LoginPage> {
                                   obscureText: true,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Please enter your password';
+                                      return translate(
+                                          'login.form.error.password');
                                     }
                                     return null;
                                   },
-                                  hintText: 'Password',
+                                  hintText: translate('login.form.password'),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 12.0),
@@ -272,7 +275,7 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                       ),
                                       child: Text(
-                                        "Enter",
+                                        translate('button.enter'),
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyMedium,
@@ -305,7 +308,7 @@ class _LoginPageState extends State<LoginPage> {
                                       ),
                                     ),
                                     child: Text(
-                                      "Create an Account",
+                                      translate('button.createaccount'),
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodyMedium
