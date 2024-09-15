@@ -47,8 +47,6 @@ class _ScannerPageState extends State<ScannerPage> {
     UserService userService = UserService(userChannel);
 
     // First we retrieve the corresponding user activity
-    // TODO: Register
-
     try {
       // Find user based on barcode
       ProtoUser user = await userService.findOneUser(qrhash: barcode);
@@ -58,9 +56,8 @@ class _ScannerPageState extends State<ScannerPage> {
         activityid: widget.activityId,
       );
 
-      // If the user activity does not exist, we create a new one
+      // If the user activity does not exist (ie not rsvp'ed), we create a new one
       if (userActivity.useractivities.isEmpty) {
-        print("Empty");
         await activityService.createUserActivity(UserActivity(
           userid: user.id,
           activityid: widget.activityId,
@@ -68,8 +65,53 @@ class _ScannerPageState extends State<ScannerPage> {
           rating: -1,
         ));
       } else {
-        // Else we update the existing user activity
-        print("Not Empty");
+        // Else we update the existing reserved user activity
+
+        // If the user activity is already registered, we display a dialog to avoid double registration
+        if (userActivity.useractivities.first.status == 3) {
+          showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                title: Text("Register",
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onPrimary)),
+                content: RichText(
+                  text: TextSpan(
+                    style: DefaultTextStyle.of(context).style,
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: user.firstname,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.tertiary),
+                      ),
+                      TextSpan(
+                        text: " has already registered for this activity.",
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                      ),
+                    ],
+                  ),
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Continue',
+                        style: TextStyle(fontWeight: FontWeight.w500)),
+                  ),
+                ],
+              );
+            },
+          );
+          return;
+        }
+        // Else we update the user activity status to registered
         await activityService.updateUserActivity(UpdateOneUserActivity(
           id: userActivity.useractivities.first.id,
           status: 3,
@@ -77,7 +119,6 @@ class _ScannerPageState extends State<ScannerPage> {
       }
 
       /* Update user-reward */
-
       ClientChannel rewardChannel = await createRewardChannel();
       RewardService rewardService = RewardService(rewardChannel);
 
@@ -86,21 +127,21 @@ class _ScannerPageState extends State<ScannerPage> {
           await activityService.findOneActivity(widget.activityId!);
 
       // Form remarks
-      String _action = userActivity.useractivities.first.status == 2
+      String action = userActivity.useractivities.first.status == 2
           ? 'Volunteer'
           : 'Participant';
 
-      String _currDate = DateFormat('dd MMM y').format(DateTime.now());
-      String _remarks =
-          '{"action":"$_action","date":"$_currDate","activity":"${activity.name}"}';
+      final currDate = DateFormat('dd MMM y').format(DateTime.now());
+      final remarks =
+          '{"action":"$action","date":"$currDate","activity":"${activity.name}"}';
 
       // Create a new user reward based on the user activity's inital status
       await rewardService.redeemReward(RedeemRequest(
         userid: user.id,
         rewardid: "",
         points: userActivity.useractivities.first.status == 2 ? "+20" : "+10",
-        status: "",
-        remarks: _remarks,
+        status: "CLAIMED",
+        remarks: remarks,
       ));
 
       if (mounted) {
@@ -109,7 +150,7 @@ class _ScannerPageState extends State<ScannerPage> {
         });
       }
 
-      Future.delayed(const Duration(milliseconds: 1300), () {
+      Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted && Navigator.canPop(context)) {
           Navigator.of(context).pop();
         }
@@ -235,7 +276,7 @@ class _ScannerPageState extends State<ScannerPage> {
             ),
             AnimatedOpacity(
               opacity: _registerSuccess ? 1.0 : 0.0, // Fade-in condition
-              duration: const Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 200),
               child: Center(
                 child: Container(
                   height: 200,
