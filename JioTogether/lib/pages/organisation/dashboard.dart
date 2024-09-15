@@ -1,3 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
@@ -7,6 +12,7 @@ import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/pages/organisation/view_insights.dart';
 import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/ai-service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
@@ -75,8 +81,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<ProtoUser?> _fetchUserData(userId) async {
     // Get user data
+    ClientChannel channel = await createChannel();
     try {
-      ClientChannel channel = await createChannel();
       user = await UserService(channel).findOneUser(id: userId);
 
       if (user != null) {
@@ -87,9 +93,243 @@ class _DashboardPageState extends State<DashboardPage> {
       return user;
     } catch (e) {
       print('Fetching user failed: $e');
+    } finally {
+      channel.shutdown();
     }
 
     return null;
+  }
+
+  bool popupLoading = false;
+
+  Future<void> _getInsights(
+      String email, String username, bool? download) async {
+    // Start the service
+
+    String? response;
+    try {
+      response = await AiService().getInsights(username, email);
+
+      if (response == null) {
+        // Show error message
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Failed to get insights'),
+          ),
+        );
+      } else {
+        // Show success message
+
+        if (download == true) {
+          // Get current date
+          final now = DateTime.now();
+          final formatter = DateFormat('dd-MM-yyyy');
+          final filename = 'insights_${formatter.format(now)}.xlsx';
+
+          Uint8List byteData = base64.decode(response);
+          // Save the file
+          await FilePicker.platform.saveFile(
+            dialogTitle: 'Please select a file location',
+            fileName: filename,
+            bytes: byteData,
+          );
+        }
+
+        setState(() {
+          popupLoading = false;
+        });
+
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Insights sent to email'),
+          ),
+        );
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      if (mounted) {
+        setState(() {
+          popupLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _getEmailAndUsername() async {
+    String? userId = await getUserId();
+    user = await _fetchUserData(userId!);
+
+    final popupFormKey = GlobalKey<FormState>();
+    final emailController = TextEditingController(text: user?.email);
+    final usernameController = TextEditingController(text: user?.username);
+    bool? checkedValue = false;
+
+    await showDialog<void>(
+        context: context,
+        builder: (context) {
+          return StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+            return AlertDialog(
+                backgroundColor: Theme.of(context).colorScheme.secondary,
+                title: Text('Confirm your details',
+                    style: Theme.of(context).textTheme.bodyLarge),
+                content: Stack(
+                  clipBehavior: Clip.none,
+                  children: <Widget>[
+                    Form(
+                      key: popupFormKey,
+                      autovalidateMode: AutovalidateMode.disabled,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: TextFormField(
+                              controller: usernameController,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Username is required.';
+                                }
+                                return null;
+                              },
+                              cursorColor:
+                                  Theme.of(context).colorScheme.onPrimary,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
+                                  ),
+                              decoration: InputDecoration(
+                                label: Text('Username',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                        )),
+                                hintStyle: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(color: const Color(0xFFAEAEAE)),
+                                fillColor: const Color(0xFFFFFFFF),
+                                filled: true,
+                                hintText: 'Username',
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: const BorderSide(
+                                    width: 0,
+                                    style: BorderStyle.none,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: TextFormField(
+                              controller: emailController,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'E-mail is required.';
+                                }
+                                return null;
+                              },
+                              cursorColor:
+                                  Theme.of(context).colorScheme.onPrimary,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
+                                  ),
+                              decoration: InputDecoration(
+                                label: Text('Email',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                        )),
+                                hintStyle: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(color: const Color(0xFFAEAEAE)),
+                                fillColor: const Color(0xFFFFFFFF),
+                                filled: true,
+                                hintText: 'Email',
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: const BorderSide(
+                                    width: 0,
+                                    style: BorderStyle.none,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          CheckboxListTile(
+                            title: Text('Download',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
+                                    )),
+                            value: checkedValue,
+                            onChanged: (newValue) {
+                              setState(() {
+                                checkedValue = newValue;
+                              });
+                            },
+                            controlAffinity: ListTileControlAffinity
+                                .leading, //  <-- leading Checkbox
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                actions: popupLoading
+                    ? <Widget>[
+                        const Center(
+                          child: CircularProgressIndicator(),
+                        )
+                      ]
+                    : <Widget>[
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Text('Cancel',
+                              style: TextStyle(fontWeight: FontWeight.w500)),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            if (popupFormKey.currentState!.validate()) {
+                              setState(() {
+                                popupLoading = true;
+                              });
+                              _getInsights(emailController.text,
+                                  usernameController.text, checkedValue);
+                            }
+                          },
+                          child: const Text('Send e-mail',
+                              style: TextStyle(fontWeight: FontWeight.w500)),
+                        ),
+                      ]);
+          });
+        });
   }
 
   Future<void> _checkLoginStatus() async {
@@ -384,14 +624,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   color: const Color(0xFFFFAD5A),
                   splashColor: const Color(0xFFEBA15D),
                   text: "View Insights",
-                  action: () => {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ViewInsightsPage(),
-                      ),
-                    )
-                  },
+                  action: _getEmailAndUsername,
                 ),
               ],
             )

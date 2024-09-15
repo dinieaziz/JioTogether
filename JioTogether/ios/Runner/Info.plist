@@ -45,6 +45,8 @@
 
     <key>UIApplicationSupportsIndirectInputEvents</key>
     <true/>
+    <key>UISupportsDocumentBrowser</key>
+    <true/>
     <key>UILaunchStoryboardName</key>
     <string>LaunchScreen</string>
     <key>UIMainStoryboardFile</key>
@@ -66,7 +68,9 @@
     </array>
     <key>UIBackgroundModes</key>
 	<array>
-	<string>location</string>
+	    <string>location</string>
+        <string>fetch</string>
+        <string>remote-notification</string>
 	</array>
 	<key>DART_DEFINES</key>
 	<string>$(DART_DEFINES)</string>
