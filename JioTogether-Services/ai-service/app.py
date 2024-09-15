@@ -316,8 +316,8 @@ def get_insights():
                             bottom=Side(style='thin'))
 
     """ Export to excel report """
-    hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime("%H %M %S")}".encode()).hexdigest()
-    file_name = f"{datetime.datetime.now().strftime("%d_%b_%Y")}_{hash[:10]}.xlsx"
+    hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime('%H %M %S')}".encode()).hexdigest()
+    file_name = f"{datetime.datetime.now().strftime('%d_%b_%Y')}_{hash[:10]}.xlsx"
     export_filename = f'{UPLOAD_FOLDER}/{file_name}'
     user_fullname = user['firstname'].strip() + ' ' + user['lastname'].strip('')
     user_fullname = user_fullname.strip()
