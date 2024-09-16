@@ -10,10 +10,12 @@ const PROTO_PATH = "proto/activity.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5002;
 
-const privateKey = fs.readFileSync('tls/tls.key');
-const certificate = fs.readFileSync('tls/tls.crt');
+const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
+const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
+const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
+
 const credentials = grpc.ServerCredentials.createSsl(
-  null,
+  ca,
   [{ cert_chain: certificate, private_key: privateKey }],
   false
 );
