@@ -4,19 +4,17 @@ import * as protoLoader from "@grpc/proto-loader";
 import { User, connectDB } from "./mongoClient.js";
 import { ReflectionService } from "@grpc/reflection";
 import { generate_qr } from "./utils/qr-service.js";
-import {
-  bucket_uploadImage,
-  bucket_downloadImageToBuffer,
-} from "./utils/gridFS-service.js";
+import {bucket_uploadImage,bucket_downloadImageToBuffer} from "./utils/gridFS-service.js";
 import * as fs from "fs";
+import crypto from 'crypto';
 
 const PROTO_PATH = "proto/user.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5001;
+
 const privateKey = fs.readFileSync("/opt/app-root/src/tls/tls.key");
 const certificate = fs.readFileSync("/opt/app-root/src/tls/tls.crt");
 const ca = fs.readFileSync("/opt/app-root/src/tls/ca.crt");
-
 const credentials = grpc.ServerCredentials.createSsl(
   ca,
   [{ cert_chain: certificate, private_key: privateKey }],
@@ -36,16 +34,19 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
 const userProto = grpc.loadPackageDefinition(packageDefinition);
 
 // MongoDB connection
-connectDB()
-  .then(() => {
+connectDB().then(() => {
     console.log("MongoDB connection successful");
-  })
-  .catch((err) => {
+  }).catch((err) => {
     console.error("MongoDB connection failed", err);
   });
 
 // Implement your gRPC service
 const server = new grpc.Server();
+
+// Helper function to hash the password using SHA-256
+const hashPassword = (password) => {
+  return crypto.createHash('sha256').update(password).digest('hex');
+};
 
 // Add service to the server
 server.addService(userProto.user.UserService.service, {
@@ -53,6 +54,9 @@ server.addService(userProto.user.UserService.service, {
   CreateUser: async (call, callback) => {
     try {
       let newUser = call.request;
+      
+      // Hash the password before saving the user
+      newUser.password = hashPassword(newUser.password);
 
       // Create the user in MongoDB
       const createResponse = await User.create(newUser);
@@ -151,6 +155,11 @@ server.addService(userProto.user.UserService.service, {
         }
       });
 
+      // If the password is being updated, hash the new password with SHA-256
+      if (userUpdates.password) {
+        userUpdates.password = hashPassword(userUpdates.password);
+      }
+
       // Find and update the user
       const updatedUser = await User.findOneAndUpdate(
         { _id: userUpdates._id },
@@ -222,8 +231,8 @@ reflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
+  // grpc.ServerCredentials.createInsecure(),
   credentials,
-  //grpc.ServerCredentials.createInsecure(),
   () => {
     console.log(`Server running at https://${SERVER_IP}:${PORT}`);
   }
