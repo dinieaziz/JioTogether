@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/contact.dart';
+import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -68,12 +69,15 @@ class ActivityDetailsPage extends StatefulWidget {
 
 class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   String? _organiserFirstName;
+  bool hasRSVPed = false;
+  bool hasVolunteered = false;
 
   @override
   void initState() {
     super.initState();
     _checkLoginStatus();
     _fetchOrganiserDetails();
+    _checkUserActivityStatus();
   }
 
   Future<void> _checkLoginStatus() async {
@@ -89,48 +93,167 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     }
   }
 
-// Method to get current location and navigate using Google Maps
-Future<void> _openGoogleMaps(String postalCode) async {
-  try {
-    // Check if location services are enabled
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      print('Location services are disabled.');
-      return;
-    }
+  Future<void> _checkUserActivityStatus() async {
+    try {
+      String? userId = await getUserId();
+      if (userId == null) return;
 
-    // Check location permission
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        print('Location permission denied.');
+      // Fetch all user activities for the current activity
+      ClientChannel channel = await createActivityChannel();
+      final activityService = ActivityService(channel);
+      final userActivities = await activityService.findAllUserActivities(
+        userid: userId,
+        activityid: widget.id,
+      );
+
+      // Determine if the user has already RSVPed or volunteered
+      for (var activity in userActivities.useractivities) {
+        if (activity.status == 1) {
+          hasRSVPed = true;
+        } else if (activity.status == 2) {
+          hasVolunteered = true;
+        }
+      }
+
+      // Update UI
+      setState(() {});
+    } catch (e) {
+      print("Failed to fetch user activities: $e");
+    }
+  }
+
+  Future<void> _deleteUserActivity() async {
+    ClientChannel channel = await createActivityChannel();
+    final activityService = ActivityService(channel);
+    try {
+      String? userId = await getUserId();
+      if (userId == null) return;
+      print("userID: $userId");
+      print("Acitivity ID:\n");
+      print(widget.id);
+
+      await activityService.deleteUserActivity(
+        userid: userId,
+        activityid: widget.id,
+      );
+      // Update UI
+      setState(() {});
+
+      // Show success dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              "Activity Deleted",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            content: Text(
+              'Your activity has been deleted successfully!',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                  Navigator.of(context).pop();
+                },
+                child: const Text(
+                  'OK',
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+    } catch (e) {
+      print("Failed to delete user activity: $e");
+
+      // Show failure dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              "Error",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            content: Text(
+              'Failed to delete the activity. Please try again later.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                },
+                child: const Text(
+                  'OK',
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+    }
+  }
+
+// Method to get current location and navigate using Google Maps
+  Future<void> _openGoogleMaps(String postalCode) async {
+    try {
+      // Check if location services are enabled
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        print('Location services are disabled.');
         return;
       }
+
+      // Check location permission
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          print('Location permission denied.');
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        print('Location permissions are permanently denied.');
+        return;
+      }
+
+      // Get current position
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
+
+      // Google Maps URL with navigation from current location
+      String googleMapsUrl =
+          'https://www.google.com/maps/dir/?api=1&origin=${position.latitude},${position.longitude}&destination=$postalCode&travelmode=driving';
+
+      if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
+        await launchUrl(Uri.parse(googleMapsUrl));
+      } else {
+        print('Could not launch the map.');
+      }
+    } catch (e) {
+      print('Error: $e');
     }
-
-    if (permission == LocationPermission.deniedForever) {
-      print('Location permissions are permanently denied.');
-      return;
-    }
-
-    // Get current position
-    Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
-
-    // Google Maps URL with navigation from current location
-    String googleMapsUrl =
-        'https://www.google.com/maps/dir/?api=1&origin=${position.latitude},${position.longitude}&destination=$postalCode&travelmode=driving';
-
-    if (await canLaunchUrl(Uri.parse(googleMapsUrl))) {
-      await launchUrl(Uri.parse(googleMapsUrl));
-    } else {
-      print('Could not launch the map.');
-    }
-  } catch (e) {
-    print('Error: $e');
   }
-}
 
   //get firstname by organisation id
   Future<void> _fetchOrganiserDetails() async {
@@ -205,7 +328,7 @@ Future<void> _openGoogleMaps(String postalCode) async {
         datetime: Timestamp.fromDateTime(DateTime.now()),
         status: status,
         rating:
-            123, // Status passed as a parameter (1 for RSVP, 0 for Volunteer)
+            123, // Status passed as a parameter (1 for RSVP, 2 for Volunteer)
       );
 
       print('Testing New User Activity: ');
@@ -295,169 +418,185 @@ Future<void> _openGoogleMaps(String postalCode) async {
         preferredSize: Size.fromHeight(120),
         child: TopNav(action: "Cancel"),
       ),
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      body: Stack(
+        children: [
+          Column(
             children: [
-              // Event Image (decoded from base64)
-              if (imageBytes != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 16.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12.0),
-                    child: Image.memory(imageBytes,
-                        fit: BoxFit.cover, height: 200, width: double.infinity),
-                  ),
-                ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 28.0, vertical: 0.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (imageBytes != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 16.0),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(12.0),
+                              child: Image.memory(imageBytes,
+                                  fit: BoxFit.cover,
+                                  height: 200,
+                                  width: double.infinity),
+                            ),
+                          ),
 
-              const SizedBox(height: 16.0),
-              // Event Title, Date, and Organizer
-              Text(
-                formatTitleDate(widget.startDate),
-                style: const TextStyle(fontSize: 16, color: Colors.black54),
-              ),
-              Text(
-                widget.name,
-                style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.redAccent),
-              ),
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () {
-                      // Navigate to ContactPage
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => ContactPage(organisationId: widget.organiserId,)),
-                      );
-                    },
-                    child: Text(
-                      'By $_organiserFirstName',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                        const SizedBox(height: 16.0),
+                        Text(
+                          formatTitleDate(widget.startDate),
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.black54),
+                        ),
+                        Text(
+                          widget.name,
+                          style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.redAccent),
+                        ),
+                        Row(
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => ContactPage(
+                                            organisationId: widget.organiserId,
+                                          )),
+                                );
+                              },
+                              child: Text(
+                                'By $_organiserFirstName',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            const Icon(Icons.verified,
+                                color: Colors.blue, size: 10),
+                            const Spacer(),
+                          ],
+                        ),
+                        const SizedBox(height: 16.0),
+                        const Text(
+                          "About This Event",
+                          style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          widget.description,
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.black),
+                        ),
+                        const SizedBox(height: 16.0),
+                        const Text(
+                          "Date and Time",
+                          style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black),
+                        ),
+                        Text(
+                          "${formatDate(widget.startDate)}",
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.black),
+                        ),
+                        Text(
+                          "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.black),
+                        ),
+                        const SizedBox(height: 16.0),
+                        const Text(
+                          "Location",
+                          style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black),
+                        ),
+                        Text(
+                          widget.location,
+                          style: const TextStyle(
+                              fontSize: 16, color: Colors.black),
+                        ),
+                        InkWell(
+                          onTap: () => _openGoogleMaps(widget.postalCode),
+                          child: Row(
+                            children: const [
+                              Text(
+                                'View Map',
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.blue),
+                              ),
+                              Icon(Icons.arrow_forward, color: Colors.blue),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16.0),
+                        const Text(
+                          "Tags",
+                          style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black),
+                        ),
+                        const SizedBox(height: 8.0),
+                        Wrap(
+                          spacing: 8.0,
+                          runSpacing: 4.0,
+                          children: widget.tags.map((tag) {
+                            return Chip(
+                              label: Text(tag),
+                              backgroundColor: Colors.grey[200],
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20.0),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                        const SizedBox(
+                            height: 100.0), // Extra space before buttons
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  const Icon(Icons.verified, color: Colors.blue, size: 10),
-                  const Spacer(),
+                ),
+              ),
+            ],
+          ),
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              padding: const EdgeInsets.all(16.0),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 10.0,
+                    spreadRadius: 5.0,
+                  ),
                 ],
               ),
-              const SizedBox(height: 16.0),
-
-              // About the Event
-              const Text(
-                "About This Event",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                widget.description,
-                style: const TextStyle(fontSize: 16, color: Colors.black),
-              ),
-              const SizedBox(height: 16.0),
-
-              // Date and Time
-              const Text(
-                "Date and Time",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black),
-              ),
-              Text(
-                "${formatDate(widget.startDate)}",
-                style: const TextStyle(fontSize: 16, color: Colors.black),
-              ),
-              Text(
-                "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
-                style: const TextStyle(fontSize: 16, color: Colors.black),
-              ),
-              const SizedBox(height: 16.0),
-
-              // Location section
-              const Text(
-                "Location",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black),
-              ),
-              Text(
-                widget.location,
-                style: const TextStyle(fontSize: 16, color: Colors.black),
-              ),
-              InkWell(
-                onTap: () => _openGoogleMaps(widget.postalCode),
-                child: Row(
-                  children: const [
-                    Text(
-                      'View Map',
-                      style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.blue),
-                    ),
-                    Icon(Icons.arrow_forward, color: Colors.blue),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16.0),
-
-              // Tags
-              const Text(
-                "Tags",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black),
-              ),
-              const SizedBox(height: 8.0),
-
-              // Display tags as chips (pill-shaped tags)
-              Wrap(
-                spacing: 8.0, // Space between chips
-                runSpacing: 4.0, // Space between rows of chips
-                children: widget.tags.map((tag) {
-                  return Chip(
-                    label: Text(tag),
-                    backgroundColor:
-                        Colors.grey[200], // Background color of the chip
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20.0), // Pill-shaped
-                    ),
-                  );
-                }).toList(),
-              ),
-
-              const SizedBox(height: 32.0),
-
-              // RSVP and Volunteer Buttons
-              Row(
+              child: Column(
+                crossAxisAlignment:
+                    CrossAxisAlignment.stretch, // Stretch buttons to full width
                 children: [
-                  // RSVP Button
-                  Expanded(
-                    child: ElevatedButton(
+                  if (!hasRSVPed && !hasVolunteered) ...[
+                    ElevatedButton(
                       onPressed: () {
                         _handleUserActivity(1); // Status 1 for RSVP
                       },
@@ -469,14 +608,12 @@ Future<void> _openGoogleMaps(String postalCode) async {
                         ),
                       ),
                       child: const Text("RSVP",
-                          style: TextStyle(color: Colors.white)),
+                          style: TextStyle(color: Colors.white, fontSize: 25)),
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: ElevatedButton(
+                    const SizedBox(height: 16), // Space between buttons
+                    ElevatedButton(
                       onPressed: () {
-                        _handleUserActivity(0); // Status 0 for Volunteer
+                        _handleUserActivity(2); // Status 2 for Volunteer
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
@@ -487,14 +624,47 @@ Future<void> _openGoogleMaps(String postalCode) async {
                         ),
                       ),
                       child: const Text("Volunteer",
-                          style: TextStyle(color: Colors.black)),
+                          style: TextStyle(color: Colors.black, fontSize: 25)),
                     ),
-                  ),
+                  ] else if (hasRSVPed || hasVolunteered) ...[
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const ViewQRPage()));
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.black,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                      ),
+                      child: const Text("Register Attendance",
+                          style: TextStyle(color: Colors.white, fontSize: 25)),
+                    ),
+                    const SizedBox(height: 16), // Space between buttons
+                    ElevatedButton(
+                      onPressed: () {
+                        _deleteUserActivity();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.redAccent,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                      ),
+                      child: const Text("Cancel Reservation",
+                          style: TextStyle(color: Colors.white, fontSize: 25)),
+                    ),
+                  ]
                 ],
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
