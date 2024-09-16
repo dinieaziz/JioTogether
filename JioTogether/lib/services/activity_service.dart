@@ -148,13 +148,23 @@ class ActivityService {
 
   // Delete user activity by activityID or userID
   Future<Empty> deleteUserActivity(
-      {required String activityid, required String userid}) async {
+      {String? activityid, String? userid}) async {
     try {
-      return await client.deleteUserActivity(
-        DeleteUserActivityRequest()
-          ..activityid = activityid
-          ..userid = userid,
-      );
+      // Create a request object
+      final request = DeleteUserActivityRequest();
+
+      // Set the activity ID if provided
+      if (activityid != null) {
+        request.activityid = activityid;
+      }
+
+      // Set the user ID if provided
+      if (userid != null) {
+        request.userid = userid;
+      }
+
+      // Make the gRPC call with the request object
+      return await client.deleteUserActivity(request);
     } catch (e) {
       throw GrpcError.internal('Failed to delete user activity: $e');
     }
