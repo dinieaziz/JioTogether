@@ -25,7 +25,45 @@
   "home": {
     "title": "Hai ",
     "message": "Aktiviti apa yang anda ingin sertai?",
-    "nearby": "Aktiviti Berdekatan"
+    "nearby": "Aktiviti Berdekatan",
+    "finding": "Mencari aktiviti terdekat di sekitar anda"
+  },
+  "details": {
+    "by": "Oleh",
+    "about": "Mengenai Acara Ini",
+    "date": "Tarikh dan Masa",
+    "location": "Lokasi",
+    "tags": "Tag",
+    "map": "Lihat Peta",
+    "dialog": {
+      "cancelsuccess": {
+        "title": "Tempahan Dibatalkan",
+        "message": "Tempahan anda telah dibatalkan dengan jayanya!"
+      },
+      "cancelerror": {
+        "title": "Ralat",
+        "message": "Gagal membatalkan tempahan. Sila cuba lagi kemudian."
+      },
+      "volunteersuccess": {
+        "title": "Pendaftaran Sukarelawan Berjaya",
+        "message": "Anda telah berjaya mendaftar sebagai sukarelawan!"
+      },
+      "rsvpsuccess": {
+        "title": "RSVP Berjaya",
+        "message": "Anda telah berjaya RSVP untuk acara ini!"
+      },
+      "actionerror": {
+        "title": "Ralat",
+        "message": "Gagal melakukan tindakan. Sila cuba lagi kemudian."
+      }
+    },
+    "cta": {
+      "rsvp": "RSVP",
+      "volunteer": "Sukarelawan",
+      "registerattendance": "Daftar Kehadiran",
+      "cancel": "Batalkan Tempahan",
+      "registered": "Telah Berdaftar"
+    }
   },
   "rewards": {
     "title": "Ganjaran",
@@ -145,6 +183,7 @@
     "registerattendance": "Daftar Kehadiran",
     "registered": "Telah Berdaftar",
     "redeem": "Tebus",
-    "ok": "Ok"
+    "ok": "Ok",
+    "continue": "Teruskan"
   }
 }

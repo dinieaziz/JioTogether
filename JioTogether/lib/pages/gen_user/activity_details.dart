@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:grpc/grpc.dart';
@@ -128,9 +129,6 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     try {
       String? userId = await getUserId();
       if (userId == null) return;
-      print("userID: $userId");
-      print("Acitivity ID:\n");
-      print(widget.id);
 
       await activityService.deleteUserActivity(
         userid: userId,
@@ -145,14 +143,14 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text(
-              "Activity Deleted",
+              translate("details.dialog.cancelsuccess.title"),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary,
                   ),
             ),
             content: Text(
-              'Your activity has been deleted successfully!',
+              translate("details.dialog.cancelsuccess.message"),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary,
@@ -164,9 +162,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                   Navigator.of(context).pop(); // Close the dialog
                   Navigator.of(context).pop();
                 },
-                child: const Text(
-                  'OK',
-                  style: TextStyle(fontWeight: FontWeight.w500),
+                child: Text(
+                  translate("button.ok"),
+                  style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -182,14 +180,14 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text(
-              "Error",
+              translate("details.dialog.cancelerror.title"),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary,
                   ),
             ),
             content: Text(
-              'Failed to delete the activity. Please try again later.',
+              translate("details.dialog.cancelerror.message"),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary,
@@ -200,9 +198,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                 onPressed: () {
                   Navigator.of(context).pop(); // Close the dialog
                 },
-                child: const Text(
-                  'OK',
-                  style: TextStyle(fontWeight: FontWeight.w500),
+                child: Text(
+                  translate("button.ok"),
+                  style: const TextStyle(fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -260,7 +258,6 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     ClientChannel channel = await createUserChannel();
     final userService = UserService(channel);
     try {
-      print('hello testing id\n');
       print(widget.organiserId);
       final user = await userService.findOneUser(id: widget.organiserId);
       setState(() {
@@ -346,16 +343,16 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
           return AlertDialog(
             title: Text(
               status == 1
-                  ? "RSVP Successful"
-                  : "Volunteer Registration Successful",
+                  ? translate("details.dialog.rsvpsuccess.title")
+                  : translate("details.dialog.volunteersuccess.title"),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimary),
             ),
             content: Text(
               status == 1
-                  ? 'You have successfully RSVPed for the event!'
-                  : 'You have successfully signed up as a volunteer!',
+                  ? translate("details.dialog.rsvpsuccess.message")
+                  : translate("details.dialog.volunteersuccess.message"),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimary),
@@ -366,8 +363,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                   Navigator.of(context).pop(); // Close the dialog
                   Navigator.of(context).pop();
                 },
-                child: const Text('Continue',
-                    style: TextStyle(fontWeight: FontWeight.w500)),
+                child: Text(translate("button.continue"),
+                    style: const TextStyle(fontWeight: FontWeight.w500)),
               ),
             ],
           );
@@ -382,13 +379,13 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text(
-              "Error",
+              translate("details.dialog.actionerror.title"),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimary),
             ),
             content: Text(
-              'Failed to complete the action. Please try again later.',
+              translate("details.dialog.actionerror.message"),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.onPrimary),
@@ -398,8 +395,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                 onPressed: () {
                   Navigator.of(context).pop(); // Close the dialog
                 },
-                child: const Text('OK',
-                    style: TextStyle(fontWeight: FontWeight.w500)),
+                child: Text(translate("button.ok"),
+                    style: const TextStyle(fontWeight: FontWeight.w500)),
               ),
             ],
           );
@@ -418,171 +415,191 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         preferredSize: Size.fromHeight(120),
         child: TopNav(action: "Cancel"),
       ),
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 28.0, vertical: 0.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (imageBytes != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 16.0),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12.0),
-                              child: Image.memory(imageBytes,
-                                  fit: BoxFit.cover,
-                                  height: 200,
-                                  width: double.infinity),
-                            ),
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 0.0, vertical: 0.0),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 28.0, vertical: 0.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (imageBytes != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16.0),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12.0),
+                            child: Image.memory(imageBytes,
+                                fit: BoxFit.cover,
+                                height: 200,
+                                width: double.infinity),
                           ),
+                        ),
 
-                        const SizedBox(height: 16.0),
-                        Text(
-                          formatTitleDate(widget.startDate),
-                          style: const TextStyle(
-                              fontSize: 16, color: Colors.black54),
-                        ),
-                        Text(
-                          widget.name,
-                          style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.redAccent),
-                        ),
-                        Row(
-                          children: [
-                            InkWell(
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => ContactPage(
-                                            organisationId: widget.organiserId,
-                                          )),
-                                );
-                              },
-                              child: Text(
-                                'By $_organiserFirstName',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                      const SizedBox(height: 16.0),
+                      Text(
+                        formatTitleDate(widget.startDate),
+                        style: const TextStyle(
+                            fontSize: 16, color: Colors.black54),
+                      ),
+                      Text(
+                        widget.name,
+                        style: const TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.redAccent),
+                      ),
+                      Container(
+                        width: double.infinity,
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ContactPage(
+                                        organisationId: widget.organiserId,
+                                      )),
+                            );
+                          },
+                          child: Wrap(
+                            direction: Axis.horizontal,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.black,
+                                  ),
+                                  children: <InlineSpan>[
+                                    TextSpan(
+                                      text:
+                                          '${translate("details.by")} $_organiserFirstName',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    const WidgetSpan(child: SizedBox(width: 6)),
+                                    const WidgetSpan(
+                                      alignment: PlaceholderAlignment.middle,
+                                      child: Icon(Icons.verified,
+                                          color: Colors.blue, size: 10),
+                                    ),
+                                  ],
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 6),
-                            const Icon(Icons.verified,
-                                color: Colors.blue, size: 10),
-                            const Spacer(),
-                          ],
-                        ),
-                        const SizedBox(height: 16.0),
-                        const Text(
-                          "About This Event",
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.description,
-                          style: const TextStyle(
-                              fontSize: 16, color: Colors.black),
-                        ),
-                        const SizedBox(height: 16.0),
-                        const Text(
-                          "Date and Time",
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
-                        ),
-                        Text(
-                          "${formatDate(widget.startDate)}",
-                          style: const TextStyle(
-                              fontSize: 16, color: Colors.black),
-                        ),
-                        Text(
-                          "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
-                          style: const TextStyle(
-                              fontSize: 16, color: Colors.black),
-                        ),
-                        const SizedBox(height: 16.0),
-                        const Text(
-                          "Location",
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
-                        ),
-                        Text(
-                          widget.location,
-                          style: const TextStyle(
-                              fontSize: 16, color: Colors.black),
-                        ),
-                        InkWell(
-                          onTap: () => _openGoogleMaps(widget.postalCode),
-                          child: Row(
-                            children: const [
-                              Text(
-                                'View Map',
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.blue),
-                              ),
-                              Icon(Icons.arrow_forward, color: Colors.blue),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 16.0),
-                        const Text(
-                          "Tags",
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
+                      ),
+
+                      const SizedBox(height: 16.0),
+                      Text(
+                        translate("details.about"),
+                        style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        widget.description,
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.black),
+                      ),
+                      const SizedBox(height: 16.0),
+                      Text(
+                        translate("details.date"),
+                        style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black),
+                      ),
+                      Text(
+                        formatDate(widget.startDate),
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.black),
+                      ),
+                      Text(
+                        "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.black),
+                      ),
+                      const SizedBox(height: 16.0),
+                      Text(
+                        translate("details.location"),
+                        style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black),
+                      ),
+                      Text(
+                        widget.location,
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.black),
+                      ),
+                      InkWell(
+                        onTap: () => _openGoogleMaps(widget.postalCode),
+                        child: Row(
+                          children: [
+                            Text(
+                              translate("details.map"),
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.blue),
+                            ),
+                            const Icon(Icons.arrow_forward, color: Colors.blue),
+                          ],
                         ),
-                        const SizedBox(height: 8.0),
-                        Wrap(
-                          spacing: 8.0,
-                          runSpacing: 4.0,
-                          children: widget.tags.map((tag) {
-                            return Chip(
-                              label: Text(tag),
-                              backgroundColor: Colors.grey[200],
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20.0),
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                        const SizedBox(
-                            height: 100.0), // Extra space before buttons
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 16.0),
+                      Text(
+                        translate("details.tags"),
+                        style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black),
+                      ),
+                      const SizedBox(height: 8.0),
+                      Wrap(
+                        spacing: 8.0,
+                        runSpacing: 4.0,
+                        children: widget.tags.map((tag) {
+                          return Chip(
+                            label: Text(tag),
+                            backgroundColor: Colors.grey[200],
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20.0),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(
+                          height: 50.0), // Extra space before buttons
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Container(
+            ),
+
+            // CTA Buttons
+            Container(
               padding: const EdgeInsets.all(16.0),
-              decoration: BoxDecoration(
-                color: Colors.white,
+              decoration: const BoxDecoration(
+                color: Color(0xFFEBEBEB),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black12,
@@ -596,75 +613,118 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                     CrossAxisAlignment.stretch, // Stretch buttons to full width
                 children: [
                   if (!hasRSVPed && !hasVolunteered) ...[
-                    ElevatedButton(
-                      onPressed: () {
-                        _handleUserActivity(1); // Status 1 for RSVP
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8.0),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 60.0,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          _handleUserActivity(1);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          elevation: 5,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Text(
+                          translate("details.cta.rsvp"),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Colors.white,
+                                  ),
                         ),
                       ),
-                      child: const Text("RSVP",
-                          style: TextStyle(color: Colors.white, fontSize: 25)),
                     ),
                     const SizedBox(height: 16), // Space between buttons
-                    ElevatedButton(
-                      onPressed: () {
-                        _handleUserActivity(2); // Status 2 for Volunteer
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8.0),
-                          side: const BorderSide(color: Colors.black),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 60.0,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          _handleUserActivity(2);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          elevation: 8,
+                          backgroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Text(
+                          translate("details.cta.volunteer"),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                         ),
                       ),
-                      child: const Text("Volunteer",
-                          style: TextStyle(color: Colors.black, fontSize: 25)),
                     ),
                   ] else if (hasRSVPed || hasVolunteered) ...[
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
+                    SizedBox(
+                      width: double.infinity,
+                      height: 60.0,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => const ViewQRPage()));
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8.0),
+                              builder: (context) => const ViewQRPage(),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          elevation: 5,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Text(
+                          translate("details.cta.registerattendance"),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Colors.white,
+                                  ),
                         ),
                       ),
-                      child: const Text("Register Attendance",
-                          style: TextStyle(color: Colors.white, fontSize: 25)),
                     ),
                     const SizedBox(height: 16), // Space between buttons
-                    ElevatedButton(
-                      onPressed: () {
-                        _deleteUserActivity();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.redAccent,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8.0),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 60.0,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          _deleteUserActivity();
+                        },
+                        style: ElevatedButton.styleFrom(
+                          elevation: 5,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.tertiary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: Text(
+                          translate("details.cta.cancel"),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Colors.white,
+                                  ),
                         ),
                       ),
-                      child: const Text("Cancel Reservation",
-                          style: TextStyle(color: Colors.white, fontSize: 25)),
                     ),
-                  ]
+                  ],
+                  const SizedBox(height: 32),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

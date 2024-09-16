@@ -25,7 +25,45 @@
   "home": {
     "title": "Hi ",
     "message": "What activity would you like to participate in?",
-    "nearby": "Nearby Activities"
+    "nearby": "Nearby Activities",
+    "finding": "Finding nearest activities near you"
+  },
+  "details": {
+    "by": "By",
+    "about": "About This Event",
+    "date": "Date and Time",
+    "location": "Location",
+    "tags": "Tags",
+    "map": "View Map",
+    "dialog": {
+      "cancelsuccess": {
+        "title": "Reservation Cancelled",
+        "message": "Your reservation has been cancelled successfully!"
+      },
+      "cancelerror": {
+        "title": "Error",
+        "message": "Failed to cancel the reservation. Please try again later."
+      },
+      "volunteersuccess": {
+        "title": "Volunteer Registration Successful",
+        "message": "You have successfully signed up as a volunteer!"
+      },
+      "rsvpsuccess": {
+        "title": "RSVP Successful",
+        "message": "You have successfully RSVPed for the event!"
+      },
+      "actionerror": {
+        "title": "Error",
+        "message": "Failed to perform the action. Please try again later."
+      }
+    },
+    "cta": {
+      "rsvp": "RSVP",
+      "volunteer": "Volunteer",
+      "registerattendance": "Register Attendance",
+      "cancel": "Cancel Reservation",
+      "registered": "Registered"
+    }
   },
   "rewards": {
     "title": "Rewards",
@@ -145,6 +183,7 @@
     "registerattendance": "Register Attendance",
     "registered": "Registered",
     "redeem": "Redeem",
-    "ok": "Ok"
+    "ok": "Ok",
+    "continue": "Continue"
   }
 }
