@@ -10,6 +10,14 @@ const PROTO_PATH = "proto/activity.proto";
 const SERVER_IP = "0.0.0.0";
 const PORT = 5002;
 
+const privateKey = fs.readFileSync('tls/tls.key');
+const certificate = fs.readFileSync('tls/tls.crt');
+const credentials = grpc.ServerCredentials.createSsl(
+  null,
+  [{ cert_chain: certificate, private_key: privateKey }],
+  false
+);
+
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   keepCase: true,
@@ -18,13 +26,7 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
-const privateKey = fs.readFileSync('tls/tls.key');
-const certificate = fs.readFileSync('tls/tls.crt');
-const credentials = grpc.ServerCredentials.createSsl(
-  null,
-  [{ cert_chain: certificate, private_key: privateKey }],
-  false
-);
+
 
 
 // Obtain the package
@@ -301,24 +303,30 @@ server.addService(activityProto.activity.ActivityService.service, {
     }
   },
 
-  // Delete user activity by activityID or userID
+  // Delete user activity by ID
   DeleteUserActivity: async (call, callback) => {
     try {
       const { activityid, userid } = call.request;
   
       let query = {};
-
       if (activityid) {
-        query._id = activityid;
+        query.activityid = activityid;
       }
       if (userid) {
         query.userid = userid;
       }
-
+  
+      if (Object.keys(query).length === 0) {
+        return callback({
+          code: grpc.status.INVALID_ARGUMENT,
+          details: "Either activityID or userID must be provided",
+        });
+      }
+  
       const result = await UserActivity.deleteOne(query);
-
+  
       if (result.deletedCount > 0) {
-        callback(null, null);
+        callback(null, {}); // Return success
       } else {
         callback({
           code: grpc.status.NOT_FOUND,
@@ -341,7 +349,8 @@ reflection.addToServer(server);
 
 server.bindAsync(
   `${SERVER_IP}:${PORT}`,
-  // credentials,
+  // grpc.ServerCredentials.createInsecure(),
+  credentials,
   () => {
     console.log(`Server running at http://${SERVER_IP}:${PORT}`);
   }
