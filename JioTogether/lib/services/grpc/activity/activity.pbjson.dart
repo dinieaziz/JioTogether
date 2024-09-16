@@ -290,3 +290,17 @@ final $typed_data.Uint8List updateOneUserActivityDescriptor = $convert.base64Dec
     'iAEBQgkKB191c2VyaWRCDQoLX2FjdGl2aXR5aWRCCwoJX2RhdGV0aW1lQgkKB19zdGF0dXNCCQ'
     'oHX3JhdGluZw==');
 
+@$core.Deprecated('Use deleteUserActivityRequestDescriptor instead')
+const DeleteUserActivityRequest$json = {
+  '1': 'DeleteUserActivityRequest',
+  '2': [
+    {'1': 'activityid', '3': 1, '4': 1, '5': 9, '10': 'activityid'},
+    {'1': 'userid', '3': 2, '4': 1, '5': 9, '10': 'userid'},
+  ],
+};
+
+/// Descriptor for `DeleteUserActivityRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteUserActivityRequestDescriptor = $convert.base64Decode(
+    'ChlEZWxldGVVc2VyQWN0aXZpdHlSZXF1ZXN0Eh4KCmFjdGl2aXR5aWQYASABKAlSCmFjdGl2aX'
+    'R5aWQSFgoGdXNlcmlkGAIgASgJUgZ1c2VyaWQ=');
+

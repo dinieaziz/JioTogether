@@ -17,7 +17,7 @@ service ActivityService {
     rpc FindAllUserActivities (FindUserActivitiesRequest) returns (UserActivities);
     rpc FindOneUserActivity (OneUserActivity) returns (ProtoUserActivity);
     rpc UpdateUserActivity (UpdateOneUserActivity) returns (ProtoUserActivity);
-    rpc DeleteUserActivity (OneUserActivity) returns (google.protobuf.Empty);
+    rpc DeleteUserActivity (DeleteUserActivityRequest) returns (google.protobuf.Empty);
 }
 
 // Activity
@@ -131,4 +131,9 @@ message UpdateOneUserActivity {
     optional google.protobuf.Timestamp datetime = 4;
     optional int32 status = 5;
     optional int32 rating = 6;
+}
+
+message DeleteUserActivityRequest {
+  string activityid = 1;
+  string userid = 2;
 }

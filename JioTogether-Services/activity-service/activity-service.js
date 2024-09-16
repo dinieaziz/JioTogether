@@ -301,11 +301,22 @@ server.addService(activityProto.activity.ActivityService.service, {
     }
   },
 
-  // Delete user activity by ID
+  // Delete user activity by activityID or userID
   DeleteUserActivity: async (call, callback) => {
     try {
-      const _id = call.request._id;
-      const result = await UserActivity.deleteOne({ _id: _id });
+      const { activityId, userId } = call.request;
+  
+      let query = {};
+
+      if (activityId) {
+        query._id = activityId;
+      }
+      if (userId) {
+        query.userId = userId;
+      }
+
+      const result = await UserActivity.deleteOne(query);
+
       if (result.deletedCount > 0) {
         callback(null, null);
       } else {

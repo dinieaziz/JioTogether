@@ -1457,6 +1457,70 @@ class UpdateOneUserActivity extends $pb.GeneratedMessage {
   void clearRating() => clearField(6);
 }
 
+class DeleteUserActivityRequest extends $pb.GeneratedMessage {
+  factory DeleteUserActivityRequest({
+    $core.String? activityid,
+    $core.String? userid,
+  }) {
+    final $result = create();
+    if (activityid != null) {
+      $result.activityid = activityid;
+    }
+    if (userid != null) {
+      $result.userid = userid;
+    }
+    return $result;
+  }
+  DeleteUserActivityRequest._() : super();
+  factory DeleteUserActivityRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory DeleteUserActivityRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'DeleteUserActivityRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'activity'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'activityid')
+    ..aOS(2, _omitFieldNames ? '' : 'userid')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  DeleteUserActivityRequest clone() => DeleteUserActivityRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  DeleteUserActivityRequest copyWith(void Function(DeleteUserActivityRequest) updates) => super.copyWith((message) => updates(message as DeleteUserActivityRequest)) as DeleteUserActivityRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static DeleteUserActivityRequest create() => DeleteUserActivityRequest._();
+  DeleteUserActivityRequest createEmptyInstance() => create();
+  static $pb.PbList<DeleteUserActivityRequest> createRepeated() => $pb.PbList<DeleteUserActivityRequest>();
+  @$core.pragma('dart2js:noInline')
+  static DeleteUserActivityRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DeleteUserActivityRequest>(create);
+  static DeleteUserActivityRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get activityid => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set activityid($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasActivityid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearActivityid() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get userid => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set userid($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasUserid() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUserid() => clearField(2);
+}
+
 
 const _omitFieldNames = $core.bool.fromEnvironment('protobuf.omit_field_names');
 const _omitMessageNames = $core.bool.fromEnvironment('protobuf.omit_message_names');

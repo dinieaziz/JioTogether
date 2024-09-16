@@ -146,12 +146,17 @@ class ActivityService {
     }
   }
 
-  // Delete user activity by ID
-  Future<Empty> deleteUserActivity(String id) async {
+  // Delete user activity by activityID or userID
+  Future<Empty> deleteUserActivity(
+      {required String activityid, required String userid}) async {
     try {
-      return await client.deleteUserActivity(OneUserActivity()..id = id);
+      return await client.deleteUserActivity(
+        DeleteUserActivityRequest()
+          ..activityid = activityid
+          ..userid = userid,
+      );
     } catch (e) {
-      throw const GrpcError.internal('Failed to delete user activity');
+      throw GrpcError.internal('Failed to delete user activity: $e');
     }
   }
 

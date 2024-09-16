@@ -58,9 +58,9 @@ class ActivityServiceClient extends $grpc.Client {
       '/activity.ActivityService/UpdateUserActivity',
       ($0.UpdateOneUserActivity value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $0.ProtoUserActivity.fromBuffer(value));
-  static final _$deleteUserActivity = $grpc.ClientMethod<$0.OneUserActivity, $1.Empty>(
+  static final _$deleteUserActivity = $grpc.ClientMethod<$0.DeleteUserActivityRequest, $1.Empty>(
       '/activity.ActivityService/DeleteUserActivity',
-      ($0.OneUserActivity value) => value.writeToBuffer(),
+      ($0.DeleteUserActivityRequest value) => value.writeToBuffer(),
       ($core.List<$core.int> value) => $1.Empty.fromBuffer(value));
 
   ActivityServiceClient($grpc.ClientChannel channel,
@@ -105,7 +105,7 @@ class ActivityServiceClient extends $grpc.Client {
     return $createUnaryCall(_$updateUserActivity, request, options: options);
   }
 
-  $grpc.ResponseFuture<$1.Empty> deleteUserActivity($0.OneUserActivity request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseFuture<$1.Empty> deleteUserActivity($0.DeleteUserActivityRequest request, {$grpc.CallOptions? options}) {
     return $createUnaryCall(_$deleteUserActivity, request, options: options);
   }
 }
@@ -178,12 +178,12 @@ abstract class ActivityServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.UpdateOneUserActivity.fromBuffer(value),
         ($0.ProtoUserActivity value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.OneUserActivity, $1.Empty>(
+    $addMethod($grpc.ServiceMethod<$0.DeleteUserActivityRequest, $1.Empty>(
         'DeleteUserActivity',
         deleteUserActivity_Pre,
         false,
         false,
-        ($core.List<$core.int> value) => $0.OneUserActivity.fromBuffer(value),
+        ($core.List<$core.int> value) => $0.DeleteUserActivityRequest.fromBuffer(value),
         ($1.Empty value) => value.writeToBuffer()));
   }
 
@@ -223,7 +223,7 @@ abstract class ActivityServiceBase extends $grpc.Service {
     return updateUserActivity(call, await request);
   }
 
-  $async.Future<$1.Empty> deleteUserActivity_Pre($grpc.ServiceCall call, $async.Future<$0.OneUserActivity> request) async {
+  $async.Future<$1.Empty> deleteUserActivity_Pre($grpc.ServiceCall call, $async.Future<$0.DeleteUserActivityRequest> request) async {
     return deleteUserActivity(call, await request);
   }
 
@@ -236,5 +236,5 @@ abstract class ActivityServiceBase extends $grpc.Service {
   $async.Future<$0.UserActivities> findAllUserActivities($grpc.ServiceCall call, $0.FindUserActivitiesRequest request);
   $async.Future<$0.ProtoUserActivity> findOneUserActivity($grpc.ServiceCall call, $0.OneUserActivity request);
   $async.Future<$0.ProtoUserActivity> updateUserActivity($grpc.ServiceCall call, $0.UpdateOneUserActivity request);
-  $async.Future<$1.Empty> deleteUserActivity($grpc.ServiceCall call, $0.OneUserActivity request);
+  $async.Future<$1.Empty> deleteUserActivity($grpc.ServiceCall call, $0.DeleteUserActivityRequest request);
 }
