@@ -1,3 +1,4 @@
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -84,7 +85,6 @@ class _ContactPageState extends State<ContactPage> {
 
   Future<void> _fetchActivities() async {
     try {
-      print('Fetching activities');
       ClientChannel channel = await createActivityChannel();
       Activities activities = await ActivityService(channel)
           .findAllActivities(organiserid: widget.organisationId);
@@ -151,14 +151,10 @@ class _ContactPageState extends State<ContactPage> {
 
   Future<void> _fetchOrganisationData() async {
     try {
-      print('Fetching organisation data');
       ClientChannel channel = await createUserChannel();
 
       ProtoUser organisation =
           await UserService(channel).findOneUser(id: widget.organisationId);
-      print(organisation.firstname);
-
-      print('Organisation data fetched: ${organisation.firstname}');
 
       // Format description
       ContactDescription contactDescription =
@@ -212,13 +208,14 @@ class _ContactPageState extends State<ContactPage> {
                 child: SizedBox(width: 10),
               ),
               TextSpan(
-                  text: text,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        decoration:
-                            onTap == null ? null : TextDecoration.underline,
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        fontSize: 18,
-                      )),
+                text: text,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      decoration:
+                          onTap == null ? null : TextDecoration.underline,
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 18,
+                    ),
+              ),
             ],
           ),
         ),
@@ -283,7 +280,7 @@ class _ContactPageState extends State<ContactPage> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 18, vertical: 12),
                           child: Text(
-                            "About",
+                            translate("contact.about.title"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -320,7 +317,7 @@ class _ContactPageState extends State<ContactPage> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 18, vertical: 12),
                           child: Text(
-                            "Events",
+                            translate("contact.events.title"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -339,7 +336,7 @@ class _ContactPageState extends State<ContactPage> {
                   if (_currentTab == 'about') ...[
                     const SizedBox(height: 38),
                     Text(
-                      'Talk to someone',
+                      translate("contact.about.talk"),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onPrimary,
                           fontWeight: FontWeight.bold,
@@ -386,7 +383,7 @@ class _ContactPageState extends State<ContactPage> {
                       const Spacer(flex: 1),
                       Center(
                         child: Text(
-                          "No upcoming activites!",
+                          translate("contact.events.noupcoming"),
                           style: Theme.of(context)
                               .textTheme
                               .bodyLarge

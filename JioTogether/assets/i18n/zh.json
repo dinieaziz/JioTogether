@@ -16,9 +16,10 @@
     }
   },
   "nav": {
-    "rewards": "我的奖励",
+    "My Rewards": "我的奖励",
     "home": "首页",
     "logout": "登出",
+    "close": "关闭",
     "cancel": "取消"
   },
   "home": {
@@ -31,11 +32,22 @@
     "message": "用您的积分兑换奖励！",
     "current": "当前积分",
     "qr": "我的二维码",
-    "redeemable": "可兑换的奖励",
+    "redeemable": {
+      "title": "可兑换奖励",
+      "points": "积分",
+      "of": "的",
+      "available": "可用",
+      "insufficient": "(积分不足)",
+      "status": {
+        "redeemed": "已兑换",
+        "pending": "待处理",
+        "expired": "已过期"
+      }
+    },
     "myrewards": {
       "title": "我的奖励",
       "status": {
-        "redeemed": "已兑换",
+        "claimed": "已兑换",
         "pending": "待处理",
         "expired": "已过期"
       },
@@ -45,14 +57,12 @@
     "history": {
       "title": "我的积分记录",
       "status": {
+        "Redemption": "兑换",
         "Participant": "参与者",
         "Volunteer": "志愿者",
         "Review": "评价"
       }
-    },
-    "points": "积分",
-    "of": "的",
-    "available": "可用"
+    }
   },
   "contact": {
     "about": {
@@ -63,7 +73,8 @@
     "events": {
       "title": "活动",
       "upcoming": "即将举行的活动",
-      "past": "往期活动"
+      "past": "往期活动",
+      "noupcoming": "没有即将举行的活动！"
     }
   },
   "login": {

@@ -16,9 +16,10 @@
     }
   },
   "nav": {
-    "rewards": "My Rewards",
+    "My Rewards": "My Rewards",
     "home": "Home",
     "logout": "Logout",
+    "close": "Close",
     "cancel": "Cancel"
   },
   "home": {
@@ -31,11 +32,22 @@
     "message": "Redeem rewards with your points!",
     "current": "Current Points",
     "qr": "My QR",
-    "redeemable": "Redeemable Rewards",
+    "redeemable": {
+      "title": "Redeemable Rewards",
+      "points": "points",
+      "of": "of",
+      "available": "available",
+      "insufficient": "(Insufficient points)",
+      "status": {
+        "redeemed": "Redeemed",
+        "pending": "Pending",
+        "expired": "Expired"
+      }
+    },
     "myrewards": {
       "title": "My Rewards",
       "status": {
-        "redeemed": "Redeemed",
+        "claimed": "Redeemed",
         "pending": "Pending",
         "expired": "Expired"
       },
@@ -45,14 +57,12 @@
     "history": {
       "title": "My Points History",
       "status": {
+        "Redemption": "Redemption",
         "Participant": "Participant",
         "Volunteer": "Volunteer",
         "Review": "Review"
       }
-    },
-    "points": "points",
-    "of": "of",
-    "available": "available"
+    }
   },
   "contact": {
     "about": {
@@ -63,7 +73,8 @@
     "events": {
       "title": "Events",
       "upcoming": "Upcoming Events",
-      "past": "Past Events"
+      "past": "Past Events",
+      "noupcoming": "No upcoming events!"
     }
   },
   "login": {
@@ -110,6 +121,7 @@
       "referral": "Referral Code",
       "contact": "Contact number",
       "dob": "Date of Birth",
+      "complete": "Registration complete!",
       "error": {
         "contact": "Please enter your contact number",
         "dob": "Please enter your date of birth"

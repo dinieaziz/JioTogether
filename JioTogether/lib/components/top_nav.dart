@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
@@ -61,7 +62,7 @@ class TopNav extends StatelessWidget {
                       children: [
                         Icon(secondaryIcon()!,
                             color: Theme.of(context).colorScheme.tertiary),
-                        Text(secondaryAction!,
+                        Text(translate("nav.${secondaryAction!}"),
                             style: Theme.of(context)
                                 .textTheme
                                 .labelMedium
@@ -96,7 +97,7 @@ class TopNav extends StatelessWidget {
                     children: [
                       Icon(chosenIcon(),
                           color: Theme.of(context).colorScheme.tertiary),
-                      Text(action,
+                      Text(translate("nav.${action.toLowerCase()}"),
                           style: Theme.of(context)
                               .textTheme
                               .labelMedium

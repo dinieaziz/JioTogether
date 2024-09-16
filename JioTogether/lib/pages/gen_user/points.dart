@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
@@ -88,7 +89,8 @@ class RedeemableRewardCard extends StatelessWidget {
                       style: DefaultTextStyle.of(context).style,
                       children: <TextSpan>[
                     TextSpan(
-                        text: '$points points',
+                        text:
+                            '$points ${translate("rewards.redeemable.points")}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontWeight: FontWeight.w500,
                             fontSize: 16,
@@ -97,7 +99,8 @@ class RedeemableRewardCard extends StatelessWidget {
                                 : const Color(0xFF0C1619))),
                     if (!sufficientPoints && availableQty != 0)
                       TextSpan(
-                          text: " (Insufficient points)",
+                          text:
+                              " ${translate('rewards.redeemable.insufficient')}",
                           style: Theme.of(context)
                               .textTheme
                               .bodySmall
@@ -107,7 +110,7 @@ class RedeemableRewardCard extends StatelessWidget {
                                       Theme.of(context).colorScheme.tertiary)),
                   ])),
               Text(
-                '$availableQty of $qty available',
+                '$availableQty ${translate("rewards.redeemable.of")} $qty ${translate("rewards.redeemable.available")}',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w500,
                       fontSize: 16,
@@ -147,13 +150,8 @@ class UserRewardCard extends StatelessWidget {
     Color expiredTextColor = const Color(0xFFAEAEAE);
     bool isExpired = status == "EXPIRED";
 
-    String formattedStatus = status.toLowerCase();
-    formattedStatus =
-        formattedStatus[0].toUpperCase() + formattedStatus.substring(1);
-
-    if (formattedStatus == "Claimed") {
-      formattedStatus = "Redeemed";
-    }
+    String formattedStatus =
+        translate("rewards.myrewards.status.${status.toLowerCase()}");
 
     return Card(
       color: status == "EXPIRED"
@@ -191,8 +189,8 @@ class UserRewardCard extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               status == "EXPIRED"
-                  ? "Expired  on $dateTime"
-                  : "Expires on $dateTime",
+                  ? "${translate('rewards.myrewards.expires')} $dateTime"
+                  : "${translate('rewards.myrewards.expired')} $dateTime",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: isExpired
                       ? expiredTextColor
@@ -269,7 +267,9 @@ class HistoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  historyDetails["date"],
+                  DateFormat('dd MMM yyyy').format(
+                      DateFormat('dd MMM yyyy', 'en_US')
+                          .parse(historyDetails["date"])),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onPrimary,
                       fontSize: 16),
@@ -282,7 +282,8 @@ class HistoryCard extends StatelessWidget {
                   ),
                   padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   child: Text(
-                    historyDetails["action"],
+                    translate(
+                        "rewards.history.status.${historyDetails["action"]}"),
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         fontSize: 12,
                         color: Theme.of(context).colorScheme.onPrimary),
@@ -530,7 +531,7 @@ class _PointsPageState extends State<PointsPage> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
               child: Text(
-                "Rewards",
+                translate("rewards.title"),
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: Theme.of(context).colorScheme.onPrimary,
                     fontSize: 38),
@@ -540,7 +541,7 @@ class _PointsPageState extends State<PointsPage> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
               child: Text(
-                "Redeem rewards with your points!",
+                translate("rewards.message"),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: Theme.of(context).colorScheme.onPrimary,
                     fontSize: 20),
@@ -568,7 +569,7 @@ class _PointsPageState extends State<PointsPage> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text("Current Points",
+                                      Text(translate("rewards.current"),
                                           style: Theme.of(context)
                                               .textTheme
                                               .labelMedium
@@ -630,7 +631,7 @@ class _PointsPageState extends State<PointsPage> {
                                               ),
                                               const Spacer(flex: 1),
                                               Text(
-                                                "My QR",
+                                                translate("rewards.qr"),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.visible,
                                                 softWrap: false,
@@ -655,7 +656,7 @@ class _PointsPageState extends State<PointsPage> {
 
                             // Header for redeemable rewards
                             Text(
-                              "Redeemable Rewards",
+                              translate("rewards.redeemable.title"),
                               style: Theme.of(context)
                                   .textTheme
                                   .labelMedium
@@ -677,7 +678,7 @@ class _PointsPageState extends State<PointsPage> {
                             const SizedBox(height: 18),
                             // Header for my rewards
                             Text(
-                              "My Rewards",
+                              translate("rewards.myrewards.title"),
                               style: Theme.of(context)
                                   .textTheme
                                   .labelMedium
@@ -700,7 +701,7 @@ class _PointsPageState extends State<PointsPage> {
 
                             // Header for history
                             Text(
-                              "My Points History",
+                              translate("rewards.history.title"),
                               style: Theme.of(context)
                                   .textTheme
                                   .labelMedium

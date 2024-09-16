@@ -15,8 +15,136 @@
       "submit": "Mula"
     }
   },
-  "button": {
-    "submit": "Hantar",
+  "nav": {
+    "My Rewards": "Ganjaran Saya",
+    "home": "Laman Utama",
+    "logout": "Log Keluar",
+    "close": "Tutup",
     "cancel": "Batal"
+  },
+  "home": {
+    "title": "Hai ",
+    "message": "Aktiviti apa yang anda ingin sertai?",
+    "nearby": "Aktiviti Berdekatan"
+  },
+  "rewards": {
+    "title": "Ganjaran",
+    "message": "Tebus ganjaran dengan mata anda!",
+    "current": "Mata Semasa",
+    "qr": "QR Saya",
+    "redeemable": {
+      "title": "Ganjaran Yang Boleh Ditebus",
+      "points": "mata",
+      "of": "daripada",
+      "available": "tersedia",
+      "insufficient": "(Mata tidak mencukupi)",
+      "status": {
+        "redeemed": "Telah Ditebus",
+        "pending": "Dalam Proses",
+        "expired": "Telah Tamat Tempoh"
+      }
+    },
+    "myrewards": {
+      "title": "Ganjaran Saya",
+      "status": {
+        "claimed": "Telah Ditebus",
+        "pending": "Dalam Proses",
+        "expired": "Telah Tamat Tempoh"
+      },
+      "expires": "Tamat Tempoh Pada",
+      "expired": "Tamat Tempoh Pada"
+    },
+    "history": {
+      "title": "Sejarah Mata Saya",
+      "status": {
+        "Redemption": "Penebusan",
+        "Participant": "Peserta",
+        "Volunteer": "Sukarelawan",
+        "Review": "Ulasan"
+      }
+    }
+  },
+  "contact": {
+    "about": {
+      "title": "Mengenai",
+      "talk": "Berbincang dengan seseorang",
+      "contact": "Hubungi untuk sokongan AIC/AAC atau aplikasi"
+    },
+    "events": {
+      "title": "Acara",
+      "upcoming": "Acara Akan Datang",
+      "past": "Acara Lepas",
+      "noupcoming": "Tiada acara yang akan datang!"
+    }
+  },
+  "login": {
+    "title": "Log Masuk",
+    "form": {
+      "username": "Nama Pengguna",
+      "password": "Kata Laluan",
+      "error": {
+        "username": "Sila masukkan nama pengguna anda",
+        "password": "Sila masukkan kata laluan anda"
+      }
+    }
+  },
+  "register": {
+    "title": "Daftar",
+    "form": {
+      "fullname": "*Nama Penuh",
+      "email": "*Emel",
+      "password": "*Kata Laluan",
+      "confirm": "*Sahkan Kata Laluan",
+      "error": {
+        "fullname": "Sila masukkan nama penuh anda",
+        "email": "Sila masukkan emel anda",
+        "validemail": "Sila masukkan emel yang sah",
+        "password": "Sila masukkan kata laluan anda",
+        "confirm": "Sila sahkan kata laluan anda",
+        "match": "Kata laluan tidak sepadan"
+      }
+    }
+  },
+  "interests": {
+    "title": "Minat",
+    "message": "Pilih minat kegemaran anda",
+    "interests": {
+      "cooking": "Memasak",
+      "sewing": "Menjahit",
+      "taichi": "Tai Chi",
+      "swimming": "Berenang",
+      "gardening": "Berkebun",
+      "chess": "Catur"
+    },
+    "form": {
+      "title": "Maklumat Akhir...",
+      "referral": "Kod Rujukan",
+      "contact": "Nombor hubungan",
+      "dob": "Tarikh Lahir",
+      "complete": "Pendaftaran Selesai!",
+      "error": {
+        "contact": "Sila masukkan nombor hubungan anda",
+        "dob": "Sila masukkan tarikh lahir anda"
+      },
+      "submit": {
+        "success": "Pendaftaran berjaya!",
+        "fail": "Pendaftaran gagal, sila cuba lagi"
+      }
+    }
+  },
+  "button": {
+    "cancel": "Batal",
+    "enter": "Masuk",
+    "createaccount": "Buat akaun",
+    "next": "Seterusnya",
+    "login": "Log masuk",
+    "register": "Daftar",
+    "back": "Kembali",
+    "rsvp": "RSVP",
+    "volunteer": "Sukarelawan",
+    "registerattendance": "Daftar Kehadiran",
+    "registered": "Telah Berdaftar",
+    "redeem": "Tebus",
+    "ok": "Ok"
   }
 }
