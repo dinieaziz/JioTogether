@@ -29,8 +29,6 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   oneofs: true,
 });
 
-
-
 // Obtain the package
 const activityProto = grpc.loadPackageDefinition(packageDefinition);
 
