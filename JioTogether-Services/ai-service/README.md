@@ -2,16 +2,12 @@
 The AI service provides a suite of machine learning enabled services, including:
 - Activity Parsing
     - Automated extraction of activity fields from an image of an event invitation
-- User Parsing (TO BE ADDED)
-    - Automated extraction of user fields from an image of an identity document
 - Analytics
     - Provides insights on organised activities, user rates and rewards to organisations
 
 This microservice is deployed using a Python Flask server, with the following exposed endpoints:
 - `/parse-activity` 
     - Endpoint used to parse an activity
-- `/parse-user`
-    - Endpoint used to parse a user
 - `/get-insights` 
     - Endpoint used to get insights for activities, users and rewards
     
