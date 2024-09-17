@@ -16,7 +16,8 @@
     }
   },
   "nav": {
-    "My Rewards": "My Rewards",
+    "my rewards": "My Rewards",
+    "profile": "Profile",
     "home": "Home",
     "logout": "Logout",
     "close": "Close",

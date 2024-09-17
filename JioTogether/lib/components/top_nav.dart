@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
+import 'package:jio_together/pages/gen_user/profile.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
+import 'package:jio_together/services/grpc/user/user.pb.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
 class TopNav extends StatelessWidget {
@@ -13,22 +18,38 @@ class TopNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    chosenIcon() {
-      if (action == "Logout") {
+    chosenIcon(String chosenAction) {
+      if (chosenAction == "Logout") {
         return Icons.logout;
-      } else if (action == "Home") {
+      } else if (chosenAction == "Home") {
         return Icons.home_outlined;
+      } else if (chosenAction == "Profile") {
+        return Icons.account_circle_outlined;
+      } else if (chosenAction == "My Rewards") {
+        return Icons.emoji_events_outlined;
       } else {
         return Icons.close;
       }
     }
 
-    secondaryIcon() {
-      if (secondaryAction == "My Rewards") {
-        return Icons.emoji_events_outlined;
-      } else {
-        return null;
-      }
+    void navigateToHome() async {
+      // Get the role from shared preferences
+      Widget nextPage = const LoginPage();
+
+      final userId = await getUserId();
+
+      ClientChannel channel = await createUserChannel();
+      ProtoUser user = await UserService(channel).findOneUser(id: userId);
+
+      print("User role: ${user.role}");
+      nextPage =
+          user.role == 2 ? const DashboardPage() : const ActivityListPage();
+
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => nextPage),
+        (Route<dynamic> route) => false,
+      );
     }
 
     return Material(
@@ -60,9 +81,9 @@ class TopNav extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Icon(secondaryIcon()!,
+                        Icon(chosenIcon(secondaryAction!),
                             color: Theme.of(context).colorScheme.tertiary),
-                        Text(translate("nav.${secondaryAction!}"),
+                        Text(translate("nav.${secondaryAction!.toLowerCase()}"),
                             style: Theme.of(context)
                                 .textTheme
                                 .labelMedium
@@ -80,6 +101,8 @@ class TopNav extends StatelessWidget {
                           MaterialPageRoute(
                               builder: (context) => const PointsPage()),
                         );
+                      } else if (secondaryAction == "Home") {
+                        navigateToHome();
                       }
                     },
                   ),
@@ -95,7 +118,7 @@ class TopNav extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Icon(chosenIcon(),
+                      Icon(chosenIcon(action),
                           color: Theme.of(context).colorScheme.tertiary),
                       Text(translate("nav.${action.toLowerCase()}"),
                           style: Theme.of(context)
@@ -118,11 +141,12 @@ class TopNav extends StatelessWidget {
                       // Remove from shared preferences
                       removePref();
                     } else if (action == "Home") {
-                      Navigator.pushAndRemoveUntil(
+                      navigateToHome();
+                    } else if (action == "Profile") {
+                      Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const DashboardPage()),
-                        (Route<dynamic> route) => false,
+                            builder: (context) => const ProfilePage()),
                       );
                     } else {
                       Navigator.pop(context);

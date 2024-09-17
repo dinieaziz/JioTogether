@@ -16,7 +16,8 @@
     }
   },
   "nav": {
-    "My Rewards": "我的奖励",
+    "my rewards": "我的奖励",
+    "profile": "个人资料",
     "home": "首页",
     "logout": "登出",
     "close": "关闭",

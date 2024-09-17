@@ -32,6 +32,7 @@ dependencies:
   url_launcher: 6.3.0
   camera: ^0.11.0+2
   file_picker: ^8.1.2
+  flutter_rating: ^2.0.2
 
 dev_dependencies:
   flutter_test:
@@ -47,3 +48,7 @@ flutter:
     - assets/register_failed.png
     - assets/activity_image.png
     - assets/i18n/
+    - assets/register_participant.png
+    - assets/manage_activities.png
+    - assets/manage_rewards.png
+    - assets/view_insights.png

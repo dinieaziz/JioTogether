@@ -42,7 +42,7 @@ class _ContactPageState extends State<ContactPage> {
   String? _email;
   String _currentTab = 'about';
 
-  List<ActivityCard> _activities = [];
+  List<Stack> _activities = [];
 
   @override
   void initState() {
@@ -91,53 +91,105 @@ class _ContactPageState extends State<ContactPage> {
 
       final activitiesList = activities.activities;
 
-      List<ActivityCard> cards = [];
+      List<Stack> cards = [];
 
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
+        final userActivity = await ActivityService(channel)
+            .findAllUserActivities(
+                activityid: activityData.id, userid: await getUserId());
+
+        String displayStatus = "";
+        Color pillColor = Colors.grey;
+
+        if (userActivity.useractivities.isNotEmpty) {
+          displayStatus = userActivity.useractivities.first.status == 1
+              ? "RSVPed"
+              : userActivity.useractivities.first.status == 2
+                  ? "Volunteer"
+                  : "Registered";
+
+          pillColor = userActivity.useractivities.first.status == 1
+              ? const Color(0xFFBCF2BA)
+              : userActivity.useractivities.first.status == 2
+                  ? const Color(0xFFD9D9D9)
+                  : const Color(0xFFFFA6A6);
+        }
+
         cards.add(
-          ActivityCard(
-              id: activityData.id,
-              name: activityData.name,
-              location:
-                  "${activityData.locationline1}, ${activityData.locationline2}",
-              postalCode: activityData.locationpostal,
-              noParticipant: activityData.noparticipants,
-              noVolunteers: activityData.novolunteers,
-              startDate: activityData.startdate,
-              endDate: activityData.enddate,
-              startTime: activityData.starttime,
-              endTime: activityData.endtime,
-              media: activityData.media,
-              onClick: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ActivityDetailsPage(
-                      id: activityData.id,
-                      name: activityData.name,
-                      location: activityData.locationname,
-                      postalCode: activityData.locationpostal,
-                      noParticipant: activityData.noparticipants,
-                      noVolunteers: activityData.novolunteers,
-                      startDate: activityData.startdate,
-                      endDate: activityData.enddate,
-                      startTime: activityData.starttime,
-                      endTime: activityData.endtime,
-                      media: activityData.media,
-                      tags: activityData.tags,
-                      organiserId: widget.organisationId,
-                      description: activityData.description,
+          Stack(
+            children: [
+              ActivityCard(
+                id: activityData.id,
+                name: activityData.name,
+                location:
+                    "${activityData.locationline1}, ${activityData.locationline2}",
+                postalCode: activityData.locationpostal,
+                noParticipant: activityData.noparticipants,
+                noVolunteers: activityData.novolunteers,
+                startDate: activityData.startdate,
+                endDate: activityData.enddate,
+                startTime: activityData.starttime,
+                endTime: activityData.endtime,
+                media: activityData.media,
+                onClick: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ActivityDetailsPage(
+                        id: activityData.id,
+                        name: activityData.name,
+                        location: activityData.locationname,
+                        postalCode: activityData.locationpostal,
+                        noParticipant: activityData.noparticipants,
+                        noVolunteers: activityData.novolunteers,
+                        startDate: activityData.startdate,
+                        endDate: activityData.enddate,
+                        startTime: activityData.starttime,
+                        endTime: activityData.endtime,
+                        media: activityData.media,
+                        tags: activityData.tags,
+                        organiserId: widget.organisationId,
+                        description: activityData.description,
+                      ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                },
+              ),
+              displayStatus.isEmpty
+                  ? const SizedBox()
+                  : Align(
+                      alignment: Alignment.topRight,
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 18, top: 4),
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(8),
+                              bottomRight: Radius.circular(8)),
+                          color: pillColor,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 4),
+                        child: Text(
+                          translate(displayStatus),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                  fontSize: 12,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
+                        ),
+                      ),
+                    ),
+            ],
+          ),
         );
       }
       // Set the state with the fetched activities and stop loading
       if (mounted) {
         setState(() {
-          _activities = List<ActivityCard>.from(cards);
+          _activities = List<Stack>.from(cards);
         });
       }
     } catch (e) {
@@ -256,9 +308,8 @@ class _ContactPageState extends State<ContactPage> {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  Container(
-                      child: IntrinsicHeight(
-                          child: Row(
+                  IntrinsicHeight(
+                      child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       GestureDetector(
@@ -332,7 +383,7 @@ class _ContactPageState extends State<ContactPage> {
                         ),
                       ),
                     ],
-                  ))),
+                  )),
                   if (_currentTab == 'about') ...[
                     const SizedBox(height: 38),
                     Text(
@@ -379,7 +430,7 @@ class _ContactPageState extends State<ContactPage> {
                             launchUrlString("mailto:$_email");
                           }),
                   ] else ...[
-                    if (_activities.length == 0) ...[
+                    if (_activities.isEmpty) ...[
                       const Spacer(flex: 1),
                       Center(
                         child: Text(

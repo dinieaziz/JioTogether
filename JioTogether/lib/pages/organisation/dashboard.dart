@@ -23,6 +23,7 @@ class ActionCard extends StatelessWidget {
   final Color splashColor;
   final String text;
   final VoidCallback action;
+  final String imagePath;
 
   const ActionCard({
     super.key,
@@ -30,6 +31,7 @@ class ActionCard extends StatelessWidget {
     required this.splashColor,
     required this.text,
     required this.action,
+    required this.imagePath,
   });
 
   @override
@@ -38,18 +40,37 @@ class ActionCard extends StatelessWidget {
       color: color,
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
+        borderRadius: BorderRadius.circular(24),
         splashColor: splashColor,
         onTap: action,
-        child: SizedBox(
-          height: (MediaQuery.of(context).size.height - 434) / 2,
-          width: (MediaQuery.of(context).size.width - 72) / 2,
-          child: Align(
-            alignment: Alignment.bottomLeft,
-            child: Padding(
-                padding: const EdgeInsets.only(
-                    left: 16.0, bottom: 16.0, right: 10.0),
-                child: Text(text)),
-          ),
+        child: Stack(
+          children: [
+            SizedBox(
+              height: (MediaQuery.of(context).size.height - 434) / 2,
+              width: (MediaQuery.of(context).size.width - 72) / 2,
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Padding(
+                    padding: const EdgeInsets.only(
+                        left: 16.0, bottom: 16.0, right: 10.0),
+                    child: Text(text)),
+              ),
+            ),
+            SizedBox(
+              height: (MediaQuery.of(context).size.height - 434) / 2 - 90,
+              width: (MediaQuery.of(context).size.width - 72) / 2,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 28.0),
+                child: Center(
+                  child: Image.asset(
+                    scale: 1.3,
+                    imagePath,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -315,9 +336,12 @@ class _DashboardPageState extends State<DashboardPage> {
                         TextButton(
                           onPressed: () {
                             if (popupFormKey.currentState!.validate()) {
+                              FocusScope.of(context).unfocus();
+
                               setState(() {
                                 popupLoading = true;
                               });
+
                               _getInsights(emailController.text,
                                   usernameController.text, checkedValue);
                             }
@@ -591,6 +615,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   splashColor: const Color(0xFF6CB2FF),
                   text: "Register Participant",
                   action: _registerParticipant,
+                  imagePath: 'assets/register_participant.png',
                 ),
                 ActionCard(
                   color: const Color(0xFFFF7A78),
@@ -604,6 +629,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       ),
                     )
                   },
+                  imagePath: 'assets/manage_activities.png',
                 ),
                 ActionCard(
                   color: const Color(0xFF767DF2),
@@ -617,12 +643,14 @@ class _DashboardPageState extends State<DashboardPage> {
                       ),
                     )
                   },
+                  imagePath: 'assets/manage_rewards.png',
                 ),
                 ActionCard(
                   color: const Color(0xFFFFAD5A),
                   splashColor: const Color(0xFFEBA15D),
                   text: "View Insights",
                   action: _getEmailAndUsername,
+                  imagePath: 'assets/view_insights.png',
                 ),
               ],
             )

@@ -132,10 +132,11 @@ class ActivityCard extends StatelessWidget {
     final imageBytes = media.isNotEmpty && media.first.isNotEmpty
         ? decodeBase64(media.first)
         : null;
-    return InkWell(
-        onTap: onClick,
-        child: Card(
-          color: const Color(0xFFFFFEFD),
+    return Card(
+        color: const Color(0xFFFFFEFD),
+        child: InkWell(
+          onTap: onClick,
+          splashColor: const Color(0xFFAEAEAE),
           child: Container(
             width: double.infinity,
             padding:
@@ -414,50 +415,20 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                         color: Colors.white.withOpacity(0.6),
                         elevation: 20,
                         child: Container(
-                          padding: const EdgeInsets.all(18),
+                          padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: Colors.white.withOpacity(0.5),
                             borderRadius: BorderRadius.circular(18),
                           ),
                           child: SizedBox(
-                            height: 120,
+                            height: 90,
                             width: 160,
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                // SizedBox(
-                                //   height: 50,
-                                //   width: 160,
-                                //   child: TextButton(
-                                //     onPressed: () => Navigator.push(
-                                //       context,
-                                //       MaterialPageRoute(
-                                //         builder: (context) =>
-                                //             const CreateActivityPage(),
-                                //       ),
-                                //     ),
-                                //     style: TextButton.styleFrom(
-                                //       shape: RoundedRectangleBorder(
-                                //         borderRadius: BorderRadius.circular(8),
-                                //       ),
-                                //     ),
-                                //     child: Text(
-                                //       "Create New",
-                                //       style: Theme.of(context)
-                                //           .textTheme
-                                //           .bodySmall
-                                //           ?.copyWith(
-                                //               color: const Color(0xFF0C1619),
-                                //               fontWeight: FontWeight.w500,
-                                //               fontSize: 16),
-                                //     ),
-                                //   ),
-                                // ),
-                                // const Divider(
-                                //     color: Color(0xFFDCDCDC), height: 4),
                                 SizedBox(
-                                  height: 50,
+                                  height: 80,
                                   width: 160,
                                   child: TextButton(
                                     onPressed: () => Navigator.push(

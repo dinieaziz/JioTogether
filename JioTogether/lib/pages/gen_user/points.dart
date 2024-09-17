@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/points_redeem.dart';
-import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/grpc/reward/index.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
@@ -127,83 +126,6 @@ class RedeemableRewardCard extends StatelessWidget {
   }
 }
 
-class UserRewardCard extends StatelessWidget {
-  final String name;
-  final String status;
-  final String dateTime;
-
-  const UserRewardCard({
-    super.key,
-    required this.name,
-    required this.status,
-    required this.dateTime,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    Color pillColor = status == "CLAIMED"
-        ? const Color(0xFFBCF2BA)
-        : status == "PENDING"
-            ? const Color(0xFFD9D9D9)
-            : const Color(0xFFFFA6A6);
-
-    Color expiredTextColor = const Color(0xFFAEAEAE);
-    bool isExpired = status == "EXPIRED";
-
-    String formattedStatus =
-        translate("rewards.myrewards.status.${status.toLowerCase()}");
-
-    return Card(
-      color: status == "EXPIRED"
-          ? const Color(0xFFEBEBEB)
-          : const Color(0xFFFFFEFD),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              name,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: isExpired
-                        ? expiredTextColor
-                        : Theme.of(context).colorScheme.tertiary,
-                    fontWeight: FontWeight.w500,
-                  ),
-            ),
-            const SizedBox(height: 2),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: pillColor,
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              child: Text(
-                formattedStatus,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    fontSize: 12,
-                    color: Theme.of(context).colorScheme.onPrimary),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              status == "EXPIRED"
-                  ? "${translate('rewards.myrewards.expires')} $dateTime"
-                  : "${translate('rewards.myrewards.expired')} $dateTime",
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: isExpired
-                      ? expiredTextColor
-                      : Theme.of(context).colorScheme.onPrimary,
-                  fontSize: 16),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class HistoryCard extends StatelessWidget {
   final String points;
   final String remarks;
@@ -280,7 +202,8 @@ class HistoryCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                     color: pillColor,
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   child: Text(
                     translate(
                         "rewards.history.status.${historyDetails["action"]}"),
@@ -319,7 +242,7 @@ class _PointsPageState extends State<PointsPage> {
   int _points = -1;
 
   List<RedeemableRewardCard> _redeemableCards = [];
-  List<UserRewardCard> _userRewardCards = [];
+
   List<HistoryCard> _historyCards = [];
 
   @override
@@ -376,58 +299,9 @@ class _PointsPageState extends State<PointsPage> {
       UserRewards userReward = await rewardService
           .getUserRewards(UserRewardsRequest(userid: userId));
 
-      List<UserRewardCard> userRewardsCards = [];
       List<HistoryCard> historyCards = [];
 
-      // Create a cache for rewards
-      Map<String, ProtoReward> rewardIdCache = {};
-
       for (int i = userReward.rewards.length - 1; i >= 0; i--) {
-        // We have the rewards id, now we need to get the reward name
-
-        // Get the reward details
-        late ProtoReward rewardDetails;
-
-        //Check if the reward is in the cache
-        if (userReward.rewards[i].rewardid != "") {
-          // Vouchers
-          if (!rewardIdCache.containsKey(userReward.rewards[i].rewardid)) {
-            rewardDetails = await rewardService
-                .findOneReward(userReward.rewards[i].rewardid);
-            rewardIdCache[userReward.rewards[i].rewardid] = rewardDetails;
-          } else {
-            rewardDetails = rewardIdCache[userReward.rewards[i].rewardid]!;
-          }
-
-          // Parse the date string to a DateTime object
-          DateTime dateTime = DateTime.parse(userReward.rewards[i].datetime);
-
-          DateTime expiryDate = DateTime(
-            dateTime.year,
-            dateTime.month + 6,
-            dateTime.day,
-          );
-
-          // Format the date to the desired format
-          DateFormat formatter = DateFormat('dd MMM yyyy');
-          String formattedDate = formatter.format(expiryDate);
-
-          userReward.rewards[i].status = expiryDate.isBefore(DateTime.now())
-              ? "EXPIRED"
-              : userReward.rewards[i].status;
-
-          if (jsonDecode(userReward.rewards[i].remarks)["action"] ==
-              "Redemption") {
-            userRewardsCards.add(
-              UserRewardCard(
-                name: rewardDetails.name,
-                status: userReward.rewards[i].status,
-                dateTime: formattedDate,
-              ),
-            );
-          }
-        }
-
         historyCards.add(
           HistoryCard(
             points: userReward.rewards[i].points,
@@ -436,22 +310,8 @@ class _PointsPageState extends State<PointsPage> {
         );
       }
 
-      // Sort the userRewardsCards by status
-      // Define priority for each status
-      final Map<String, int> statusPriority = {
-        "PENDING": 1,
-        "CLAIMED": 2,
-        "EXPIRED": 3,
-      };
-
-      // Sort userRewardsCards based on status priority
-      userRewardsCards.sort((a, b) {
-        return statusPriority[a.status]!.compareTo(statusPriority[b.status]!);
-      });
-
       if (mounted) {
         setState(() {
-          _userRewardCards = userRewardsCards;
           _historyCards = historyCards;
         });
       }
@@ -590,66 +450,6 @@ class _PointsPageState extends State<PointsPage> {
                                     ],
                                   ),
                                   const Spacer(),
-                                  Container(
-                                    height: 85,
-                                    width: 85,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color: Colors.white,
-                                      ),
-                                      borderRadius: BorderRadius.circular(3),
-                                    ),
-                                    padding: const EdgeInsets.all(0),
-                                    child: Center(
-                                      child: SizedBox.expand(
-                                        child: ElevatedButton(
-                                          style: ElevatedButton.styleFrom(
-                                              padding: const EdgeInsets.all(0),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                              backgroundColor: Colors.white),
-                                          onPressed: () => {
-                                            // Navigate to the QR page
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const ViewQRPage(),
-                                              ),
-                                            ),
-                                          },
-                                          child: Column(
-                                            children: [
-                                              const Spacer(flex: 10),
-                                              Icon(
-                                                Icons.qr_code,
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .tertiary,
-                                              ),
-                                              const Spacer(flex: 1),
-                                              Text(
-                                                translate("rewards.qr"),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.visible,
-                                                softWrap: false,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .labelMedium
-                                                    ?.copyWith(
-                                                        color: Theme.of(context)
-                                                            .colorScheme
-                                                            .tertiary),
-                                              ),
-                                              const Spacer(flex: 10),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  )
                                 ],
                               ),
                             ),
@@ -673,29 +473,6 @@ class _PointsPageState extends State<PointsPage> {
                                 children: _redeemableCards,
                               ),
                             ),
-                            const SizedBox(height: 8),
-
-                            const SizedBox(height: 18),
-                            // Header for my rewards
-                            Text(
-                              translate("rewards.myrewards.title"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
-                                      fontSize: 20),
-                            ),
-                            const SizedBox(height: 8),
-
-                            SingleChildScrollView(
-                              child: Column(
-                                children: _userRewardCards,
-                              ),
-                            ),
-
                             // My rewards cards
                             const SizedBox(height: 24),
 

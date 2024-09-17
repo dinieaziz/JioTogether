@@ -108,15 +108,35 @@ class _ViewQRPageState extends State<ViewQRPage> {
             const Spacer(
               flex: 1,
             ),
+            Text(
+                "Show this QR code to the organiser to earn points or redeem rewards!",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                    )),
+            const Spacer(
+              flex: 1,
+            ),
             Center(
               child: _isLoading
                   ? const CircularProgressIndicator()
                   : _qrCode == null
                       ? Text("Error loading QR code",
                           style: Theme.of(context).textTheme.bodyLarge)
-                      : Image.memory(_qrCode!),
+                      : Container(
+                          decoration: BoxDecoration(boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.4),
+                              blurRadius: 20,
+                              spreadRadius: 2,
+                            )
+                          ]),
+                          child: Image.memory(
+                            _qrCode!,
+                            scale: 0.9,
+                          ),
+                        ),
             ),
-            const Spacer(flex: 2),
+            const Spacer(flex: 5),
           ],
         ),
       ),

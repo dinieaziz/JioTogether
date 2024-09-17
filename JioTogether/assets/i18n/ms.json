@@ -16,7 +16,8 @@
     }
   },
   "nav": {
-    "My Rewards": "Ganjaran Saya",
+    "my rewards": "Ganjaran Saya",
+    "profile": "Profil",
     "home": "Laman Utama",
     "logout": "Log Keluar",
     "close": "Tutup",
