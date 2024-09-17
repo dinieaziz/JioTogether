@@ -326,8 +326,21 @@ def get_insights():
                 dict_activity[i] = f"{value:.2f}"  # Format float to 2 decimal places
             else:
                 dict_activity[i] = str(value)
-                
         dict_activities[activity_id] = dict_activity
+
+    # Add activities without any records yet
+    for activity in all_activities['activityid'].unique():
+        if(activity not in dict_activities.keys()):
+            dict_activity = {'records': pd.DataFrame(columns=['status', 'datetime', 'rating', 'username', 'name', 'dob', 'email', 'contact', 'interests'])}
+            # Get activity data
+            activity_data = df_activity[df_activity['activityid'] == activity].copy()[['name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
+            for i in activity_data.columns:
+                value = activity_data[i].values[0]
+                if isinstance(value, float):
+                    dict_activity[i] = f"{value:.2f}"  # Format float to 2 decimal places
+                else:
+                    dict_activity[i] = str(value)
+            dict_activities[activity] = dict_activity
 
     """ Generate Word Cloud """
     # Set miscellaneous variables
@@ -564,7 +577,7 @@ def get_insights():
                 cell.font = Font(bold=True)
                 cell.fill = secondary_fill
                 cell.border = thin_border
-
+    
     """ Update response """
     with open(export_filename, 'rb') as file:
         encoded_string = base64.b64encode(file.read()).decode('utf-8')
