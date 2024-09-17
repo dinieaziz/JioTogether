@@ -311,6 +311,7 @@ def get_insights():
                 
         dict_activities[activity_id] = dict_activity
 
+    """ Export to excel report """
     # Styles
     primary_fill = PatternFill(start_color="C5D8D1", end_color="C5D8D1", fill_type="solid")
     secondary_fill = PatternFill(start_color="EFC5CD", end_color="EFC5CD", fill_type="solid")
@@ -319,7 +320,6 @@ def get_insights():
                             top=Side(style='thin'),
                             bottom=Side(style='thin'))
 
-    """ Export to excel report """
     hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime('%H %M %S')}".encode()).hexdigest()
     file_name = f"{datetime.datetime.now().strftime('%d_%b_%Y')}_{hash[:10]}.xlsx"
     export_filename = f'{UPLOAD_FOLDER}/{file_name}'

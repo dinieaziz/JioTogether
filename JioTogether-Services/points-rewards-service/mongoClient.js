@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 // Establish a MongoDB connection using Mongoose
-const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
+const MONGOURI = 'mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net';
 const DBNAME = 'tanzu';
 const USER_COLLECTION = 'User';
 const REWARD_COLLECTION = 'Reward';
@@ -9,7 +9,7 @@ const USERREWARD_COLLECTION = 'UserReward';
 
 export const connectDB = async () => {
   try {
-    // await mongoose.connect(`mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net/tanzu`, {
+    // await mongoose.connect(`mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net/tanzu`, {
     //   useNewUrlParser: true,
     //   useUnifiedTopology: true,
     //   user: root,

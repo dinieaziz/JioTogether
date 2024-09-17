@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 // Establish a MongoDB connection using Mongoose
-const MONGOURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
+const MONGOURI = 'mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net';
 const DBNAME = 'tanzu';
 const ACTIVITY_COLLECTION = 'Activity';
 const USERACTIVITY_COLLECTION = 'UserActivity';

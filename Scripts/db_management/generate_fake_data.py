@@ -6,7 +6,7 @@ from pymongo import MongoClient
 
 # Initialize Faker and MongoDB connection
 fake = Faker()
-client = MongoClient('mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net')
+client = MongoClient('mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net')
 db = client['testing']
 
 # Utility to create a SHA256 hash for the QR code
@@ -66,9 +66,9 @@ def generate_fake_activities(n=50, organiser_ids=[]):
             "novolunteers": random.randint(0, 10),
             "startdate": start_date,
             "enddate": end_date,
-            "starttime": fake.time(),
-            "endtime": fake.time(),
-            "duration": random.randint(1, 5),
+            "starttime": datetime.datetime.strptime(fake.time(), "%H:%M:%S").strftime("%H:%M"),
+            "endtime": datetime.datetime.strptime(fake.time(), "%H:%M:%S").strftime("%H:%M"),
+            "duration": f"{random.randint(0, 12)}h {random.randint(0, 59)}m",
             "locationname": fake.company(),
             "locationline1": fake.street_address(),
             "locationline2": fake.secondary_address(),

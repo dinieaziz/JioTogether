@@ -10,7 +10,7 @@ FLASK_THREADED = True                                               # Flask thre
 FLASK_DEBUG = True                                                  # Flask debug option
 
 # MongoDB
-CONN_URL = "mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net"
+CONN_URL = "mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net"
 DATABASE = "tanzu"
 
 # Email

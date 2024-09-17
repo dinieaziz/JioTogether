@@ -130,6 +130,29 @@ def upload_asset(input, description):
     response.raise_for_status()
     return uuid.UUID(asset_id)
 
+# Function to extract hours and minutes
+def extract_duration(duration):
+    hours, minutes = 0, 0
+    parts = duration.split()
+    for part in parts:
+        if 'h' in part:
+            hours = int(part.replace('h', ''))
+        elif 'm' in part:
+            minutes = int(part.replace('m', ''))
+    return hours, minutes
+
+# Function to compute statistics
+def compute_statistics(df):
+    activities = len(df)
+    participation_rate = float(df['participation_rate'].mean().round(2))
+    attendance_rate = float(df['attendance_rate'].mean().round(2))
+    no_show_rate = float(df['no_show_rate'].mean().round(2))
+    volunteer_rate = float(df['volunteer_rate'].mean().round(2))
+    rating = float(df['rating'].mean().round(2))
+    total_mins = float((df['hours'].mean().round(2) * 60) + df['minutes'].mean().round(2))
+    duration = f"{int(total_mins // 60)} hour{'s' if (total_mins // 60) > 0 else ''} {int(total_mins % 60)} minute{'s' if (int(total_mins % 60)) > 0 else ''}"
+    return {'count': activities, 'participation_rate': participation_rate, 'attendance_rate': attendance_rate, 'no_show_rate': no_show_rate, 'volunteer_rate': volunteer_rate, 'rating': rating, 'duration': duration}
+
 # Function to adjust cell width for excel sheets
 def adjust_sheet_width(worksheet):
     # Set the zoom level
