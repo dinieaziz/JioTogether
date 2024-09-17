@@ -15,6 +15,9 @@ CORS(app)
 client = pymongo.MongoClient(CONN_URL)
 db = client[DATABASE]
 
+# Disable matplotlib GUI
+matplotlib.use('Agg')
+
 @app.route('/')
 def home():
     return "JioTogether AI Service!"
@@ -326,6 +329,33 @@ def get_insights():
                 
         dict_activities[activity_id] = dict_activity
 
+    """ Generate Word Cloud """
+    # Set miscellaneous variables
+    hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime('%H %M %S')}".encode()).hexdigest()
+    file_name = f"{datetime.datetime.now().strftime('%d_%b_%Y')}_{hash[:10]}"
+    excel_file_name = file_name + '.xlsx'
+    export_filename = f'{UPLOAD_FOLDER}/{excel_file_name}'
+    user_fullname = user['firstname'].strip() + ' ' + user['lastname'].strip('')
+    user_fullname = user_fullname.strip()
+    subheader = f"JioTogether Insights Report for {user_fullname}, generated on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}"
+
+    # Get list of tags
+    list_popular_tags = popular_activities['tags'].str.split(',').explode().str.strip().to_list()
+    list_top_tags = top_rated_activities['tags'].str.split(',').explode().str.strip().to_list()
+    list_tags = list_popular_tags + list_top_tags
+
+    # Prepare file name
+    image_file_name = file_name + '.png'
+    image_file_path = f'{UPLOAD_FOLDER}/{image_file_name}'
+
+    # Generate the word cloud
+    word_counts = Counter(list_tags)
+    wordcloud = WordCloud(width=800, height=400, background_color='white').generate_from_frequencies(word_counts)
+    plt.figure(figsize=(10, 5))
+    plt.imshow(wordcloud, interpolation='bilinear')
+    plt.axis('off')  # Disable axis lines
+    plt.savefig(image_file_path, format='png')
+
     """ Export to excel report """
     # Styles
     primary_fill = PatternFill(start_color="C5D8D1", end_color="C5D8D1", fill_type="solid")
@@ -334,14 +364,6 @@ def get_insights():
                             right=Side(style='thin'),
                             top=Side(style='thin'),
                             bottom=Side(style='thin'))
-
-    # Set miscellaneous variables
-    hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime('%H %M %S')}".encode()).hexdigest()
-    file_name = f"{datetime.datetime.now().strftime('%d_%b_%Y')}_{hash[:10]}.xlsx"
-    export_filename = f'{UPLOAD_FOLDER}/{file_name}'
-    user_fullname = user['firstname'].strip() + ' ' + user['lastname'].strip('')
-    user_fullname = user_fullname.strip()
-    subheader = f"JioTogether Insights Report for {user_fullname}, generated on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}"
 
     with pd.ExcelWriter(export_filename, engine='openpyxl') as writer:      
         """ Activity Records """
@@ -546,17 +568,20 @@ def get_insights():
     """ Update response """
     with open(export_filename, 'rb') as file:
         encoded_string = base64.b64encode(file.read()).decode('utf-8')
-    
+    with open(image_file_path, 'rb') as img_file:
+        encoded_image = base64.b64encode(img_file.read()).decode('utf-8')
+
     response['status'] = True
     response['data'] = encoded_string
     response['statistics'] = dict_statistics
+    response['wordcloud'] = encoded_image
     response['message'] = "Successfully generated insights"
     
     # Email organisation
     subject = "JioTogether Insights Report"
     message = f"Hi {org_username},<br><br>Attached is your organisation's user engagement and activity insights report!<br><br>Cheers,<br>JioTogether (Team 343)"
-    # send_email(recipient_email, subject, message, attachment_file=export_filename, file_name=file_name)
-    send_email_async(recipient_email, subject, message, export_filename, file_name)
+    # send_email(recipient_email, subject, message, attachment_file=export_filename, file_name=excel_file_name)
+    send_email_async(recipient_email, subject, message, export_filename, excel_file_name)
     
     # Return response
     # print(json.dumps(response, indent=4))

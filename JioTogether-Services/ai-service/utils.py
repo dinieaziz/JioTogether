@@ -1,5 +1,7 @@
 # Functions and variables shared by all programs in the folder
 import pickle, os, json, hashlib, re, requests, uuid, zipfile, datetime, smtplib, threading
+import matplotlib
+import matplotlib.pyplot as plt
 from config import *
 from openpyxl import Workbook
 from openpyxl.styles import Font, Border, Side, PatternFill, Alignment
@@ -9,6 +11,8 @@ from email.mime.base import MIMEBase
 from email import encoders
 from email.header import Header
 from email.utils import formataddr
+from collections import Counter
+from wordcloud import WordCloud
 
 """ Functions """
 # Function to serialise an object into a pickle file
