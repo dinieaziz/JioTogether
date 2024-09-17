@@ -1,7 +1,5 @@
 # Functions and variables shared by all programs in the folder
-import pickle, os, json, hashlib, re, requests, uuid, zipfile
-import datetime
-import smtplib
+import pickle, os, json, hashlib, re, requests, uuid, zipfile, datetime, smtplib, threading
 from config import *
 from openpyxl import Workbook
 from openpyxl.styles import Font, Border, Side, PatternFill, Alignment
@@ -72,13 +70,24 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], a
             all_recipients.extend(bcc_emails)
         server.sendmail(SOURCE_EMAIL, all_recipients, text)
         email_sent = True
+        # Close server regardless of whether the email was sent successfully or not
+        server.quit()
     except Exception as error:
         print(f"Error sending email: {error}")  # Log the error for debugging
         email_sent = False
     finally:
-        # Close server regardless of whether the email was sent successfully or not
-        server.quit()
         return email_sent
+
+# Function to send an email asynchronously
+def send_email_async(recipient_email, subject, message, file, file_name):    
+    # Create a thread to send the email
+    email_thread = threading.Thread(
+        target=send_email, 
+        args=(recipient_email, subject, message),
+        kwargs={'attachment_file': file, 'file_name': file_name}
+    )
+    email_thread.start()
+    print(f"Server active threads: {threading.active_count()}")
     
 # Function to calculate the SHA256 hash of a file or string
 def get_hash(object):

@@ -456,8 +456,11 @@ def get_insights():
     response['data'] = encoded_string
     response['message'] = "Successfully generated insights"
     
-    # Email organisation (static email for now)
-    send_email(recipient_email, "JioTogether Insights Report", f"Hi {org_username},<br><br>Attached is your organisation's user engagement and activity insights report!<br><br>Cheers,<br>JioTogether (Team 343)", attachment_file=export_filename, file_name=file_name)
+    # Email organisation
+    subject = "JioTogether Insights Report"
+    message = f"Hi {org_username},<br><br>Attached is your organisation's user engagement and activity insights report!<br><br>Cheers,<br>JioTogether (Team 343)"
+    # send_email(recipient_email, subject, message, attachment_file=export_filename, file_name=file_name)
+    send_email_async(recipient_email, subject, message, export_filename, file_name)
     
     # Return response
     # print(json.dumps(response, indent=4))
