@@ -153,6 +153,8 @@ def get_insights():
   response = {
     'status': False,
     'data': None,
+    'statistics': None,
+    'wordcloud': None,
     'message': "Erroneous response"
   }
     
@@ -214,7 +216,7 @@ def get_insights():
         df_user_activity = pd.DataFrame(columns=['_id', 'userid', 'activityid', 'datetime', 'status', 'rating'])
     if df_user_reward.empty:
         df_user_reward = pd.DataFrame(columns=['_id', 'userid', 'rewardid', 'points', 'status', 'datetime', 'remarks'])
-
+        
     # Preprocess activity
     df_activity['location'] = df_activity['locationname'].str.strip()
     df_activity['activityid'] = df_activity['_id']
@@ -286,9 +288,22 @@ def get_insights():
     # Prepare final activity dataframes
     df_activity.sort_values(by='activityid', inplace=True) # Default sort by activity ID
     all_activities = df_activity.copy()
-    popular_activities = df_activity.sort_values(by=['participation_rate', 'rating', 'attendance_rate', 'volunteer_rate', 'no_show_rate'], ascending=[False, False, False, False, True]).head(20)
-    top_rated_activities = df_activity.sort_values(by='rating', ascending=False).head(20)
-    
+    all_activities['hours'], all_activities['minutes'] = zip(*all_activities['duration'].apply(extract_duration)) # Extract hours and minutes into new columns
+    popular_activities = all_activities.sort_values(by=['participation_rate', 'rating', 'attendance_rate', 'volunteer_rate', 'no_show_rate'], ascending=[False, False, False, False, True]).head(20)
+    top_rated_activities = all_activities.sort_values(by='rating', ascending=False).head(20)
+
+    # Compute statistics for all activities
+    dict_statistics = {'all': None, 'popular': None, 'top_rated': None}
+    dict_statistics['all'] = compute_statistics(all_activities)
+    dict_statistics['popular'] = compute_statistics(popular_activities)
+    dict_statistics['top_rated'] = compute_statistics(top_rated_activities)
+
+    # Remove unnecessary columns
+    all_activities.drop(columns=['hours', 'minutes'], inplace=True)
+    popular_activities.drop(columns=['hours', 'minutes'], inplace=True)
+    top_rated_activities.drop(columns=['hours', 'minutes'], inplace=True)
+
+    # Extract individual activities
     dict_activities = {}
     for activity_id in df_user_activity['activityid'].unique():
         dict_activity = {}
@@ -320,17 +335,38 @@ def get_insights():
                             top=Side(style='thin'),
                             bottom=Side(style='thin'))
 
+    # Set miscellaneous variables
     hash = hashlib.md5(f"{user['username']}_{datetime.datetime.now().strftime('%H %M %S')}".encode()).hexdigest()
     file_name = f"{datetime.datetime.now().strftime('%d_%b_%Y')}_{hash[:10]}.xlsx"
     export_filename = f'{UPLOAD_FOLDER}/{file_name}'
     user_fullname = user['firstname'].strip() + ' ' + user['lastname'].strip('')
     user_fullname = user_fullname.strip()
     subheader = f"JioTogether Insights Report for {user_fullname}, generated on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}"
+
     with pd.ExcelWriter(export_filename, engine='openpyxl') as writer:      
-        # Write 'Activity Records' DataFrame to Excel
-        all_activities.to_excel(writer, sheet_name='Activity Records', index=False, startrow=4)        
+        """ Activity Records """
+        all_activities.to_excel(writer, sheet_name='Activity Records', index=False, startrow=14)        
         worksheet = writer.sheets['Activity Records']
+        # Write metadata for 'Activity Records'
+        metadata = {
+            'Total Activities': dict_statistics['all']['count'],
+            'Average Rating': dict_statistics['all']['rating'],
+            'Average Duration': dict_statistics['all']['duration'],
+            'Participation Rate (%)': dict_statistics['all']['participation_rate'],
+            'Attendance Rate (%)': dict_statistics['all']['attendance_rate'],
+            'No-Show Rate (%)': dict_statistics['all']['no_show_rate'],
+            'Volunteer Rate (%)': dict_statistics['all']['volunteer_rate']
+        }
+        metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
+        
+        # Write metadata to the sheet without headers
+        metadata_df.to_excel(writer, sheet_name='Activity Records', index=False, startrow=5, header=False)
         adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=5, column=1, value="Statistics")
+        text_cell.font = Font(bold=True, size=14)
+        text_cell = worksheet.cell(row=14, column=1, value="Records")
+        text_cell.font = Font(bold=True, size=14)
+        
         text_cell = worksheet.cell(row=1, column=1, value="Activity Records")
         text_cell.font = Font(bold=True, size=14)
         text_cell = worksheet.cell(row=2, column=1, value="Full record of all activities.")
@@ -339,15 +375,41 @@ def get_insights():
         text_cell.font = Font(italic=True)
         
         # Apply formatting for 'Activity Records'
-        for cell in worksheet[5]:  # Header row
-            cell.fill = primary_fill
+        for cell in worksheet[15]:  # Header row
+            cell.fill = secondary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
         
-        # Write 'High Engagement Activities' DataFrame to Excel
-        popular_activities.to_excel(writer, sheet_name='Popular Activities', index=False, startrow=4)
+        # Bold the metadata keys (first column in the first few rows)
+        for row in range(len(metadata_df)):
+            cell = worksheet.cell(row=row + 6, column=1)  # +1 to account for 1-based index
+            cell.font = Font(bold=True)
+            cell.fill = primary_fill
+            cell.border = thin_border
+        
+        """ Popular Activities """
+        popular_activities.to_excel(writer, sheet_name='Popular Activities', index=False, startrow=14)
         worksheet = writer.sheets['Popular Activities']
+        # Write metadata for 'Popular Records'
+        metadata = {
+            'Total Activities': dict_statistics['popular']['count'],
+            'Average Rating': dict_statistics['popular']['rating'],
+            'Average Duration': dict_statistics['popular']['duration'],
+            'Participation Rate (%)': dict_statistics['popular']['participation_rate'],
+            'Attendance Rate (%)': dict_statistics['popular']['attendance_rate'],
+            'No-Show Rate (%)': dict_statistics['popular']['no_show_rate'],
+            'Volunteer Rate (%)': dict_statistics['popular']['volunteer_rate']
+        }
+        metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
+        
+        # Write metadata to the sheet without headers
+        metadata_df.to_excel(writer, sheet_name='Popular Activities', index=False, startrow=5, header=False)
         adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=5, column=1, value="Statistics")
+        text_cell.font = Font(bold=True, size=14)
+        text_cell = worksheet.cell(row=14, column=1, value="Records")
+        text_cell.font = Font(bold=True, size=14)
+        
         text_cell = worksheet.cell(row=1, column=1, value="Popular Activities")
         text_cell.font = Font(bold=True, size=14)
         text_cell = worksheet.cell(row=2, column=1, value="Top 20 activities, based on user ratings, participation, attendance, and volunteer rates.")
@@ -355,16 +417,42 @@ def get_insights():
         text_cell = worksheet.cell(row=3, column=1, value=subheader)
         text_cell.font = Font(italic=True)
         
-        # Apply formatting for 'High Engagement Activities'
-        for cell in worksheet[5]:  # Header row
-            cell.fill = primary_fill
+        # Apply formatting for 'Popular Records'
+        for cell in worksheet[15]:  # Header row
+            cell.fill = secondary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
         
-        # Write 'Top Activities' DataFrame to Excel
-        top_rated_activities.to_excel(writer, sheet_name='Top Activities', index=False, startrow=4)
+        # Bold the metadata keys (first column in the first few rows)
+        for row in range(len(metadata_df)):
+            cell = worksheet.cell(row=row + 6, column=1)  # +1 to account for 1-based index
+            cell.font = Font(bold=True)
+            cell.fill = primary_fill
+            cell.border = thin_border
+        
+        """ Top Rated Activities """
+        top_rated_activities.to_excel(writer, sheet_name='Top Activities', index=False, startrow=14)
         worksheet = writer.sheets['Top Activities']
+        # Write metadata for 'Top Rated Records'
+        metadata = {
+            'Total Activities': dict_statistics['top_rated']['count'],
+            'Average Rating': dict_statistics['top_rated']['rating'],
+            'Average Duration': dict_statistics['top_rated']['duration'],
+            'Participation Rate (%)': dict_statistics['top_rated']['participation_rate'],
+            'Attendance Rate (%)': dict_statistics['top_rated']['attendance_rate'],
+            'No-Show Rate (%)': dict_statistics['top_rated']['no_show_rate'],
+            'Volunteer Rate (%)': dict_statistics['top_rated']['volunteer_rate']
+        }
+        metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
+        
+        # Write metadata to the sheet without headers
+        metadata_df.to_excel(writer, sheet_name='Top Activities', index=False, startrow=5, header=False)
         adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=5, column=1, value="Statistics")
+        text_cell.font = Font(bold=True, size=14)
+        text_cell = worksheet.cell(row=14, column=1, value="Records")
+        text_cell.font = Font(bold=True, size=14)
+        
         text_cell = worksheet.cell(row=1, column=1, value="Top Activities")
         text_cell.font = Font(bold=True, size=14)
         text_cell = worksheet.cell(row=2, column=1, value="Top 20 activities, based on highest average user ratings.")
@@ -373,9 +461,16 @@ def get_insights():
         text_cell.font = Font(italic=True)
         
         # Apply formatting for 'Top Activities'
-        for cell in worksheet[5]:  # Header row
-            cell.fill = primary_fill
+        for cell in worksheet[15]:  # Header row
+            cell.fill = secondary_fill
             cell.font = Font(bold=True)
+            cell.border = thin_border
+        
+        # Bold the metadata keys (first column in the first few rows)
+        for row in range(len(metadata_df)):
+            cell = worksheet.cell(row=row + 6, column=1)  # +1 to account for 1-based index
+            cell.font = Font(bold=True)
+            cell.fill = primary_fill
             cell.border = thin_border
         
         # Loop over each activity in dict_activities
@@ -448,12 +543,13 @@ def get_insights():
                 cell.fill = secondary_fill
                 cell.border = thin_border
 
-    # Update response
+    """ Update response """
     with open(export_filename, 'rb') as file:
         encoded_string = base64.b64encode(file.read()).decode('utf-8')
     
     response['status'] = True
     response['data'] = encoded_string
+    response['statistics'] = dict_statistics
     response['message'] = "Successfully generated insights"
     
     # Email organisation
