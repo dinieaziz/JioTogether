@@ -9,12 +9,13 @@ import * as fs from "fs";
 import crypto from 'crypto';
 
 const PROTO_PATH = "proto/user.proto";
-const SERVER_IP = "0.0.0.0";
-const PORT = 5001;
+const SERVER_IP = process.env.SERVER_IP;
+const PORT = process.env.USER_PORT;
 
 const privateKey = fs.readFileSync("/opt/app-root/src/tls/tls.key");
 const certificate = fs.readFileSync("/opt/app-root/src/tls/tls.crt");
 const ca = fs.readFileSync("/opt/app-root/src/tls/ca.crt");
+
 const credentials = grpc.ServerCredentials.createSsl(
   ca,
   [{ cert_chain: certificate, private_key: privateKey }],

@@ -3,8 +3,8 @@ import mongodb from 'mongodb';
 import { MongoClient } from 'mongodb';
 
 // Establish a MongoDB connection using Mongoose
-const MONGOURI = 'mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net';
-const DBNAME = 'tanzu';
+const MONGOURI = proces.env.DB_URL;
+const DBNAME = process.env.DATABASE;
 
 // MongoDB initialisation
 const client = new MongoClient(MONGOURI);

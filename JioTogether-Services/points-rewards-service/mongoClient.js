@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
 
 // Establish a MongoDB connection using Mongoose
-const MONGOURI = 'mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net';
-const DBNAME = 'tanzu';
-const USER_COLLECTION = 'User';
-const REWARD_COLLECTION = 'Reward';
-const USERREWARD_COLLECTION = 'UserReward';
+const MONGOURI =  process.env.DB_URL;
+const DBNAME = process.env.DATABASE;
+const USER_COLLECTION = process.env.USER_COLLECTION;
+const REWARD_COLLECTION = process.env.REWARD_COLLECTION;
+const USERREWARD_COLLECTION = process.env.USERREWARD_COLLECTION;
 
 export const connectDB = async () => {
   try {

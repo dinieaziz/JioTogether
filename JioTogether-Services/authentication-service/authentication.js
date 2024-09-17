@@ -8,9 +8,9 @@ import crypto from 'crypto';
 import * as fs from 'fs';
 
 const PROTO_PATH = "proto/auth.proto";
-const SERVER_IP = "0.0.0.0";
-const PORT = 5000;
-const JWT_SECRET = "abangbongba"; /* To be stored in Openshift Secrets */
+const SERVER_IP = process.env.SERVER_IP;
+const PORT = process.env.AUTHENTICATION_PORT;
+const JWT_SECRET = process.env.JWT_SECRET; /* To be stored in Openshift Secrets */
 
 const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
 const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
