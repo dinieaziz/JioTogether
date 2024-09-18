@@ -1,5 +1,5 @@
 # Functions and variables shared by all programs in the folder
-import datetime, smtplib, threading, redis, json, random
+import datetime, smtplib, threading, redis, json, random, pymongo
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
@@ -23,10 +23,6 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], a
     # Add CC recipients if provided
     if cc_emails:
         msg['Cc'] = ', '.join(cc_emails)
-
-    # Add BCC recipients if provided
-    if bcc_emails:
-        msg['Bcc'] = ', '.join(bcc_emails)
 
     # Set email footer
     email_footer = f"<br><br><hr><p><i>An automated message sent by JioTogether on {datetime.datetime.now().strftime('%a %d %b %Y %H:%M:%S')}</i></p>"
@@ -100,11 +96,25 @@ def listen_for_new_entries():
             message = message.replace('\n', '<br>')
             print("Detected new entry!", request)
             
-            # Create a thread to send the email
-            email_thread = threading.Thread(
-                target=send_email, 
-                args=(recipient, subject, message)
-            )
-            email_thread.start()
+            if(recipient == '*'):
+                # Send to all recipients
+                # Connect to MongoDB
+                mongo_client = pymongo.MongoClient(CONN_URL)
+                db = mongo_client[DATABASE]
+                user_emails = [str(user["email"]) for user in db.User.find({"role": 1})]
+                user_emails = ['ptrpfa@gmail.com', '2200959@sit.singaporetech.edu.sg']
+                # Create a thread to send the email
+                email_thread = threading.Thread(
+                    target=send_email, 
+                    args=(SOURCE_EMAIL, subject, message),
+                    kwargs={'bcc_emails': user_emails}
+                )
+            else:
+                # Create a thread to send the email
+                email_thread = threading.Thread(
+                    target=send_email, 
+                    args=(recipient, subject, message)
+                )
             client.delete(redis_key)
+            email_thread.start()
             print(f"Server active threads: {threading.active_count()}")
