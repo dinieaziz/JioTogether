@@ -62,7 +62,7 @@ server.addService(activityProto.activity.ActivityService.service, {
           .then((uploadedFileNames) => {
             // Update the media field with the uploaded file names
             newActivity.media = uploadedFileNames;
-            console.log('Files uploaded successfully');	
+            console.log(uploadedFileNames);	
           })
           .catch(err => {
               console.error('Upload error:', err);

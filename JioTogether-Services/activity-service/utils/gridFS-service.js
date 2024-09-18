@@ -81,7 +81,8 @@ export async function bucket_downloadImageToBuffer(fileNames) {
         // Wait for all files to download
         const downloadedFiles = await Promise.all(downloadPromises);
         console.log('File downloaded successfully');
-        
+        console.log(downloadedFiles);
+
         return downloadedFiles;
     } catch (err) {
         console.error('Failed to download images:', err);
