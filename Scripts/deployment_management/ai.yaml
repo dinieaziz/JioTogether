@@ -15,7 +15,7 @@ metadata:
     app.kubernetes.io/instance: ai-service
     app.kubernetes.io/name: ai-service
     app.kubernetes.io/part-of: JioTogether-app
-    app.openshift.io/runtime: nodejs
+    app.openshift.io/runtime: python
     app.openshift.io/runtime-namespace: sit
 spec:
   replicas: 1
