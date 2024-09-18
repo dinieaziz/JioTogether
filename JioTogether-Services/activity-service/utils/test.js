@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { bucket_uploadImage } from './gridFS-service.js';
+import { bucket_uploadImage, bucket_downloadImageToBuffer } from './gridFS-service.js';
 
 // Test function to download a file from GridFS
 async function testUploadFile() {
@@ -15,8 +15,8 @@ async function testUploadFile() {
         ];
         
         bucket_uploadImage(filesToUpload, '200', 'Dockerfile')	
-            .then(() => {
-                console.log('Files uploaded successfully');
+            .then((uploadedFileNames) => {
+                console.log(uploadedFileNames);
                 process.exit(0); // Exit only after the files are uploaded
             })
             .catch(err => {
@@ -28,5 +28,10 @@ async function testUploadFile() {
     }
 }
 
+async function testDownloadFile() {
+    const media = [ 'meow.png', 'meow.png' ];
+    const mediaBuffers = await bucket_downloadImageToBuffer(media);
+}
+
 // Run the test
-testUploadFile();
+testDownloadFile();
