@@ -133,14 +133,11 @@
       "fullname": "*Full Name",
       "email": "*Email",
       "password": "*Password",
-      "confirm": "*Confirm Password",
       "error": {
         "fullname": "Please enter your full name",
         "email": "Please enter your email",
         "validemail": "Please enter a valid email",
-        "password": "Please enter your password",
-        "confirm": "Please confirm your password",
-        "match": "Passwords do not match"
+        "password": "Please enter your password"
       }
     }
   },
@@ -158,8 +155,8 @@
     "form": {
       "title": "Final Details...",
       "referral": "Referral Code",
-      "contact": "Contact number",
-      "dob": "Date of Birth",
+      "contact": "*Contact number",
+      "dob": "*Date of Birth",
       "complete": "Registration complete!",
       "error": {
         "contact": "Please enter your contact number",
