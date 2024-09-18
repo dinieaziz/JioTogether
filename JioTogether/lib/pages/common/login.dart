@@ -63,13 +63,15 @@ class _LoginPageState extends State<LoginPage> {
       if (role == 0) return;
 
       // Navigate to the
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                role == 1 ? const ActivityListPage() : const DashboardPage()),
-        (Route<dynamic> route) => false,
-      );
+      if (mounted) {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  role == 1 ? const ActivityListPage() : const DashboardPage()),
+          (Route<dynamic> route) => false,
+        );
+      }
     }
   }
 
