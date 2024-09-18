@@ -1,5 +1,5 @@
-import 'dart:io';
 import 'package:flutter/services.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -13,8 +13,6 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
 import 'dart:convert';
-import 'dart:typed_data';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
@@ -119,7 +117,6 @@ class ActivityCard extends StatelessWidget {
   final String endTime;
   final List<String> media;
   final List<String> tags;
-  final double distance;
   final String organiserId;
   final String description;
   final void Function(
@@ -137,24 +134,27 @@ class ActivityCard extends StatelessWidget {
       List<String> tags,
       String organiserId,
       String description) onClick;
+  final double? distance;
 
-  const ActivityCard(
-      {required this.id,
-      required this.name,
-      required this.location,
-      required this.postalCode,
-      required this.noParticipant,
-      required this.noVolunteers,
-      required this.startDate,
-      required this.endDate,
-      required this.startTime,
-      required this.endTime,
-      this.media = const [],
-      this.tags = const [],
-      required this.distance,
-      required this.onClick,
-      required this.organiserId,
-      required this.description});
+  const ActivityCard({
+    super.key,
+    required this.id,
+    required this.name,
+    required this.location,
+    required this.postalCode,
+    required this.noParticipant,
+    required this.noVolunteers,
+    required this.startDate,
+    required this.endDate,
+    required this.startTime,
+    required this.endTime,
+    this.media = const [],
+    this.tags = const [],
+    required this.onClick,
+    required this.organiserId,
+    required this.description,
+    this.distance,
+  });
 
   String formatDate(String dateStr) {
     try {
@@ -192,7 +192,10 @@ class ActivityCard extends StatelessWidget {
     final imageBytes = media.isNotEmpty && media.first.isNotEmpty
         ? decodeBase64(media.first)
         : null;
-    return InkWell(
+    return Card(
+      margin: const EdgeInsets.only(bottom: 20),
+      color: const Color(0xFFFFFEFD),
+      child: InkWell(
         onTap: () => onClick(
             id,
             name,
@@ -208,76 +211,79 @@ class ActivityCard extends StatelessWidget {
             tags,
             organiserId,
             description),
-        child: Card(
-          color: const Color(0xFFFFFEFD),
-          child: Container(
-            width: double.infinity,
-            padding:
-                const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
-            child: Row(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8.0),
-                  child: imageBytes != null
-                      ? Image.memory(
-                          imageBytes,
-                          height: 80,
-                          width: 80,
-                          fit: BoxFit.cover,
-                        )
-                      : Image.asset(
-                          'assets/activity_image.png',
-                          height: 80,
-                          width: 80,
-                          fit: BoxFit.cover,
-                        ),
+        splashColor: const Color(0xFFAEAEAE),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8.0),
+                child: imageBytes != null
+                    ? Image.memory(
+                        imageBytes,
+                        height: 100,
+                        width: 100,
+                        fit: BoxFit.cover,
+                      )
+                    : Image.asset(
+                        'assets/activity_image.png',
+                        height: 100,
+                        width: 100,
+                        fit: BoxFit.cover,
+                      ),
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: const Color(0xFFFF3F25),
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      location,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: const Color(0xFF0C1619),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${formatDate(startDate)}\n${formatTime(startTime)} - ${formatTime(endTime)}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: const Color(0xFF0C1619),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    distance?.isNaN ?? true
+                        ? const SizedBox()
+                        : Text(
+                            '${distance?.toStringAsFixed(2)} km away',
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Colors.grey,
+                                    ),
+                          ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        name,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: const Color(0xFFFF3F25),
-                              fontWeight: FontWeight.w500,
-                            ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        location,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: const Color(0xFF0C1619),
-                              fontWeight: FontWeight.w500,
-                              fontSize: 14,
-                            ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${formatDate(startDate)}\n${formatTime(startTime)} - ${formatTime(endTime)}',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: const Color(0xFF0C1619),
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
-                            ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${distance.toStringAsFixed(2)} km away',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.grey,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }
 
@@ -295,7 +301,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
   String? _name;
   bool _isLoading = true;
-  List<ActivityCard> _cards = [];
+  List<Stack> _cards = [];
   bool _locationServiceEnabled = false;
 
   @override
@@ -348,11 +354,15 @@ class _ActivityListPageState extends State<ActivityListPage> {
   }
 
   Future<Activities?> _fetchActivities() async {
-    List<ActivityCard> cards = [];
+    if (mounted) {
+      setState(() {
+        _isLoading = true;
+      });
+    }
+    List<Stack> cards = [];
 
     try {
-      print('Fetching activities');
-
+      userId = await getUserId();
       ClientChannel channel = await createActivityChannel();
       ActivityService activityService = ActivityService(channel);
       Activities allActivities = await activityService.findAllActivities();
@@ -360,10 +370,28 @@ class _ActivityListPageState extends State<ActivityListPage> {
       final activitiesList = allActivities.activities;
 
       Position currentPosition = await _getCurrentLocation();
-      print(currentPosition);
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
-        print('Data fetched from MongoDB: $activityData');
+        final userActivity = await activityService.findAllUserActivities(
+            activityid: activityData.id, userid: userId);
+
+        String displayStatus = "";
+        Color pillColor = Colors.grey;
+
+        if (userActivity.useractivities.isNotEmpty) {
+          displayStatus = userActivity.useractivities.first.status == 1
+              ? "RSVPed"
+              : userActivity.useractivities.first.status == 2
+                  ? "Volunteer"
+                  : "Registered";
+
+          pillColor = userActivity.useractivities.first.status == 1
+              ? const Color(0xFFBCF2BA)
+              : userActivity.useractivities.first.status == 2
+                  ? const Color(0xFFD9D9D9)
+                  : const Color(0xFFFFA6A6);
+        }
+
         Activity activity = Activity(
             id: activityData.id,
             name: activityData.name,
@@ -378,8 +406,8 @@ class _ActivityListPageState extends State<ActivityListPage> {
             locationLine1: activityData.locationline1,
             locationLine2: activityData.locationline2,
             locationPostal: activityData.locationpostal,
-            media: activityData.media ?? [],
-            tags: activityData.tags ?? [],
+            media: activityData.media,
+            tags: activityData.tags,
             organiserid: activityData.organiserid);
 
         // Get the coordinates of the activity based on postal code
@@ -395,55 +423,42 @@ class _ActivityListPageState extends State<ActivityListPage> {
         );
         double distanceInKm = distanceInMeters / 1000;
         // Create ActivityCard widgets using the fetched data
-        cards.add(
-          ActivityCard(
-            id: activity.id,
-            name: activity.name,
-            location: "${activity.locationLine1}, ${activity.locationLine2}",
-            postalCode: activity.locationPostal,
-            noParticipant: activity.noParticipant,
-            noVolunteers: activity.noVolunteers,
-            startDate: activity.startDate,
-            endDate: activity.endDate,
-            startTime: activity.startTime,
-            endTime: activity.endTime,
-            media: activity.media,
-            tags: activity.tags,
-            distance: distanceInKm,
-            organiserId: activity.organiserid,
-            description: activity.description,
-            onClick: (id,
-                name,
-                location,
-                postalCode,
-                noParticipant,
-                noVolunteers,
-                startDate,
-                endDate,
-                startTime,
-                endTime,
-                media,
-                tags,
-                organiserid,
-                description) {
-              print('Activity clicked:');
-              print('ID: $id');
-              print('Name: $name');
-              print('Location: $location');
-              print('Postal Code: $postalCode');
-              print('Number of Participants: $noParticipant');
-              print('Number of Volunteers: $noVolunteers');
-              print('Start Date: $startDate');
-              print('End Date: $endDate');
-              print('Start Time: $startTime');
-              print('End Time: $endTime');
-              print('Media: $media');
-              print('Tags from list page: $tags');
-              print('Organiser ID: $organiserid');
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ActivityDetailsPage(
+        cards.add(Stack(
+          children: [
+            ActivityCard(
+              id: activity.id,
+              name: activity.name,
+              location: "${activity.locationLine1}, ${activity.locationLine2}",
+              postalCode: activity.locationPostal,
+              noParticipant: activity.noParticipant,
+              noVolunteers: activity.noVolunteers,
+              startDate: activity.startDate,
+              endDate: activity.endDate,
+              startTime: activity.startTime,
+              endTime: activity.endTime,
+              media: activity.media,
+              tags: activity.tags,
+              distance: distanceInKm,
+              organiserId: activity.organiserid,
+              description: activity.description,
+              onClick: (id,
+                  name,
+                  location,
+                  postalCode,
+                  noParticipant,
+                  noVolunteers,
+                  startDate,
+                  endDate,
+                  startTime,
+                  endTime,
+                  media,
+                  tags,
+                  organiserid,
+                  description) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ActivityDetailsPage(
                       id: id,
                       name: name,
                       location: location,
@@ -457,19 +472,52 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       media: media,
                       tags: tags,
                       organiserId: organiserid,
-                      description: description),
-                ),
-              );
-            },
-          ),
-        );
+                      description: description,
+                    ),
+                  ),
+                );
+              },
+            ),
+            displayStatus.isEmpty
+                ? const SizedBox()
+                : Align(
+                    alignment: Alignment.topRight,
+                    child: Container(
+                      margin: const EdgeInsets.only(right: 18),
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(8),
+                            bottomRight: Radius.circular(8)),
+                        color: pillColor,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 3),
+                      child: Text(
+                        translate(displayStatus),
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                                fontSize: 12,
+                                color: Theme.of(context).colorScheme.onPrimary),
+                      ),
+                    ),
+                  ),
+          ],
+        ));
       }
       // Sort the activities by distance
-      cards.sort((a, b) => a.distance.compareTo(b.distance));
+      cards.sort((a, b) {
+        ActivityCard activityCardA = a.children.first as ActivityCard;
+        ActivityCard activityCardB = b.children.first as ActivityCard;
+
+        // Compare the distance property
+        return activityCardA.distance!.compareTo(activityCardB.distance!);
+      });
       // Set the state with the fetched activities and stop loading
       if (mounted) {
         setState(() {
-          _cards = List<ActivityCard>.from(cards);
+          _cards = List<Stack>.from(cards);
           _isLoading = false;
         });
       }
@@ -487,7 +535,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
   Future<void> _checkLoginStatus() async {
     userId = await getUserId();
-    List<ActivityCard> cards = [];
 
     if (userId == null) {
       // Navigate to the LoginPage and clear the navigation stack
@@ -510,114 +557,91 @@ class _ActivityListPageState extends State<ActivityListPage> {
     }
 
     // Get nearby activites available
-    Activities? activities = await _fetchActivities();
-
-    if (activities == null) {
-      // No activities
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    } else {
-      for (int i = activities.activities.length - 1; i >= 0; i--) {
-        ProtoActivity activity = activities.activities[i];
-
-        print(activity.name);
-        String location = activity.locationname;
-
-        // cards.add(
-        //   ActivityCard(
-        //     name: activity.name,
-        //     location: activity.locationname,
-        //     startDate: activity.startdate,
-        //     startTime: activity.starttime,
-        //     endTime: activity.endtime,
-        //     organiser: activity.organiser,
-        //   ),
-        // );
-      }
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-          _cards = cards;
-        });
-      }
-    }
+    await _fetchActivities();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
         child: TopNav(
-          action: "Logout",
+          action: "Profile",
           secondaryAction: "My Rewards",
         ),
       ),
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+      body: RefreshIndicator(
+        edgeOffset: 158.0,
+        onRefresh: _fetchActivities,
+        child: Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
           ),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Text(
-              "Hi $_name",
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary, fontSize: 38),
-            ),
-            Text(
-              "What activity would you like to participate in?",
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary, fontSize: 20),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              "Nearby Activities",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
-            _isLoading
-                ? Expanded(
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const CircularProgressIndicator(),
-                          const SizedBox(height: 16),
-                          Text(
-                            "Finding nearest activities near you",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: Colors.grey,
-                                  fontSize: 16,
-                                ),
-                          ),
-                        ],
+          padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                "${translate("home.title")}$_name",
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 38),
+              ),
+              Text(
+                translate("home.message"),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 20),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                translate("home.nearby"),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              _isLoading
+                  ? Expanded(
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const CircularProgressIndicator(),
+                            const SizedBox(height: 16),
+                            Text(
+                              translate("home.finding"),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Colors.grey,
+                                    fontSize: 16,
+                                  ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            ..._cards,
+                            const SizedBox(height: 50),
+                          ],
+                        ),
                       ),
                     ),
-                  )
-                : Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: _cards,
-                      ),
-                    ),
-                  ),
-          ],
+            ],
+          ),
         ),
       ),
     );

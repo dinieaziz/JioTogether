@@ -1,3 +1,4 @@
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -41,7 +42,7 @@ class _ContactPageState extends State<ContactPage> {
   String? _email;
   String _currentTab = 'about';
 
-  List<ActivityCard> _activities = [];
+  List<Stack> _activities = [];
 
   @override
   void initState() {
@@ -84,60 +85,111 @@ class _ContactPageState extends State<ContactPage> {
 
   Future<void> _fetchActivities() async {
     try {
-      print('Fetching activities');
       ClientChannel channel = await createActivityChannel();
       Activities activities = await ActivityService(channel)
           .findAllActivities(organiserid: widget.organisationId);
 
       final activitiesList = activities.activities;
 
-      List<ActivityCard> cards = [];
+      List<Stack> cards = [];
 
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
+        final userActivity = await ActivityService(channel)
+            .findAllUserActivities(
+                activityid: activityData.id, userid: await getUserId());
+
+        String displayStatus = "";
+        Color pillColor = Colors.grey;
+
+        if (userActivity.useractivities.isNotEmpty) {
+          displayStatus = userActivity.useractivities.first.status == 1
+              ? "RSVPed"
+              : userActivity.useractivities.first.status == 2
+                  ? "Volunteer"
+                  : "Registered";
+
+          pillColor = userActivity.useractivities.first.status == 1
+              ? const Color(0xFFBCF2BA)
+              : userActivity.useractivities.first.status == 2
+                  ? const Color(0xFFD9D9D9)
+                  : const Color(0xFFFFA6A6);
+        }
+
         cards.add(
-          ActivityCard(
-              id: activityData.id,
-              name: activityData.name,
-              location:
-                  "${activityData.locationline1}, ${activityData.locationline2}",
-              postalCode: activityData.locationpostal,
-              noParticipant: activityData.noparticipants,
-              noVolunteers: activityData.novolunteers,
-              startDate: activityData.startdate,
-              endDate: activityData.enddate,
-              startTime: activityData.starttime,
-              endTime: activityData.endtime,
-              media: activityData.media,
-              onClick: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ActivityDetailsPage(
-                      id: activityData.id,
-                      name: activityData.name,
-                      location: activityData.locationname,
-                      postalCode: activityData.locationpostal,
-                      noParticipant: activityData.noparticipants,
-                      noVolunteers: activityData.novolunteers,
-                      startDate: activityData.startdate,
-                      endDate: activityData.enddate,
-                      startTime: activityData.starttime,
-                      endTime: activityData.endtime,
-                      media: activityData.media,
-                      tags: activityData.tags,
-                      organiserId: widget.organisationId,
-                      description: activityData.description,
+          Stack(
+            children: [
+              ActivityCard(
+                id: activityData.id,
+                name: activityData.name,
+                location:
+                    "${activityData.locationline1}, ${activityData.locationline2}",
+                postalCode: activityData.locationpostal,
+                noParticipant: activityData.noparticipants,
+                noVolunteers: activityData.novolunteers,
+                startDate: activityData.startdate,
+                endDate: activityData.enddate,
+                startTime: activityData.starttime,
+                endTime: activityData.endtime,
+                media: activityData.media,
+                onClick: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ActivityDetailsPage(
+                        id: activityData.id,
+                        name: activityData.name,
+                        location: activityData.locationname,
+                        postalCode: activityData.locationpostal,
+                        noParticipant: activityData.noparticipants,
+                        noVolunteers: activityData.novolunteers,
+                        startDate: activityData.startdate,
+                        endDate: activityData.enddate,
+                        startTime: activityData.starttime,
+                        endTime: activityData.endtime,
+                        media: activityData.media,
+                        tags: activityData.tags,
+                        organiserId: widget.organisationId,
+                        description: activityData.description,
+                      ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                },
+              ),
+              displayStatus.isEmpty
+                  ? const SizedBox()
+                  : Align(
+                      alignment: Alignment.topRight,
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 18, top: 4),
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(8),
+                              bottomRight: Radius.circular(8)),
+                          color: pillColor,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 4),
+                        child: Text(
+                          translate(displayStatus),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                  fontSize: 12,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
+                        ),
+                      ),
+                    ),
+            ],
+          ),
         );
       }
       // Set the state with the fetched activities and stop loading
       if (mounted) {
         setState(() {
-          _activities = List<ActivityCard>.from(cards);
+          _activities = List<Stack>.from(cards);
         });
       }
     } catch (e) {
@@ -151,14 +203,10 @@ class _ContactPageState extends State<ContactPage> {
 
   Future<void> _fetchOrganisationData() async {
     try {
-      print('Fetching organisation data');
       ClientChannel channel = await createUserChannel();
 
       ProtoUser organisation =
           await UserService(channel).findOneUser(id: widget.organisationId);
-      print(organisation.firstname);
-
-      print('Organisation data fetched: ${organisation.firstname}');
 
       // Format description
       ContactDescription contactDescription =
@@ -212,13 +260,14 @@ class _ContactPageState extends State<ContactPage> {
                 child: SizedBox(width: 10),
               ),
               TextSpan(
-                  text: text,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        decoration:
-                            onTap == null ? null : TextDecoration.underline,
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        fontSize: 18,
-                      )),
+                text: text,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      decoration:
+                          onTap == null ? null : TextDecoration.underline,
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 18,
+                    ),
+              ),
             ],
           ),
         ),
@@ -259,9 +308,8 @@ class _ContactPageState extends State<ContactPage> {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  Container(
-                      child: IntrinsicHeight(
-                          child: Row(
+                  IntrinsicHeight(
+                      child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       GestureDetector(
@@ -283,7 +331,7 @@ class _ContactPageState extends State<ContactPage> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 18, vertical: 12),
                           child: Text(
-                            "About",
+                            translate("contact.about.title"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -320,7 +368,7 @@ class _ContactPageState extends State<ContactPage> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 18, vertical: 12),
                           child: Text(
-                            "Events",
+                            translate("contact.events.title"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -335,11 +383,11 @@ class _ContactPageState extends State<ContactPage> {
                         ),
                       ),
                     ],
-                  ))),
+                  )),
                   if (_currentTab == 'about') ...[
                     const SizedBox(height: 38),
                     Text(
-                      'Talk to someone',
+                      translate("contact.about.talk"),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onPrimary,
                           fontWeight: FontWeight.bold,
@@ -382,11 +430,11 @@ class _ContactPageState extends State<ContactPage> {
                             launchUrlString("mailto:$_email");
                           }),
                   ] else ...[
-                    if (_activities.length == 0) ...[
+                    if (_activities.isEmpty) ...[
                       const Spacer(flex: 1),
                       Center(
                         child: Text(
-                          "No upcoming activites!",
+                          translate("contact.events.noupcoming"),
                           style: Theme.of(context)
                               .textTheme
                               .bodyLarge

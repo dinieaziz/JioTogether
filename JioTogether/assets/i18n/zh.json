@@ -16,26 +16,77 @@
     }
   },
   "nav": {
-    "rewards": "我的奖励",
+    "my rewards": "我的奖励",
+    "profile": "个人资料",
     "home": "首页",
     "logout": "登出",
+    "close": "关闭",
     "cancel": "取消"
   },
   "home": {
     "title": "您好 ",
     "message": "您想参加什么活动？",
-    "nearby": "附近的活动"
+    "nearby": "附近的活动",
+    "finding": "正在寻找您附近的活动"
+  },
+  "details": {
+    "by": "由",
+    "about": "关于此活动",
+    "date": "日期和时间",
+    "location": "地点",
+    "tags": "标签",
+    "map": "查看地图",
+    "dialog": {
+      "cancelsuccess": {
+        "title": "预订取消",
+        "message": "您的预订已成功取消！"
+      },
+      "cancelerror": {
+        "title": "错误",
+        "message": "取消预订失败。请稍后再试。"
+      },
+      "volunteersuccess": {
+        "title": "志愿者注册成功",
+        "message": "您已成功注册为志愿者！"
+      },
+      "rsvpsuccess": {
+        "title": "RSVP成功",
+        "message": "您已成功回复参加此活动！"
+      },
+      "actionerror": {
+        "title": "错误",
+        "message": "执行操作失败。请稍后再试。"
+      }
+    },
+    "cta": {
+      "rsvp": "RSVP",
+      "volunteer": "志愿者",
+      "registerattendance": "注册出席",
+      "cancel": "取消预订",
+      "registered": "已注册"
+    }
   },
   "rewards": {
     "title": "奖励",
     "message": "用您的积分兑换奖励！",
     "current": "当前积分",
     "qr": "我的二维码",
-    "redeemable": "可兑换的奖励",
+    "redeemable": {
+      "title": "可兑换奖励",
+      "points": "积分",
+      "of": "的",
+      "available": "可用",
+      "insufficient": "(积分不足)",
+      "status": {
+        "redeemed": "已兑换",
+        "pending": "待处理",
+        "expired": "已过期"
+      }
+    },
     "myrewards": {
       "title": "我的奖励",
       "status": {
-        "redeemed": "已兑换",
+        "claimed": "已兑换",
         "pending": "待处理",
         "expired": "已过期"
       },
@@ -45,14 +96,12 @@
     "history": {
       "title": "我的积分记录",
       "status": {
+        "Redemption": "兑换",
         "Participant": "参与者",
         "Volunteer": "志愿者",
         "Review": "评价"
       }
-    },
-    "points": "积分",
-    "of": "的",
-    "available": "可用"
+    }
   },
   "contact": {
     "about": {
@@ -63,7 +112,8 @@
     "events": {
       "title": "活动",
       "upcoming": "即将举行的活动",
-      "past": "往期活动"
+      "past": "往期活动",
+      "noupcoming": "没有即将举行的活动！"
     }
   },
   "login": {
@@ -134,6 +184,7 @@
     "registerattendance": "注册出席",
     "registered": "已注册",
     "redeem": "兑换",
-    "ok": "确定"
+    "ok": "确定",
+    "continue": "继续"
   }
 }

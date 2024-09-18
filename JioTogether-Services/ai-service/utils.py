@@ -1,7 +1,7 @@
 # Functions and variables shared by all programs in the folder
-import pickle, os, json, hashlib, re, requests, uuid, zipfile
-import datetime
-import smtplib
+import pickle, os, json, hashlib, re, requests, uuid, zipfile, datetime, smtplib, threading
+import matplotlib
+import matplotlib.pyplot as plt
 from config import *
 from openpyxl import Workbook
 from openpyxl.styles import Font, Border, Side, PatternFill, Alignment
@@ -11,6 +11,8 @@ from email.mime.base import MIMEBase
 from email import encoders
 from email.header import Header
 from email.utils import formataddr
+from collections import Counter
+from wordcloud import WordCloud
 
 """ Functions """
 # Function to serialise an object into a pickle file
@@ -72,13 +74,24 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], a
             all_recipients.extend(bcc_emails)
         server.sendmail(SOURCE_EMAIL, all_recipients, text)
         email_sent = True
+        # Close server regardless of whether the email was sent successfully or not
+        server.quit()
     except Exception as error:
         print(f"Error sending email: {error}")  # Log the error for debugging
         email_sent = False
     finally:
-        # Close server regardless of whether the email was sent successfully or not
-        server.quit()
         return email_sent
+
+# Function to send an email asynchronously
+def send_email_async(recipient_email, subject, message, file, file_name):    
+    # Create a thread to send the email
+    email_thread = threading.Thread(
+        target=send_email, 
+        args=(recipient_email, subject, message),
+        kwargs={'attachment_file': file, 'file_name': file_name}
+    )
+    email_thread.start()
+    print(f"Server active threads: {threading.active_count()}")
     
 # Function to calculate the SHA256 hash of a file or string
 def get_hash(object):
@@ -120,6 +133,29 @@ def upload_asset(input, description):
 
     response.raise_for_status()
     return uuid.UUID(asset_id)
+
+# Function to extract hours and minutes
+def extract_duration(duration):
+    hours, minutes = 0, 0
+    parts = duration.split()
+    for part in parts:
+        if 'h' in part:
+            hours = int(part.replace('h', ''))
+        elif 'm' in part:
+            minutes = int(part.replace('m', ''))
+    return hours, minutes
+
+# Function to compute statistics
+def compute_statistics(df):
+    activities = len(df)
+    participation_rate = float(df['participation_rate'].mean().round(2))
+    attendance_rate = float(df['attendance_rate'].mean().round(2))
+    no_show_rate = float(df['no_show_rate'].mean().round(2))
+    volunteer_rate = float(df['volunteer_rate'].mean().round(2))
+    rating = float(df['rating'].mean().round(2))
+    total_mins = float((df['hours'].mean().round(2) * 60) + df['minutes'].mean().round(2))
+    duration = f"{int(total_mins // 60)} hour{'s' if (total_mins // 60) > 0 else ''} {int(total_mins % 60)} minute{'s' if (int(total_mins % 60)) > 0 else ''}"
+    return {'count': activities, 'participation_rate': participation_rate, 'attendance_rate': attendance_rate, 'no_show_rate': no_show_rate, 'volunteer_rate': volunteer_rate, 'rating': rating, 'duration': duration}
 
 # Function to adjust cell width for excel sheets
 def adjust_sheet_width(worksheet):

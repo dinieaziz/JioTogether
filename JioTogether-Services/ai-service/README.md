@@ -2,16 +2,12 @@
 The AI service provides a suite of machine learning enabled services, including:
 - Activity Parsing
     - Automated extraction of activity fields from an image of an event invitation
-- User Parsing (TO BE ADDED)
-    - Automated extraction of user fields from an image of an identity document
 - Analytics
     - Provides insights on organised activities, user rates and rewards to organisations
 
 This microservice is deployed using a Python Flask server, with the following exposed endpoints:
 - `/parse-activity` 
     - Endpoint used to parse an activity
-- `/parse-user`
-    - Endpoint used to parse a user
 - `/get-insights` 
     - Endpoint used to get insights for activities, users and rewards
     
@@ -154,7 +150,7 @@ README.md (this file)
     ```
     # Configurations
     FLASK_HOST = "0.0.0.0"                              # Flask host (listen on all network interfaces to accept incoming connections from any IP address, change to your intended IP address if any)
-    FLASK_PORT = "5005"                                 # Flask port (change this to your intended exposed port)
+    FLASK_PORT = "8080"                                 # Flask port (change this to your intended exposed port)
     FLASK_THREADED = True                               # Flask threaded option (should be enabled for better performance)
     FLASK_DEBUG = True                                  # Flask debug option (should set to False on production environments)
     ```
@@ -170,7 +166,7 @@ README.md (this file)
     ```
     # Configurations
     FLASK_HOST = "0.0.0.0"                              # Flask host (listen on all network interfaces to accept incoming connections from any IP address, change to your intended IP address if any)
-    FLASK_PORT = "5005"                                 # Flask port (change this to your intended exposed port)
+    FLASK_PORT = "8080"                                 # Flask port (change this to your intended exposed port)
     FLASK_THREADED = True                               # Flask threaded option (should be enabled for better performance)
     FLASK_DEBUG = True                                  # Flask debug option (should set to False on production environments)
     ```
@@ -181,10 +177,10 @@ README.md (this file)
 4. Run the `ai-service` container using the following command:
     ```
     # For an interactive terminal to view output
-    sudo docker run -it --name classifier --rm -p 5005:5005 ai-service
+    sudo docker run -it --name classifier --rm -p 8080:8080 ai-service
 
     # Detached mode
-    sudo docker run -d --name classifier --rm -p 5005:5005 ai-service
+    sudo docker run -d --name classifier --rm -p 8080:8080 ai-service
     ```
 
     Ensure that the `host:container` exposed port is configured as desired. You need to take note of which port is exposed by the host and the address of the host machine, for communications with the edge client devices. 

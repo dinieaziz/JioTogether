@@ -16,26 +16,77 @@
     }
   },
   "nav": {
-    "rewards": "My Rewards",
+    "my rewards": "My Rewards",
+    "profile": "Profile",
     "home": "Home",
     "logout": "Logout",
+    "close": "Close",
     "cancel": "Cancel"
   },
   "home": {
     "title": "Hi ",
     "message": "What activity would you like to participate in?",
-    "nearby": "Nearby Activities"
+    "nearby": "Nearby Activities",
+    "finding": "Finding nearest activities near you"
+  },
+  "details": {
+    "by": "By",
+    "about": "About This Event",
+    "date": "Date and Time",
+    "location": "Location",
+    "tags": "Tags",
+    "map": "View Map",
+    "dialog": {
+      "cancelsuccess": {
+        "title": "Reservation Cancelled",
+        "message": "Your reservation has been cancelled successfully!"
+      },
+      "cancelerror": {
+        "title": "Error",
+        "message": "Failed to cancel the reservation. Please try again later."
+      },
+      "volunteersuccess": {
+        "title": "Volunteer Registration Successful",
+        "message": "You have successfully signed up as a volunteer!"
+      },
+      "rsvpsuccess": {
+        "title": "RSVP Successful",
+        "message": "You have successfully RSVPed for the event!"
+      },
+      "actionerror": {
+        "title": "Error",
+        "message": "Failed to perform the action. Please try again later."
+      }
+    },
+    "cta": {
+      "rsvp": "RSVP",
+      "volunteer": "Volunteer",
+      "registerattendance": "Register Attendance",
+      "cancel": "Cancel Reservation",
+      "registered": "Registered"
+    }
   },
   "rewards": {
     "title": "Rewards",
     "message": "Redeem rewards with your points!",
     "current": "Current Points",
     "qr": "My QR",
-    "redeemable": "Redeemable Rewards",
+    "redeemable": {
+      "title": "Redeemable Rewards",
+      "points": "points",
+      "of": "of",
+      "available": "available",
+      "insufficient": "(Insufficient points)",
+      "status": {
+        "redeemed": "Redeemed",
+        "pending": "Pending",
+        "expired": "Expired"
+      }
+    },
     "myrewards": {
       "title": "My Rewards",
       "status": {
-        "redeemed": "Redeemed",
+        "claimed": "Redeemed",
         "pending": "Pending",
         "expired": "Expired"
       },
@@ -45,14 +96,12 @@
     "history": {
       "title": "My Points History",
       "status": {
+        "Redemption": "Redemption",
         "Participant": "Participant",
         "Volunteer": "Volunteer",
         "Review": "Review"
       }
-    },
-    "points": "points",
-    "of": "of",
-    "available": "available"
+    }
   },
   "contact": {
     "about": {
@@ -63,7 +112,8 @@
     "events": {
       "title": "Events",
       "upcoming": "Upcoming Events",
-      "past": "Past Events"
+      "past": "Past Events",
+      "noupcoming": "No upcoming events!"
     }
   },
   "login": {
@@ -110,6 +160,7 @@
       "referral": "Referral Code",
       "contact": "Contact number",
       "dob": "Date of Birth",
+      "complete": "Registration complete!",
       "error": {
         "contact": "Please enter your contact number",
         "dob": "Please enter your date of birth"
@@ -133,6 +184,7 @@
     "registerattendance": "Register Attendance",
     "registered": "Registered",
     "redeem": "Redeem",
-    "ok": "Ok"
+    "ok": "Ok",
+    "continue": "Continue"
   }
 }

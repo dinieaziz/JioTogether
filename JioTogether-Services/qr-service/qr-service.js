@@ -9,7 +9,7 @@ const { MongoClient, ObjectId } = require('mongodb');
 
 // Configurations
 const port = 5004;
-const mongoURI = 'mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net';
+const mongoURI = 'mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net';
 const dbName = 'tanzu';
 const collection = 'User';
 

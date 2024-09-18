@@ -3,7 +3,7 @@
 # Script to import starting organisations into MongoDB
 
 # Configurations
-CONNECTION_URL="mongodb+srv://root:abangbongba@tanzu.z33re.mongodb.net"
+CONNECTION_URL="mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net"
 DATABASE="tanzu"
 CONNECTION_URL="$CONNECTION_URL/$DATABASE"
 
