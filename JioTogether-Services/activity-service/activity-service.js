@@ -58,9 +58,20 @@ server.addService(activityProto.activity.ActivityService.service, {
       let newActivity = call.request;
       // Upload media image to GridFs
       if(newActivity.media){
-        const uploadedFileNames = bucket_uploadImage(newActivity.media, newActivity.organiserid, newActivity.name);
-        // Update the media field with the uploaded file names
-        newActivity.media = uploadedFileNames;
+        bucket_uploadImage(newActivity.media, newActivity.organiserid, newActivity.name)
+          .then(() => {
+            // Update the media field with the uploaded file names
+            newActivity.media = uploadedFileNames;
+            console.log('Files uploaded successfully');	
+          })
+          .catch(err => {
+              console.error('Upload error:', err);
+              callback({
+                code: grpc.status.INTERNAL,
+                details: `Upload error: ${err.message}`,
+              });
+          });
+
       }
 
       const createResponse = await Activity.create(newActivity);
