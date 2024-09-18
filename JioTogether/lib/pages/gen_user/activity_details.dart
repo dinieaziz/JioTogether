@@ -82,6 +82,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
 
   double _rating = 5;
 
+  Color _organiserLinkColor = Colors.blue;
+
   @override
   void initState() {
     super.initState();
@@ -121,12 +123,22 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   Future<void> _leaveRating() async {
     final activityChannel = await createActivityChannel();
     final activityService = ActivityService(activityChannel);
-    await activityService.updateUserActivity(
-      UpdateOneUserActivity(
-        id: widget.id,
-        rating: _rating.toInt(),
-      ),
-    );
+
+    try {
+      final userActivityRecord = await activityService.findAllUserActivities(
+        userid: await getUserId(),
+        activityid: widget.id,
+      );
+
+      await activityService.updateUserActivity(
+        UpdateOneUserActivity(
+          id: userActivityRecord.useractivities.first.id,
+          rating: _rating.toInt(),
+        ),
+      );
+    } catch (e) {
+      print('Error updating user activity: $e');
+    }
 
     // Also update the rewards
     final rewardChannel = await createRewardChannel();
@@ -137,13 +149,15 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         '{"action":"Review","date":"$currDate","activity":"${widget.name}"}';
 
     // Create a new user reward based on the user activity's inital status
-    await rewardService.redeemReward(RedeemRequest(
-      userid: widget.id,
+
+    final request = RedeemRequest(
+      userid: await getUserId(),
       rewardid: "",
       points: "+5",
       status: "CLAIMED",
       remarks: remarks,
-    ));
+    );
+    await rewardService.redeemReward(request);
 
     setState(() {
       givingRating = false;
@@ -482,7 +496,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Cancel"),
+        child: TopNav(
+          allowBack: true,
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: _checkUserActivityStatus,
@@ -534,6 +550,25 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                         SizedBox(
                           width: double.infinity,
                           child: InkWell(
+                            onTapDown: (TapDownDetails details) {
+                              setState(
+                                () {
+                                  _organiserLinkColor = Colors.blue[200]!;
+                                },
+                              );
+                            },
+                            onTapUp: (TapUpDetails details) {
+                              setState(
+                                () {
+                                  _organiserLinkColor = Colors.blue;
+                                },
+                              );
+                            },
+                            onTapCancel: () {
+                              setState(() {
+                                _organiserLinkColor = Colors.blue;
+                              });
+                            },
                             onTap: () {
                               Navigator.push(
                                 context,
@@ -548,18 +583,23 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                               children: [
                                 RichText(
                                   text: TextSpan(
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.black,
-                                    ),
                                     children: <InlineSpan>[
                                       TextSpan(
-                                        text:
-                                            '${translate("details.by")} $_organiserFirstName',
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        text: '${translate("details.by")} ',
+                                        style: TextStyle(
+                                          fontSize: 16,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.black,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: _organiserFirstName,
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: _organiserLinkColor,
                                           decoration: TextDecoration.underline,
                                         ),
                                       ),
@@ -568,7 +608,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                                       const WidgetSpan(
                                         alignment: PlaceholderAlignment.middle,
                                         child: Icon(Icons.verified,
-                                            color: Colors.blue, size: 10),
+                                            color: Colors.blue, size: 22),
                                       ),
                                     ],
                                   ),
@@ -706,6 +746,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                       if (givingRating) ...[
                         // User click on Leave Rating
                         StarRating(
+                          color: Theme.of(context).colorScheme.tertiary,
+                          size: 42,
                           rating: _rating,
                           allowHalfRating: false,
                           onRatingChanged: (newRating) =>
@@ -732,6 +774,35 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                                   .bodyMedium
                                   ?.copyWith(
                                     color: Colors.white,
+                                  ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              setState(() {
+                                givingRating = false;
+                              });
+                            },
+                            style: ElevatedButton.styleFrom(
+                              elevation: 5,
+                              backgroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: Text(
+                              translate("Cancel"),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
                                   ),
                             ),
                           ),

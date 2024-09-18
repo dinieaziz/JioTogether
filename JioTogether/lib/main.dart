@@ -64,23 +64,23 @@ class MainApp extends StatelessWidget {
           textTheme: TextTheme(
             displayLarge: GoogleFonts.righteous(
                 fontSize: 36,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFFFF3F25)),
             displayMedium: GoogleFonts.righteous(
                 fontSize: 24,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFFFF3F25)),
             bodyLarge: GoogleFonts.montserrat(
                 fontSize: 24,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFF202020)),
             bodyMedium: GoogleFonts.montserrat(
                 fontSize: 20,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFFFFFFFF)),
             bodySmall: GoogleFonts.montserrat(
                 fontSize: 14,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFF202020)),
             titleLarge: GoogleFonts.montserrat(
                 fontSize: 36,
@@ -92,18 +92,18 @@ class MainApp extends StatelessWidget {
                 color: const Color(0xFF697A21)),
             titleSmall: GoogleFonts.montserrat(
                 fontSize: 20,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFFFF3F25)),
             labelLarge: GoogleFonts.montserrat(
                 fontSize: 14,
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFFFF3F25)),
             labelMedium: GoogleFonts.montserrat(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 color: const Color(0xFF747474)),
             labelSmall: GoogleFonts.montserrat(
-                fontSize: 8, fontWeight: FontWeight.w400, color: Colors.white),
+                fontSize: 8, fontWeight: FontWeight.w500, color: Colors.white),
           ),
         ),
         home: const OnboardingPage(),

@@ -11,10 +11,11 @@ import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
 class TopNav extends StatelessWidget {
-  final String action;
+  final String? action;
   final String? secondaryAction;
+  final bool? allowBack;
 
-  const TopNav({super.key, required this.action, this.secondaryAction});
+  const TopNav({super.key, this.action, this.secondaryAction, this.allowBack});
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +56,11 @@ class TopNav extends StatelessWidget {
     return Material(
       color: const Color(0xFFF6F5F8),
       child: Padding(
-        padding: const EdgeInsets.only(
-            left: 28.0, right: 28.0, top: 20.0, bottom: 0.0),
+        padding: EdgeInsets.only(
+            left: (allowBack == true) ? 10.0 : 28.0,
+            right: 28.0,
+            top: 20.0,
+            bottom: 0.0),
         child: Container(
           height: 140,
           color: const Color(0xFFF6F5F8),
@@ -64,6 +68,22 @@ class TopNav extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              if (allowBack == true)
+                SizedBox(
+                  height: 140,
+                  child: IconButton(
+                    style: IconButton.styleFrom(
+                      padding: const EdgeInsets.all(12),
+                      shape: const CircleBorder(),
+                    ),
+                    icon: Icon(Icons.arrow_back,
+                        size: 32,
+                        color: Theme.of(context).colorScheme.tertiary),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
               Text(
                 "JioTogether",
                 style: Theme.of(context).textTheme.displayMedium,
@@ -107,53 +127,55 @@ class TopNav extends StatelessWidget {
                     },
                   ),
                 ),
-              SizedBox(
-                height: 140,
-                child: IconButton(
-                  style: IconButton.styleFrom(
-                    padding: const EdgeInsets.all(12),
-                    shape: const CircleBorder(),
+              if (action != null)
+                SizedBox(
+                  height: 140,
+                  child: IconButton(
+                    style: IconButton.styleFrom(
+                      padding: const EdgeInsets.all(12),
+                      shape: const CircleBorder(),
+                    ),
+                    icon: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(chosenIcon(action!),
+                            color: Theme.of(context).colorScheme.tertiary),
+                        Text(translate("nav.${action!.toLowerCase()}"),
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                    fontSize: 10,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .tertiary)),
+                      ],
+                    ),
+                    onPressed: () async {
+                      if (action == "Logout") {
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const LoginPage()),
+                          (Route<dynamic> route) => false,
+                        );
+                        // Remove from shared preferences
+                        removePref();
+                      } else if (action == "Home") {
+                        navigateToHome();
+                      } else if (action == "Profile") {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const ProfilePage()),
+                        );
+                      } else {
+                        Navigator.pop(context);
+                      }
+                    },
                   ),
-                  icon: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Icon(chosenIcon(action),
-                          color: Theme.of(context).colorScheme.tertiary),
-                      Text(translate("nav.${action.toLowerCase()}"),
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                  fontSize: 10,
-                                  color:
-                                      Theme.of(context).colorScheme.tertiary)),
-                    ],
-                  ),
-                  onPressed: () async {
-                    if (action == "Logout") {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const LoginPage()),
-                        (Route<dynamic> route) => false,
-                      );
-                      // Remove from shared preferences
-                      removePref();
-                    } else if (action == "Home") {
-                      navigateToHome();
-                    } else if (action == "Profile") {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const ProfilePage()),
-                      );
-                    } else {
-                      Navigator.pop(context);
-                    }
-                  },
-                ),
-              )
+                )
             ],
           ),
         ),

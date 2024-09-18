@@ -280,7 +280,9 @@ class _ContactPageState extends State<ContactPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Close"),
+        child: TopNav(
+          allowBack: true,
+        ),
       ),
       body: Container(
         width: double.infinity,

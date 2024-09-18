@@ -399,7 +399,7 @@ class _ProfilePageState extends State<ProfilePage> {
         preferredSize: Size.fromHeight(120),
         child: TopNav(
           action: "Logout",
-          secondaryAction: "Home",
+          allowBack: true,
         ),
       ),
       body: RefreshIndicator(

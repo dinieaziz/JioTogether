@@ -277,6 +277,8 @@ class _PointsPageState extends State<PointsPage> {
   bool _isLoading = true;
   int _points = -1;
 
+  Color _linkColor = Colors.blue;
+
   List<RedeemableRewardCard> _redeemableCards = [];
 
   List<HistoryCard> _historyCards = [];
@@ -408,7 +410,9 @@ class _PointsPageState extends State<PointsPage> {
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
-        child: TopNav(action: "Cancel"),
+        child: TopNav(
+          allowBack: true,
+        ),
       ),
       body: Container(
         width: double.infinity,
@@ -436,6 +440,27 @@ class _PointsPageState extends State<PointsPage> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
               child: InkWell(
+                onTapDown: (TapDownDetails details) {
+                  setState(
+                    () {
+                      _linkColor = Colors.blue[200]!;
+                    },
+                  );
+                },
+                onTapUp: (TapUpDetails details) {
+                  setState(
+                    () {
+                      _linkColor = Colors.blue;
+                    },
+                  );
+                },
+                onTapCancel: () {
+                  setState(
+                    () {
+                      _linkColor = Colors.blue;
+                    },
+                  );
+                },
                 onTap: () {
                   // Navigate to new page
                   Navigator.push(
@@ -457,19 +482,19 @@ class _PointsPageState extends State<PointsPage> {
                       ),
                       TextSpan(
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: const Color(0xFF0000EE),
+                              color: _linkColor,
                               fontSize: 20,
                               decoration: TextDecoration.underline,
-                              decorationColor: const Color(0xFF0000EE),
+                              decorationColor: _linkColor,
                             ),
-                        children: const <InlineSpan>[
-                          TextSpan(
+                        children: <InlineSpan>[
+                          const TextSpan(
                             text: "How to earn points?",
                           ),
                           WidgetSpan(
                             child: Icon(
                               Icons.arrow_forward,
-                              color: Color(0xFF0000EE),
+                              color: _linkColor,
                             ),
                           ),
                         ],

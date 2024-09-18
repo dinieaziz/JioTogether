@@ -224,7 +224,9 @@ class _RedemptionPageState extends State<RedemptionPage> {
       child: Scaffold(
         appBar: const PreferredSize(
           preferredSize: Size.fromHeight(120),
-          child: TopNav(action: "Cancel"),
+          child: TopNav(
+            allowBack: true,
+          ),
         ),
         body: Container(
           width: double.infinity,
