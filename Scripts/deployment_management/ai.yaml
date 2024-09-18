@@ -1,0 +1,144 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    alpha.image.policy.openshift.io/resolve-names: '*'
+    app.openshift.io/route-disabled: 'false'
+    deployment.kubernetes.io/revision: '2'
+  name: ai-service
+  namespace: sit
+  labels:
+    app: ai-service
+    app.kubernetes.io/component: ai-service
+    app.kubernetes.io/instance: ai-service
+    app.kubernetes.io/name: ai-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime: nodejs
+    app.openshift.io/runtime-namespace: sit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-service
+  template:
+    metadata:
+      labels:
+        app: ai-service
+        deployment: ai-service
+    spec:
+      containers:
+        - name: ai-service
+          image: 'ihl-harbor.apps.hackathon.cnasg.dellcsc.com/sit/ai:latest'
+          # Secondary Image
+          # image: 'ihl-harbor.apps.innovate.sg-cna.com/sit/ai:latest'
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            limits:
+              cpu: '2'
+              memory: 520Mi
+            requests:
+              cpu: '2'
+              memory: 250Mi 
+          env:
+            - name: AI_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: deployment-config
+                  key: AI_PORT
+            - name: SERVER_IP
+              valueFrom:
+                configMapKeyRef:
+                  name: deployment-config
+                  key: SERVER_IP
+            - name: DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: deployment-secret
+                  key: DATABASE
+            - name: DB_URL
+              valueFrom:
+                secretKeyRef:
+                  name: deployment-secret
+                  key: DB_URL
+            - name: SOURCE_EMAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: deployment-secret
+                  key: SOURCE_EMAIL_PASSWORD
+          envFrom:
+            - configMapRef:
+                name: jiotogether-email
+            - secretRef:
+                name: ai-api   
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: Always
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext: {}
+      schedulerName: default-scheduler
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-service
+  namespace: sit
+  labels:
+    app: ai-service
+    app.kubernetes.io/component: ai-service
+    app.kubernetes.io/instance: ai-service
+    app.kubernetes.io/name: ai-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  ports:
+    - name: 8080-tcp
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  internalTrafficPolicy: Cluster
+  type: ClusterIP
+  ipFamilyPolicy: SingleStack
+  sessionAffinity: None
+  selector:
+    app: ai-service
+    deployment: ai-service
+
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: ai-service
+  namespace: sit
+  labels:
+    app: ai-service
+    app.kubernetes.io/component: ai-service
+    app.kubernetes.io/instance: ai-service
+    app.kubernetes.io/name: ai-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  host: ai-service-sit.apps.hackathon.cnasg.dellcsc.com
+  # Secondary Host
+  # host: ai-service-sit.apps.innovate.sg-cna.com
+  to:
+    kind: Service
+    name: ai-service
+    weight: 100
+  port:
+    targetPort: 8080-tcp
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None

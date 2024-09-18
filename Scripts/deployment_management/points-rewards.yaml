@@ -1,0 +1,128 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    alpha.image.policy.openshift.io/resolve-names: '*'
+    app.openshift.io/route-disabled: 'false'
+    deployment.kubernetes.io/revision: '2'
+  name: points-rewards-service
+  namespace: sit
+  labels:
+    app: points-rewards-service
+    app.kubernetes.io/component: points-rewards-service
+    app.kubernetes.io/instance: points-rewards-service
+    app.kubernetes.io/name: points-rewards-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime: nodejs
+    app.openshift.io/runtime-namespace: sit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: points-rewards-service
+  template:
+    metadata:
+      labels:
+        app: points-rewards-service
+        deployment: points-rewards-service
+    spec:
+      volumes:
+        - name: tls-secret
+          secret:
+            secretName: tls-secret
+      containers:
+        - name: points-rewards-service
+          image: 'ihl-harbor.apps.hackathon.cnasg.dellcsc.com/sit/points-rewards:latest'
+          # Secondary Image
+          # image: 'ihl-harbor.apps.innovate.sg-cna.com/sit/points-rewards:latest'
+          ports:
+            - containerPort: 5003
+              protocol: TCP
+          resources:
+            limits:
+              cpu: '1'
+              memory: 520Mi
+            requests:
+              cpu: '1'
+              memory: 250Mi    
+          volumeMounts:
+            - name: tls-secret
+              readOnly: true
+              mountPath: /opt/app-root/src/tls   
+          envFrom:
+            - configMapRef:
+                name: database-config
+            - configMapRef:
+                name: deployment-config
+            - secretRef:
+                name: deployment-secret
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: Always
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext: {}
+      schedulerName: default-scheduler
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: points-rewards-service
+  namespace: sit
+  labels:
+    app: points-rewards-service
+    app.kubernetes.io/component: points-rewards-service
+    app.kubernetes.io/instance: points-rewards-service
+    app.kubernetes.io/name: points-rewards-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  ports:
+    - name: 5003-tcp
+      protocol: TCP
+      port: 5003
+      targetPort: 5003
+  internalTrafficPolicy: Cluster
+  type: ClusterIP
+  ipFamilyPolicy: SingleStack
+  sessionAffinity: None
+  selector:
+    app: points-rewards-service
+    deployment: points-rewards-service
+
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: points-rewards-service
+  namespace: sit
+  labels:
+    app: points-rewards-service
+    app.kubernetes.io/component: points-rewards-service
+    app.kubernetes.io/instance: points-rewards-service
+    app.kubernetes.io/name: points-rewards-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  host: points-rewards-service-sit.apps.hackathon.cnasg.dellcsc.com
+  # Secondary Host
+  # host: points-rewards-service-sit.apps.innovate.sg-cna.com
+  to:
+    kind: Service
+    name: points-rewards-service
+    weight: 100
+  port:
+    targetPort: 5003-tcp
+  tls:
+    termination: passthrough
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
