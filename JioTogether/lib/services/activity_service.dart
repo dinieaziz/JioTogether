@@ -160,6 +160,14 @@ class ActivityService {
     }
   }
 
+  Future<MediaResponse> getActivityMedia(List<String> filenames) async {
+    try {
+      return await client.getActivityMedia(MediaRequest(media: filenames));
+    } catch (e) {
+      throw const GrpcError.internal('Failed to get activity media');
+    }
+  }
+
   // Helper function to convert Dart DateTime to gRPC Timestamp
   Timestamp timestampFromDateTime(DateTime dateTime) {
     return Timestamp.fromDateTime(dateTime.toUtc());

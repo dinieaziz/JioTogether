@@ -214,43 +214,48 @@ class HistoryCard extends StatelessWidget {
                   ),
                 )),
             const Spacer(flex: 1),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  historyDetails["activity"],
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                      fontSize: 16),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  DateFormat('dd MMM yyyy').format(
-                      DateFormat('dd MMM yyyy', 'en_US')
-                          .parse(historyDetails["date"])),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                      fontSize: 16),
-                ),
-                const SizedBox(height: 2),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: pillColor,
+            Expanded(
+              flex: 14,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    historyDetails["activity"],
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 16),
                   ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  child: Text(
-                    translate(
-                        "rewards.history.status.${historyDetails["action"]}"),
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontSize: 12,
-                        color: Theme.of(context).colorScheme.onPrimary),
+                  const SizedBox(height: 6),
+                  Text(
+                    DateFormat('dd MMM yyyy').format(
+                        DateFormat('dd MMM yyyy', 'en_US')
+                            .parse(historyDetails["date"])),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 16),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: pillColor,
+                    ),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    child: Text(
+                      translate(
+                          "rewards.history.status.${historyDetails["action"]}"),
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          fontSize: 12,
+                          color: Theme.of(context).colorScheme.onPrimary),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const Spacer(flex: 4),
+            const Spacer(flex: 2),
             Text(
               points,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(

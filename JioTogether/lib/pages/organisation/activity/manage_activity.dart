@@ -4,13 +4,12 @@ import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/create_activity.dart';
-import 'package:jio_together/pages/organisation/activity/delete_activity.dart';
+import 'package:jio_together/pages/organisation/activity/edit_activity.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
-import 'dart:convert';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -229,20 +228,21 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
         Activity activity = Activity(
-            id: activityData.id,
-            name: activityData.name,
-            description: activityData.description,
-            noParticipant: activityData.noparticipants,
-            noVolunteers: activityData.novolunteers,
-            startDate: activityData.startdate,
-            endDate: activityData.enddate,
-            startTime: activityData.starttime,
-            endTime: activityData.endtime,
-            locationName: activityData.locationname,
-            locationLine1: activityData.locationline1,
-            locationLine2: activityData.locationline2,
-            locationPostal: activityData.locationpostal,
-            media: activityData.media ?? []);
+          id: activityData.id,
+          name: activityData.name,
+          description: activityData.description,
+          noParticipant: activityData.noparticipants,
+          noVolunteers: activityData.novolunteers,
+          startDate: activityData.startdate,
+          endDate: activityData.enddate,
+          startTime: activityData.starttime,
+          endTime: activityData.endtime,
+          locationName: activityData.locationname,
+          locationLine1: activityData.locationline1,
+          locationLine2: activityData.locationline2,
+          locationPostal: activityData.locationpostal,
+          media: activityData.media,
+        );
         // Create ActivityCard widgets using the fetched data
         cards.add(
           ActivityCard(
@@ -258,7 +258,15 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
             endTime: activity.endTime,
             media: activity.media, // Pass media here
             onClick: () {
-              print('Navigating to Edit Page....');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => EditActivityPage(
+                    activity: activity,
+                    tags: activityData.tags,
+                  ),
+                ),
+              );
             },
           ),
         );
@@ -400,79 +408,87 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
       ),
       floatingActionButton: Align(
         alignment: const Alignment(0.95, 0.95),
-        child: Stack(alignment: const Alignment(1.0, 1.0), children: [
-          Transform.translate(
-            offset: const Offset(0, -70.0),
-            child: _showActionModal
-                ? ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(
-                        sigmaX: 2.0,
-                        sigmaY: 2.0,
-                      ),
-                      child: Material(
-                        color: Colors.white.withOpacity(0.6),
-                        elevation: 20,
-                        child: Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(18),
+        child: SizedBox(
+          height: 400,
+          child: Stack(
+            alignment: const Alignment(1.0, 1.0),
+            children: [
+              Transform.translate(
+                offset: const Offset(0, -70.0),
+                child: _showActionModal
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(
+                            sigmaX: 2.0,
+                            sigmaY: 2.0,
                           ),
-                          child: SizedBox(
-                            height: 90,
-                            width: 160,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                SizedBox(
-                                  height: 80,
-                                  width: 160,
-                                  child: TextButton(
-                                    onPressed: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const CreateActivityPage(),
+                          child: Material(
+                            color: Colors.white.withOpacity(0.6),
+                            elevation: 20,
+                            child: Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.5),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: SizedBox(
+                                height: 70,
+                                width: 160,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SizedBox(
+                                      height: 60,
+                                      width: 160,
+                                      child: TextButton(
+                                        onPressed: () => Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                const CreateActivityPage(),
+                                          ),
+                                        ),
+                                        style: TextButton.styleFrom(
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          "Create Activity",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color:
+                                                      const Color(0xFF0C1619),
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16),
+                                        ),
                                       ),
                                     ),
-                                    style: TextButton.styleFrom(
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      "Create Activity",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
-                                              color: const Color(0xFF0C1619),
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 16),
-                                    ),
-                                  ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                  )
-                : null,
+                      )
+                    : null,
+              ),
+              RotatingButton(
+                action: () => {
+                  setState(() {
+                    _showActionModal = !_showActionModal;
+                  })
+                },
+                isModalVisible: _showActionModal,
+              ),
+            ],
           ),
-          RotatingButton(
-            action: () => {
-              setState(() {
-                _showActionModal = !_showActionModal;
-              })
-            },
-            isModalVisible: _showActionModal,
-          ),
-        ]),
+        ),
       ),
     );
   }

@@ -16,7 +16,7 @@
     }
   },
   "nav": {
-    "my rewards": "My Rewards",
+    "rewards": "Rewards",
     "profile": "Profile",
     "home": "Home",
     "logout": "Logout",
@@ -25,7 +25,6 @@
   },
   "home": {
     "title": "Hi ",
-    "message": "What activity would you like to participate in?",
     "nearby": "Nearby Activities",
     "finding": "Finding nearest activities near you"
   },
@@ -163,7 +162,7 @@
         "dob": "Please enter your date of birth"
       },
       "submit": {
-        "success": "Registration complete!",
+        "success": "Registration complete!\n\nYour new username is {username}!",
         "fail": "Registration failed, please try again"
       }
     }

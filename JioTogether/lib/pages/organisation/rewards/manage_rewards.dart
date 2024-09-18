@@ -5,6 +5,7 @@ import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/create_rewards.dart';
+import 'package:jio_together/pages/organisation/rewards/edit_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/services/grpc/reward/reward.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
@@ -12,64 +13,75 @@ import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 
-class Reward {
+class RewardCard extends StatelessWidget {
+  final String id;
   final String name;
   final String description;
-  final int quantity;
-  final int availableQty;
-  final int points;
-
-  Reward({
-    required this.name,
-    required this.description,
-    required this.quantity,
-    required this.availableQty,
-    required this.points,
-  });
-}
-
-class RewardCard extends StatelessWidget {
-  final String name;
   final int availableQty;
   final int qty;
+  final String points;
 
   const RewardCard({
     super.key,
+    required this.id,
     required this.name,
+    required this.description,
     required this.availableQty,
     required this.qty,
+    required this.points,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-        color: availableQty == 0
-            ? const Color(0xFFC7C7C7)
-            : const Color(0xFFFFFEFD),
+      color:
+          availableQty == 0 ? const Color(0xFFC7C7C7) : const Color(0xFFFFFEFD),
+      child: InkWell(
+        onTap: () => {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => EditRewardsPage(
+                id: id,
+                name: name,
+                description: description,
+                points: points,
+                availableQty: availableQty,
+                qty: qty,
+              ),
+            ),
+          ),
+        },
+        borderRadius: BorderRadius.circular(8),
+        splashColor: const Color(0xFFAEAEAE),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(
-              name,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: availableQty == 0
-                        ? const Color(0xFFAEAEAE)
-                        : const Color(0xFFFF3F25),
-                    fontWeight: FontWeight.w500,
-                  ),
-            ),
-            const SizedBox(height: 28),
-            Text('$availableQty of $qty available',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                    color: availableQty == 0
-                        ? const Color(0xFFAEAEAE)
-                        : const Color(0xFF0C1619))),
-          ]),
-        ));
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: availableQty == 0
+                          ? const Color(0xFFAEAEAE)
+                          : const Color(0xFFFF3F25),
+                      fontWeight: FontWeight.w500,
+                    ),
+              ),
+              const SizedBox(height: 28),
+              Text('$availableQty of $qty available',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 16,
+                      color: availableQty == 0
+                          ? const Color(0xFFAEAEAE)
+                          : const Color(0xFF0C1619))),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -110,9 +122,12 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
       for (int i = rewards.rewards.length - 1; i >= 0; i--) {
         cards.add(
           RewardCard(
+            id: rewards.rewards[i].id,
             name: rewards.rewards[i].name,
+            description: rewards.rewards[i].description,
             availableQty: rewards.rewards[i].availableQuantity,
             qty: rewards.rewards[i].quantity,
+            points: rewards.rewards[i].points,
           ),
         );
       }
@@ -182,9 +197,7 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
               Text(
                 textAlign: TextAlign.start,
                 "Manage Rewards",
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
               const SizedBox(height: 18),
               _isLoading
@@ -207,124 +220,136 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
         ),
       ),
       floatingActionButton: Align(
-          alignment: const Alignment(0.95, 0.95),
-          child: Stack(alignment: const Alignment(1.0, 1.0), children: [
-            Transform.translate(
-              offset: const Offset(0, -70.0),
-              child: _showActionModal
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(18),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(
-                          sigmaX: 2.0,
-                          sigmaY: 2.0,
-                        ),
-                        child: Material(
-                          color: Colors.white.withOpacity(0.6),
-                          elevation: 20,
-                          child: Container(
-                            padding: const EdgeInsets.all(18),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.5),
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: SizedBox(
-                              height: 120,
-                              width: 160,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  SizedBox(
-                                    height: 50,
-                                    width: 160,
-                                    child: TextButton(
-                                      onPressed: () => {
-                                        setState(() {
-                                          _showActionModal = !_showActionModal;
-                                        }),
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const CreateRewardsPage(),
-                                          ),
-                                        ),
-                                      },
-                                      style: TextButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        "Add New",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: const Color(0xFF0C1619),
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 16),
-                                      ),
-                                    ),
-                                  ),
-                                  const Divider(
-                                      color: Color(0xFFDCDCDC), height: 4),
-                                  SizedBox(
-                                    height: 50,
-                                    width: 160,
-                                    child: TextButton(
-                                      onPressed: () async => {
-                                        setState(() {
-                                          _showActionModal = !_showActionModal;
-                                        }),
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => ScannerPage(
-                                              organisationId: userId.toString(),
-                                              action: "redeem",
+        alignment: const Alignment(0.95, 0.95),
+        child: SizedBox(
+          height: 400,
+          child: Stack(
+            alignment: const Alignment(1.0, 1.0),
+            children: [
+              Transform.translate(
+                offset: const Offset(0, -70.0),
+                child: _showActionModal
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(
+                            sigmaX: 2.0,
+                            sigmaY: 2.0,
+                          ),
+                          child: Material(
+                            color: Colors.white.withOpacity(0.6),
+                            elevation: 20,
+                            child: Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.5),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: SizedBox(
+                                height: 120,
+                                width: 160,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SizedBox(
+                                      height: 60,
+                                      width: 160,
+                                      child: TextButton(
+                                        onPressed: () => {
+                                          setState(() {
+                                            _showActionModal =
+                                                !_showActionModal;
+                                          }),
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const CreateRewardsPage(),
                                             ),
                                           ),
+                                        },
+                                        style: TextButton.styleFrom(
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
                                         ),
-                                      },
-                                      style: TextButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
+                                        child: Text(
+                                          "Add New",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color:
+                                                      const Color(0xFF0C1619),
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16),
                                         ),
-                                      ),
-                                      child: Text(
-                                        "Redeem reward",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: const Color(0xFF0C1619),
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 16),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                    const Divider(
+                                        color: Color(0xFFDCDCDC), height: 4),
+                                    SizedBox(
+                                      height: 60,
+                                      width: 160,
+                                      child: TextButton(
+                                        onPressed: () async => {
+                                          setState(() {
+                                            _showActionModal =
+                                                !_showActionModal;
+                                          }),
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) => ScannerPage(
+                                                organisationId:
+                                                    userId.toString(),
+                                                action: "redeem",
+                                              ),
+                                            ),
+                                          ),
+                                        },
+                                        style: TextButton.styleFrom(
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          "Redeem reward",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color:
+                                                      const Color(0xFF0C1619),
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    )
-                  : null,
-            ),
-            RotatingButton(
-              action: () => {
-                setState(() {
-                  _showActionModal = !_showActionModal;
-                })
-              },
-              isModalVisible: _showActionModal,
-            ),
-          ])),
+                      )
+                    : null,
+              ),
+              RotatingButton(
+                action: () => {
+                  setState(() {
+                    _showActionModal = !_showActionModal;
+                  })
+                },
+                isModalVisible: _showActionModal,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

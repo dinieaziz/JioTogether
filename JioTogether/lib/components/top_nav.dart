@@ -26,7 +26,7 @@ class TopNav extends StatelessWidget {
         return Icons.home_outlined;
       } else if (chosenAction == "Profile") {
         return Icons.account_circle_outlined;
-      } else if (chosenAction == "My Rewards") {
+      } else if (chosenAction == "Rewards") {
         return Icons.emoji_events_outlined;
       } else {
         return Icons.close;
@@ -102,20 +102,21 @@ class TopNav extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Icon(chosenIcon(secondaryAction!),
+                            size: 28,
                             color: Theme.of(context).colorScheme.tertiary),
                         Text(translate("nav.${secondaryAction!.toLowerCase()}"),
                             style: Theme.of(context)
                                 .textTheme
                                 .labelMedium
                                 ?.copyWith(
-                                    fontSize: 10,
+                                    fontSize: 14,
                                     color: Theme.of(context)
                                         .colorScheme
                                         .tertiary)),
                       ],
                     ),
                     onPressed: () async {
-                      if (secondaryAction == "My Rewards") {
+                      if (secondaryAction == "Rewards") {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -140,13 +141,14 @@ class TopNav extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Icon(chosenIcon(action!),
+                            size: 28,
                             color: Theme.of(context).colorScheme.tertiary),
                         Text(translate("nav.${action!.toLowerCase()}"),
                             style: Theme.of(context)
                                 .textTheme
                                 .labelMedium
                                 ?.copyWith(
-                                    fontSize: 10,
+                                    fontSize: 14,
                                     color: Theme.of(context)
                                         .colorScheme
                                         .tertiary)),

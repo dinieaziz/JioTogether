@@ -4,6 +4,8 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
+import 'package:jio_together/pages/gen_user/points.dart';
+import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
@@ -567,7 +569,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
         preferredSize: Size.fromHeight(120),
         child: TopNav(
           action: "Profile",
-          secondaryAction: "My Rewards",
+          secondaryAction: "Rewards",
         ),
       ),
       body: RefreshIndicator(
@@ -590,23 +592,134 @@ class _ActivityListPageState extends State<ActivityListPage> {
               Text(
                 "${translate("home.title")}$_name",
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontSize: 38),
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 32,
+                    ),
               ),
-              Text(
-                translate("home.message"),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontSize: 20),
+              const SizedBox(height: 10),
+              Container(
+                margin: const EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20.0),
+                  color: const Color(0xFFFFFEFD),
+                ),
+                child: IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20.0),
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return const ViewQRPage();
+                                },
+                              ),
+                            );
+                          },
+                          splashColor: const Color(0xFFAEAEAE),
+                          child: Container(
+                            width: MediaQuery.of(context).size.width * 0.4,
+                            padding: const EdgeInsets.symmetric(vertical: 24),
+                            child: Column(
+                              children: [
+                                Icon(Icons.qr_code,
+                                    size: 38,
+                                    color:
+                                        Theme.of(context).colorScheme.tertiary),
+                                Text(
+                                  "My QR",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .tertiary,
+                                        fontSize: 16,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const VerticalDivider(
+                        color: Color(0xFFAEAEAE),
+                        endIndent: 32,
+                        indent: 32,
+                        thickness: 2,
+                      ),
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20.0),
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return const PointsPage();
+                                },
+                              ),
+                            );
+                          },
+                          splashColor: const Color(0xFFAEAEAE),
+                          child: Container(
+                            width: MediaQuery.of(context).size.width * 0.4,
+                            padding: const EdgeInsets.symmetric(vertical: 24),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "1000",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .tertiary,
+                                      ),
+                                ),
+                                Text(
+                                  "Points",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .tertiary,
+                                        fontSize: 16,
+                                      ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
               ),
-              const SizedBox(height: 20),
-              Text(
-                translate("home.nearby"),
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyLarge
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
+              const SizedBox(height: 10),
+              Row(children: [
+                Text(
+                  translate("home.nearby"),
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                const Spacer(),
+                if (_locationServiceEnabled)
+                  IconButton(
+                    icon: const Icon(
+                      Icons.refresh,
+                      size: 28,
+                    ),
+                    onPressed: _fetchActivities,
+                  ),
+                const Spacer(),
+              ]),
               const SizedBox(height: 16),
               _isLoading
                   ? Expanded(

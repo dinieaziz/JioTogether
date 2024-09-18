@@ -13,6 +13,7 @@ class TextInput extends StatelessWidget {
   final EdgeInsets padding;
   final void Function()? toggle;
   final TextInputAction? textInputAction;
+  final bool? enabled;
 
   const TextInput({
     super.key,
@@ -22,6 +23,7 @@ class TextInput extends StatelessWidget {
     this.textInputAction,
     this.toggle,
     this.togglePassword = false,
+    this.enabled = true,
     this.focusNode,
     this.padding = const EdgeInsets.only(bottom: 8.0),
     this.maxLines = 1,
@@ -36,6 +38,7 @@ class TextInput extends StatelessWidget {
       padding: padding,
       child: TextFormField(
         textInputAction: textInputAction,
+        enabled: enabled,
         enableSuggestions: false,
         autocorrect: false,
         focusNode: focusNode,
@@ -56,7 +59,9 @@ class TextInput extends StatelessWidget {
               .textTheme
               .bodyMedium
               ?.copyWith(color: const Color(0xFFAEAEAE)),
-          fillColor: const Color(0xFFFFFFFF),
+          fillColor: enabled == true
+              ? const Color(0xFFFFFFFF)
+              : const Color(0xFFD1D1D1),
           filled: true,
           hintText: hintText,
           border: OutlineInputBorder(

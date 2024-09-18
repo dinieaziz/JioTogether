@@ -88,7 +88,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
 
   bool _isRegistering = false;
 
-  completeRegister(bool success) async {
+  completeRegister(bool success, String? username) async {
     // Show dialog
     showDialog(
       context: context,
@@ -96,7 +96,9 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
         backgroundColor: Theme.of(context).colorScheme.secondary,
         title: Text(
           success
-              ? translate("interests.form.submit.success")
+              ? translate("interests.form.submit.success", args: {
+                  "username": username,
+                })
               : translate("interests.form.submit.fail"),
         ),
         // content: const Text('You have successfully registered!'),
@@ -180,10 +182,10 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
       ProtoUser newUser = await userService.createUser(userRequest);
       await setUserId(newUser.id);
 
-      completeRegister(true);
+      completeRegister(true, newUser.username);
     } catch (e) {
       // Handle the error
-      completeRegister(false);
+      completeRegister(false, null);
       print('Error creating user: $e');
     }
   }

@@ -31,7 +31,7 @@ const Activity$json = {
     {'1': 'locationline1', '3': 12, '4': 1, '5': 9, '10': 'locationline1'},
     {'1': 'locationline2', '3': 13, '4': 1, '5': 9, '10': 'locationline2'},
     {'1': 'locationpostal', '3': 14, '4': 1, '5': 9, '10': 'locationpostal'},
-    {'1': 'media', '3': 15, '4': 3, '5': 9, '10': 'media'},
+    {'1': 'media', '3': 15, '4': 3, '5': 12, '10': 'media'},
     {'1': 'tags', '3': 16, '4': 3, '5': 9, '10': 'tags'},
   ],
 };
@@ -46,7 +46,7 @@ final $typed_data.Uint8List activityDescriptor = $convert.base64Decode(
     'IHZW5kdGltZRIaCghkdXJhdGlvbhgKIAEoCVIIZHVyYXRpb24SIgoMbG9jYXRpb25uYW1lGAsg'
     'ASgJUgxsb2NhdGlvbm5hbWUSJAoNbG9jYXRpb25saW5lMRgMIAEoCVINbG9jYXRpb25saW5lMR'
     'IkCg1sb2NhdGlvbmxpbmUyGA0gASgJUg1sb2NhdGlvbmxpbmUyEiYKDmxvY2F0aW9ucG9zdGFs'
-    'GA4gASgJUg5sb2NhdGlvbnBvc3RhbBIUCgVtZWRpYRgPIAMoCVIFbWVkaWESEgoEdGFncxgQIA'
+    'GA4gASgJUg5sb2NhdGlvbnBvc3RhbBIUCgVtZWRpYRgPIAMoDFIFbWVkaWESEgoEdGFncxgQIA'
     'MoCVIEdGFncw==');
 
 @$core.Deprecated('Use protoActivityDescriptor instead')
@@ -98,6 +98,30 @@ const Activities$json = {
 final $typed_data.Uint8List activitiesDescriptor = $convert.base64Decode(
     'CgpBY3Rpdml0aWVzEjcKCmFjdGl2aXRpZXMYASADKAsyFy5hY3Rpdml0eS5Qcm90b0FjdGl2aX'
     'R5UgphY3Rpdml0aWVz');
+
+@$core.Deprecated('Use mediaRequestDescriptor instead')
+const MediaRequest$json = {
+  '1': 'MediaRequest',
+  '2': [
+    {'1': 'media', '3': 1, '4': 3, '5': 9, '10': 'media'},
+  ],
+};
+
+/// Descriptor for `MediaRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List mediaRequestDescriptor = $convert.base64Decode(
+    'CgxNZWRpYVJlcXVlc3QSFAoFbWVkaWEYASADKAlSBW1lZGlh');
+
+@$core.Deprecated('Use mediaResponseDescriptor instead')
+const MediaResponse$json = {
+  '1': 'MediaResponse',
+  '2': [
+    {'1': 'media', '3': 1, '4': 3, '5': 12, '10': 'media'},
+  ],
+};
+
+/// Descriptor for `MediaResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List mediaResponseDescriptor = $convert.base64Decode(
+    'Cg1NZWRpYVJlc3BvbnNlEhQKBW1lZGlhGAEgAygMUgVtZWRpYQ==');
 
 @$core.Deprecated('Use findActivitiesRequestDescriptor instead')
 const FindActivitiesRequest$json = {

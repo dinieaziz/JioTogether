@@ -68,9 +68,21 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
     final List<XFile>? selectedImages = await picker.pickMultiImage();
 
     if (selectedImages != null) {
-      setState(() {
-        _media.addAll(selectedImages);
-      });
+      if (selectedImages.length > 5) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('You can only upload up to 5 images'),
+          ),
+        );
+        setState(() {
+          _media.addAll(selectedImages.sublist(0, 5));
+        });
+        return;
+      } else {
+        setState(() {
+          _media.addAll(selectedImages);
+        });
+      }
     }
   }
 
@@ -232,12 +244,13 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
 
     if (_formKey.currentState!.validate()) {
       // Convert images to base64
-      List<String> mediaBase64 = [];
+      List<List<int>> mediaBytes = [];
+
       for (var image in _media) {
         File imageFile = File(image.path);
         try {
-          String base64Image = await _encodeImageToBase64(imageFile);
-          mediaBase64.add(base64Image);
+          List<int> imageBytes = await imageFile.readAsBytes();
+          mediaBytes.add(imageBytes);
         } catch (e) {
           print('Error encoding image: $e');
         }
@@ -267,7 +280,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         locationline1: _locationLine1Controller.text,
         locationline2: _locationLine2Controller.text,
         locationpostal: _locationPostalController.text,
-        media: mediaBase64,
+        media: mediaBytes,
         tags: _tags,
       );
 
@@ -424,14 +437,15 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [
-              Text(
-                "Create New Activity",
-                textAlign: TextAlign.start,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const Spacer(),
-              Container(
+            Row(
+              children: [
+                Text(
+                  "Create New Activity",
+                  textAlign: TextAlign.start,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                const Spacer(),
+                Container(
                   height: 65,
                   width: 65,
                   decoration: BoxDecoration(
@@ -442,47 +456,50 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
                   ),
                   padding: const EdgeInsets.all(0),
                   child: Center(
-                      child: SizedBox.expand(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.all(0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          backgroundColor: Colors.white),
-                      // onPressed: () => openCamera(context),
-                      onPressed: () => showScanPopup(
-                        context: context,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Spacer(flex: 10),
-                          Icon(
-                            Icons.grain,
-                            color: Theme.of(context).colorScheme.onPrimary,
-                          ),
-                          const Spacer(flex: 1),
-                          Text(
-                            "Scan",
-                            maxLines: 1,
-                            overflow: TextOverflow.visible,
-                            softWrap: false,
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimary),
-                          ),
-                          const Spacer(flex: 10),
-                        ],
+                    child: SizedBox.expand(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.all(0),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            backgroundColor: Colors.white),
+                        // onPressed: () => openCamera(context),
+                        onPressed: () => showScanPopup(
+                          context: context,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Spacer(flex: 10),
+                            Icon(
+                              Icons.grain,
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                            const Spacer(flex: 1),
+                            Text(
+                              "Scan",
+                              maxLines: 1,
+                              overflow: TextOverflow.visible,
+                              softWrap: false,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary),
+                            ),
+                            const Spacer(flex: 10),
+                          ],
+                        ),
                       ),
                     ),
-                  )))
-            ]),
+                  ),
+                )
+              ],
+            ),
             const SizedBox(height: 36),
             Expanded(
               child: SingleChildScrollView(
@@ -669,7 +686,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
                       const SizedBox(height: 64),
                       // Submit Button
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 12.0),
+                        padding: const EdgeInsets.only(bottom: 38.0),
                         child: SizedBox(
                           width: double.infinity,
                           height: 50.0,
