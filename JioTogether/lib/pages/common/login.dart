@@ -22,6 +22,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  bool _isPasswordHidden = true;
+
   final _formKey = GlobalKey<FormState>();
 
   final _usernameController = TextEditingController();
@@ -157,187 +159,204 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(context).colorScheme.surface,
-      child: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          Stack(children: <Widget>[
-            Image.asset(
-              "assets/splash_background.gif",
-              fit: BoxFit.cover,
-            ),
-            Positioned.fill(
-              child: Opacity(
-                opacity: 0.6,
-                child: Container(
-                  color: const Color(0xFF000000),
-                ),
+    return GestureDetector(
+      onTap: () {
+        FocusScope.of(context).unfocus();
+      },
+      child: Material(
+        color: Theme.of(context).colorScheme.surface,
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            Stack(children: <Widget>[
+              Image.asset(
+                "assets/splash_background.gif",
+                fit: BoxFit.cover,
               ),
-            ),
-          ]),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              const SizedBox(height: 150.0),
-              Center(
-                child: Text(
-                  "JioTogether",
-                  style: Theme.of(context).textTheme.displayLarge,
-                ),
-              ),
-              const SizedBox(height: 50.0),
-              Container(
-                height: MediaQuery.of(context).size.height - 316,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.secondary,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(36),
+              Positioned.fill(
+                child: Opacity(
+                  opacity: 0.6,
+                  child: Container(
+                    color: const Color(0xFF000000),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.25),
-                      spreadRadius: 2,
-                      blurRadius: 8,
-                      offset: const Offset(4, 4),
-                    ),
-                  ],
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 50.0, top: 24.0),
-                      child: Text(
-                        translate('login.title'),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
+              ),
+            ]),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                const SizedBox(height: 150.0),
+                Center(
+                  child: Text(
+                    "JioTogether",
+                    style: Theme.of(context).textTheme.displayLarge,
+                  ),
+                ),
+                const SizedBox(height: 50.0),
+                Container(
+                  height: MediaQuery.of(context).size.height - 316,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(36),
                     ),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 50, vertical: 24),
-                          child: Form(
-                            key: _formKey,
-                            autovalidateMode: AutovalidateMode.disabled,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                TextInput(
-                                  controller: _usernameController,
-                                  padding: const EdgeInsets.all(0.0),
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) {
-                                      return translate(
-                                          'login.form.error.username');
-                                    }
-                                    return null;
-                                  },
-                                  hintText: translate('login.form.username'),
-                                ),
-                                TextInput(
-                                  controller: _passwordController,
-                                  padding: const EdgeInsets.only(
-                                      top: 8.0, bottom: 24.0),
-                                  obscureText: true,
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) {
-                                      return translate(
-                                          'login.form.error.password');
-                                    }
-                                    return null;
-                                  },
-                                  hintText: translate('login.form.password'),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 12.0),
-                                  child: SizedBox(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.25),
+                        spreadRadius: 2,
+                        blurRadius: 8,
+                        offset: const Offset(4, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 50.0, top: 24.0),
+                        child: Text(
+                          translate('login.title'),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                      Expanded(
+                          child: Scaffold(
+                        backgroundColor: Colors.transparent,
+                        body: SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 50, vertical: 24),
+                            child: Form(
+                              key: _formKey,
+                              autovalidateMode: AutovalidateMode.disabled,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  TextInput(
+                                    textInputAction: TextInputAction.next,
+                                    controller: _usernameController,
+                                    padding: const EdgeInsets.all(0.0),
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return translate(
+                                            'login.form.error.username');
+                                      }
+                                      return null;
+                                    },
+                                    hintText: translate('login.form.username'),
+                                  ),
+                                  TextInput(
+                                    controller: _passwordController,
+                                    padding: const EdgeInsets.only(
+                                        top: 8.0, bottom: 24.0),
+                                    obscureText: _isPasswordHidden,
+                                    togglePassword: true,
+                                    toggle: () {
+                                      setState(() {
+                                        _isPasswordHidden = !_isPasswordHidden;
+                                      });
+                                    },
+                                    validator: (value) {
+                                      if (value == null || value.isEmpty) {
+                                        return translate(
+                                            'login.form.error.password');
+                                      }
+                                      return null;
+                                    },
+                                    hintText: translate('login.form.password'),
+                                  ),
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.only(bottom: 12.0),
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      height: 50.0,
+                                      child: ElevatedButton(
+                                        onPressed: _enabledButtons
+                                            ? () {
+                                                if (_formKey.currentState!
+                                                    .validate()) {
+                                                  _handleLogin();
+                                                }
+                                              }
+                                            : null,
+                                        style: ElevatedButton.styleFrom(
+                                          elevation: 5,
+                                          backgroundColor:
+                                              Theme.of(context).primaryColor,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          translate('button.enter'),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  // Sign Up Button
+                                  SizedBox(
                                     width: double.infinity,
                                     height: 50.0,
                                     child: ElevatedButton(
                                       onPressed: _enabledButtons
-                                          ? () {
-                                              if (_formKey.currentState!
-                                                  .validate()) {
-                                                _handleLogin();
+                                          ? () => {
+                                                _formKey.currentState?.reset(),
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const RegisterPage(),
+                                                  ),
+                                                )
                                               }
-                                            }
                                           : null,
                                       style: ElevatedButton.styleFrom(
                                         elevation: 5,
                                         backgroundColor:
-                                            Theme.of(context).primaryColor,
+                                            const Color(0xFFFFFFFF),
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(12),
                                         ),
                                       ),
                                       child: Text(
-                                        translate('button.enter'),
+                                        translate('button.createaccount'),
                                         style: Theme.of(context)
                                             .textTheme
-                                            .bodyMedium,
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
+                                            ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                // Sign Up Button
-                                SizedBox(
-                                  width: double.infinity,
-                                  height: 50.0,
-                                  child: ElevatedButton(
-                                    onPressed: _enabledButtons
-                                        ? () => {
-                                              _formKey.currentState?.reset(),
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const RegisterPage(),
-                                                ),
-                                              )
-                                            }
-                                        : null,
-                                    style: ElevatedButton.styleFrom(
-                                      elevation: 5,
-                                      backgroundColor: const Color(0xFFFFFFFF),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      translate('button.createaccount'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .primary,
-                                          ),
-                                    ),
-                                  ),
-                                ),
 
-                                const SizedBox(
-                                  height: 200,
-                                )
-                              ],
+                                  const SizedBox(
+                                    height: 200,
+                                  )
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    )
-                  ],
-                ),
-              )
-            ],
-          )
-        ],
+                      )),
+                    ],
+                  ),
+                )
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

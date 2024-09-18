@@ -190,11 +190,30 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
 
   pickDate({required BuildContext context}) async {
     DateTime? pickedDate = await showDatePicker(
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+                  primary: const Color(0xFFBCF2BA),
+                ),
+            datePickerTheme: const DatePickerThemeData(
+              backgroundColor: Color(0xFFEDF2F6),
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.onPrimary,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
       locale: Localizations.localeOf(context),
       context: context,
+      initialDatePickerMode: DatePickerMode.year,
       lastDate: DateTime.now(),
-      firstDate: DateTime(2015),
-      initialDate: DateTime.now(),
+      firstDate: DateTime(1930),
+      initialDate: DateTime(1950),
     );
     if (pickedDate == null) return;
     _dobController.text = DateFormat('dd-MM-yyyy').format(pickedDate);
@@ -216,46 +235,29 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: TextFormField(
-                            controller: _contactController,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return translate(
-                                    'interests.form.error.contact');
-                              }
-                              return null;
-                            },
-                            keyboardType: TextInputType.number,
-                            cursorColor:
-                                Theme.of(context).colorScheme.onPrimary,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                            decoration: InputDecoration(
-                              hintStyle: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(color: const Color(0xFFAEAEAE)),
-                              fillColor: const Color(0xFFFFFFFF),
-                              filled: true,
-                              hintText: translate('interests.form.contact'),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                  width: 0,
-                                  style: BorderStyle.none,
-                                ),
-                              ),
-                            ),
-                          ),
+                        // Referral code
+                        TextInput(
+                          controller: _referralController,
+                          padding: const EdgeInsets.only(top: 8.0),
+                          validator: (value) {
+                            return null;
+                          },
+                          hintText: translate("interests.form.referral"),
+                        ),
+                        TextInput(
+                          controller: _contactController,
+                          padding: const EdgeInsets.only(top: 8.0),
+                          keyboardType: TextInputType.number,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return translate('interests.form.error.contact');
+                            }
+                            return null;
+                          },
+                          hintText: translate('interests.form.contact'),
                         ),
                         Padding(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.only(top: 8),
                           child: GestureDetector(
                             behavior: HitTestBehavior.translucent,
                             onTap: () => pickDate(context: context),
@@ -424,18 +426,6 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                         ),
                       ),
                     ),
-
-                    // Referral code
-                    TextInput(
-                      controller: _referralController,
-                      padding: const EdgeInsets.only(top: 16.0),
-                      obscureText: true,
-                      validator: (value) {
-                        return null;
-                      },
-                      hintText: translate("interests.form.referral"),
-                    ),
-
                     Padding(
                       padding: const EdgeInsets.only(top: 24.0),
                       child: SizedBox(

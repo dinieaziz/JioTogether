@@ -5,17 +5,23 @@ class TextInput extends StatelessWidget {
   final String? Function(String?)? validator;
   final int? maxLines;
   final int? maxLength;
+  final bool togglePassword;
   final FocusNode? focusNode;
   final String hintText;
   final TextInputType keyboardType;
   final bool obscureText;
   final EdgeInsets padding;
+  final void Function()? toggle;
+  final TextInputAction? textInputAction;
 
   const TextInput({
     super.key,
     required this.controller,
     required this.validator,
     required this.hintText,
+    this.textInputAction,
+    this.toggle,
+    this.togglePassword = false,
     this.focusNode,
     this.padding = const EdgeInsets.only(bottom: 8.0),
     this.maxLines = 1,
@@ -29,6 +35,9 @@ class TextInput extends StatelessWidget {
     return Padding(
       padding: padding,
       child: TextFormField(
+        textInputAction: textInputAction,
+        enableSuggestions: false,
+        autocorrect: false,
         focusNode: focusNode,
         controller: controller,
         validator: validator,
@@ -64,6 +73,19 @@ class TextInput extends StatelessWidget {
               width: 0,
             ),
           ),
+          suffixIcon: togglePassword
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 16),
+                  child: InkWell(
+                    onTap: toggle,
+                    child: Icon(
+                      obscureText ? Icons.visibility : Icons.visibility_off,
+                      size: 28.0,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                )
+              : null,
         ),
       ),
     );
