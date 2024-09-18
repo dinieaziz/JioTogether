@@ -4,7 +4,9 @@ metadata:
   annotations:
     alpha.image.policy.openshift.io/resolve-names: '*'
     app.openshift.io/route-disabled: 'false'
-    deployment.kubernetes.io/revision: '2'
+    deployment.kubernetes.io/revision: '1'
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"ai-service:latest","namespace":"sit"},"fieldPath":"spec.template.spec.containers[?(@.name==\"ai-service\")].image","pause":"false"}]'
+    openshift.io/generated-by: OpenShiftWebConsole
   name: ai-service
   namespace: sit
   labels:
@@ -79,6 +81,9 @@ spec:
       terminationGracePeriodSeconds: 30
       dnsPolicy: ClusterFirst
       securityContext: {}
+      imagePullSecrets:
+        - name: harborsecret-hackathon
+        - name: harborsecret-innovate
       schedulerName: default-scheduler
   strategy:
     type: RollingUpdate
@@ -129,9 +134,9 @@ metadata:
     app.kubernetes.io/part-of: JioTogether-app
     app.openshift.io/runtime-version: latest
 spec:
-  host: ai-service-sit.apps.hackathon.cnasg.dellcsc.com
+  #host: ai-service-sit.apps.hackathon.cnasg.dellcsc.com
   # Secondary Host
-  # host: ai-service-sit.apps.innovate.sg-cna.com
+  host: ai-service-sit.apps.innovate.sg-cna.com
   to:
     kind: Service
     name: ai-service
