@@ -5,6 +5,7 @@ import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/pages/gen_user/points_info.dart';
 import 'package:jio_together/pages/gen_user/points_redeem.dart';
 import 'package:jio_together/services/grpc/reward/index.dart';
 import 'package:jio_together/services/grpc/user/user.pb.dart';
@@ -64,7 +65,42 @@ class RedeemableRewardCard extends StatelessWidget {
                   );
                 }
               }
-            : null,
+            : () {
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: Text(
+                        availableQty == 0
+                            ? translate("No available quantity")
+                            : translate("Insufficient points"),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                      ),
+                      content: Text(
+                        availableQty == 0
+                            ? translate("There are no available rewards!")
+                            : translate(
+                                "You have insufficient points to redeem this reward!"),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.onPrimary),
+                      ),
+                      actions: <Widget>[
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop(); // Close the dialog
+                          },
+                          child: Text(translate("button.continue"),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w500)),
+                        ),
+                      ],
+                    );
+                  },
+                );
+              },
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
@@ -388,23 +424,59 @@ class _PointsPageState extends State<PointsPage> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
-              child: Text(
-                translate("rewards.title"),
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontSize: 38),
-              ),
-            ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
+                child: Text(
+                  translate("rewards.title"),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      fontSize: 38),
+                )),
             Container(
               padding:
                   const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
-              child: Text(
-                translate("rewards.message"),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontSize: 20),
+              child: InkWell(
+                onTap: () {
+                  // Navigate to new page
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const PointsInfoPage(),
+                    ),
+                  );
+                },
+                child: RichText(
+                  text: TextSpan(
+                    children: <InlineSpan>[
+                      TextSpan(
+                        text: "${translate("rewards.message")} ",
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                              fontSize: 20,
+                            ),
+                      ),
+                      TextSpan(
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: const Color(0xFF0000EE),
+                              fontSize: 20,
+                              decoration: TextDecoration.underline,
+                              decorationColor: const Color(0xFF0000EE),
+                            ),
+                        children: const <InlineSpan>[
+                          TextSpan(
+                            text: "How to earn points?",
+                          ),
+                          WidgetSpan(
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: Color(0xFF0000EE),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 20),
