@@ -59,7 +59,7 @@ server.addService(activityProto.activity.ActivityService.service, {
       // Upload media image to GridFs
       if(newActivity.media){
         bucket_uploadImage(newActivity.media, newActivity.organiserid, newActivity.name)
-          .then(() => {
+          .then((uploadedFileNames) => {
             // Update the media field with the uploaded file names
             newActivity.media = uploadedFileNames;
             console.log('Files uploaded successfully');	
