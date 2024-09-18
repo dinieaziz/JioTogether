@@ -374,6 +374,11 @@ class _ProfilePageState extends State<ProfilePage> {
         ActivityService(await createActivityChannel());
 
     ProtoUser user = await userService.findOneUser(id: userId);
+    if (mounted) {
+      setState(() {
+        _name = user.firstname;
+      });
+    }
 
     await Future.wait([
       _getUserActivities(activityService, userId),
@@ -382,7 +387,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
     if (mounted) {
       setState(() {
-        _name = user.firstname;
         _isLoading = false;
       });
     }
@@ -402,234 +406,220 @@ class _ProfilePageState extends State<ProfilePage> {
         onRefresh: _checkLoginStatus,
         child: Container(
           width: double.infinity,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFFF6F5F8), Color(0xFFD6E7EB)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-          child: Flexible(
-            child: Container(
-              color: Colors.white,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 28.0, vertical: 18.0),
-              child: _isLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(),
-                    )
-                  : SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                textAlign: TextAlign.start,
-                                _name ?? "",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onPrimary,
-                                    ),
+          color: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 18.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    textAlign: TextAlign.start,
+                    _name ?? "",
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                  ),
+                  const Spacer(),
+                  Container(
+                    height: 85,
+                    width: 85,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: Colors.white,
+                      ),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                    padding: const EdgeInsets.all(0),
+                    child: Center(
+                      child: SizedBox.expand(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.all(0),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
                               ),
-                              const Spacer(),
-                              Container(
-                                height: 85,
-                                width: 85,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: Colors.white,
-                                  ),
-                                  borderRadius: BorderRadius.circular(3),
-                                ),
-                                padding: const EdgeInsets.all(0),
-                                child: Center(
-                                  child: SizedBox.expand(
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                          padding: const EdgeInsets.all(0),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                          ),
-                                          backgroundColor: Colors.white),
-                                      onPressed: () => {
-                                        // Navigate to the QR page
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const ViewQRPage(),
-                                          ),
-                                        ),
-                                      },
-                                      child: Column(
-                                        children: [
-                                          const Spacer(flex: 10),
-                                          Icon(
-                                            Icons.qr_code,
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .tertiary,
-                                          ),
-                                          const Spacer(flex: 1),
-                                          Text(
-                                            translate("rewards.qr"),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.visible,
-                                            softWrap: false,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .labelMedium
-                                                ?.copyWith(
-                                                    color: Theme.of(context)
-                                                        .colorScheme
-                                                        .tertiary),
-                                          ),
-                                          const Spacer(flex: 10),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                          // Header for my rewards
-                          const Divider(
-                            color: Color(0xFFAEAEAE),
-                            thickness: 1,
-                            indent: 50,
-                            endIndent: 50,
-                            height: 50,
-                          ),
-                          Row(
+                              backgroundColor: Colors.white),
+                          onPressed: () => {
+                            // Navigate to the QR page
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ViewQRPage(),
+                              ),
+                            ),
+                          },
+                          child: Column(
                             children: [
+                              const Spacer(flex: 10),
+                              Icon(
+                                Icons.qr_code,
+                                color: Theme.of(context).colorScheme.tertiary,
+                              ),
+                              const Spacer(flex: 1),
                               Text(
-                                translate("rewards.myrewards.title"),
+                                translate("rewards.qr"),
+                                maxLines: 1,
+                                overflow: TextOverflow.visible,
+                                softWrap: false,
                                 style: Theme.of(context)
                                     .textTheme
                                     .labelMedium
                                     ?.copyWith(
                                         color: Theme.of(context)
                                             .colorScheme
-                                            .onPrimary,
-                                        fontSize: 20),
+                                            .tertiary),
                               ),
-                              const Spacer(),
-                              // Display all rewards if there are more than 3
-                              if (_userRewardCards.length > 3)
-                                TextButton(
-                                  onPressed: () {
-                                    // Toggle between _userRewardCardsDisplay displaying all and displaying 3
-                                    setState(() {
-                                      _userRewardCardsDisplay.length > 3
-                                          ? _userRewardCardsDisplay =
-                                              _userRewardCards.sublist(0, 3)
-                                          : _userRewardCardsDisplay =
-                                              _userRewardCards;
-                                    });
-                                  },
-                                  child: Text(
-                                    _userRewardCardsDisplay.length > 3
-                                        ? translate("View less")
-                                        : translate("View all"),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium
-                                        ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .tertiary,
-                                            fontSize: 16),
-                                  ),
-                                ),
+                              const Spacer(flex: 10),
                             ],
                           ),
-
-                          const SizedBox(height: 8),
-                          _userRewardCards.isEmpty
-                              ? const Center(
-                                  child: Text(
-                                    "No rewards found",
-                                    style: TextStyle(
-                                      color: Color(0xFFAEAEAE),
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                )
-                              : Column(
-                                  children: _userRewardCardsDisplay,
-                                ),
-
-                          const SizedBox(height: 28),
-                          Row(
-                            children: [
-                              Text(
-                                translate("My Activities"),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelMedium
-                                    ?.copyWith(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onPrimary,
-                                        fontSize: 20),
-                              ),
-                              const Spacer(),
-                              // Display all activities if there are more than 3
-
-                              if (_userActivityCards.length > 3)
-                                TextButton(
-                                  onPressed: () {
-                                    // Toggle between _userActivityCardsDisplay displaying all and displaying 3
-                                    setState(() {
-                                      _userActivityCardsDisplay.length > 3
-                                          ? _userActivityCardsDisplay =
-                                              _userActivityCards.sublist(0, 3)
-                                          : _userActivityCardsDisplay =
-                                              _userActivityCards;
-                                    });
-                                  },
-                                  child: Text(
-                                    _userActivityCardsDisplay.length > 3
-                                        ? translate("View less")
-                                        : translate("View all"),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium
-                                        ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .tertiary,
-                                            fontSize: 16),
-                                  ),
-                                ),
-                            ],
-                          ),
-
-                          const SizedBox(height: 8),
-                          _userActivityCards.isEmpty
-                              ? const Center(
-                                  child: Text(
-                                    "No activities found",
-                                    style: TextStyle(
-                                      color: Color(0xFFAEAEAE),
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                )
-                              : Column(
-                                  children: _userActivityCardsDisplay,
-                                ),
-                        ],
+                        ),
                       ),
                     ),
-            ),
+                  )
+                ],
+              ),
+              // Header for my rewards
+              const Divider(
+                color: Color(0xFFAEAEAE),
+                thickness: 1,
+                indent: 50,
+                endIndent: 50,
+                height: 50,
+              ),
+              Expanded(
+                child: _isLoading
+                    ? const Center(
+                        child: CircularProgressIndicator(),
+                      )
+                    : SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  translate("rewards.myrewards.title"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary,
+                                          fontSize: 20),
+                                ),
+                                const Spacer(),
+                                // Display all rewards if there are more than 3
+                                if (_userRewardCards.length > 3)
+                                  TextButton(
+                                    onPressed: () {
+                                      // Toggle between _userRewardCardsDisplay displaying all and displaying 3
+                                      setState(() {
+                                        _userRewardCardsDisplay.length > 3
+                                            ? _userRewardCardsDisplay =
+                                                _userRewardCards.sublist(0, 3)
+                                            : _userRewardCardsDisplay =
+                                                _userRewardCards;
+                                      });
+                                    },
+                                    child: Text(
+                                      _userRewardCardsDisplay.length > 3
+                                          ? translate("View less")
+                                          : translate("View all"),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .tertiary,
+                                              fontSize: 16),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            _userRewardCards.isEmpty
+                                ? const Center(
+                                    child: Text(
+                                      "No rewards found",
+                                      style: TextStyle(
+                                        color: Color(0xFFAEAEAE),
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  )
+                                : Column(
+                                    children: _userRewardCardsDisplay,
+                                  ),
+                            const SizedBox(height: 28),
+                            Row(
+                              children: [
+                                Text(
+                                  translate("My Activities"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary,
+                                          fontSize: 20),
+                                ),
+                                const Spacer(),
+                                // Display all activities if there are more than 3
+
+                                if (_userActivityCards.length > 3)
+                                  TextButton(
+                                    onPressed: () {
+                                      // Toggle between _userActivityCardsDisplay displaying all and displaying 3
+                                      setState(
+                                        () {
+                                          _userActivityCardsDisplay.length > 3
+                                              ? _userActivityCardsDisplay =
+                                                  _userActivityCards.sublist(
+                                                      0, 3)
+                                              : _userActivityCardsDisplay =
+                                                  _userActivityCards;
+                                        },
+                                      );
+                                    },
+                                    child: Text(
+                                      _userActivityCardsDisplay.length > 3
+                                          ? translate("View less")
+                                          : translate("View all"),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .tertiary,
+                                              fontSize: 16),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            _userActivityCards.isEmpty
+                                ? const Center(
+                                    child: Text(
+                                      "No activities found",
+                                      style: TextStyle(
+                                        color: Color(0xFFAEAEAE),
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  )
+                                : Column(
+                                    children: _userActivityCardsDisplay,
+                                  ),
+                          ],
+                        ),
+                      ),
+              ),
+            ],
           ),
         ),
       ),
