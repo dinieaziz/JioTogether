@@ -1,0 +1,128 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    alpha.image.policy.openshift.io/resolve-names: '*'
+    app.openshift.io/route-disabled: 'false'
+    deployment.kubernetes.io/revision: '2'
+  name: authentication-service
+  namespace: sit
+  labels:
+    app: authentication-service
+    app.kubernetes.io/component: authentication-service
+    app.kubernetes.io/instance: authentication-service
+    app.kubernetes.io/name: authentication-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime: nodejs
+    app.openshift.io/runtime-namespace: sit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: authentication-service
+  template:
+    metadata:
+      labels:
+        app: authentication-service
+        deployment: authentication-service
+    spec:
+      volumes:
+        - name: tls-secret
+          secret:
+            secretName: tls-secret
+      containers:
+        - name: authentication-service
+          image: 'ihl-harbor.apps.hackathon.cnasg.dellcsc.com/sit/authentication:latest'
+          # Secondary Image
+          # image: 'ihl-harbor.apps.innovate.sg-cna.com/sit/authentication:latest'
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+          resources:
+            limits:
+              cpu: '1'
+              memory: 520Mi
+            requests:
+              cpu: '1'
+              memory: 250Mi    
+          volumeMounts:
+            - name: tls-secret
+              readOnly: true
+              mountPath: /opt/app-root/src/tls   
+          envFrom:
+            - configMapRef:
+                name: database-config
+            - configMapRef:
+                name: deployment-config
+            - secretRef:
+                name: deployment-secret
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: Always
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext: {}
+      schedulerName: default-scheduler
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authentication-service
+  namespace: sit
+  labels:
+    app: authentication-service
+    app.kubernetes.io/component: authentication-service
+    app.kubernetes.io/instance: authentication-service
+    app.kubernetes.io/name: authentication-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  ports:
+    - name: 5000-tcp
+      protocol: TCP
+      port: 5000
+      targetPort: 5000
+  internalTrafficPolicy: Cluster
+  type: ClusterIP
+  ipFamilyPolicy: SingleStack
+  sessionAffinity: None
+  selector:
+    app: authentication-service
+    deployment: authentication-service
+
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: authentication-service
+  namespace: sit
+  labels:
+    app: authentication-service
+    app.kubernetes.io/component: authentication-service
+    app.kubernetes.io/instance: authentication-service
+    app.kubernetes.io/name: authentication-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  host: authentication-service-sit.apps.hackathon.cnasg.dellcsc.com
+  # Secondary Host
+  # host: authentication-service-sit.apps.innovate.sg-cna.com
+  to:
+    kind: Service
+    name: authentication-service
+    weight: 100
+  port:
+    targetPort: 5000-tcp
+  tls:
+    termination: passthrough
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
