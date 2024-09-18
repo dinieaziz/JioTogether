@@ -7,6 +7,8 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/contact.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
+import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
+import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -114,6 +116,39 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         (Route<dynamic> route) => false,
       );
     }
+  }
+
+  Future<void> _leaveRating() async {
+    final activityChannel = await createActivityChannel();
+    final activityService = ActivityService(activityChannel);
+    await activityService.updateUserActivity(
+      UpdateOneUserActivity(
+        id: widget.id,
+        rating: _rating.toInt(),
+      ),
+    );
+
+    // Also update the rewards
+    final rewardChannel = await createRewardChannel();
+    final rewardService = RewardService(rewardChannel);
+
+    final currDate = DateFormat('dd MMM y').format(DateTime.now());
+    final remarks =
+        '{"action":"Review","date":"$currDate","activity":"${widget.name}"}';
+
+    // Create a new user reward based on the user activity's inital status
+    await rewardService.redeemReward(RedeemRequest(
+      userid: widget.id,
+      rewardid: "",
+      points: "+5",
+      status: "CLAIMED",
+      remarks: remarks,
+    ));
+
+    setState(() {
+      givingRating = false;
+      givenRating = true;
+    });
   }
 
   Future<void> _checkUserActivityStatus() async {
@@ -496,7 +531,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                               fontWeight: FontWeight.bold,
                               color: Colors.redAccent),
                         ),
-                        Container(
+                        SizedBox(
                           width: double.infinity,
                           child: InkWell(
                             onTap: () {
@@ -627,7 +662,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           }).toList(),
                         ),
                         const SizedBox(
-                            height: 50.0), // Extra space before buttons
+                          height: 50.0,
+                        ), // Extra space before buttons
                       ],
                     ),
                   ),
@@ -680,21 +716,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           width: double.infinity,
                           height: 60.0,
                           child: ElevatedButton(
-                            onPressed: () async {
-                              final channel = await createActivityChannel();
-                              final activityService = ActivityService(channel);
-                              await activityService.updateUserActivity(
-                                UpdateOneUserActivity(
-                                  id: widget.id,
-                                  rating: _rating.toInt(),
-                                ),
-                              );
-
-                              setState(() {
-                                givingRating = false;
-                                givenRating = true;
-                              });
-                            },
+                            onPressed: _leaveRating,
                             style: ElevatedButton.styleFrom(
                               elevation: 5,
                               backgroundColor:
