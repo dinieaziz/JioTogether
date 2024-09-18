@@ -57,11 +57,9 @@ server.addService(authProto.auth.AuthService.service, {
     try {
       // Hash the input password from the login request
       const hashedPassword = hashPassword(user.password);
-      print("Hashed password: ", hashedPassword);
 
       // Find the user with the hashed password in the database
       const loginResponse = await User.findOne({ username: user.username, password: hashedPassword });
-      print("Login response: ", loginResponse);
       if (loginResponse) {
         // Generate a token
         const token = jwt.sign(
