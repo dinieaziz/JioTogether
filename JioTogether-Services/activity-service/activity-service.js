@@ -56,6 +56,13 @@ server.addService(activityProto.activity.ActivityService.service, {
   CreateActivity: async (call, callback) => {
     try {
       let newActivity = call.request;
+      // Upload media image to GridFs
+      if(newActivity.media){
+        const uploadedFileNames = bucket_uploadImage(newActivity.media, newActivity.organiserid, newActivity.name);
+        // Update the media field with the uploaded file names
+        newActivity.media = uploadedFileNames;
+      }
+
       const createResponse = await Activity.create(newActivity);
       
       callback(null, { _id: createResponse._id.toString() });
@@ -67,7 +74,19 @@ server.addService(activityProto.activity.ActivityService.service, {
       });
     }
   },
-
+  GetActivityMedia: async (call, callback) => {
+    try {
+      const { media } = call.request;
+      const mediaBuffers = await bucket_downloadImageToBuffer(media);
+      callback(null, { mediaBuffers });
+    } catch (error) {
+      console.error("Error getting media:", error);
+      callback({
+        code: grpc.status.INTERNAL,
+        details: "Internal server error",
+      });
+    }
+  },
   // Find all activities with optional filtering by activityid or organiserid
   FindAllActivities: async (call, callback) => {
     try {

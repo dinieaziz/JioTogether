@@ -10,11 +10,11 @@ async function testUploadFile() {
         // const base64String = fs.readFileSync(path.join('../', 'Dockerfile'), 'base64');
         // await bucket_uploadImage(base64String, file_name);
         const filesToUpload = [
-            { base64String: fs.readFileSync(path.join('../', 'Dockerfile'), 'base64'), file_name: 'Dockerfile' },
-            { base64String: fs.readFileSync(path.join('../', 'Dockerfile'), 'base64'), file_name: 'Dockerfile2' }
+            fs.readFileSync(path.join('../', 'Dockerfile')),
+            fs.readFileSync(path.join('../', 'Dockerfile'))
         ];
         
-        bucket_uploadImage(filesToUpload)
+        bucket_uploadImage(filesToUpload, '200', 'Dockerfile')	
             .then(() => {
                 console.log('Files uploaded successfully');
                 process.exit(0); // Exit only after the files are uploaded

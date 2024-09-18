@@ -55,6 +55,28 @@ server.addService(userProto.user.UserService.service, {
   CreateUser: async (call, callback) => {
     try {
       let newUser = call.request;
+
+      // Check if referalid is provided
+      if (newUser.referralid && newUser.referralid.trim() !== "") {
+        const referalUser = await User.findOne({ username: newUser.referalid });
+        if (!referalUser) {
+          callback({
+            code: grpc.status.NOT_FOUND,
+            details: "Referal user not found",
+          });
+          return;
+        }else{
+          // Add points to the referal user
+          await User.updateOne(
+            { _id: referalUser._id },
+            { $inc: { points: 50 } }
+          );
+          // Add points to the new user
+          newUser.points = 50;
+          // Remove referralid from the new user
+          delete newUser.referralid;
+        }
+      }
       
       // Hash the password before saving the user
       newUser.password = hashPassword(newUser.password);

@@ -1,10 +1,13 @@
 import fs from 'fs';
 import mongodb from 'mongodb';
 import { MongoClient } from 'mongodb';
+import crypto from 'crypto';
 
 // Establish a MongoDB connection using Mongoose
-const MONGOURI = process.env.DB_URL;
-const DBNAME = process.env.DATABASE;
+// const MONGOURI = process.env.DB_URL;
+// const DBNAME = process.env.DATABASE;
+const MONGOURI = 'mongodb+srv://teamjiotogether:UeBjjsewJ9GzPG06@tanzu.nw1cb.mongodb.net';
+const DBNAME = 'tanzu';
 
 // MongoDB initialisation
 const client = new MongoClient(MONGOURI);
@@ -12,36 +15,39 @@ const db = client.db(DBNAME);
 const bucket = new mongodb.GridFSBucket(db); // For qr image upload
 
 // DB Upload Image
-export async function bucket_uploadImage(files) {
+export async function bucket_uploadImage(media, organiserid, name) {
     try {
-        const uploadPromises = files.map(({ base64String, file_name }) => {
+        const uploadPromises = media.map((file, index) => {
             return new Promise((resolve, reject) => {
-                // Convert the base64 string to a buffer
-                const fileBuffer = Buffer.from(base64String, 'base64');
+                // Create file name
+                const hash = crypto.createHash('sha256').update(organiserid + name).digest('hex');
+                const file_name = `${hash}_${index}}.png`;
 
                 // Create an upload stream to GridFS
                 const uploadStream = bucket.openUploadStream(file_name);
 
                 // Write the buffer data directly to the upload stream
-                uploadStream.end(fileBuffer);
+                uploadStream.end(file);
 
                 // Handle stream events
                 uploadStream.on('finish', () => {
                     console.log(`File ${file_name} uploaded successfully`);
-                    resolve();
+                    resolve(file_name);
                 });
 
                 uploadStream.on('error', (err) => {
                     console.error(`Error uploading ${file_name} to GridFS:`, err);
                     reject(err);
                 });
+                
             });
         });
 
         // Wait for all files to upload
-        await Promise.all(uploadPromises);
+        const uploadedFileNames = await Promise.all(uploadPromises);
 
         console.log('File uploaded successfully');
+        return uploadedFileNames;
     } catch (err) {
         console.error('Failed to upload image:', err);
         throw new Error('Failed to upload image'); // Re-throwing the error for upstream handling
@@ -49,29 +55,36 @@ export async function bucket_uploadImage(files) {
 }
 
 
-export async function bucket_downloadImageToBuffer(file_name) {
+export async function bucket_downloadImageToBuffer(fileNames) {
     try {
-        const chunks = [];
+        const downloadPromises = fileNames.map((file_name) => {
+            return new Promise((resolve, reject) => {
+                const chunks = [];
+                // Open a download stream using the file name
+                const downloadStream = bucket.openDownloadStreamByName(file_name);
 
-        // Open a download stream using the file name
-        const downloadStream = bucket.openDownloadStreamByName(file_name);
+                downloadStream.on('data', (chunk) => {
+                    chunks.push(chunk);
+                });
 
-        return await new Promise((resolve, reject) => {
-            downloadStream.on('data', (chunk) => {
-                chunks.push(chunk);
-            });
+                downloadStream.on('end', () => {
+                    resolve(Buffer.concat(chunks)); // Return the entire file as a Buffer
+                });
 
-            downloadStream.on('end', () => {
-                resolve(Buffer.concat(chunks)); // Return the entire file as a Buffer
-            });
-
-            downloadStream.on('error', (err) => {
-                console.error('Error downloading from GridFS:', err);
-                reject(err);
+                downloadStream.on('error', (err) => {
+                    console.error('Error downloading from GridFS:', err);
+                    reject(err);
+                });
             });
         });
+        
+        // Wait for all files to download
+        const downloadedFiles = await Promise.all(downloadPromises);
+        console.log('File downloaded successfully');
+        
+        return downloadedFiles;
     } catch (err) {
-        console.error('Failed to download image:', err);
-        throw new Error('Failed to download image');
+        console.error('Failed to download images:', err);
+        throw new Error('Failed to download images');
     }
 }

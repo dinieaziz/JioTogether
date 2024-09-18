@@ -8,6 +8,7 @@ import "google/protobuf/struct.proto";
 
 service ActivityService {
     rpc CreateActivity (Activity) returns (ProtoActivity);
+    rpc GetActivityMedia (MediaRequest) returns (MediaResponse);
     rpc FindAllActivities (FindActivitiesRequest) returns (Activities);
     rpc FindOneActivity (OneActivity) returns (ProtoActivity);
     rpc UpdateActivity (UpdateOneActivity) returns (ProtoActivity);
@@ -62,6 +63,14 @@ message ProtoActivity {
 
 message Activities {
     repeated ProtoActivity activities = 1;
+}
+
+message MediaRequest{
+    repeated string media = 1;
+}
+
+message MediaResponse{
+    repeated byte media = 1;
 }
 
 message FindActivitiesRequest {
