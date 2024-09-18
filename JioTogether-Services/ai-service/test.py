@@ -32,7 +32,7 @@ def show_all_keys():
 # Example usage
 if __name__ == "__main__":
     # Add an entry
-    add_entry('1', 'Alice', 'Bob', 'Hello', 'Hi Bob,\nHow are you?')
+    add_entry('Meow', 'Alice', 'Bob', 'Hello', 'Hi Bob,\nHow are you?')
     
     # Show all keys
     all_entries = show_all_keys()

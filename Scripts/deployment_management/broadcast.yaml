@@ -43,9 +43,17 @@ spec:
             requests:
               cpu: '1'
               memory: 250Mi 
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: redis
+                  key: database-password
           envFrom:
+            - configMapRef:
+                name: jiotogether-email
             - secretRef:
-                name: redis-secret   
+                name: deployment-secret
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
           imagePullPolicy: Always
