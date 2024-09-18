@@ -37,7 +37,7 @@ message Activity {
     string locationline1 = 12;
     string locationline2 = 13;
     string locationpostal = 14;
-    repeated string media = 15;
+    repeated bytes media = 15;
     repeated string tags = 16;
 }
 
