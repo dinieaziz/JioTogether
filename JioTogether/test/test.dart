@@ -7,9 +7,10 @@ import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
 void main() async {
-  ClientChannel channel = await createLocalChannel();
-  final userService = UserService(channel);
-  final activityService = ActivityService(channel);
+  ClientChannel userChannel = await createLocalUserChannel();
+  ClientChannel activityChannel = await createLocalActivityChannel();
+  final userService = UserService(userChannel);
+  final activityService = ActivityService(activityChannel);
 
   // Create a new User instance for testing
   final newUser = User(
@@ -102,11 +103,11 @@ void main() async {
 
   try {
     /* User testing */
-    // final createdUser = await userService.createUser(newUser);
-    // print('Created user: $createdUser');
+    final createdUser = await userService.createUser(newUser);
+    print('Created user: $createdUser');
 
-    final oneUser = await userService.findOneUser(qrhash: "CODE12345");
-    print('One user: \n$oneUser');
+    // final oneUser = await userService.findOneUser(qrhash: "CODE12345");
+    // print('One user: \n$oneUser');
 
     // final updatedUser = await userService.updateUser(updateUser);
     // print('Updated user: \n$updatedUser');
@@ -152,6 +153,9 @@ void main() async {
 
     // final oneUserActivity2 = await activityService.findOneUserActivity("66dd40211420c515dc2dbbf1");
     // print('One activity: \n$oneUserActivity2');
+
+    // final deleteUserActivity = await activityService.deleteUserActivity(activityid: "66e2b56d32c9269c87a33a8c", userid: "66dc499775c951f18419ddae");
+    // print('Deleted activity: \n$deleteUserActivity');
   } catch (e) {
     print('Error creating user: $e');
   }

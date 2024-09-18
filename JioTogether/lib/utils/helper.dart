@@ -17,13 +17,32 @@ Future<void> removePref() async {
   prefs.remove('userid');
 }
 
-// Create a gRPC Client Channel to connect to the local server
-Future<ClientChannel> createLocalChannel() async {
+Future<ClientChannel> createLocalAuthChannel() async {
   return ClientChannel(
-    'localhost', // Change this to 'localhost' or '127.0.0.1' for local connection
-    port: 5001, // Port 5001 as defined in your server code
+    '127.0.0.1', 
+    port: 5000,
     options: const ChannelOptions(
-      credentials: ChannelCredentials.insecure(), // Insecure for local testing
+      credentials: ChannelCredentials.insecure(),
+    ),
+  );
+}
+
+Future<ClientChannel> createLocalUserChannel() async {
+  return ClientChannel(
+    '127.0.0.1', 
+    port: 5001, 
+    options: const ChannelOptions(
+      credentials: ChannelCredentials.insecure(), 
+    ),
+  );
+}
+
+Future<ClientChannel> createLocalActivityChannel() async {
+  return ClientChannel(
+    '127.0.0.1', 
+    port: 5002, 
+    options: const ChannelOptions(
+      credentials: ChannelCredentials.insecure(), 
     ),
   );
 }

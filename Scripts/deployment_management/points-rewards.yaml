@@ -63,6 +63,9 @@ spec:
       terminationGracePeriodSeconds: 30
       dnsPolicy: ClusterFirst
       securityContext: {}
+      imagePullSecrets:
+        - name: harborsecret-hackathon
+        - name: harborsecret-innovate
       schedulerName: default-scheduler
   strategy:
     type: RollingUpdate
@@ -113,9 +116,9 @@ metadata:
     app.kubernetes.io/part-of: JioTogether-app
     app.openshift.io/runtime-version: latest
 spec:
-  host: points-rewards-service-sit.apps.hackathon.cnasg.dellcsc.com
+  #host: points-rewards-service-sit.apps.hackathon.cnasg.dellcsc.com
   # Secondary Host
-  # host: points-rewards-service-sit.apps.innovate.sg-cna.com
+  host: points-rewards-service-sit.apps.innovate.sg-cna.com
   to:
     kind: Service
     name: points-rewards-service

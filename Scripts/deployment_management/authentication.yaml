@@ -63,6 +63,9 @@ spec:
       terminationGracePeriodSeconds: 30
       dnsPolicy: ClusterFirst
       securityContext: {}
+      imagePullSecrets:
+        - name: harborsecret-hackathon
+        - name: harborsecret-innovate
       schedulerName: default-scheduler
   strategy:
     type: RollingUpdate
