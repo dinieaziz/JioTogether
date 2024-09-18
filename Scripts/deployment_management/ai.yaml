@@ -134,9 +134,9 @@ metadata:
     app.kubernetes.io/part-of: JioTogether-app
     app.openshift.io/runtime-version: latest
 spec:
-  #host: ai-service-sit.apps.hackathon.cnasg.dellcsc.com
+  host: ai-service-sit.apps.hackathon.cnasg.dellcsc.com
   # Secondary Host
-  host: ai-service-sit.apps.innovate.sg-cna.com
+  # host: ai-service-sit.apps.innovate.sg-cna.com
   to:
     kind: Service
     name: ai-service

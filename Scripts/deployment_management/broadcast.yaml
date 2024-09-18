@@ -1,0 +1,121 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    alpha.image.policy.openshift.io/resolve-names: '*'
+    app.openshift.io/route-disabled: 'false'
+    deployment.kubernetes.io/revision: '1'
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"broadcast-service:latest","namespace":"sit"},"fieldPath":"spec.template.spec.containers[?(@.name==\"broadcast-service\")].image","pause":"false"}]'
+    openshift.io/generated-by: OpenShiftWebConsole
+  name: broadcast-service
+  namespace: sit
+  labels:
+    app: broadcast-service
+    app.kubernetes.io/component: broadcast-service
+    app.kubernetes.io/instance: broadcast-service
+    app.kubernetes.io/name: broadcast-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime: python
+    app.openshift.io/runtime-namespace: sit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: broadcastservice
+  template:
+    metadata:
+      labels:
+        app: broadcast-service
+        deployment: broadcast-service
+    spec:
+      containers:
+        - name: broadcast-service
+          image: 'ihl-harbor.apps.hackathon.cnasg.dellcsc.com/sit/broadcast:latest'
+          # Secondary Image
+          # image: 'ihl-harbor.apps.innovate.sg-cna.com/sit/broadcast:latest'
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            limits:
+              cpu: '1'
+              memory: 520Mi
+            requests:
+              cpu: '1'
+              memory: 250Mi 
+          envFrom:
+            - secretRef:
+                name: redis-secret   
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: Always
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext: {}
+      imagePullSecrets:
+        - name: harborsecret-hackathon
+        - name: harborsecret-innovate
+      schedulerName: default-scheduler
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: broadcast-service
+  namespace: sit
+  labels:
+    app: broadcast-service
+    app.kubernetes.io/component: broadcast-service
+    app.kubernetes.io/instance: broadcast-service
+    app.kubernetes.io/name: broadcast-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  ports:
+    - name: 8080-tcp
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+  internalTrafficPolicy: Cluster
+  type: ClusterIP
+  ipFamilyPolicy: SingleStack
+  sessionAffinity: None
+  selector:
+    app: broadcast-service
+    deployment: broadcast-service
+
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: broadcast-service
+  namespace: sit
+  labels:
+    app: broadcast-service
+    app.kubernetes.io/component: broadcast-service
+    app.kubernetes.io/instance: broadcast-service
+    app.kubernetes.io/name: broadcast-service
+    app.kubernetes.io/part-of: JioTogether-app
+    app.openshift.io/runtime-version: latest
+spec:
+  host: broadcast-service-sit.apps.hackathon.cnasg.dellcsc.com
+  # Secondary Host
+  # host: broadcast-service-sit.apps.innovate.sg-cna.com
+  to:
+    kind: Service
+    name: broadcast-service
+    weight: 100
+  port:
+    targetPort: 8080-tcp
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
