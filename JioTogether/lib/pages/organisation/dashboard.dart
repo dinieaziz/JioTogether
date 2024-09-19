@@ -9,6 +9,7 @@ import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
+import 'package:jio_together/pages/organisation/view_insights.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/ai_service.dart';
 import 'package:jio_together/services/grpc/activity/activity.pb.dart';
@@ -125,7 +126,7 @@ class _DashboardPageState extends State<DashboardPage> {
       String email, String username, bool? download) async {
     // Start the service
 
-    String? response;
+    Map<String, dynamic>? response;
     try {
       response = await AiService().getInsights(username, email);
 
@@ -146,7 +147,7 @@ class _DashboardPageState extends State<DashboardPage> {
           final formatter = DateFormat('dd-MM-yyyy');
           final filename = 'insights_${formatter.format(now)}.xlsx';
 
-          Uint8List byteData = base64.decode(response);
+          Uint8List byteData = base64.decode(response["data"]);
           // Save the file
           await FilePicker.platform.saveFile(
             dialogTitle: 'Please select a file location',
@@ -163,6 +164,15 @@ class _DashboardPageState extends State<DashboardPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Insights sent to email'),
+          ),
+        );
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ViewInsightsPage(
+                stats: response?["statistics"],
+                wordcloud: response?["wordcloud"]),
           ),
         );
       }

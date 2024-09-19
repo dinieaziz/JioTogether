@@ -39,23 +39,24 @@ class Activity {
   final List<String> tags;
   final String organiserid;
 
-  Activity(
-      {required this.id,
-      required this.name,
-      required this.description,
-      required this.noParticipant,
-      required this.noVolunteers,
-      required this.startDate,
-      required this.endDate,
-      required this.startTime,
-      required this.endTime,
-      required this.locationName,
-      required this.locationLine1,
-      required this.locationLine2,
-      required this.locationPostal,
-      required this.media,
-      required this.tags,
-      required this.organiserid});
+  Activity({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.noParticipant,
+    required this.noVolunteers,
+    required this.startDate,
+    required this.endDate,
+    required this.startTime,
+    required this.endTime,
+    required this.locationName,
+    required this.locationLine1,
+    required this.locationLine2,
+    required this.locationPostal,
+    required this.media,
+    required this.tags,
+    required this.organiserid,
+  });
 
   // Create a factory constructor to convert MongoDB data to Activity
   factory Activity.fromMap(Map<String, dynamic> data) {
@@ -199,20 +200,21 @@ class ActivityCard extends StatelessWidget {
       color: const Color(0xFFFFFEFD),
       child: InkWell(
         onTap: () => onClick(
-            id,
-            name,
-            location,
-            postalCode,
-            noParticipant,
-            noVolunteers,
-            startDate,
-            endDate,
-            startTime,
-            endTime,
-            media,
-            tags,
-            organiserId,
-            description),
+          id,
+          name,
+          location,
+          postalCode,
+          noParticipant,
+          noVolunteers,
+          startDate,
+          endDate,
+          startTime,
+          endTime,
+          media,
+          tags,
+          organiserId,
+          description,
+        ),
         splashColor: const Color(0xFFAEAEAE),
         child: Container(
           width: double.infinity,
@@ -302,6 +304,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
   String? userId;
 
   String? _name;
+  String _points = "0";
   bool _isLoading = true;
   List<Stack> _cards = [];
   bool _locationServiceEnabled = false;
@@ -374,6 +377,16 @@ class _ActivityListPageState extends State<ActivityListPage> {
       Position currentPosition = await _getCurrentLocation();
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
+        // If activity has passed, skip it
+        if (DateFormat('dd-MM-yyyy').parse(activityData.enddate).isBefore(
+              DateTime.now().add(
+                const Duration(days: 3),
+              ),
+            )) {
+          print("Activity has passed: ${activityData.name}");
+          continue;
+        }
+
         final userActivity = await activityService.findAllUserActivities(
             activityid: activityData.id, userid: userId);
 
@@ -425,88 +438,92 @@ class _ActivityListPageState extends State<ActivityListPage> {
         );
         double distanceInKm = distanceInMeters / 1000;
         // Create ActivityCard widgets using the fetched data
-        cards.add(Stack(
-          children: [
-            ActivityCard(
-              id: activity.id,
-              name: activity.name,
-              location: "${activity.locationLine1}, ${activity.locationLine2}",
-              postalCode: activity.locationPostal,
-              noParticipant: activity.noParticipant,
-              noVolunteers: activity.noVolunteers,
-              startDate: activity.startDate,
-              endDate: activity.endDate,
-              startTime: activity.startTime,
-              endTime: activity.endTime,
-              media: activity.media,
-              tags: activity.tags,
-              distance: distanceInKm,
-              organiserId: activity.organiserid,
-              description: activity.description,
-              onClick: (id,
-                  name,
-                  location,
-                  postalCode,
-                  noParticipant,
-                  noVolunteers,
-                  startDate,
-                  endDate,
-                  startTime,
-                  endTime,
-                  media,
-                  tags,
-                  organiserid,
-                  description) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ActivityDetailsPage(
-                      id: id,
-                      name: name,
-                      location: location,
-                      postalCode: postalCode,
-                      noParticipant: noParticipant,
-                      noVolunteers: noVolunteers,
-                      startDate: startDate,
-                      endDate: endDate,
-                      startTime: startTime,
-                      endTime: endTime,
-                      media: media,
-                      tags: tags,
-                      organiserId: organiserid,
-                      description: description,
-                    ),
-                  ),
-                );
-              },
-            ),
-            displayStatus.isEmpty
-                ? const SizedBox()
-                : Align(
-                    alignment: Alignment.topRight,
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 18),
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(8),
-                            bottomRight: Radius.circular(8)),
-                        color: pillColor,
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 3),
-                      child: Text(
-                        translate(displayStatus),
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelMedium
-                            ?.copyWith(
-                                fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary),
+        cards.add(
+          Stack(
+            children: [
+              ActivityCard(
+                id: activity.id,
+                name: activity.name,
+                location:
+                    "${activity.locationLine1}, ${activity.locationLine2}",
+                postalCode: activity.locationPostal,
+                noParticipant: activity.noParticipant,
+                noVolunteers: activity.noVolunteers,
+                startDate: activity.startDate,
+                endDate: activity.endDate,
+                startTime: activity.startTime,
+                endTime: activity.endTime,
+                media: activity.media,
+                tags: activity.tags,
+                distance: distanceInKm,
+                organiserId: activity.organiserid,
+                description: activity.description,
+                onClick: (id,
+                    name,
+                    location,
+                    postalCode,
+                    noParticipant,
+                    noVolunteers,
+                    startDate,
+                    endDate,
+                    startTime,
+                    endTime,
+                    media,
+                    tags,
+                    organiserid,
+                    description) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ActivityDetailsPage(
+                        id: id,
+                        name: name,
+                        location: location,
+                        postalCode: postalCode,
+                        noParticipant: noParticipant,
+                        noVolunteers: noVolunteers,
+                        startDate: startDate,
+                        endDate: endDate,
+                        startTime: startTime,
+                        endTime: endTime,
+                        media: media,
+                        tags: tags,
+                        organiserId: organiserid,
+                        description: description,
                       ),
                     ),
-                  ),
-          ],
-        ));
+                  );
+                },
+              ),
+              displayStatus.isEmpty
+                  ? const SizedBox()
+                  : Align(
+                      alignment: Alignment.topRight,
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 18),
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(8),
+                              bottomRight: Radius.circular(8)),
+                          color: pillColor,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 3),
+                        child: Text(
+                          translate(displayStatus),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                  fontSize: 12,
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary),
+                        ),
+                      ),
+                    ),
+            ],
+          ),
+        );
       }
       // Sort the activities by distance
       cards.sort((a, b) {
@@ -557,6 +574,11 @@ class _ActivityListPageState extends State<ActivityListPage> {
         (Route<dynamic> route) => false,
       );
     }
+
+    // Update points
+    setState(() {
+      _points = currUser!.points.toString();
+    });
 
     // Get nearby activites available
     await _fetchActivities();
@@ -672,7 +694,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                             child: Column(
                               children: [
                                 Text(
-                                  "1000",
+                                  _points,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyLarge

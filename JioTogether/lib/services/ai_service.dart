@@ -47,7 +47,8 @@ class AiService {
     }
   }
 
-  Future<String?> getInsights(String username, String email) async {
+  Future<Map<String, dynamic>?> getInsights(
+      String username, String email) async {
     final Uri uri = Uri.parse("$BASE_URL/get-insights");
 
     try {
@@ -60,7 +61,7 @@ class AiService {
         return null;
       }
 
-      return decodedResponse['data'];
+      return decodedResponse;
     } catch (e) {
       return null;
     }
