@@ -394,17 +394,15 @@ class _DashboardPageState extends State<DashboardPage> {
     TimeOfDay currentTime = TimeOfDay.now();
     String greeting;
     // Set greetings based on hour of the day
-    // if (currentTime.hour >= 5 && currentTime.hour < 12) {
-    //   greeting = 'Good Morning';
-    // } else if (currentTime.hour >= 12 && currentTime.hour < 17) {
-    //   greeting = 'Good Afternoon';
-    // } else if (currentTime.hour >= 17 && currentTime.hour < 21) {
-    //   greeting = 'Good Evening';
-    // } else {
-    //   greeting = 'Late night owl 🦉';
-    // }
-
-    greeting = 'Good Afternoon';
+    if (currentTime.hour >= 5 && currentTime.hour < 12) {
+      greeting = 'Good Morning';
+    } else if (currentTime.hour >= 12 && currentTime.hour < 17) {
+      greeting = 'Good Afternoon';
+    } else if (currentTime.hour >= 17 && currentTime.hour < 21) {
+      greeting = 'Good Evening';
+    } else {
+      greeting = 'Late night owl 🦉';
+    }
 
     if (mounted) {
       setState(() {

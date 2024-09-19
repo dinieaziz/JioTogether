@@ -57,7 +57,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
           _senderController.text = user.email;
           _subjectController.text = "Activity: ${widget.activity.name}";
           _messageController.text =
-              "Activity: ${widget.activity.name}\n\n${widget.activity.description}";
+              "Hello from ${user.firstname}!\n\nWe are excited to announce our upcoming activtiy: ${widget.activity.name}\n\n${widget.activity.description}";
         });
       } catch (e) {
         print('Failed to get user details');

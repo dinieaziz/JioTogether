@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
@@ -89,6 +90,10 @@ class _ContactPageState extends State<ContactPage> {
     try {
       ClientChannel channel = await createActivityChannel();
       ActivityService activityService = ActivityService(channel);
+
+      ClientChannel userChannel = await createUserChannel();
+      UserService userService = UserService(userChannel);
+
       Activities activities = await activityService.findAllActivities(
           organiserid: widget.organisationId);
 
@@ -118,8 +123,35 @@ class _ContactPageState extends State<ContactPage> {
                   : const Color(0xFFFFA6A6);
         }
 
-        final images =
-            await activityService.getActivityMedia(activityData.media);
+        List<int> imageBytes = [];
+        List<List<int>> images = [[]];
+
+        if (activityData.media.isEmpty) {
+          imageBytes = await rootBundle
+              .load('assets/activity_image.png')
+              .then((ByteData data) => data.buffer.asUint8List());
+
+          images = [imageBytes];
+        } else {
+          final imagePaths = activityData.media;
+
+          // Fetch the image from the MongoDB GridFS
+          final singleResponse = await userService
+              .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+
+          imageBytes = singleResponse.file;
+
+          images = await Future.wait(
+            imagePaths.map(
+              (imagePath) async {
+                final response = await userService
+                    .getQRCode(QRFileRequest(qrfile: imagePath));
+
+                return response.file;
+              },
+            ),
+          );
+        }
 
         cards.add(
           Stack(
@@ -136,7 +168,7 @@ class _ContactPageState extends State<ContactPage> {
                 endDate: activityData.enddate,
                 startTime: activityData.starttime,
                 endTime: activityData.endtime,
-                media: activityData.media,
+                media: imageBytes,
                 onClick: () {
                   Navigator.push(
                     context,
@@ -152,7 +184,7 @@ class _ContactPageState extends State<ContactPage> {
                         endDate: activityData.enddate,
                         startTime: activityData.starttime,
                         endTime: activityData.endtime,
-                        media: images.media,
+                        media: images,
                         tags: activityData.tags,
                         organiserId: widget.organisationId,
                         description: activityData.description,

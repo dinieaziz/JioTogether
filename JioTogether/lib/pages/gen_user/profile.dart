@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
@@ -219,6 +220,9 @@ class _ProfilePageState extends State<ProfilePage> {
       // Create a cache for activity
       Map<String, ProtoActivity> activityIdCache = {};
 
+      ClientChannel userChannel = await createUserChannel();
+      UserService userService = UserService(userChannel);
+
       for (int i = activities.useractivities.length - 1; i >= 0; i--) {
         // Get the activity details
         late ProtoActivity activityDetails;
@@ -254,11 +258,35 @@ class _ProfilePageState extends State<ProfilePage> {
                   ? "Volunteer"
                   : "Registered";
 
-          final image = await activityService
-              .getActivityMedia([activityDetails.media.first]);
+          List<int> imageBytes = [];
+          List<List<int>> images = [[]];
 
-          final images =
-              await activityService.getActivityMedia(activityDetails.media);
+          if (activityDetails.media.isEmpty) {
+            imageBytes = await rootBundle
+                .load('assets/activity_image.png')
+                .then((ByteData data) => data.buffer.asUint8List());
+
+            images = [imageBytes];
+          } else {
+            final imagePaths = activityDetails.media;
+
+            // Fetch the image from the MongoDB GridFS
+            final singleResponse = await userService
+                .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+
+            imageBytes = singleResponse.file;
+
+            images = await Future.wait(
+              imagePaths.map(
+                (imagePath) async {
+                  final response = await userService
+                      .getQRCode(QRFileRequest(qrfile: imagePath));
+
+                  return response.file;
+                },
+              ),
+            );
+          }
 
           userActivityCards.add(Stack(
             children: [
@@ -274,7 +302,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 endDate: activityDetails.enddate,
                 startTime: activityDetails.starttime,
                 endTime: activityDetails.endtime,
-                media: image.media[0],
+                media: imageBytes,
                 tags: activityDetails.tags,
                 organiserId: activityDetails.organiserid,
                 description: activityDetails.description,
@@ -306,7 +334,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         endDate: endDate,
                         startTime: startTime,
                         endTime: endTime,
-                        media: images.media,
+                        media: images,
                         tags: tags,
                         organiserId: organiserid,
                         description: description,

@@ -444,13 +444,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         activityid: widget.id,
         datetime: Timestamp.fromDateTime(DateTime.now()),
         status: status,
-        rating:
-            123, // Status passed as a parameter (1 for RSVP, 2 for Volunteer)
+        rating: 0, // Status passed as a parameter (1 for RSVP, 2 for Volunteer)
       );
 
       // Call gRPC to create the UserActivity
-      final createdUserActivity =
-          await activityService.createUserActivity(newUserActivity);
+      await activityService.createUserActivity(newUserActivity);
 
       // Show success dialog
       showDialog(
@@ -558,18 +556,17 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (widget.media != null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 16.0),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12.0),
-                              child: Image.memory(
-                                  widget.media.first as Uint8List,
-                                  fit: BoxFit.cover,
-                                  height: 200,
-                                  width: double.infinity),
-                            ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16.0),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12.0),
+                            child: Image.memory(
+                                Uint8List.fromList(widget.media.first),
+                                fit: BoxFit.cover,
+                                height: 200,
+                                width: double.infinity),
                           ),
+                        ),
 
                         const SizedBox(height: 16.0),
                         Text(

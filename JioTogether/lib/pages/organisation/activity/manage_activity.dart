@@ -1,17 +1,18 @@
 import 'dart:ui';
+import 'package:flutter/services.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/create_activity.dart';
 import 'package:jio_together/pages/organisation/activity/edit_activity.dart';
+import 'package:jio_together/services/grpc/user/user.pbgrpc.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:intl/intl.dart';
-import 'dart:convert';
-import 'dart:typed_data';
 
 class Activity {
   final String id;
@@ -27,7 +28,7 @@ class Activity {
   final String locationLine1;
   final String locationLine2;
   final String locationPostal;
-  final List<String> media;
+  final List<int> media;
 
   Activity({
     required this.id,
@@ -62,7 +63,7 @@ class Activity {
       locationLine1: data['locationLine1'],
       locationLine2: data['locationLine2'],
       locationPostal: data['locationPostal'],
-      media: data['media'] != null ? List<String>.from(data['media']) : [],
+      media: data['media'] != null ? List<int>.from(data['media']) : [],
     );
   }
 }
@@ -78,7 +79,7 @@ class ActivityCard extends StatelessWidget {
   final String endDate;
   final String startTime;
   final String endTime;
-  final List<String> media;
+  final List<int> media;
   final void Function() onClick;
 
   const ActivityCard(
@@ -116,21 +117,12 @@ class ActivityCard extends StatelessWidget {
     }
   }
 
-// Method to decode base64 string to bytes
-  Uint8List? decodeBase64(String base64String) {
-    try {
-      return base64.decode(base64String);
-    } catch (e) {
-      print('Error decoding base64: $e');
-      return null;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final imageBytes = media.isNotEmpty && media.first.isNotEmpty
-        ? decodeBase64(media.first)
-        : null;
+    final Uint8List imageBytes = media.isNotEmpty
+        ? Uint8List.fromList(media)
+        : rootBundle.load('assets/activity_image.png') as Uint8List;
+
     return Card(
         color: const Color(0xFFFFFEFD),
         child: InkWell(
@@ -144,21 +136,13 @@ class ActivityCard extends StatelessWidget {
               children: [
                 // Display image if available, else a placeholder
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(8.0),
-                  child: imageBytes != null
-                      ? Image.memory(
-                          imageBytes,
-                          height: 80,
-                          width: 80,
-                          fit: BoxFit.cover,
-                        )
-                      : Image.asset(
-                          'assets/activity_image.png',
-                          height: 80,
-                          width: 80,
-                          fit: BoxFit.cover,
-                        ),
-                ),
+                    borderRadius: BorderRadius.circular(8.0),
+                    child: Image.memory(
+                      imageBytes,
+                      height: 80,
+                      width: 80,
+                      fit: BoxFit.cover,
+                    )),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -217,6 +201,9 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
     ClientChannel channel = await createActivityChannel();
     ActivityService activityService = ActivityService(channel);
 
+    ClientChannel userChannel = await createUserChannel();
+    UserService userService = UserService(userChannel);
+
     List<ActivityCard> cards = [];
 
     try {
@@ -227,6 +214,22 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
 
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
+        List<int> imageBytes = [];
+
+        if (activityData.media.isEmpty) {
+          imageBytes = await rootBundle
+              .load('assets/activity_image.png')
+              .then((ByteData data) => data.buffer.asUint8List());
+        } else {
+          final imagePaths = activityData.media;
+
+          // Fetch the image from the MongoDB GridFS
+          final response = await userService
+              .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+
+          imageBytes = response.file;
+        }
+
         Activity activity = Activity(
           id: activityData.id,
           name: activityData.name,
@@ -241,7 +244,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
           locationLine1: activityData.locationline1,
           locationLine2: activityData.locationline2,
           locationPostal: activityData.locationpostal,
-          media: activityData.media,
+          media: imageBytes,
         );
         // Create ActivityCard widgets using the fetched data
         cards.add(
@@ -256,7 +259,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
             endDate: activity.endDate,
             startTime: activity.startTime,
             endTime: activity.endTime,
-            media: activity.media, // Pass media here
+            media: imageBytes,
             onClick: () {
               Navigator.push(
                 context,

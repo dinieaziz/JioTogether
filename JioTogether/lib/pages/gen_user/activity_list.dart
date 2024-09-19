@@ -350,6 +350,10 @@ class _ActivityListPageState extends State<ActivityListPage> {
       userId = await getUserId();
       ClientChannel channel = await createActivityChannel();
       ActivityService activityService = ActivityService(channel);
+
+      ClientChannel userChannel = await createUserChannel();
+      UserService userService = UserService(userChannel);
+
       Activities allActivities = await activityService.findAllActivities();
 
       final activitiesList = allActivities.activities;
@@ -422,21 +426,33 @@ class _ActivityListPageState extends State<ActivityListPage> {
         List<int> imageBytes = [];
         List<List<int>> images = [[]];
 
-        print(activityData.media);
-
-        if (activityData.media.isNotEmpty) {
-          final response = await activityService.getActivityMedia([
-            "${activityData.media.first.substring(0, activityData.media.first.length - 5)}.png"
-          ]);
-
-          images = response.media;
-
-          imageBytes = images.first;
-        } else {
+        if (activityData.media.isEmpty) {
           imageBytes = await rootBundle
               .load('assets/activity_image.png')
               .then((ByteData data) => data.buffer.asUint8List());
+
           images = [imageBytes];
+        } else {
+          final imagePaths = activityData.media;
+
+          // Fetch the image from the MongoDB GridFS
+          final singleResponse = await userService
+              .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+
+          imageBytes = singleResponse.file;
+
+          images = await Future.wait(
+            imagePaths.map(
+              (imagePath) async {
+                final response = await userService
+                    .getQRCode(QRFileRequest(qrfile: imagePath));
+
+                return response.file;
+              },
+            ),
+          );
+
+          print("Fetched images: ${images.length}");
         }
 
         // Create ActivityCard widgets using the fetched data
