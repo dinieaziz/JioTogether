@@ -46,6 +46,7 @@ flutter:
     - assets/splash_background.gif
     - assets/register_success.png
     - assets/register_failed.png
+    - assets/success.png
     - assets/activity_image.png
     - assets/i18n/
     - assets/register_participant.png

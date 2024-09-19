@@ -394,15 +394,17 @@ class _DashboardPageState extends State<DashboardPage> {
     TimeOfDay currentTime = TimeOfDay.now();
     String greeting;
     // Set greetings based on hour of the day
-    if (currentTime.hour >= 5 && currentTime.hour < 12) {
-      greeting = 'Good Morning';
-    } else if (currentTime.hour >= 12 && currentTime.hour < 17) {
-      greeting = 'Good Afternoon';
-    } else if (currentTime.hour >= 17 && currentTime.hour < 21) {
-      greeting = 'Good Evening';
-    } else {
-      greeting = 'Late night owl 🦉';
-    }
+    // if (currentTime.hour >= 5 && currentTime.hour < 12) {
+    //   greeting = 'Good Morning';
+    // } else if (currentTime.hour >= 12 && currentTime.hour < 17) {
+    //   greeting = 'Good Afternoon';
+    // } else if (currentTime.hour >= 17 && currentTime.hour < 21) {
+    //   greeting = 'Good Evening';
+    // } else {
+    //   greeting = 'Late night owl 🦉';
+    // }
+
+    greeting = 'Good Afternoon';
 
     if (mounted) {
       setState(() {
@@ -422,13 +424,15 @@ class _DashboardPageState extends State<DashboardPage> {
 
     final now = DateTime.now();
     final formatter = DateFormat('dd-MM-yyyy');
+    DateTime nowDate = DateTime(now.year, now.month, now.day);
 
     for (var activity in activities.activities) {
       final startDate = formatter.parse(activity.startdate);
       final endDate = formatter.parse(activity.enddate);
 
-      if (now.isAfter(startDate) &&
-          now.isBefore(endDate) &&
+      if (((now.isAfter(startDate) && now.isBefore(endDate)) ||
+              nowDate.isAtSameMomentAs(startDate) ||
+              nowDate.isAtSameMomentAs(endDate)) &&
           activity.organiserid == organisationId) {
         return activity;
       }
@@ -616,54 +620,56 @@ class _DashboardPageState extends State<DashboardPage> {
                   ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
             ),
             const SizedBox(height: 32),
-            Wrap(
-              spacing: 16,
-              runSpacing: 16,
-              children: [
-                ActionCard(
-                  color: const Color(0xFF6EB6FE),
-                  splashColor: const Color(0xFF6CB2FF),
-                  text: "Register Participant",
-                  action: _registerParticipant,
-                  imagePath: 'assets/register_participant.png',
-                ),
-                ActionCard(
-                  color: const Color(0xFFFF7A78),
-                  splashColor: const Color(0xFFFF6173),
-                  text: "Manage Activities",
-                  action: () => {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ManageActivityPage(),
-                      ),
-                    )
-                  },
-                  imagePath: 'assets/manage_activities.png',
-                ),
-                ActionCard(
-                  color: const Color(0xFF767DF2),
-                  splashColor: const Color(0xFF7B83FF),
-                  text: "Manage Rewards",
-                  action: () => {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ManageRewardsPage(),
-                      ),
-                    )
-                  },
-                  imagePath: 'assets/manage_rewards.png',
-                ),
-                ActionCard(
-                  color: const Color(0xFFFFAD5A),
-                  splashColor: const Color(0xFFEBA15D),
-                  text: "View Insights",
-                  action: _getEmailAndUsername,
-                  imagePath: 'assets/view_insights.png',
-                ),
-              ],
-            )
+            Expanded(
+              child: Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  ActionCard(
+                    color: const Color(0xFF6EB6FE),
+                    splashColor: const Color(0xFF6CB2FF),
+                    text: "Register Participant",
+                    action: _registerParticipant,
+                    imagePath: 'assets/register_participant.png',
+                  ),
+                  ActionCard(
+                    color: const Color(0xFFFF7A78),
+                    splashColor: const Color(0xFFFF6173),
+                    text: "Manage Activities",
+                    action: () => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ManageActivityPage(),
+                        ),
+                      )
+                    },
+                    imagePath: 'assets/manage_activities.png',
+                  ),
+                  ActionCard(
+                    color: const Color(0xFF767DF2),
+                    splashColor: const Color(0xFF7B83FF),
+                    text: "Manage Rewards",
+                    action: () => {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ManageRewardsPage(),
+                        ),
+                      )
+                    },
+                    imagePath: 'assets/manage_rewards.png',
+                  ),
+                  ActionCard(
+                    color: const Color(0xFFFFAD5A),
+                    splashColor: const Color(0xFFEBA15D),
+                    text: "View Insights",
+                    action: _getEmailAndUsername,
+                    imagePath: 'assets/view_insights.png',
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

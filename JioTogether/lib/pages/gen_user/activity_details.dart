@@ -563,7 +563,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             padding: const EdgeInsets.only(top: 16.0),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12.0),
-                              child: Image.memory(widget.media as Uint8List,
+                              child: Image.memory(
+                                  widget.media.first as Uint8List,
                                   fit: BoxFit.cover,
                                   height: 200,
                                   width: double.infinity),

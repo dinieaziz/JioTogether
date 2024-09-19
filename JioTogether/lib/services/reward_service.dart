@@ -56,7 +56,7 @@ class RewardService {
     try {
       return await _userRewardClient.redeemReward(request);
     } catch (e) {
-      throw const GrpcError.internal('Failed to redeem user reward');
+      return RedeemRespond();
     }
   }
 

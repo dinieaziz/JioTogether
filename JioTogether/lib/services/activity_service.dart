@@ -40,7 +40,7 @@ class ActivityService {
       // Make the gRPC call with the request object
       return await client.findAllActivities(request);
     } catch (e) {
-      throw const GrpcError.internal('Failed to find all activities');
+      return Activities();
     }
   }
 
