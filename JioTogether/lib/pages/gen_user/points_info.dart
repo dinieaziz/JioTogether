@@ -223,7 +223,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     flex: 1,
                   ),
                   Text(
-                    "(You can also find your QR Code in the profile page)",
+                    "(You can also find your QR Code in the home and profile pages)",
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onPrimary,
                           fontSize: 16,

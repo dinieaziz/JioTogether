@@ -19,8 +19,10 @@ Map<String, bool> interests = {
 
 class InterestPill extends StatefulWidget {
   final String interest;
+  final void Function() onPressed;
 
-  const InterestPill({super.key, required this.interest});
+  const InterestPill(
+      {super.key, required this.interest, required this.onPressed});
 
   @override
   _InterestPillState createState() => _InterestPillState();
@@ -38,8 +40,8 @@ class _InterestPillState extends State<InterestPill> {
       ),
       child: ElevatedButton(
         onPressed: () => {
+          widget.onPressed(),
           setState(() => _isChosen = !_isChosen),
-          interests[widget.interest] = _isChosen,
         },
         style: ElevatedButton.styleFrom(
           elevation: 5,
@@ -85,6 +87,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
   final _referralController = TextEditingController();
   final _contactController = TextEditingController();
   final _dobController = TextEditingController();
+  final _tagController = TextEditingController();
 
   bool _isRegistering = false;
 
@@ -140,8 +143,9 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     Navigator.pop(context);
 
     // Retrive selected interests
+
     List<String> selectedInterests = interests.entries
-        .where((entry) => entry.value)
+        .where((entry) => entry.value == true)
         .map((entry) => entry.key)
         .toList();
 
@@ -414,19 +418,69 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                     SizedBox(
                       height: 200,
                       child: Scrollbar(
-                        controller: _scrollController,
-                        thumbVisibility: true,
-                        child: SingleChildScrollView(
                           controller: _scrollController,
-                          scrollDirection: Axis.vertical,
-                          padding: const EdgeInsets.all(0.0),
-                          child: Wrap(
-                              children: interests.entries
-                                  .map((entry) =>
-                                      InterestPill(interest: entry.key))
-                                  .toList()),
-                        ),
-                      ),
+                          thumbVisibility: true,
+                          child: SingleChildScrollView(
+                            controller: _scrollController,
+                            scrollDirection: Axis.vertical,
+                            padding: const EdgeInsets.all(0.0),
+                            child: Column(children: [
+                              Wrap(
+                                  children: interests.entries
+                                      .map((entry) => InterestPill(
+                                          interest: entry.key,
+                                          onPressed: () {
+                                            setState(() {
+                                              interests[entry.key] =
+                                                  !interests[entry.key]!;
+                                            });
+                                          }))
+                                      .toList()),
+                              Row(children: [
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.5,
+                                  child: TextInput(
+                                      controller: _tagController,
+                                      validator: null,
+                                      hintText: "Add interests"),
+                                ),
+                                const Spacer(),
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.15,
+                                  height: 50.0,
+                                  child: ElevatedButton(
+                                    onPressed: !_isRegistering &&
+                                            _tagController.text.isNotEmpty
+                                        ? () {
+                                            setState(() {
+                                              interests[_tagController.text] =
+                                                  false;
+                                              _tagController.clear();
+                                            });
+                                          }
+                                        : null,
+                                    style: ElevatedButton.styleFrom(
+                                      padding: const EdgeInsets.all(0),
+                                      elevation: 5,
+                                      backgroundColor: Colors.white,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      Icons.add,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .tertiary,
+                                    ),
+                                  ),
+                                ),
+                              ]),
+                              const SizedBox(height: 48),
+                            ]),
+                          )),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 24.0),
