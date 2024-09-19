@@ -46,7 +46,7 @@ spec:
           env:
             - name: REDIS_PASSWORD
               valueFrom:
-                configMapKeyRef:
+                secretRef:
                   name: redis
                   key: database-password
             - name: SERVER_IP

@@ -9,7 +9,7 @@ from email.utils import formataddr
 from config import *
 
 # Redis client
-client = redis.Redis(host="redis", port=6379, password="sF4pUOTxatAB41uv")
+client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, password=REDIS_PASSWORD)
 
 """ Functions """
 # Function to send an email
