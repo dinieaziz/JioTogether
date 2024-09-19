@@ -254,6 +254,12 @@ class _ProfilePageState extends State<ProfilePage> {
                   ? "Volunteer"
                   : "Registered";
 
+          final image = await activityService
+              .getActivityMedia([activityDetails.media.first]);
+
+          final images =
+              await activityService.getActivityMedia(activityDetails.media);
+
           userActivityCards.add(Stack(
             children: [
               ActivityCard(
@@ -268,7 +274,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 endDate: activityDetails.enddate,
                 startTime: activityDetails.starttime,
                 endTime: activityDetails.endtime,
-                media: activityDetails.media,
+                media: image.media[0],
                 tags: activityDetails.tags,
                 organiserId: activityDetails.organiserid,
                 description: activityDetails.description,
@@ -300,7 +306,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         endDate: endDate,
                         startTime: startTime,
                         endTime: endTime,
-                        media: media,
+                        media: images.media,
                         tags: tags,
                         organiserId: organiserid,
                         description: description,

@@ -118,7 +118,7 @@ class ActivityCard extends StatelessWidget {
   final String endDate;
   final String startTime;
   final String endTime;
-  final List<String> media;
+  final List<int>? media;
   final List<String> tags;
   final String organiserId;
   final String description;
@@ -133,7 +133,7 @@ class ActivityCard extends StatelessWidget {
       String endDate,
       String startTime,
       String endTime,
-      List<String> media,
+      List<int>? media,
       List<String> tags,
       String organiserId,
       String description) onClick;
@@ -180,21 +180,13 @@ class ActivityCard extends StatelessWidget {
     }
   }
 
-// Method to decode base64 string to bytes
-  Uint8List? decodeBase64(String base64String) {
-    try {
-      return base64.decode(base64String);
-    } catch (e) {
-      print('Error decoding base64: $e');
-      return null;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final imageBytes = media.isNotEmpty && media.first.isNotEmpty
-        ? decodeBase64(media.first)
-        : null;
+    Uint8List? imageBytes;
+    if (media != null) {
+      imageBytes = Uint8List.fromList(media!);
+    }
+
     return Card(
       margin: const EdgeInsets.only(bottom: 20),
       color: const Color(0xFFFFFEFD),
@@ -408,22 +400,23 @@ class _ActivityListPageState extends State<ActivityListPage> {
         }
 
         Activity activity = Activity(
-            id: activityData.id,
-            name: activityData.name,
-            description: activityData.description,
-            noParticipant: activityData.noparticipants,
-            noVolunteers: activityData.novolunteers,
-            startDate: activityData.startdate,
-            endDate: activityData.enddate,
-            startTime: activityData.starttime,
-            endTime: activityData.endtime,
-            locationName: activityData.locationname,
-            locationLine1: activityData.locationline1,
-            locationLine2: activityData.locationline2,
-            locationPostal: activityData.locationpostal,
-            media: activityData.media,
-            tags: activityData.tags,
-            organiserid: activityData.organiserid);
+          id: activityData.id,
+          name: activityData.name,
+          description: activityData.description,
+          noParticipant: activityData.noparticipants,
+          noVolunteers: activityData.novolunteers,
+          startDate: activityData.startdate,
+          endDate: activityData.enddate,
+          startTime: activityData.starttime,
+          endTime: activityData.endtime,
+          locationName: activityData.locationname,
+          locationLine1: activityData.locationline1,
+          locationLine2: activityData.locationline2,
+          locationPostal: activityData.locationpostal,
+          media: activityData.media,
+          tags: activityData.tags,
+          organiserid: activityData.organiserid,
+        );
 
         // Get the coordinates of the activity based on postal code
         LatLng activityCoordinates =
@@ -437,6 +430,10 @@ class _ActivityListPageState extends State<ActivityListPage> {
           activityCoordinates.lng,
         );
         double distanceInKm = distanceInMeters / 1000;
+        final image =
+            await activityService.getActivityMedia([activityData.media.first]);
+
+        final imageBytes = image.media.first;
         // Create ActivityCard widgets using the fetched data
         cards.add(
           Stack(
@@ -453,25 +450,27 @@ class _ActivityListPageState extends State<ActivityListPage> {
                 endDate: activity.endDate,
                 startTime: activity.startTime,
                 endTime: activity.endTime,
-                media: activity.media,
+                media: imageBytes,
                 tags: activity.tags,
                 distance: distanceInKm,
                 organiserId: activity.organiserid,
                 description: activity.description,
-                onClick: (id,
-                    name,
-                    location,
-                    postalCode,
-                    noParticipant,
-                    noVolunteers,
-                    startDate,
-                    endDate,
-                    startTime,
-                    endTime,
-                    media,
-                    tags,
-                    organiserid,
-                    description) {
+                onClick: (
+                  id,
+                  name,
+                  location,
+                  postalCode,
+                  noParticipant,
+                  noVolunteers,
+                  startDate,
+                  endDate,
+                  startTime,
+                  endTime,
+                  media,
+                  tags,
+                  organiserid,
+                  description,
+                ) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -486,7 +485,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                         endDate: endDate,
                         startTime: startTime,
                         endTime: endTime,
-                        media: media,
+                        media: [media ?? []],
                         tags: tags,
                         organiserId: organiserid,
                         description: description,

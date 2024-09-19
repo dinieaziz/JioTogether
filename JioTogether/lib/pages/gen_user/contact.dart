@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
@@ -86,8 +88,9 @@ class _ContactPageState extends State<ContactPage> {
   Future<void> _fetchActivities() async {
     try {
       ClientChannel channel = await createActivityChannel();
-      Activities activities = await ActivityService(channel)
-          .findAllActivities(organiserid: widget.organisationId);
+      ActivityService activityService = ActivityService(channel);
+      Activities activities = await activityService.findAllActivities(
+          organiserid: widget.organisationId);
 
       final activitiesList = activities.activities;
 
@@ -95,9 +98,8 @@ class _ContactPageState extends State<ContactPage> {
 
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
-        final userActivity = await ActivityService(channel)
-            .findAllUserActivities(
-                activityid: activityData.id, userid: await getUserId());
+        final userActivity = await activityService.findAllUserActivities(
+            activityid: activityData.id, userid: await getUserId());
 
         String displayStatus = "";
         Color pillColor = Colors.grey;
@@ -115,6 +117,9 @@ class _ContactPageState extends State<ContactPage> {
                   ? const Color(0xFFD9D9D9)
                   : const Color(0xFFFFA6A6);
         }
+
+        final images =
+            await activityService.getActivityMedia(activityData.media);
 
         cards.add(
           Stack(
@@ -147,7 +152,7 @@ class _ContactPageState extends State<ContactPage> {
                         endDate: activityData.enddate,
                         startTime: activityData.starttime,
                         endTime: activityData.endtime,
-                        media: activityData.media,
+                        media: images.media,
                         tags: activityData.tags,
                         organiserId: widget.organisationId,
                         description: activityData.description,

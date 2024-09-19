@@ -43,7 +43,7 @@ class ActivityDetailsPage extends StatefulWidget {
   final String endDate;
   final String startTime;
   final String endTime;
-  final List<String> media;
+  final List<List<int>> media;
   final List<String> tags;
   final String organiserId;
   final String description;
@@ -77,8 +77,13 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   bool hasVolunteered = false;
   bool hasRegistered = false;
   bool isDuringActivity = false;
+  bool activityEnded = false;
   bool givingRating = false;
   bool givenRating = false;
+  bool _isLoading = true;
+
+  bool fullyRSVPed = false;
+  bool fullyVolunteered = false;
 
   double _rating = 5;
 
@@ -90,18 +95,43 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     _checkLoginStatus();
     _checkActivityStatus();
     _fetchOrganiserDetails();
-    _checkUserActivityStatus();
   }
 
   Future<void> _checkActivityStatus() async {
     try {
       DateTime now = DateTime.now();
+
       DateTime startDate = DateFormat('dd-MM-yyyy').parse(widget.startDate);
       DateTime endDate = DateFormat('dd-MM-yyyy').parse(widget.endDate);
+      DateTime nowDate = DateTime(now.year, now.month, now.day);
+      setState(() {
+        isDuringActivity = (now.isAfter(startDate) && now.isBefore(endDate)) ||
+            nowDate.isAtSameMomentAs(startDate) ||
+            nowDate.isAtSameMomentAs(endDate);
+
+        activityEnded = nowDate.isAfter(endDate);
+      });
+
+      // Check if activity is full booked
+      ClientChannel activtiyChannel = await createActivityChannel();
+      final activityService = ActivityService(activtiyChannel);
+      final response =
+          await activityService.findAllUserActivities(activityid: widget.id);
+
+      final userActivities = response.useractivities;
+
+      int rsvpParticipants =
+          userActivities.where((activity) => activity.status == 1).length;
+      int rsvpVolunteers =
+          userActivities.where((activity) => activity.status == 2).length;
 
       setState(() {
-        isDuringActivity = now.isAfter(startDate) && now.isBefore(endDate);
+        // No implementations for now
+        fullyRSVPed = rsvpParticipants >= widget.noParticipant;
+        fullyVolunteered = rsvpVolunteers >= widget.noVolunteers;
       });
+
+      _checkUserActivityStatus();
     } catch (e) {
       print('Error checking activity status: $e');
     }
@@ -178,6 +208,13 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         activityid: widget.id,
       );
 
+      if (userActivities.useractivities.isEmpty) {
+        setState(() {
+          _isLoading = false;
+        });
+        return;
+      }
+
       final activity = userActivities.useractivities.first;
 
       // Update UI
@@ -192,6 +229,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         activity.rating > 5 || activity.rating < 1
             ? givenRating = false
             : givenRating = true;
+
+        _isLoading = false;
       });
     } catch (e) {
       print("Failed to fetch user activities: $e");
@@ -490,9 +529,6 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    Uint8List? imageBytes =
-        widget.media.isNotEmpty ? decodeBase64(widget.media[0]) : null;
-
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
@@ -522,12 +558,12 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (imageBytes != null)
+                        if (widget.media != null)
                           Padding(
                             padding: const EdgeInsets.only(top: 16.0),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12.0),
-                              child: Image.memory(imageBytes,
+                              child: Image.memory(widget.media as Uint8List,
                                   fit: BoxFit.cover,
                                   height: 200,
                                   width: double.infinity),
@@ -727,7 +763,14 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment
                       .stretch, // Stretch buttons to full width
                   children: [
-                    if (givenRating) ...[
+                    if (_isLoading) ...[
+                      const SizedBox(
+                        height: 60,
+                        child: Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      )
+                    ] else if (givenRating) ...[
                       // Given rating
                       SizedBox(
                         width: double.infinity,
@@ -863,60 +906,6 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           ),
                         ),
                       ],
-                    ] else if (!hasRSVPed && !hasVolunteered) ...[
-                      // New activity
-                      SizedBox(
-                        width: double.infinity,
-                        height: 60.0,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _handleUserActivity(1);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 5,
-                            backgroundColor:
-                                Theme.of(context).colorScheme.primary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            translate("details.cta.rsvp"),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: Colors.white,
-                                ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16), // Space between buttons
-                      SizedBox(
-                        width: double.infinity,
-                        height: 60.0,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _handleUserActivity(2);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 8,
-                            backgroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            translate("details.cta.volunteer"),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                          ),
-                        ),
-                      ),
                     ] else if (hasRSVPed || hasVolunteered) ...[
                       // RSVPed or stated volunteer
                       SizedBox(
@@ -985,6 +974,74 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                                 .bodyMedium
                                 ?.copyWith(
                                   color: Colors.white,
+                                ),
+                          ),
+                        ),
+                      ),
+                    ] else if (activityEnded) ...[
+                      SizedBox(
+                        width: double.infinity,
+                        height: 60.0,
+                        child: Center(
+                          child: Text(
+                            translate("Activity ended"),
+                            style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black),
+                          ),
+                        ),
+                      )
+                    ] else if (!hasRSVPed && !hasVolunteered) ...[
+                      // New activity
+                      SizedBox(
+                        width: double.infinity,
+                        height: 60.0,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            _handleUserActivity(1);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.primary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            translate("details.cta.rsvp"),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Colors.white,
+                                ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16), // Space between buttons
+                      SizedBox(
+                        width: double.infinity,
+                        height: 60.0,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            _handleUserActivity(2);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            elevation: 8,
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            translate("details.cta.volunteer"),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                           ),
                         ),
