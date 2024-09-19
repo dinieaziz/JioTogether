@@ -18,6 +18,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:intl/intl.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+
 
 class CreateActivityPage extends StatefulWidget {
   const CreateActivityPage({super.key});
@@ -249,10 +251,20 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       for (var image in _media) {
         File imageFile = File(image.path);
         try {
-          List<int> imageBytes = await imageFile.readAsBytes();
-          mediaBytes.add(imageBytes);
+          // Compress image
+          List<int>? compressedImage =
+              await FlutterImageCompress.compressWithFile(
+            imageFile.absolute.path,
+            quality: 70, 
+          );
+
+          if (compressedImage != null) {
+            mediaBytes.add(compressedImage);
+          } else {
+            print('Image compression failed');
+          }
         } catch (e) {
-          print('Error encoding image: $e');
+          print('Error compressing image: $e');
         }
       }
       // Extract date and time values to compute duration
