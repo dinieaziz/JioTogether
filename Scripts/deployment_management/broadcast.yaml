@@ -49,6 +49,11 @@ spec:
                 configMapKeyRef:
                   name: redis
                   key: database-password
+            - name: SERVER_IP
+              valueFrom:
+                configMapKeyRef:
+                  name: deployment-config
+                  key: SERVER_IP
           envFrom:
             - configMapRef:
                 name: jiotogether-email
