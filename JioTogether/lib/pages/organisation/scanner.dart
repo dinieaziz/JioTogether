@@ -29,7 +29,6 @@ class ScannerPage extends StatefulWidget {
 
 class _ScannerPageState extends State<ScannerPage> {
   final MobileScannerController controller = MobileScannerController();
-  bool _registerSuccess = false;
   bool _scanned = false;
 
   void _registerParticipant(String barcode) async {
@@ -144,17 +143,38 @@ class _ScannerPageState extends State<ScannerPage> {
         remarks: remarks,
       ));
 
-      if (mounted) {
-        setState(() {
-          _registerSuccess = true;
-        });
-      }
-
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted && Navigator.canPop(context)) {
-          Navigator.of(context).pop();
-        }
-      });
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          backgroundColor: Theme.of(context).colorScheme.secondary,
+          content: SizedBox(
+            height: 200,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Spacer(flex: 1),
+                Image.asset("assets/success.png"),
+                const Spacer(flex: 1),
+                Text(
+                  "Registered Successfully",
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: const Color(0xFF00661C),
+                      ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              child: const Text("OK"),
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        ),
+      );
     } catch (e) {
       print('Error registering participant: $e');
     } finally {
@@ -286,24 +306,6 @@ class _ScannerPageState extends State<ScannerPage> {
                     ),
                   );
                 },
-              ),
-            ),
-            AnimatedOpacity(
-              opacity: _registerSuccess ? 1.0 : 0.0, // Fade-in condition
-              duration: const Duration(milliseconds: 200),
-              child: Center(
-                child: Container(
-                  height: 200,
-                  width: 200,
-                  decoration: const BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.all(Radius.circular(12.0)),
-                  ),
-                  child: Image.asset(
-                    'assets/register_success.png',
-                    fit: BoxFit.cover,
-                  ),
-                ),
               ),
             ),
             ValueListenableBuilder(

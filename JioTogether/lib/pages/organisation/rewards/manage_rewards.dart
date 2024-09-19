@@ -246,7 +246,7 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               child: SizedBox(
-                                height: 120,
+                                height: 150,
                                 width: 160,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,

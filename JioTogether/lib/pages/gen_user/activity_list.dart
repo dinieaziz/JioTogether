@@ -118,7 +118,7 @@ class ActivityCard extends StatelessWidget {
   final String endDate;
   final String startTime;
   final String endTime;
-  final List<int>? media;
+  final List<int> media;
   final List<String> tags;
   final String organiserId;
   final String description;
@@ -133,7 +133,7 @@ class ActivityCard extends StatelessWidget {
       String endDate,
       String startTime,
       String endTime,
-      List<int>? media,
+      List<int> media,
       List<String> tags,
       String organiserId,
       String description) onClick;
@@ -183,9 +183,7 @@ class ActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Uint8List? imageBytes;
-    if (media != null) {
-      imageBytes = Uint8List.fromList(media!);
-    }
+    imageBytes = Uint8List.fromList(media);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 20),
@@ -215,21 +213,13 @@ class ActivityCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(8.0),
-                child: imageBytes != null
-                    ? Image.memory(
-                        imageBytes,
-                        height: 100,
-                        width: 100,
-                        fit: BoxFit.cover,
-                      )
-                    : Image.asset(
-                        'assets/activity_image.png',
-                        height: 100,
-                        width: 100,
-                        fit: BoxFit.cover,
-                      ),
-              ),
+                  borderRadius: BorderRadius.circular(8.0),
+                  child: Image.memory(
+                    imageBytes,
+                    height: 100,
+                    width: 100,
+                    fit: BoxFit.cover,
+                  )),
               const SizedBox(width: 20),
               Expanded(
                 child: Column(
@@ -331,11 +321,9 @@ class _ActivityListPageState extends State<ActivityListPage> {
   Future<ProtoUser?> _fetchUserData(userId) async {
     // Get user data
     try {
-      print('Fetching user data');
       ClientChannel channel = await createUserChannel();
 
       ProtoUser user = await UserService(channel).findOneUser(id: userId);
-      print(user.firstname);
       setState(() {
         _name = user.firstname;
       });
@@ -372,7 +360,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
         // If activity has passed, skip it
         if (DateFormat('dd-MM-yyyy').parse(activityData.enddate).isBefore(
               DateTime.now().add(
-                const Duration(days: 3),
+                const Duration(days: -3),
               ),
             )) {
           print("Activity has passed: ${activityData.name}");
@@ -413,7 +401,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
           locationLine1: activityData.locationline1,
           locationLine2: activityData.locationline2,
           locationPostal: activityData.locationpostal,
-          media: activityData.media,
+          media: activityData.media.isEmpty ? [] : activityData.media,
           tags: activityData.tags,
           organiserid: activityData.organiserid,
         );
@@ -430,10 +418,27 @@ class _ActivityListPageState extends State<ActivityListPage> {
           activityCoordinates.lng,
         );
         double distanceInKm = distanceInMeters / 1000;
-        final image =
-            await activityService.getActivityMedia([activityData.media.first]);
 
-        final imageBytes = image.media.first;
+        List<int> imageBytes = [];
+        List<List<int>> images = [[]];
+
+        print(activityData.media);
+
+        if (activityData.media.isNotEmpty) {
+          final response = await activityService.getActivityMedia([
+            "${activityData.media.first.substring(0, activityData.media.first.length - 5)}.png"
+          ]);
+
+          images = response.media;
+
+          imageBytes = images.first;
+        } else {
+          imageBytes = await rootBundle
+              .load('assets/activity_image.png')
+              .then((ByteData data) => data.buffer.asUint8List());
+          images = [imageBytes];
+        }
+
         // Create ActivityCard widgets using the fetched data
         cards.add(
           Stack(
@@ -485,7 +490,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                         endDate: endDate,
                         startTime: startTime,
                         endTime: endTime,
-                        media: [media ?? []],
+                        media: images,
                         tags: tags,
                         organiserId: organiserid,
                         description: description,
@@ -524,6 +529,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
           ),
         );
       }
+
       // Sort the activities by distance
       cards.sort((a, b) {
         ActivityCard activityCardA = a.children.first as ActivityCard;
@@ -595,7 +601,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
       ),
       body: RefreshIndicator(
         edgeOffset: 158.0,
-        onRefresh: _fetchActivities,
+        onRefresh: _checkLoginStatus,
         child: Container(
           width: double.infinity,
           decoration: const BoxDecoration(
@@ -737,7 +743,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       Icons.refresh,
                       size: 28,
                     ),
-                    onPressed: _fetchActivities,
+                    onPressed: _checkLoginStatus,
                   ),
                 const Spacer(),
               ]),

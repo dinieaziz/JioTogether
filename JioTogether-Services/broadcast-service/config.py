@@ -18,7 +18,7 @@ SOURCE_EMAIL_PASSWORD = os.environ.get('SOURCE_EMAIL_PASSWORD')
 FLASK_HOST = os.environ.get('SERVER_IP')                            # Flask host
 FLASK_PORT = 8080                                                   # Flask port
 FLASK_THREADED = True                                               # Flask threaded option
-FLASK_DEBUG = True                                                  
+FLASK_DEBUG = False                                                  
 
 
 # # Redis
@@ -39,4 +39,4 @@ FLASK_DEBUG = True
 # FLASK_HOST = '0.0.0.0'                                                # Flask host
 # FLASK_PORT = 8080                                                   # Flask port
 # FLASK_THREADED = True                                               # Flask threaded option
-# FLASK_DEBUG = True                                                  
+# FLASK_DEBUG = False                                                  

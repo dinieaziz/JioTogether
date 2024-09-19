@@ -41,12 +41,14 @@ class _UserRedemptionCardState extends State<UserRedemptionCard> {
           child: Row(
             children: [
               SizedBox(
-                width: 100,
+                width: 120,
                 child: Text(
                   overflow: TextOverflow.ellipsis,
+                  maxLines: 3,
                   widget.reward.name,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: const Color(0xFF0C1619),
+                        fontSize: 16,
                       ),
                 ),
               ),
@@ -88,6 +90,7 @@ class _UserRedemptionCardState extends State<UserRedemptionCard> {
                     border: InputBorder.none,
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: const Color(0xFF0C1619),
+                          fontSize: 16,
                         ),
                   ),
                 ),

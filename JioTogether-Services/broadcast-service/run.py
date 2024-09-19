@@ -1,6 +1,5 @@
 from utils import *
-from flask import Flask, request
-import threading
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
@@ -12,19 +11,26 @@ def home():
 
 @app.route('/update', methods=['POST'])
 def push_to_redis():
-    data = request.json
-    key = data.get('key')
-    sender = data.get('sender')
-    recipient = data.get('recipient')
-    subject = data.get('subject')
-    message = data.get('message')
+    # Initialise response
+    response = {
+        'status': False,
+        'message': "Erroneous response"
+    }
+    
+    # Parse inputs
+    key = request.form.get('key')
+    sender = request.form.get('sender')
+    recipient = request.form.get('recipient')
+    subject = request.form.get('subject')
+    message = request.form.get('message')
 
+    # Add entry to Redis
     add_entry(key, sender, recipient, subject, message)
-    return jsonify({"status": "success"}), 200
+    response['status'] = True
+    response['message'] = "Success!"
+    return jsonify(response)
 
 if __name__ == '__main__':
-    # add_entry("Organisation Name", "Recipient Email", "Subject", "Message Here!\nhellohello")
-    # listen_for_new_entries()
     # Start the listener in a separate thread
     listener_thread = threading.Thread(target=listen_for_new_entries)
     listener_thread.daemon = True

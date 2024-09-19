@@ -128,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             actions: [
               TextButton(
-                child: Text("OK"),
+                child: const Text("OK"),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
