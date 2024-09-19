@@ -21,7 +21,7 @@ export async function bucket_uploadImage(media, organiserid, name) {
             return new Promise((resolve, reject) => {
                 // Create file name
                 const hash = crypto.createHash('sha256').update(organiserid + name).digest('hex');
-                const file_name = `${hash}_${index}}.png`;
+                const file_name = `${hash}_${index}.png`;
 
                 // Create an upload stream to GridFS
                 const uploadStream = bucket.openUploadStream(file_name);
