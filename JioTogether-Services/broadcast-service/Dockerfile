@@ -4,6 +4,9 @@ FROM python:3.10-slim-buster
 # Set the working directory
 WORKDIR /app
 
+# Install system dependencies
+RUN apt-get update
+
 # Install dependencies
 COPY ./requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
