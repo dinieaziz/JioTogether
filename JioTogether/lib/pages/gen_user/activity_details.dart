@@ -76,10 +76,13 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   bool hasRSVPed = false;
   bool hasVolunteered = false;
   bool hasRegistered = false;
-  bool isDuringActivity = false;
-  bool activityEnded = false;
-  bool givingRating = false;
   bool givenRating = false;
+
+  bool isDuringActivity = false;
+  bool afterActivity = false;
+  bool beforeActivity = false;
+
+  bool givingRating = false;
   bool _isLoading = true;
 
   bool fullyRSVPed = false;
@@ -104,12 +107,14 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       DateTime startDate = DateFormat('dd-MM-yyyy').parse(widget.startDate);
       DateTime endDate = DateFormat('dd-MM-yyyy').parse(widget.endDate);
       DateTime nowDate = DateTime(now.year, now.month, now.day);
+
       setState(() {
         isDuringActivity = (now.isAfter(startDate) && now.isBefore(endDate)) ||
             nowDate.isAtSameMomentAs(startDate) ||
             nowDate.isAtSameMomentAs(endDate);
 
-        activityEnded = nowDate.isAfter(endDate);
+        afterActivity = nowDate.isAfter(endDate);
+        beforeActivity = nowDate.isBefore(startDate);
       });
 
       // Check if activity is full booked
@@ -761,6 +766,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment
                       .stretch, // Stretch buttons to full width
                   children: [
+                    // CTA here
+
                     if (_isLoading) ...[
                       const SizedBox(
                         height: 60,
@@ -768,8 +775,173 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           child: CircularProgressIndicator(),
                         ),
                       )
+                    ] else if (hasRSVPed || hasVolunteered) ...[
+                      if (beforeActivity || isDuringActivity) ...[
+                        // User has RSVPed, allow to cancel
+                        // RSVPed or stated volunteer
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: ElevatedButton(
+                            onPressed: isDuringActivity
+                                ? () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const ViewQRPage(),
+                                      ),
+                                    );
+                                  }
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              elevation: 5,
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.primary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: isDuringActivity
+                                ? Text(
+                                    translate("details.cta.registerattendance"),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                  )
+                                : Text(
+                                    translate("Not started"),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(height: 16), // Space between buttons
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              _deleteUserActivity();
+                            },
+                            style: ElevatedButton.styleFrom(
+                              elevation: 5,
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.tertiary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: Text(
+                              translate("details.cta.cancel"),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                          ),
+                        ),
+                      ] else if (afterActivity) ...[
+                        // Show that activity has ended
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: Center(
+                            child: Text(
+                              translate("Activity ended"),
+                              style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black),
+                            ),
+                          ),
+                        )
+                      ]
+                    ] else if (!hasRSVPed &&
+                        !hasVolunteered &&
+                        !hasRegistered) ...[
+                      if (beforeActivity || isDuringActivity) ...[
+                        // New activity
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              _handleUserActivity(1);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              elevation: 5,
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.primary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: Text(
+                              translate("details.cta.rsvp"),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16), // Space between buttons
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              _handleUserActivity(2);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              elevation: 8,
+                              backgroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: Text(
+                              translate("details.cta.volunteer"),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
+                                  ),
+                            ),
+                          ),
+                        ),
+                      ] else if (afterActivity) ...[
+                        // Show that activity has ended
+                        SizedBox(
+                          width: double.infinity,
+                          height: 60.0,
+                          child: Center(
+                            child: Text(
+                              translate("Activity ended"),
+                              style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black),
+                            ),
+                          ),
+                        )
+                      ]
                     ] else if (givenRating) ...[
-                      // Given rating
+                      // Show Thank you message
                       SizedBox(
                         width: double.infinity,
                         height: 60.0,
@@ -783,143 +955,22 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           ),
                         ),
                       )
-                    ] else if (hasRegistered) ...[
-                      if (givingRating) ...[
-                        // User click on Leave Rating
-                        StarRating(
-                          color: Theme.of(context).colorScheme.tertiary,
-                          size: 42,
-                          rating: _rating,
-                          allowHalfRating: false,
-                          onRatingChanged: (newRating) =>
-                              setState(() => _rating = newRating),
-                        ),
-                        const SizedBox(height: 16), // Space between buttons
-                        SizedBox(
-                          width: double.infinity,
-                          height: 60.0,
-                          child: ElevatedButton(
-                            onPressed: _leaveRating,
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.primary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: Text(
-                              translate("Submit"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                  ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 60.0,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              setState(() {
-                                givingRating = false;
-                              });
-                            },
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              backgroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: Text(
-                              translate("Cancel"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color:
-                                        Theme.of(context).colorScheme.primary,
-                                  ),
-                            ),
-                          ),
-                        ),
-                      ] else ...[
-                        // User registered
-                        SizedBox(
-                          width: double.infinity,
-                          height: 60.0,
-                          child: ElevatedButton(
-                            onPressed: null,
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.primary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: Text(
-                              translate("Registered"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                  ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16), // Space between buttons
-                        SizedBox(
-                          width: double.infinity,
-                          height: 60.0,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              setState(() {
-                                givingRating = true;
-                              });
-                            },
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.tertiary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: Text(
-                              translate("Leave Rating"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                  ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ] else if (hasRSVPed || hasVolunteered) ...[
-                      // RSVPed or stated volunteer
+                    ] else if (givingRating) ...[
+                      // User click on Leave Rating, Show rating form
+                      StarRating(
+                        color: Theme.of(context).colorScheme.tertiary,
+                        size: 42,
+                        rating: _rating,
+                        allowHalfRating: false,
+                        onRatingChanged: (newRating) =>
+                            setState(() => _rating = newRating),
+                      ),
+                      const SizedBox(height: 16), // Space between buttons
                       SizedBox(
                         width: double.infinity,
                         height: 60.0,
                         child: ElevatedButton(
-                          onPressed: isDuringActivity
-                              ? () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => const ViewQRPage(),
-                                    ),
-                                  );
-                                }
-                              : null,
+                          onPressed: _leaveRating,
                           style: ElevatedButton.styleFrom(
                             elevation: 5,
                             backgroundColor:
@@ -928,25 +979,69 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: isDuringActivity
-                              ? Text(
-                                  translate("details.cta.registerattendance"),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                        color: Colors.white,
-                                      ),
-                                )
-                              : Text(
-                                  translate("Not started"),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                        color: Colors.white,
-                                      ),
+                          child: Text(
+                            translate("Submit"),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Colors.white,
                                 ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 60.0,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              givingRating = false;
+                            });
+                          },
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            translate("Cancel"),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                          ),
+                        ),
+                      ),
+                    ] else if (hasRegistered) ...[
+                      // Allow  to leave rating
+                      SizedBox(
+                        width: double.infinity,
+                        height: 60.0,
+                        child: ElevatedButton(
+                          onPressed: null,
+                          style: ElevatedButton.styleFrom(
+                            elevation: 5,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.primary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            translate("Registered"),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Colors.white,
+                                ),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16), // Space between buttons
@@ -955,7 +1050,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                         height: 60.0,
                         child: ElevatedButton(
                           onPressed: () {
-                            _deleteUserActivity();
+                            setState(() {
+                              givingRating = true;
+                            });
                           },
                           style: ElevatedButton.styleFrom(
                             elevation: 5,
@@ -966,80 +1063,12 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             ),
                           ),
                           child: Text(
-                            translate("details.cta.cancel"),
+                            translate("Leave Rating"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
                                 ?.copyWith(
                                   color: Colors.white,
-                                ),
-                          ),
-                        ),
-                      ),
-                    ] else if (activityEnded) ...[
-                      SizedBox(
-                        width: double.infinity,
-                        height: 60.0,
-                        child: Center(
-                          child: Text(
-                            translate("Activity ended"),
-                            style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black),
-                          ),
-                        ),
-                      )
-                    ] else if (!hasRSVPed && !hasVolunteered) ...[
-                      // New activity
-                      SizedBox(
-                        width: double.infinity,
-                        height: 60.0,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _handleUserActivity(1);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 5,
-                            backgroundColor:
-                                Theme.of(context).colorScheme.primary,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            translate("details.cta.rsvp"),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: Colors.white,
-                                ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16), // Space between buttons
-                      SizedBox(
-                        width: double.infinity,
-                        height: 60.0,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _handleUserActivity(2);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 8,
-                            backgroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            translate("details.cta.volunteer"),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                           ),
                         ),
