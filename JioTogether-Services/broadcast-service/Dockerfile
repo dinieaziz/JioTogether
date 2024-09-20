@@ -21,5 +21,5 @@ EXPOSE 8080
 ENV FLASK_APP=run.py
 
 # Run the Flask application
-# CMD ["python", "./app.py"]
-CMD ["flask", "run", "--host=0.0.0.0", "--port=8080"]
+CMD ["python", "./run.py"]
+# CMD ["flask", "run", "--host=0.0.0.0", "--port=8080"]

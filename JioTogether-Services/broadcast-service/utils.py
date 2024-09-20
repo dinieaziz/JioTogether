@@ -7,6 +7,7 @@ from email import encoders
 from email.header import Header
 from email.utils import formataddr
 from config import *
+import logging
 
 # Redis client
 client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, password=REDIS_PASSWORD)
@@ -66,6 +67,9 @@ def send_email(recipient_email, subject, message, cc_emails=[], bcc_emails=[], a
 
 # Function to add a new entry and publish the data as JSON
 def add_entry(key, sender, recipient, subject, message):
+    logging.info(f"Received - Key: {key}, Sender: {sender}, Recipient: {recipient}, Subject: {subject}, Message: {message}")
+    if message is None:
+        message = ""
     # Convert the entry to a JSON string
     entry_json = json.dumps({
         'key': key,
