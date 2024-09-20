@@ -105,7 +105,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                   children: [
                     Text(
                       textAlign: TextAlign.start,
-                      "Points Information",
+                      "Points Reward System",
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.tertiary,
@@ -113,7 +113,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "In JioTogether, you can earn points through the following ways:",
+                      "You can earn points by:",
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onPrimary,
                             fontStyle: FontStyle.italic,
@@ -136,7 +136,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                         const SizedBox(width: 8),
                         Expanded(
                             child: Text(
-                          "Check in at an activity by getting the organiser to scan your QR code (+10 points).",
+                          "Attending an activity, and getting the organiser to scan your QR code (10 points)",
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -163,7 +163,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                         const SizedBox(width: 8),
                         Expanded(
                             child: Text(
-                          "Volunteer at an activity (+20 points).",
+                          "Volunteering for an activity, and getting the organiser to scan your QR code (20 points)",
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -190,7 +190,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            "Leave a rating after the activtiy (+5 points).",
+                            "Leaving a rating for activities you have participated in (5 points)",
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -234,7 +234,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "(You can also find your QR Code in the home and profile pages)",
+                      "(You can find your QR Code at the Home and Profile page too!)",
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onPrimary,
                             fontSize: 16,

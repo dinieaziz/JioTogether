@@ -111,7 +111,7 @@ class _ViewQRPageState extends State<ViewQRPage> {
               flex: 1,
             ),
             Text(
-                "Show this QR code to the organiser to earn points or redeem rewards!",
+                "Flash this QR code to any organiser to earn points or redeem rewards!",
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onPrimary,
                     )),
