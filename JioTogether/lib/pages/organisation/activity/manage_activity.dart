@@ -386,15 +386,6 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text("${card.name} deleted"),
-                                action: SnackBarAction(
-                                  label: "Undo",
-                                  textColor: Colors.white,
-                                  onPressed: () {
-                                    setState(() {
-                                      _cards.insert(index, card);
-                                    });
-                                  },
-                                ),
                               ),
                             );
                           },
