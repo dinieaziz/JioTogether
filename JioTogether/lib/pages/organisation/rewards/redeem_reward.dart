@@ -445,12 +445,16 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
                     padding: const EdgeInsets.only(top: 16),
                     child: const Center(child: CircularProgressIndicator()),
                   )
-                : Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: _userRedemptionCards,
+                : Column(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: _userRedemptionCards,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
             const SizedBox(height: 18),
             SizedBox(

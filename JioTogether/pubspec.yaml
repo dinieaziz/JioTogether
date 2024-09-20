@@ -35,7 +35,6 @@ dependencies:
   flutter_rating: ^2.0.2
   flutter_image_compress: ^1.1.0
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -49,6 +48,7 @@ flutter:
     - assets/register_success.png
     - assets/register_failed.png
     - assets/success.png
+    - assets/logo.png
     - assets/activity_image.png
     - assets/i18n/
     - assets/register_participant.png

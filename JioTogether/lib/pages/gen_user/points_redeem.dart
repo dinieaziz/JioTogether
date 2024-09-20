@@ -240,181 +240,195 @@ class _RedemptionPageState extends State<RedemptionPage> {
           padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 0.0),
           child: _isLoading
               ? const Center(child: CircularProgressIndicator())
-              : Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          textAlign: TextAlign.start,
-                          _name,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context).colorScheme.tertiary,
-                              ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '$_points points',
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16,
-                                  ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '$_availableQty of $_qty available',
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16,
-                                  ),
-                        ),
-                        const SizedBox(height: 28),
-                        Text(
-                          _description,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimary,
-                                  fontSize: 20),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          "Kindly visit your nearest redemption counter to redeem your physical vouchers.",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimary,
-                                  fontSize: 20),
-                        ),
-                        const SizedBox(height: 28),
-                        Text(
-                          "Redeem",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                decoration: TextDecoration.underline,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
-                        ),
-                        const SizedBox(height: 6),
-                        Row(
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            IconButton(
-                              padding: const EdgeInsets.all(12),
-                              onPressed: _subtractButtonDisabled
-                                  ? null
-                                  : () {
-                                      _amountController.text =
-                                          (int.parse(_amountController.text) -
-                                                  1)
-                                              .toString();
-                                    },
-                              icon: const Icon(Icons.remove),
-                            ),
-                            SizedBox(
-                              width: 80,
-                              child: TextField(
-                                controller: _amountController,
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(12),
+                            Text(
+                              textAlign: TextAlign.start,
+                              _name,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color:
+                                        Theme.of(context).colorScheme.tertiary,
                                   ),
-                                  contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 12.0, vertical: 8.0),
-                                ),
-                                keyboardType: TextInputType.number,
-                              ),
                             ),
-                            IconButton(
-                              onPressed: _addButtonDisabled
-                                  ? null
-                                  : () {
-                                      _amountController.text =
-                                          (int.parse(_amountController.text) +
+                            const SizedBox(height: 6),
+                            Text(
+                              '$_points points',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 16,
+                                  ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              '$_availableQty of $_qty available',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 16,
+                                  ),
+                            ),
+                            const SizedBox(height: 28),
+                            Text(
+                              _description,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontSize: 20),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              "Kindly visit your nearest redemption counter to redeem your physical vouchers.",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
+                                      fontSize: 20),
+                            ),
+                            const SizedBox(height: 28),
+                            Text(
+                              "Redeem",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    decoration: TextDecoration.underline,
+                                    color:
+                                        Theme.of(context).colorScheme.onPrimary,
+                                  ),
+                            ),
+                            const SizedBox(height: 6),
+                            Row(
+                              children: [
+                                IconButton(
+                                  padding: const EdgeInsets.all(12),
+                                  onPressed: _subtractButtonDisabled
+                                      ? null
+                                      : () {
+                                          _amountController.text = (int.parse(
+                                                      _amountController.text) -
                                                   1)
                                               .toString();
-                                    },
-                              padding: const EdgeInsets.all(12),
-                              icon: const Icon(Icons.add),
-                            ),
-                            const Spacer(),
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                elevation: 5,
-                                backgroundColor:
-                                    Theme.of(context).colorScheme.tertiary,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                        },
+                                  icon: const Icon(Icons.remove),
                                 ),
-                              ),
-                              onPressed: _addButtonDisabled
-                                  ? null
-                                  : () {
-                                      _amountController.text =
-                                          _maximumRedeemable.toString();
-                                    },
-                              child: Text(
-                                "Max",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(color: Colors.white),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          _errorText ?? '',
-                          style:
-                              const TextStyle(color: Colors.red, fontSize: 14),
-                        ),
-                        const SizedBox(height: 6),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 60.0,
-                          child: ElevatedButton(
-                            onPressed: _errorText == null
-                                ? (_isRedeeming ? null : _redeemReward)
-                                : null,
-                            style: ElevatedButton.styleFrom(
-                              elevation: 5,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.tertiary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: _isRedeeming
-                                ? const Center(
-                                    child: CircularProgressIndicator(
-                                        color: Colors.white),
-                                  )
-                                : Text(
-                                    "Redeem",
+                                SizedBox(
+                                  width: 80,
+                                  child: TextField(
+                                    controller: _amountController,
+                                    decoration: InputDecoration(
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                              horizontal: 12.0, vertical: 8.0),
+                                    ),
+                                    keyboardType: TextInputType.number,
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: _addButtonDisabled
+                                      ? null
+                                      : () {
+                                          _amountController.text = (int.parse(
+                                                      _amountController.text) +
+                                                  1)
+                                              .toString();
+                                        },
+                                  padding: const EdgeInsets.all(12),
+                                  icon: const Icon(Icons.add),
+                                ),
+                                const Spacer(),
+                                ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    elevation: 5,
+                                    backgroundColor:
+                                        Theme.of(context).colorScheme.tertiary,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  onPressed: _addButtonDisabled
+                                      ? null
+                                      : () {
+                                          _amountController.text =
+                                              _maximumRedeemable.toString();
+                                        },
+                                  child: Text(
+                                    "Max",
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
-                                        ?.copyWith(
-                                          color: Colors.white,
-                                        ),
+                                        ?.copyWith(color: Colors.white),
                                   ),
-                          ),
+                                ),
+                              ],
+                            ),
+                            Text(
+                              _errorText ?? '',
+                              style: const TextStyle(
+                                  color: Colors.red, fontSize: 14),
+                            ),
+                            const SizedBox(height: 6),
+                            SizedBox(
+                              width: double.infinity,
+                              height: 60.0,
+                              child: ElevatedButton(
+                                onPressed: _errorText == null
+                                    ? (_isRedeeming ? null : _redeemReward)
+                                    : null,
+                                style: ElevatedButton.styleFrom(
+                                  elevation: 5,
+                                  backgroundColor:
+                                      Theme.of(context).colorScheme.tertiary,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                child: _isRedeeming
+                                    ? const Center(
+                                        child: CircularProgressIndicator(
+                                            color: Colors.white),
+                                      )
+                                    : Text(
+                                        "Redeem",
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: Colors.white,
+                                            ),
+                                      ),
+                              ),
+                            ),
+                            const SizedBox(height: 28),
+                          ],
                         ),
-                        const SizedBox(height: 6),
-                      ],
+                      ),
                     ),
-                  ),
+                  ],
                 ),
         ),
       ),

@@ -748,11 +748,13 @@ class _ActivityListPageState extends State<ActivityListPage> {
               ),
               const SizedBox(height: 10),
               Row(children: [
-                Text(
-                  translate("home.nearby"),
-                  style: Theme.of(context).textTheme.bodyLarge,
+                Flexible(
+                  child: Text(
+                    translate("home.nearby"),
+                    style: Theme.of(context).textTheme.bodyLarge,
+                    maxLines: 2,
+                  ),
                 ),
-                const Spacer(),
                 if (_locationServiceEnabled)
                   IconButton(
                     icon: const Icon(
@@ -761,7 +763,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                     ),
                     onPressed: _checkLoginStatus,
                   ),
-                const Spacer(),
+                const SizedBox(width: 28),
               ]),
               const SizedBox(height: 16),
               _isLoading

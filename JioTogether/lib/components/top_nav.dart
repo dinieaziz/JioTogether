@@ -84,9 +84,9 @@ class TopNav extends StatelessWidget {
                     },
                   ),
                 ),
-              Text(
-                "JioTogether",
-                style: Theme.of(context).textTheme.displayMedium,
+              Image.asset(
+                'assets/logo.png',
+                width: 120,
               ),
               const Spacer(),
               if (secondaryAction != null)

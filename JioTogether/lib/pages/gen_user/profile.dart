@@ -106,12 +106,23 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   bool _isLoading = true;
+  String _currentTab = 'rsvp';
   String? _name;
 
   List<UserRewardCard> _userRewardCards = [];
   List<UserRewardCard> _userRewardCardsDisplay = [];
-  List<Stack> _userActivityCards = [];
-  List<Stack> _userActivityCardsDisplay = [];
+
+  Map<String, List<Stack>> _userActivityCards = {
+    'rsvp': [],
+    'volunteer': [],
+    'ended': []
+  };
+
+  final Map<String, List<Stack>> _userActivityCardsDisplay = {
+    'rsvp': [],
+    'volunteer': [],
+    'ended': []
+  };
 
   @override
   void initState() {
@@ -215,13 +226,20 @@ class _ProfilePageState extends State<ProfilePage> {
       UserActivities activities =
           await activityService.findAllUserActivities(userid: userid);
 
-      List<Stack> userActivityCards = [];
+      Map<String, List<Stack>> userActivityCards = {
+        'rsvp': [],
+        'volunteer': [],
+        'ended': []
+      };
 
       // Create a cache for activity
       Map<String, ProtoActivity> activityIdCache = {};
 
       ClientChannel userChannel = await createUserChannel();
       UserService userService = UserService(userChannel);
+
+      DateTime now = DateTime.now();
+      DateTime nowDate = DateTime(now.year, now.month, now.day);
 
       for (int i = activities.useractivities.length - 1; i >= 0; i--) {
         // Get the activity details
@@ -288,7 +306,17 @@ class _ProfilePageState extends State<ProfilePage> {
             );
           }
 
-          userActivityCards.add(Stack(
+          String key = activities.useractivities[i].status == 1 ||
+                  activities.useractivities[i].status == 3
+              ? "rsvp"
+              : "volunteer";
+
+          DateTime endDate =
+              DateFormat('dd-MM-yyyy').parse(activityDetails.enddate);
+
+          key = nowDate.isAfter(endDate) ? "ended" : key;
+
+          userActivityCards[key]!.add(Stack(
             children: [
               ActivityCard(
                 id: activityDetails.id,
@@ -372,10 +400,13 @@ class _ProfilePageState extends State<ProfilePage> {
         setState(() {
           _userActivityCards = userActivityCards;
 
-          if (userActivityCards.length > 3) {
-            _userActivityCardsDisplay = userActivityCards.sublist(0, 3);
-          } else {
-            _userActivityCardsDisplay = userActivityCards;
+          for (String key in userActivityCards.keys) {
+            if (userActivityCards[key]!.length > 3) {
+              _userActivityCardsDisplay[key] =
+                  userActivityCards[key]!.sublist(0, 3);
+            } else {
+              _userActivityCardsDisplay[key] = userActivityCards[key]!;
+            }
           }
         });
       }
@@ -513,14 +544,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   )
                 ],
               ),
-              // Header for my rewards
-              const Divider(
-                color: Color(0xFFAEAEAE),
-                thickness: 1,
-                indent: 50,
-                endIndent: 50,
-                height: 50,
-              ),
+              const SizedBox(height: 20),
               Expanded(
                 child: _isLoading
                     ? const Center(
@@ -530,6 +554,201 @@ class _ProfilePageState extends State<ProfilePage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Row(
+                              children: [
+                                Text(
+                                  translate("My Activities"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary,
+                                          fontSize: 20),
+                                ),
+                                const Spacer(),
+                                // Display all activities if there are more than 3
+
+                                if (_userActivityCards[_currentTab]!.length > 3)
+                                  TextButton(
+                                    onPressed: () {
+                                      // Toggle between _userActivityCardsDisplay displaying all and displaying 3
+                                      setState(
+                                        () {
+                                          _userActivityCardsDisplay[
+                                                          _currentTab]!
+                                                      .length >
+                                                  3
+                                              ? _userActivityCardsDisplay[
+                                                      _currentTab] =
+                                                  _userActivityCards[
+                                                          _currentTab]!
+                                                      .sublist(0, 3)
+                                              : _userActivityCardsDisplay[
+                                                      _currentTab] =
+                                                  _userActivityCards[
+                                                      _currentTab]!;
+                                        },
+                                      );
+                                    },
+                                    child: Text(
+                                      _userActivityCardsDisplay[_currentTab]!
+                                                  .length >
+                                              3
+                                          ? translate("View less")
+                                          : translate("View all"),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .tertiary,
+                                              fontSize: 16),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 18),
+                            IntrinsicHeight(
+                                child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                GestureDetector(
+                                  onTap: () => setState(() {
+                                    _currentTab = 'rsvp';
+                                  }),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      border: _currentTab == 'rsvp'
+                                          ? const Border(
+                                              bottom: BorderSide(
+                                                color: Color(0xFFFF3F25),
+                                                width: 1.5,
+                                              ),
+                                            )
+                                          : null,
+                                    ),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 6),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 12),
+                                    child: Text(
+                                      translate("RSVP"),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                              color: _currentTab == 'rsvp'
+                                                  ? Theme.of(context)
+                                                      .colorScheme
+                                                      .tertiary
+                                                  : Theme.of(context)
+                                                      .colorScheme
+                                                      .onPrimary,
+                                              fontSize: 15),
+                                    ),
+                                  ),
+                                ),
+                                const VerticalDivider(
+                                  color: Color(0xFFAEAEAE),
+                                  endIndent: 10,
+                                ),
+                                GestureDetector(
+                                  onTap: () => setState(() {
+                                    _currentTab = 'volunteer';
+                                  }),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      border: _currentTab == 'volunteer'
+                                          ? const Border(
+                                              bottom: BorderSide(
+                                                color: Color(0xFFFF3F25),
+                                                width: 1.5,
+                                              ),
+                                            )
+                                          : null,
+                                    ),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 6),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 12),
+                                    child: Text(
+                                      translate("Volunteer"),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                              color: _currentTab == 'volunteer'
+                                                  ? Theme.of(context)
+                                                      .colorScheme
+                                                      .tertiary
+                                                  : Theme.of(context)
+                                                      .colorScheme
+                                                      .onPrimary,
+                                              fontSize: 15),
+                                    ),
+                                  ),
+                                ),
+                                const VerticalDivider(
+                                  color: Color(0xFFAEAEAE),
+                                  endIndent: 10,
+                                ),
+                                GestureDetector(
+                                  onTap: () => setState(() {
+                                    _currentTab = 'ended';
+                                  }),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      border: _currentTab == 'ended'
+                                          ? const Border(
+                                              bottom: BorderSide(
+                                                color: Color(0xFFFF3F25),
+                                                width: 1.5,
+                                              ),
+                                            )
+                                          : null,
+                                    ),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 6),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 12),
+                                    child: Text(
+                                      translate("Ended"),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                              color: _currentTab == 'ended'
+                                                  ? Theme.of(context)
+                                                      .colorScheme
+                                                      .tertiary
+                                                  : Theme.of(context)
+                                                      .colorScheme
+                                                      .onPrimary,
+                                              fontSize: 15),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )),
+                            const SizedBox(height: 12),
+                            _userActivityCards[_currentTab]!.isEmpty
+                                ? const Center(
+                                    child: Text(
+                                      "No activities found",
+                                      style: TextStyle(
+                                        color: Color(0xFFAEAEAE),
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  )
+                                : Column(
+                                    children:
+                                        _userActivityCardsDisplay[_currentTab]!,
+                                  ),
+                            const SizedBox(height: 38),
                             Row(
                               children: [
                                 Text(
@@ -588,67 +807,6 @@ class _ProfilePageState extends State<ProfilePage> {
                                     children: _userRewardCardsDisplay,
                                   ),
                             const SizedBox(height: 28),
-                            Row(
-                              children: [
-                                Text(
-                                  translate("My Activities"),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onPrimary,
-                                          fontSize: 20),
-                                ),
-                                const Spacer(),
-                                // Display all activities if there are more than 3
-
-                                if (_userActivityCards.length > 3)
-                                  TextButton(
-                                    onPressed: () {
-                                      // Toggle between _userActivityCardsDisplay displaying all and displaying 3
-                                      setState(
-                                        () {
-                                          _userActivityCardsDisplay.length > 3
-                                              ? _userActivityCardsDisplay =
-                                                  _userActivityCards.sublist(
-                                                      0, 3)
-                                              : _userActivityCardsDisplay =
-                                                  _userActivityCards;
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      _userActivityCardsDisplay.length > 3
-                                          ? translate("View less")
-                                          : translate("View all"),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .tertiary,
-                                              fontSize: 16),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            _userActivityCards.isEmpty
-                                ? const Center(
-                                    child: Text(
-                                      "No activities found",
-                                      style: TextStyle(
-                                        color: Color(0xFFAEAEAE),
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                  )
-                                : Column(
-                                    children: _userActivityCardsDisplay,
-                                  ),
                           ],
                         ),
                       ),

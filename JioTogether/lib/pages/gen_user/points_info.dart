@@ -99,84 +99,32 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
         child: Column(
           children: [
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    textAlign: TextAlign.start,
-                    "Points Information",
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.tertiary,
-                        ),
-                  ),
-                  const Spacer(
-                    flex: 1,
-                  ),
-                  Text(
-                    "In JioTogether, you can earn points through the following ways:",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          fontStyle: FontStyle.italic,
-                        ),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '1.',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              fontSize: 16,
-                            ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                          child: Text(
-                        "Check in at an activity by getting the organiser to scan your QR code (+10 points).",
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              fontSize: 16,
-                            ),
-                      ))
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '2.',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              fontSize: 16,
-                            ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                          child: Text(
-                        "Volunteer at an activity (+20 points).",
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              fontSize: 16,
-                            ),
-                      ))
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '3.',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                              fontSize: 16,
-                            ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          "Leave a rating after the activtiy (+5 points).",
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      textAlign: TextAlign.start,
+                      "Points Information",
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.tertiary,
+                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      "In JioTogether, you can earn points through the following ways:",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            fontStyle: FontStyle.italic,
+                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '1.',
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -185,61 +133,127 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                                 fontSize: 16,
                               ),
                         ),
-                      )
-                    ],
-                  ),
-                  const Spacer(
-                    flex: 1,
-                  ),
-                  Text(
-                    "Your QR Code: ",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          fontSize: 16,
-                        ),
-                  ),
-                  const Spacer(flex: 1),
-                  Center(
-                    child: _isLoading
-                        ? const CircularProgressIndicator()
-                        : _qrCode == null
-                            ? Text("Error loading QR code",
-                                style: Theme.of(context).textTheme.bodyLarge)
-                            : Container(
-                                decoration: BoxDecoration(boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.4),
-                                    blurRadius: 20,
-                                    spreadRadius: 2,
-                                  )
-                                ]),
-                                child: Image.memory(
-                                  _qrCode!,
-                                  scale: 1.3,
-                                ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                            child: Text(
+                          "Check in at an activity by getting the organiser to scan your QR code (+10 points).",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                                fontSize: 16,
                               ),
-                  ),
-                  const Spacer(
-                    flex: 1,
-                  ),
-                  Text(
-                    "(You can also find your QR Code in the home and profile pages)",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          fontSize: 16,
+                        ))
+                      ],
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '2.',
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                                fontSize: 16,
+                              ),
                         ),
-                  ),
-                  const Spacer(flex: 1),
-                  Text(
-                    "Use these points to redeem rewards and discounts!",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.tertiary,
-                          fontSize: 16,
+                        const SizedBox(width: 8),
+                        Expanded(
+                            child: Text(
+                          "Volunteer at an activity (+20 points).",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                                fontSize: 16,
+                              ),
+                        ))
+                      ],
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '3.',
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                                fontSize: 16,
+                              ),
                         ),
-                  ),
-                  const Spacer(flex: 5),
-                  SizedBox()
-                ],
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            "Leave a rating after the activtiy (+5 points).",
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  fontSize: 16,
+                                ),
+                          ),
+                        )
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      "Your QR Code: ",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 16,
+                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    Center(
+                      child: _isLoading
+                          ? const CircularProgressIndicator()
+                          : _qrCode == null
+                              ? Text("Error loading QR code",
+                                  style: Theme.of(context).textTheme.bodyLarge)
+                              : Container(
+                                  decoration: BoxDecoration(boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.4),
+                                      blurRadius: 20,
+                                      spreadRadius: 2,
+                                    )
+                                  ]),
+                                  child: Image.memory(
+                                    _qrCode!,
+                                    scale: 1.3,
+                                  ),
+                                ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      "(You can also find your QR Code in the home and profile pages)",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 16,
+                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      "Use these points to redeem rewards and discounts!",
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.tertiary,
+                            fontSize: 16,
+                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    const SizedBox(
+                      height: 18,
+                    )
+                  ],
+                ),
               ),
             ),
           ],
