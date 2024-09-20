@@ -134,7 +134,7 @@ class _ScannerPageState extends State<ScannerPage> {
       // Form remarks
       String action = isVolunteer ? 'Volunteer' : 'Participant';
 
-      final currDate = DateFormat('dd MMM y').format(DateTime.now());
+      final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
       final remarks =
           '{"action":"$action","date":"$currDate","activity":"${activity.name}"}';
 

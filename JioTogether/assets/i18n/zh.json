@@ -21,13 +21,36 @@
     "home": "首页",
     "logout": "登出",
     "close": "关闭",
-    "cancel": "取消"
+    "cancel": "取消",
+    "language": "语言"
   },
   "home": {
     "title": "您好 ",
-    "message": "您想参加什么活动？",
-    "nearby": "附近的活动",
-    "finding": "正在寻找您附近的活动"
+    "nearby": "附近活动",
+    "finding": "寻找您附近的活动",
+    "qr": "我的二维码",
+    "points": "积分",
+    "distance": "{distance}公里远",
+    "activitystatus": {
+      "rsvp": "已预约",
+      "volunteer": "志愿者",
+      "registered": "已注册"
+    }
+  },
+  "myqr": {
+    "title": "我的二维码",
+    "message": "向任何组织者展示此二维码以赚取积分或兑换奖励！"
+  },
+  "information": {
+    "title": "积分奖励系统",
+    "message": "您可以通过以下方式赚取积分：",
+    "point1": "参加活动，并让组织者扫描您的二维码（10积分）",
+    "point2": "志愿参与活动，并让组织者扫描您的二维码（20积分）",
+    "point3": "对您参加的活动进行评分（5积分）",
+    "yourqr": "您的二维码：",
+    "qrerror": "加载二维码时出错",
+    "findqr": "(您也可以在主页和个人资料页面找到您的二维码！)",
+    "footer": "使用这些积分兑换奖励和折扣！"
   },
   "details": {
     "by": "由",
@@ -59,16 +82,36 @@
       }
     },
     "cta": {
-      "rsvp": "RSVP",
+      "rsvp": "预约",
       "volunteer": "志愿者",
       "registerattendance": "注册出席",
       "cancel": "取消预订",
-      "registered": "已注册"
+      "registered": "已注册",
+      "notstarted": "尚未开始",
+      "rating": "留下评分",
+      "submitrating": "提交",
+      "cancelrating": "取消",
+      "thankyou": "感谢您的评分！",
+      "ended": "活动结束"
     }
+  },
+  "profile": {
+    "viewall": "查看全部",
+    "viewless": "查看更少",
+    "noactivities": "没有活动",
+    "norewards": "没有奖励",
+    "activityheader": "我的活动",
+    "activitytabs": {
+      "rsvp": "已预约",
+      "volunteer": "志愿者",
+      "ended": "已结束"
+    },
+    "rewardsheader": "我的奖励"
   },
   "rewards": {
     "title": "奖励",
     "message": "用您的积分兑换奖励！",
+    "how": "如何赚取积分？",
     "current": "当前积分",
     "qr": "我的二维码",
     "redeemable": {
@@ -103,6 +146,24 @@
       }
     }
   },
+  "redeem": {
+    "points": "积分",
+    "of": "的",
+    "available": "可用",
+    "redeem": "兑换",
+    "max": "最大",
+    "message": "请前往您最近的兑换柜台以兑换您的实体券。",
+    "dialogs": {
+      "success": {
+        "title": "兑换",
+        "message": "兑换成功！💰"
+      },
+      "error": {
+        "title": "兑换",
+        "message": "出现问题。请稍后再试。"
+      }
+    }
+  },
   "contact": {
     "about": {
       "title": "关于",
@@ -133,14 +194,11 @@
       "fullname": "*全名",
       "email": "*电子邮箱",
       "password": "*密码",
-      "confirm": "*确认密码",
       "error": {
         "fullname": "请输入您的全名",
         "email": "请输入您的邮箱",
         "validemail": "请输入有效的邮箱",
-        "password": "请输入您的密码",
-        "confirm": "请确认您的密码",
-        "match": "密码不匹配"
+        "password": "请输入您的密码"
       }
     }
   },
@@ -153,7 +211,8 @@
       "taichi": "太极",
       "swimming": "游泳",
       "gardening": "园艺",
-      "chess": "国际象棋"
+      "chess": "国际象棋",
+      "add": "添加兴趣"
     },
     "form": {
       "title": "最后的详细信息...",

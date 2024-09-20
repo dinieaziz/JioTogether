@@ -80,8 +80,8 @@ class UserRewardCard extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               status == "EXPIRED"
-                  ? "${translate('rewards.myrewards.expires')} $dateTime"
-                  : "${translate('rewards.myrewards.expired')} $dateTime",
+                  ? "${translate('rewards.myrewards.expired')} $dateTime"
+                  : "${translate('rewards.myrewards.expires')} $dateTime",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: isExpired
                       ? expiredTextColor
@@ -271,10 +271,10 @@ class _ProfilePageState extends State<ProfilePage> {
                   : const Color(0xFFFFA6A6);
 
           String status = activities.useractivities[i].status == 1
-              ? "RSVPed"
+              ? "rsvp"
               : activities.useractivities[i].status == 2
-                  ? "Volunteer"
-                  : "Registered";
+                  ? "volunteer"
+                  : "registered";
 
           List<int> imageBytes = [];
           List<List<int>> images = [[]];
@@ -384,7 +384,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                   child: Text(
-                    translate(status),
+                    translate("home.activitystatus.$status"),
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                         fontSize: 12,
                         color: Theme.of(context).colorScheme.onPrimary),
@@ -464,6 +464,7 @@ class _ProfilePageState extends State<ProfilePage> {
         preferredSize: Size.fromHeight(120),
         child: TopNav(
           action: "Logout",
+          secondaryAction: "Language",
           allowBack: true,
         ),
       ),
@@ -541,7 +542,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
               const SizedBox(height: 20),
@@ -556,17 +557,22 @@ class _ProfilePageState extends State<ProfilePage> {
                           children: [
                             Row(
                               children: [
-                                Text(
-                                  translate("My Activities"),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onPrimary,
-                                          fontSize: 20),
+                                Container(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 12),
+                                  child: Text(
+                                    translate("profile.activityheader"),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary,
+                                            fontSize: 20),
+                                  ),
                                 ),
+
                                 const Spacer(),
                                 // Display all activities if there are more than 3
 
@@ -596,8 +602,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                       _userActivityCardsDisplay[_currentTab]!
                                                   .length >
                                               3
-                                          ? translate("View less")
-                                          : translate("View all"),
+                                          ? translate("profile.viewless")
+                                          : translate("profile.viewall"),
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelMedium
@@ -612,133 +618,142 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                             const SizedBox(height: 18),
                             IntrinsicHeight(
-                                child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                GestureDetector(
-                                  onTap: () => setState(() {
-                                    _currentTab = 'rsvp';
-                                  }),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      border: _currentTab == 'rsvp'
-                                          ? const Border(
-                                              bottom: BorderSide(
-                                                color: Color(0xFFFF3F25),
-                                                width: 1.5,
-                                              ),
-                                            )
-                                          : null,
-                                    ),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 6),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 12),
-                                    child: Text(
-                                      translate("RSVP"),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: _currentTab == 'rsvp'
-                                                  ? Theme.of(context)
-                                                      .colorScheme
-                                                      .tertiary
-                                                  : Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimary,
-                                              fontSize: 15),
-                                    ),
-                                  ),
-                                ),
-                                const VerticalDivider(
-                                  color: Color(0xFFAEAEAE),
-                                  endIndent: 10,
-                                ),
-                                GestureDetector(
-                                  onTap: () => setState(() {
-                                    _currentTab = 'volunteer';
-                                  }),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      border: _currentTab == 'volunteer'
-                                          ? const Border(
-                                              bottom: BorderSide(
-                                                color: Color(0xFFFF3F25),
-                                                width: 1.5,
-                                              ),
-                                            )
-                                          : null,
-                                    ),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 6),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 12),
-                                    child: Text(
-                                      translate("Volunteer"),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: _currentTab == 'volunteer'
-                                                  ? Theme.of(context)
-                                                      .colorScheme
-                                                      .tertiary
-                                                  : Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimary,
-                                              fontSize: 15),
-                                    ),
-                                  ),
-                                ),
-                                const VerticalDivider(
-                                  color: Color(0xFFAEAEAE),
-                                  endIndent: 10,
-                                ),
-                                GestureDetector(
-                                  onTap: () => setState(() {
-                                    _currentTab = 'ended';
-                                  }),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      border: _currentTab == 'ended'
-                                          ? const Border(
-                                              bottom: BorderSide(
-                                                color: Color(0xFFFF3F25),
-                                                width: 1.5,
-                                              ),
-                                            )
-                                          : null,
-                                    ),
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 6),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 12),
-                                    child: Text(
-                                      translate("Ended"),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: _currentTab == 'ended'
-                                                  ? Theme.of(context)
-                                                      .colorScheme
-                                                      .tertiary
-                                                  : Theme.of(context)
-                                                      .colorScheme
-                                                      .onPrimary,
-                                              fontSize: 15),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            )),
+                              child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const SizedBox(width: 12),
+                                      GestureDetector(
+                                        onTap: () => setState(() {
+                                          _currentTab = 'rsvp';
+                                        }),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            border: _currentTab == 'rsvp'
+                                                ? const Border(
+                                                    bottom: BorderSide(
+                                                      color: Color(0xFFFF3F25),
+                                                      width: 1.5,
+                                                    ),
+                                                  )
+                                                : null,
+                                          ),
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 6),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 12),
+                                          child: Text(
+                                            translate(
+                                                "profile.activitytabs.rsvp"),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    color: _currentTab == 'rsvp'
+                                                        ? Theme.of(context)
+                                                            .colorScheme
+                                                            .tertiary
+                                                        : Theme.of(context)
+                                                            .colorScheme
+                                                            .onPrimary,
+                                                    fontSize: 15),
+                                          ),
+                                        ),
+                                      ),
+                                      const VerticalDivider(
+                                        color: Color(0xFFAEAEAE),
+                                        endIndent: 10,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () => setState(() {
+                                          _currentTab = 'volunteer';
+                                        }),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            border: _currentTab == 'volunteer'
+                                                ? const Border(
+                                                    bottom: BorderSide(
+                                                      color: Color(0xFFFF3F25),
+                                                      width: 1.5,
+                                                    ),
+                                                  )
+                                                : null,
+                                          ),
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 6),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 12),
+                                          child: Text(
+                                            translate(
+                                                "profile.activitytabs.volunteer"),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    color: _currentTab ==
+                                                            'volunteer'
+                                                        ? Theme.of(context)
+                                                            .colorScheme
+                                                            .tertiary
+                                                        : Theme.of(context)
+                                                            .colorScheme
+                                                            .onPrimary,
+                                                    fontSize: 15),
+                                          ),
+                                        ),
+                                      ),
+                                      const VerticalDivider(
+                                        color: Color(0xFFAEAEAE),
+                                        endIndent: 10,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () => setState(() {
+                                          _currentTab = 'ended';
+                                        }),
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            border: _currentTab == 'ended'
+                                                ? const Border(
+                                                    bottom: BorderSide(
+                                                      color: Color(0xFFFF3F25),
+                                                      width: 1.5,
+                                                    ),
+                                                  )
+                                                : null,
+                                          ),
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 6),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 12),
+                                          child: Text(
+                                            translate(
+                                                "profile.activitytabs.ended"),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    color:
+                                                        _currentTab == 'ended'
+                                                            ? Theme.of(context)
+                                                                .colorScheme
+                                                                .tertiary
+                                                            : Theme.of(context)
+                                                                .colorScheme
+                                                                .onPrimary,
+                                                    fontSize: 15),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  )),
+                            ),
                             const SizedBox(height: 12),
                             _userActivityCards[_currentTab]!.isEmpty
-                                ? const Center(
+                                ? Center(
                                     child: Text(
-                                      "No activities found",
-                                      style: TextStyle(
+                                      translate("profile.noactivities"),
+                                      style: const TextStyle(
                                         color: Color(0xFFAEAEAE),
                                         fontSize: 16,
                                       ),
@@ -778,8 +793,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                     },
                                     child: Text(
                                       _userRewardCardsDisplay.length > 3
-                                          ? translate("View less")
-                                          : translate("View all"),
+                                          ? translate("profile.viewless")
+                                          : translate("profile.viewall"),
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelMedium
@@ -794,10 +809,10 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                             const SizedBox(height: 8),
                             _userRewardCards.isEmpty
-                                ? const Center(
+                                ? Center(
                                     child: Text(
-                                      "No rewards found",
-                                      style: TextStyle(
+                                      translate("profile.norewards"),
+                                      style: const TextStyle(
                                         color: Color(0xFFAEAEAE),
                                         fontSize: 16,
                                       ),

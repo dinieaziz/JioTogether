@@ -176,7 +176,9 @@ class HistoryCard extends StatelessWidget {
         ? const Color(0xFFBCF2BA)
         : historyDetails["action"] == "Participant"
             ? const Color(0xFFD9D9D9)
-            : const Color(0xFFFFA6A6);
+            : historyDetails["action"] == "Review"
+                ? const Color(0xFFEBA15D)
+                : const Color(0xFFFFA6A6);
 
     IconData icon = historyDetails["action"] == "Volunteer"
         ? Icons.volunteer_activism
@@ -230,8 +232,10 @@ class HistoryCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     DateFormat('dd MMM yyyy').format(
-                        DateFormat('dd MMM yyyy', 'en_US')
-                            .parse(historyDetails["date"])),
+                      DateFormat('dd MMM yyyy', 'en_US').parse(
+                        historyDetails["date"],
+                      ),
+                    ),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 16),
@@ -493,8 +497,8 @@ class _PointsPageState extends State<PointsPage> {
                               decorationColor: _linkColor,
                             ),
                         children: <InlineSpan>[
-                          const TextSpan(
-                            text: "How to earn points?",
+                          TextSpan(
+                            text: translate("rewards.how"),
                           ),
                           WidgetSpan(
                             child: Icon(

@@ -21,13 +21,36 @@
     "home": "Laman Utama",
     "logout": "Log Keluar",
     "close": "Tutup",
-    "cancel": "Batal"
+    "cancel": "Batal",
+    "language": "Bahasa"
   },
   "home": {
     "title": "Hai ",
-    "message": "Aktiviti apa yang anda ingin sertai?",
     "nearby": "Aktiviti Berdekatan",
-    "finding": "Mencari aktiviti terdekat di sekitar anda"
+    "finding": "Mencari aktiviti terdekat di sekitar anda",
+    "qr": "QR Saya",
+    "points": "Mata",
+    "distance": "{distance}km jauh",
+    "activitystatus": {
+      "rsvp": "Telah RSVP",
+      "volunteer": "Sukarelawan",
+      "registered": "Telah Daftar"
+    }
+  },
+  "myqr": {
+    "title": "Kod QR Saya",
+    "message": "Tunjukkan kod QR ini kepada mana-mana penganjur untuk mendapatkan mata atau menebus ganjaran!"
+  },
+  "information": {
+    "title": "Sistem Ganjaran Mata",
+    "message": "Anda boleh memperoleh mata dengan:",
+    "point1": "Menghadiri aktiviti, dan membiarkan penganjur mengimbas kod QR anda (10 mata)",
+    "point2": "Menjadi sukarelawan untuk aktiviti, dan membiarkan penganjur mengimbas kod QR anda (20 mata)",
+    "point3": "Memberi penilaian untuk aktiviti yang telah anda sertai (5 mata)",
+    "yourqr": "Kod QR Anda: ",
+    "qrerror": "Ralat memuatkan kod QR",
+    "findqr": "(Anda juga boleh menemui kod QR anda di halaman Utama dan Profil!)",
+    "footer": "Gunakan mata ini untuk menebus ganjaran dan diskaun!"
   },
   "details": {
     "by": "Oleh",
@@ -63,12 +86,32 @@
       "volunteer": "Sukarelawan",
       "registerattendance": "Daftar Kehadiran",
       "cancel": "Batalkan Tempahan",
-      "registered": "Telah Berdaftar"
+      "registered": "Telah Berdaftar",
+      "notstarted": "Belum Bermula",
+      "rating": "Tinggalkan Penilaian",
+      "submitrating": "Hantar",
+      "cancelrating": "Batal",
+      "thankyou": "Terima kasih atas penilaian anda!",
+      "ended": "Aktiviti telah berakhir"
     }
+  },
+  "profile": {
+    "viewall": "Lihat Semua",
+    "viewless": "Lihat Kurang",
+    "noactivities": "Tiada aktiviti ditemui",
+    "norewards": "Tiada ganjaran ditemui",
+    "activityheader": "Aktiviti Saya",
+    "activitytabs": {
+      "rsvp": "Telah RSVP",
+      "volunteer": "Sukarelawan",
+      "ended": "Telah Tamat"
+    },
+    "rewardsheader": "Ganjaran Saya"
   },
   "rewards": {
     "title": "Ganjaran",
     "message": "Tebus ganjaran dengan mata anda!",
+    "how": "Bagaimana untuk mendapatkan mata?",
     "current": "Mata Semasa",
     "qr": "QR Saya",
     "redeemable": {
@@ -103,6 +146,24 @@
       }
     }
   },
+  "redeem": {
+    "points": "mata",
+    "of": "daripada",
+    "available": "tersedia",
+    "redeem": "Tebus",
+    "max": "Maks",
+    "message": "Sila lawati kaunter tebus terdekat anda untuk menebus baucar fizikal anda.",
+    "dialogs": {
+      "success": {
+        "title": "Tebusan",
+        "message": "Tebusan berjaya! 💰"
+      },
+      "error": {
+        "title": "Tebusan",
+        "message": "Ada sesuatu yang tidak kena. Sila cuba lagi nanti."
+      }
+    }
+  },
   "contact": {
     "about": {
       "title": "Mengenai",
@@ -133,14 +194,11 @@
       "fullname": "*Nama Penuh",
       "email": "*Emel",
       "password": "*Kata Laluan",
-      "confirm": "*Sahkan Kata Laluan",
       "error": {
         "fullname": "Sila masukkan nama penuh anda",
         "email": "Sila masukkan emel anda",
         "validemail": "Sila masukkan emel yang sah",
-        "password": "Sila masukkan kata laluan anda",
-        "confirm": "Sila sahkan kata laluan anda",
-        "match": "Kata laluan tidak sepadan"
+        "password": "Sila masukkan kata laluan anda"
       }
     }
   },
@@ -153,7 +211,8 @@
       "taichi": "Tai Chi",
       "swimming": "Berenang",
       "gardening": "Berkebun",
-      "chess": "Catur"
+      "chess": "Catur",
+      "add": "Tambah minat"
     },
     "form": {
       "title": "Maklumat Akhir...",

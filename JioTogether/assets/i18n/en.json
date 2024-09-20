@@ -21,12 +21,36 @@
     "home": "Home",
     "logout": "Logout",
     "close": "Close",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "language": "Lang"
   },
   "home": {
     "title": "Hi ",
     "nearby": "Nearby Activities",
-    "finding": "Finding nearest activities near you"
+    "finding": "Finding nearest activities near you",
+    "qr": "My QR",
+    "points": "Points",
+    "distance": "{distance}km away",
+    "activitystatus": {
+      "rsvp": "RSVPed",
+      "volunteer": "Volunteer",
+      "registered": "Registered"
+    }
+  },
+  "myqr": {
+    "title": "My QR Code",
+    "message": "Flash this QR code to any organiser to earn points or redeem rewards!"
+  },
+  "information": {
+    "title": "Points Reward System",
+    "message": "You can earn points by:",
+    "point1": "Attending an activity, and getting the organiser to scan your QR code (10 points)",
+    "point2": "Volunteering for an activity, and getting the organiser to scan your QR code (20 points)",
+    "point3": "Leaving a rating for activities you have participated in (5 points)",
+    "yourqr": "Your QR Code: ",
+    "qrerror": "Error loading QR code",
+    "findqr": "(You can find your QR Code at the Home and Profile page too!)",
+    "footer": "Use these points to redeem rewards and discounts!"
   },
   "details": {
     "by": "By",
@@ -62,12 +86,32 @@
       "volunteer": "Volunteer",
       "registerattendance": "Register Attendance",
       "cancel": "Cancel Reservation",
-      "registered": "Registered"
+      "registered": "Registered",
+      "notstarted": "Not Started",
+      "rating": "Leave Rating",
+      "submitrating": "Submit",
+      "cancelrating": "Cancel",
+      "thankyou": "Thank you for your rating!",
+      "ended": "Activity ended"
     }
+  },
+  "profile": {
+    "viewall": "View All",
+    "viewless": "View less",
+    "noactivities": "No activities found",
+    "norewards": "No rewards found",
+    "activityheader": "My Activities",
+    "activitytabs": {
+      "rsvp": "RSVP",
+      "volunteer": "Volunteer",
+      "ended": "Ended"
+    },
+    "rewardsheader": "My Rewards"
   },
   "rewards": {
     "title": "Rewards",
     "message": "Redeem rewards with your points!",
+    "how": "How to earn points?",
     "current": "Current Points",
     "qr": "My QR",
     "redeemable": {
@@ -99,6 +143,24 @@
         "Participant": "Participant",
         "Volunteer": "Volunteer",
         "Review": "Review"
+      }
+    }
+  },
+  "redeem": {
+    "points": "points",
+    "of": "of",
+    "available": "available",
+    "redeem": "Redeem",
+    "max": "Max",
+    "message": "Kindly visit your nearest redemption counter to redeem your physical vouchers.",
+    "dialogs": {
+      "success": {
+        "title": "Redemption",
+        "message": "Redemption successful! 💰"
+      },
+      "error": {
+        "title": "Redemption",
+        "message": "Something went wrong. Please try again later."
       }
     }
   },
@@ -149,7 +211,8 @@
       "taichi": "Tai Chi",
       "swimming": "Swimming",
       "gardening": "Gardening",
-      "chess": "Chess"
+      "chess": "Chess",
+      "add": "Add interests"
     },
     "form": {
       "title": "Final Details...",

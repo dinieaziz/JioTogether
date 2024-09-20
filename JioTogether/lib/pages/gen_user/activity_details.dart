@@ -179,7 +179,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     final rewardChannel = await createRewardChannel();
     final rewardService = RewardService(rewardChannel);
 
-    final currDate = DateFormat('dd MMM y').format(DateTime.now());
+    final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
     final remarks =
         '{"action":"Review","date":"$currDate","activity":"${widget.name}"}';
 
@@ -813,7 +813,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                                         ),
                                   )
                                 : Text(
-                                    translate("Not started"),
+                                    translate("details.cta.notstarted"),
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
@@ -857,7 +857,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           height: 60.0,
                           child: Center(
                             child: Text(
-                              translate("Activity ended"),
+                              translate("details.cta.ended"),
                               style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -931,7 +931,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           height: 60.0,
                           child: Center(
                             child: Text(
-                              translate("Activity ended"),
+                              translate("details.cta.ended"),
                               style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -947,7 +947,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                         height: 60.0,
                         child: Center(
                           child: Text(
-                            translate("Thank You for Your Rating!"),
+                            translate("details.cta.thankyou"),
                             style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -980,7 +980,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             ),
                           ),
                           child: Text(
-                            translate("Submit"),
+                            translate("details.cta.submitrating"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -1008,7 +1008,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             ),
                           ),
                           child: Text(
-                            translate("Cancel"),
+                            translate("button.cancel"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -1034,7 +1034,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             ),
                           ),
                           child: Text(
-                            translate("Registered"),
+                            translate("details.cta.registered"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -1063,7 +1063,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             ),
                           ),
                           child: Text(
-                            translate("Leave Rating"),
+                            translate("details.cta.rating"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

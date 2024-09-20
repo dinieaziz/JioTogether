@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -105,7 +106,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                   children: [
                     Text(
                       textAlign: TextAlign.start,
-                      "Points Reward System",
+                      translate("information.title"),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.tertiary,
@@ -113,7 +114,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "You can earn points by:",
+                      translate("information.message"),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onPrimary,
                             fontStyle: FontStyle.italic,
@@ -136,7 +137,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                         const SizedBox(width: 8),
                         Expanded(
                             child: Text(
-                          "Attending an activity, and getting the organiser to scan your QR code (10 points)",
+                          translate("information.point1"),
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -163,7 +164,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                         const SizedBox(width: 8),
                         Expanded(
                             child: Text(
-                          "Volunteering for an activity, and getting the organiser to scan your QR code (20 points)",
+                          translate("information.point2"),
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
@@ -190,7 +191,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            "Leaving a rating for activities you have participated in (5 points)",
+                            translate("information.point3"),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -205,7 +206,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "Your QR Code: ",
+                      translate("information.yourqr"),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onPrimary,
                             fontSize: 16,
@@ -216,7 +217,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                       child: _isLoading
                           ? const CircularProgressIndicator()
                           : _qrCode == null
-                              ? Text("Error loading QR code",
+                              ? Text(translate("information.qrerror"),
                                   style: Theme.of(context).textTheme.bodyLarge)
                               : Container(
                                   decoration: BoxDecoration(boxShadow: [
@@ -234,7 +235,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "(You can find your QR Code at the Home and Profile page too!)",
+                      translate("information.findqr"),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.onPrimary,
                             fontSize: 16,
@@ -242,7 +243,7 @@ class _PointsInfoPageState extends State<PointsInfoPage> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "Use these points to redeem rewards and discounts!",
+                      translate("information.footer"),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Theme.of(context).colorScheme.tertiary,
                             fontSize: 16,

@@ -256,7 +256,9 @@ class ActivityCard extends StatelessWidget {
                     distance?.isNaN ?? true
                         ? const SizedBox()
                         : Text(
-                            '${distance?.toStringAsFixed(2)} km away',
+                            translate("home.distance", args: {
+                              "distance": distance?.toStringAsFixed(2)
+                            }),
                             style:
                                 Theme.of(context).textTheme.bodySmall?.copyWith(
                                       color: Colors.grey,
@@ -379,10 +381,10 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
         if (userActivity.useractivities.isNotEmpty) {
           displayStatus = userActivity.useractivities.first.status == 1
-              ? "RSVPed"
+              ? translate("home.activitystatus.rsvp")
               : userActivity.useractivities.first.status == 2
-                  ? "Volunteer"
-                  : "Registered";
+                  ? translate("home.activitystatus.volunteer")
+                  : translate("home.activitystatus.registered");
 
           pillColor = userActivity.useractivities.first.status == 1
               ? const Color(0xFFBCF2BA)
@@ -451,8 +453,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
               },
             ),
           );
-
-          print("Fetched images: ${images.length}");
         }
 
         // Create ActivityCard widgets using the fetched data
@@ -673,7 +673,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                                     color:
                                         Theme.of(context).colorScheme.tertiary),
                                 Text(
-                                  "My QR",
+                                  translate("home.qr"),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
@@ -726,7 +726,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                                       ),
                                 ),
                                 Text(
-                                  "Points",
+                                  translate("home.points"),
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium

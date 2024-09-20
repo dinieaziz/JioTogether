@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
@@ -101,7 +102,7 @@ class _ViewQRPageState extends State<ViewQRPage> {
           children: [
             Text(
               textAlign: TextAlign.start,
-              "My QR Code",
+              translate("myqr.title"),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.tertiary,
@@ -110,8 +111,7 @@ class _ViewQRPageState extends State<ViewQRPage> {
             const Spacer(
               flex: 1,
             ),
-            Text(
-                "Flash this QR code to any organiser to earn points or redeem rewards!",
+            Text(translate("myqr.message"),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onPrimary,
                     )),

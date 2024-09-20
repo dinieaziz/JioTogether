@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
@@ -28,8 +29,10 @@ class TopNav extends StatelessWidget {
         return Icons.account_circle_outlined;
       } else if (chosenAction == "Rewards") {
         return Icons.emoji_events_outlined;
-      } else {
+      } else if (chosenAction == "Close") {
         return Icons.close;
+      } else if (chosenAction == "Language") {
+        return Icons.translate;
       }
     }
 
@@ -50,6 +53,48 @@ class TopNav extends StatelessWidget {
         context,
         MaterialPageRoute(builder: (context) => nextPage),
         (Route<dynamic> route) => false,
+      );
+    }
+
+    void showLanguageSelector(
+        {required BuildContext context, required Widget child}) {
+      showCupertinoModalPopup<String>(
+          context: context,
+          builder: (BuildContext context) => child).then((String? value) {
+        if (value != null) changeLocale(context, value);
+      });
+    }
+
+    void _onActionSheetPress(BuildContext context) {
+      showLanguageSelector(
+        context: context,
+        child: CupertinoActionSheet(
+          title: Text(translate('language.selection.title')),
+          message: Text(translate('language.selection.message')),
+          actions: <Widget>[
+            CupertinoActionSheetAction(
+              child: Text(translate("English")),
+              onPressed: () => Navigator.pop(context, 'en_SG'),
+            ),
+            CupertinoActionSheetAction(
+              child: Text(translate("普通话")),
+              onPressed: () => Navigator.pop(context, 'zh_SG'),
+            ),
+            CupertinoActionSheetAction(
+              child: Text(translate('Melayu')),
+              onPressed: () => Navigator.pop(context, 'ms_SG'),
+            ),
+            CupertinoActionSheetAction(
+              child: Text(translate('தமிழ்')),
+              onPressed: () => Navigator.pop(context, 'ta_SG'),
+            ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            child: Text(translate('button.cancel')),
+            isDefaultAction: true,
+            onPressed: () => Navigator.pop(context, null),
+          ),
+        ),
       );
     }
 
@@ -124,6 +169,8 @@ class TopNav extends StatelessWidget {
                         );
                       } else if (secondaryAction == "Home") {
                         navigateToHome();
+                      } else if (secondaryAction == "Language") {
+                        _onActionSheetPress(context);
                       }
                     },
                   ),

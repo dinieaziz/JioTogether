@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:jio_together/utils/translate_preference.dart';
 
 void main() async {
   final String defaultLocale = Platform.localeName;
@@ -14,6 +15,7 @@ void main() async {
 
   var delegate = await LocalizationDelegate.create(
       fallbackLocale: 'en_SG',
+      preferences: TranslatePreferences(),
       supportedLocales: ['en_SG', 'zh_SG', 'ms_SG', 'ta_SG']);
 
   runApp(LocalizedApp(delegate, const MainApp()));

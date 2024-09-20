@@ -1,3 +1,4 @@
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -117,7 +118,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
 
       // Get the current date
       DateTime now = DateTime.now();
-      DateFormat formatter = DateFormat('d MMM y');
+      DateFormat formatter = DateFormat('dd MMM y', 'en_US');
       String formattedDate = formatter.format(now);
 
       final request = RedeemRequest(
@@ -136,12 +137,12 @@ class _RedemptionPageState extends State<RedemptionPage> {
           context: context,
           builder: (BuildContext context) {
             return AlertDialog(
-              title: Text("Redemption",
+              title: Text(translate("redeem.dialogs.success.title"),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.onPrimary)),
               content: Text(
-                "Redemption successful! 🤸🏻",
+                translate("redeem.dialogs.success.message"),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary),
@@ -152,8 +153,8 @@ class _RedemptionPageState extends State<RedemptionPage> {
                     Navigator.of(context).pop();
                     Navigator.pop(context, "redeemed");
                   },
-                  child: const Text('Continue',
-                      style: TextStyle(fontWeight: FontWeight.w500)),
+                  child: Text(translate("button.continue"),
+                      style: const TextStyle(fontWeight: FontWeight.w500)),
                 ),
               ],
             );
@@ -166,12 +167,12 @@ class _RedemptionPageState extends State<RedemptionPage> {
           context: context,
           builder: (BuildContext context) {
             return AlertDialog(
-              title: Text("Redemption",
+              title: Text(translate("redeem.dialogs.error.title"),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.onPrimary)),
               content: Text(
-                "Something went wrong, try again later.",
+                translate("redeem.dialogs.error.title"),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary),
@@ -181,8 +182,8 @@ class _RedemptionPageState extends State<RedemptionPage> {
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
-                  child: const Text('Continue',
-                      style: TextStyle(fontWeight: FontWeight.w500)),
+                  child: Text(translate("button.continue"),
+                      style: const TextStyle(fontWeight: FontWeight.w500)),
                 ),
               ],
             );
@@ -262,7 +263,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              '$_points points',
+                              '$_points ${translate("redeem.points")}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -273,7 +274,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              '$_availableQty of $_qty available',
+                              '$_availableQty ${translate("redeem.of")} $_qty ${translate("redeem.available")}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -296,7 +297,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              "Kindly visit your nearest redemption counter to redeem your physical vouchers.",
+                              translate("redeem.message"),
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyLarge
@@ -308,7 +309,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                             ),
                             const SizedBox(height: 28),
                             Text(
-                              "Redeem",
+                              translate("redeem.redeem"),
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyMedium
@@ -377,7 +378,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                                               _maximumRedeemable.toString();
                                         },
                                   child: Text(
-                                    "Max",
+                                    translate("redeem.max"),
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
@@ -413,7 +414,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
                                             color: Colors.white),
                                       )
                                     : Text(
-                                        "Redeem",
+                                        translate("redeem.redeem"),
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodyMedium
