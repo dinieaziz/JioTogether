@@ -5,6 +5,7 @@ import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/broadcast.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
@@ -51,6 +52,11 @@ class _EditActivityPageState extends State<EditActivityPage> {
   late TextEditingController _tagController;
 
   late List<String> _tags;
+
+  String _currentTab = 'edit';
+
+  List<Map<String, String>> _participants = [];
+  List<Map<String, String>> _volunteers = [];
 
   @override
   void initState() {
@@ -197,13 +203,22 @@ class _EditActivityPageState extends State<EditActivityPage> {
             Expanded(
               child: TextFormField(
                 controller: _tagController,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                 decoration: InputDecoration(
-                  hintText: '*Add a tag',
+                  hintText: 'Add a tag',
                   hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey), // Match hint text size and color
                   filled: true,
                   fillColor: Colors.white,
-                  border: InputBorder.none,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(
+                      width: 0,
+                      style: BorderStyle.none,
+                    ),
+                  ),
                   contentPadding: const EdgeInsets.symmetric(
                       vertical: 12.0, horizontal: 16.0), // Match padding
                 ),
@@ -221,10 +236,6 @@ class _EditActivityPageState extends State<EditActivityPage> {
         ),
       ],
     );
-  }
-
-  void broadcast() {
-    print('Broadcasting');
   }
 
   // get duration time
@@ -256,6 +267,7 @@ class _EditActivityPageState extends State<EditActivityPage> {
       print('User ID is null');
       return;
     }
+
     ClientChannel channel = await createActivityChannel();
     ActivityService activityService = ActivityService(channel);
 
@@ -320,6 +332,47 @@ class _EditActivityPageState extends State<EditActivityPage> {
     }
   }
 
+  Future<void> _getParticipants() async {
+    ClientChannel actvitiyChannel = await createActivityChannel();
+    ActivityService activityService = ActivityService(actvitiyChannel);
+
+    ClientChannel userChannel = await createUserChannel();
+    UserService userService = UserService(userChannel);
+
+    List<Map<String, String>> participants = [];
+    List<Map<String, String>> volunteers = [];
+
+    try {
+      final userActivities = await activityService.findAllUserActivities(
+        activityid: widget.activity.id,
+      );
+
+      for (var userActivity in userActivities.useractivities) {
+        final displayStatus =
+            userActivity.status == 1 || userActivity.status == 2
+                ? 'Not registered'
+                : 'Registered';
+
+        final user = await userService.findOneUser(
+          id: userActivity.userid,
+        );
+        if (userActivity.status == 2) {
+          volunteers.add({user.firstname: displayStatus});
+        } else if (userActivity.status == 1) {
+          participants.add({user.firstname: displayStatus});
+        }
+      }
+
+      setState(() {
+        _participants = participants;
+        _volunteers = volunteers;
+      });
+    } catch (e, stackTrace) {
+      print('Error getting participants: $e');
+      print('Stack trace: $stackTrace');
+    }
+  }
+
   Future<void> _checkLoginStatus() async {
     String? userId = await getUserId();
 
@@ -336,6 +389,8 @@ class _EditActivityPageState extends State<EditActivityPage> {
         (Route<dynamic> route) => false,
       );
     }
+
+    _getParticipants();
   }
 
   Future<Map<String, dynamic>?> openCamera(BuildContext context) async {
@@ -408,14 +463,15 @@ class _EditActivityPageState extends State<EditActivityPage> {
                     child: Wrap(
                       children: [
                         Text(
-                          "Edit Activity - ${widget.activity.name}",
+                          widget.activity.name,
                           textAlign: TextAlign.start,
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium
                               ?.copyWith(
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
+                                  color:
+                                      Theme.of(context).colorScheme.onPrimary,
+                                  fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -484,229 +540,499 @@ class _EditActivityPageState extends State<EditActivityPage> {
                   )
                 ],
               ),
-              const SizedBox(height: 36),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Form(
-                    key: _formKey,
-                    autovalidateMode: AutovalidateMode.disabled,
-                    child: Column(
-                      children: [
-                        // Activity Name
-                        TextInput(
-                          textInputAction: TextInputAction.next,
-                          controller: _nameController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the name of the activity';
-                            }
-                            return null;
-                          },
-                          hintText: '*Activity Name',
+              const SizedBox(height: 18),
+              IntrinsicHeight(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onTap: () => setState(() {
+                        _currentTab = 'edit';
+                      }),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: _currentTab == 'edit'
+                              ? const Border(
+                                  bottom: BorderSide(
+                                    color: Color(0xFFFF3F25),
+                                    width: 1.5,
+                                  ),
+                                )
+                              : null,
                         ),
-                        const SizedBox(height: 16),
-
-                        // Description
-                        TextInput(
-                          textInputAction: TextInputAction.next,
-                          controller: _descriptionController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter a description';
-                            }
-                            return null;
-                          },
-                          hintText: '*Description',
-                          maxLength: 120,
-                          maxLines: 3,
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 12),
+                        child: Text(
+                          "Edit",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  color: _currentTab == 'edit'
+                                      ? Theme.of(context).colorScheme.tertiary
+                                      : Theme.of(context).colorScheme.onPrimary,
+                                  fontSize: 18),
                         ),
-                        const SizedBox(height: 16),
-
-                        // Number of Participants
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _noParticipantsController,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the number of participants';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Participants',
-                                keyboardType: TextInputType.number,
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _noVolunteersController,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the number of volunteers';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Volunteers',
-                                keyboardType: TextInputType.number,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-
-                        // Dates Row
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _startDateController,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the start date';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Start Date (DD-MM-YYYY)',
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _endDateController,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the end date';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*End Date (DD-MM-YYYY)',
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        // Time Row
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _startTimeController,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the start time';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Start Time (HH:MM)',
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _endTimeController,
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the end time';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*End Time (HH:MM)',
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        // Location Name and Address
-                        TextInput(
-                          textInputAction: TextInputAction.next,
-                          controller: _locationNameController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the location name';
-                            }
-                            return null;
-                          },
-                          hintText: '*Location Name',
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          textInputAction: TextInputAction.next,
-                          controller: _locationLine1Controller,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the address line 1';
-                            }
-                            return null;
-                          },
-                          hintText: '*Address Line 1',
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          textInputAction: TextInputAction.next,
-                          controller: _locationLine2Controller,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the address line 2';
-                            }
-                            return null;
-                          },
-                          hintText: '*Address Line 2',
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          textInputAction: TextInputAction.next,
-                          controller: _locationPostalController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the postal code';
-                            }
-                            return null;
-                          },
-                          hintText: '*Postal Code',
-                          keyboardType: TextInputType.number,
-                        ),
-                        // Add tags section
-                        const SizedBox(height: 16),
-                        _buildTagsSection(),
-                        // Add media section
-                        const SizedBox(height: 16),
-                        _buildMediaSection(),
-                        const SizedBox(height: 64),
-                        // Submit Button
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 38.0),
-                          child: SizedBox(
-                            width: double.infinity,
-                            height: 50.0,
-                            child: ElevatedButton(
-                              onPressed: _handleEditActivity,
-                              style: ElevatedButton.styleFrom(
-                                elevation: 5,
-                                backgroundColor: Theme.of(context).primaryColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              child: Text(
-                                "Edit",
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
+                    const VerticalDivider(
+                      color: Color(0xFFAEAEAE),
+                      endIndent: 10,
+                    ),
+                    GestureDetector(
+                      onTap: () => setState(() {
+                        _currentTab = 'attendees';
+                      }),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: _currentTab == 'attendees'
+                              ? const Border(
+                                  bottom: BorderSide(
+                                    color: Color(0xFFFF3F25),
+                                    width: 1.5,
+                                  ),
+                                )
+                              : null,
+                        ),
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 12),
+                        child: Text(
+                          "Attendees",
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  color: _currentTab == 'attendees'
+                                      ? Theme.of(context).colorScheme.tertiary
+                                      : Theme.of(context).colorScheme.onPrimary,
+                                  fontSize: 18),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              const SizedBox(height: 18),
+              _currentTab == 'edit'
+                  ? Expanded(
+                      child: SingleChildScrollView(
+                        child: Form(
+                          key: _formKey,
+                          autovalidateMode: AutovalidateMode.disabled,
+                          child: Column(
+                            children: [
+                              // Activity Name
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _nameController,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the name of the activity';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Activity Name',
+                              ),
+                              const SizedBox(height: 16),
+
+                              // Description
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _descriptionController,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter a description';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Description',
+                                maxLength: 120,
+                                maxLines: 3,
+                              ),
+                              const SizedBox(height: 16),
+
+                              // Number of Participants
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: TextInput(
+                                      textInputAction: TextInputAction.next,
+                                      controller: _noParticipantsController,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter the number of participants';
+                                        }
+                                        return null;
+                                      },
+                                      hintText: '*Participants',
+                                      keyboardType: TextInputType.number,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Expanded(
+                                    child: TextInput(
+                                      textInputAction: TextInputAction.next,
+                                      controller: _noVolunteersController,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter the number of volunteers';
+                                        }
+                                        return null;
+                                      },
+                                      hintText: '*Volunteers',
+                                      keyboardType: TextInputType.number,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+
+                              // Dates Row
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: TextInput(
+                                      textInputAction: TextInputAction.next,
+                                      controller: _startDateController,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter the start date';
+                                        }
+                                        return null;
+                                      },
+                                      hintText: '*Start Date (DD-MM-YYYY)',
+                                    ),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Expanded(
+                                    child: TextInput(
+                                      textInputAction: TextInputAction.next,
+                                      controller: _endDateController,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter the end date';
+                                        }
+                                        return null;
+                                      },
+                                      hintText: '*End Date (DD-MM-YYYY)',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              // Time Row
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: TextInput(
+                                      textInputAction: TextInputAction.next,
+                                      controller: _startTimeController,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter the start time';
+                                        }
+                                        return null;
+                                      },
+                                      hintText: '*Start Time (HH:MM)',
+                                    ),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Expanded(
+                                    child: TextInput(
+                                      textInputAction: TextInputAction.next,
+                                      controller: _endTimeController,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return 'Please enter the end time';
+                                        }
+                                        return null;
+                                      },
+                                      hintText: '*End Time (HH:MM)',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 16),
+                              // Location Name and Address
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _locationNameController,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the location name';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Location Name',
+                              ),
+                              const SizedBox(height: 16),
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _locationLine1Controller,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the address line 1';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Address Line 1',
+                              ),
+                              const SizedBox(height: 16),
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _locationLine2Controller,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the address line 2';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Address Line 2',
+                              ),
+                              const SizedBox(height: 16),
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _locationPostalController,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the postal code';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Postal Code',
+                                keyboardType: TextInputType.number,
+                              ),
+                              // Add tags section
+                              const SizedBox(height: 16),
+                              _buildTagsSection(),
+                              // Add media section
+                              const SizedBox(height: 16),
+                              _buildMediaSection(),
+                              const SizedBox(height: 64),
+                              // Submit Button
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 38.0),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  height: 50.0,
+                                  child: ElevatedButton(
+                                    onPressed: _handleEditActivity,
+                                    style: ElevatedButton.styleFrom(
+                                      elevation: 5,
+                                      backgroundColor:
+                                          Theme.of(context).primaryColor,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      "Edit",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+                  : Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Volunteers (${_volunteers.length}/${widget.activity.noVolunteers})",
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Theme.of(context).primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                            ),
+                            const SizedBox(height: 16.0),
+                            _volunteers.isEmpty
+                                ? Center(
+                                    child: Text(
+                                    "No volunteers yet",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                          fontSize: 16,
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                  ))
+                                : DataTable(
+                                    headingRowHeight: 0,
+                                    columns: [
+                                      DataColumn(
+                                        label: Text(
+                                          "Name",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                      ),
+                                      DataColumn(
+                                        label: Text(
+                                          "Status",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                    rows: _volunteers.map((volunteer) {
+                                      return DataRow(cells: [
+                                        DataCell(
+                                          SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.4,
+                                            child: Text(
+                                              volunteer.keys.first,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                    fontSize: 16,
+                                                  ),
+                                            ),
+                                          ),
+                                        ),
+                                        DataCell(
+                                          SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.4,
+                                            child: Text(
+                                              volunteer.values.first,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                    fontSize: 16,
+                                                  ),
+                                            ),
+                                          ),
+                                        ),
+                                      ]);
+                                    }).toList(),
+                                  ),
+                            const SizedBox(height: 20.0),
+                            Text(
+                              "Participants (${_participants.length}/${widget.activity.noParticipant})",
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Theme.of(context).primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                            ),
+                            const SizedBox(height: 16.0),
+                            _participants.isEmpty
+                                ? Center(
+                                    child: Text(
+                                    "No participants yet",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                          fontSize: 16,
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                  ))
+                                : DataTable(
+                                    headingRowHeight: 38,
+                                    columns: [
+                                      DataColumn(
+                                        label: Text(
+                                          "Name",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                      ),
+                                      DataColumn(
+                                        label: Text(
+                                          "Status",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                    rows: _participants.map((participant) {
+                                      return DataRow(cells: [
+                                        DataCell(
+                                          SizedBox(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.4,
+                                            child: Text(
+                                              participant.entries.first.key,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                    fontSize: 16,
+                                                  ),
+                                            ),
+                                          ),
+                                        ),
+                                        DataCell(
+                                          Text(
+                                            participant.entries.first.value,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                  fontSize: 16,
+                                                ),
+                                          ),
+                                        ),
+                                      ]);
+                                    }).toList(),
+                                  ),
+                          ],
+                        ),
+                      ),
+                    ),
             ],
           ),
         ),
