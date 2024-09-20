@@ -428,10 +428,14 @@ class _DashboardPageState extends State<DashboardPage> {
       final startDate = formatter.parse(activity.startdate);
       final endDate = formatter.parse(activity.enddate);
 
-      if (((now.isAfter(startDate) && now.isBefore(endDate)) ||
-              nowDate.isAtSameMomentAs(startDate) ||
-              nowDate.isAtSameMomentAs(endDate)) &&
-          activity.organiserid == organisationId) {
+      // now before start , activity havent start
+      // now after end, activity ended
+      if ((nowDate.isBefore(startDate) || nowDate.isAfter(endDate))) {
+        continue;
+      }
+
+      // Check if the activity's organiser is the current organisation
+      if (activity.organiserid == organisationId) {
         return activity;
       }
     }

@@ -17,11 +17,12 @@ class ScannerPage extends StatefulWidget {
   final String action;
   final String organisationId;
 
-  const ScannerPage(
-      {super.key,
-      required this.action,
-      required this.organisationId,
-      this.activityId});
+  const ScannerPage({
+    super.key,
+    required this.action,
+    required this.organisationId,
+    this.activityId,
+  });
 
   @override
   _ScannerPageState createState() => _ScannerPageState();
@@ -49,6 +50,7 @@ class _ScannerPageState extends State<ScannerPage> {
     try {
       // Find user based on barcode
       ProtoUser user = await userService.findOneUser(qrhash: barcode);
+      bool isVolunteer = false;
 
       UserActivities userActivity = await activityService.findAllUserActivities(
         userid: user.id,
@@ -57,17 +59,19 @@ class _ScannerPageState extends State<ScannerPage> {
 
       // If the user activity does not exist (ie not rsvp'ed), we create a new one
       if (userActivity.useractivities.isEmpty) {
+        isVolunteer = false;
         await activityService.createUserActivity(UserActivity(
           userid: user.id,
           activityid: widget.activityId,
-          status: 3,
+          status: 3, // NOTE: Default to participant
           rating: -1,
         ));
       } else {
         // Else we update the existing reserved user activity
 
         // If the user activity is already registered, we display a dialog to avoid double registration
-        if (userActivity.useractivities.first.status == 3) {
+        if (userActivity.useractivities.first.status == 3 ||
+            userActivity.useractivities.first.status == 4) {
           showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -111,9 +115,11 @@ class _ScannerPageState extends State<ScannerPage> {
           return;
         }
         // Else we update the user activity status to registered
+        isVolunteer = userActivity.useractivities.first.status == 2;
+
         await activityService.updateUserActivity(UpdateOneUserActivity(
           id: userActivity.useractivities.first.id,
-          status: 3,
+          status: isVolunteer ? 2 : 1,
         ));
       }
 
@@ -126,9 +132,7 @@ class _ScannerPageState extends State<ScannerPage> {
           await activityService.findOneActivity(widget.activityId!);
 
       // Form remarks
-      String action = userActivity.useractivities.first.status == 2
-          ? 'Volunteer'
-          : 'Participant';
+      String action = isVolunteer ? 'Volunteer' : 'Participant';
 
       final currDate = DateFormat('dd MMM y').format(DateTime.now());
       final remarks =
@@ -138,7 +142,7 @@ class _ScannerPageState extends State<ScannerPage> {
       await rewardService.redeemReward(RedeemRequest(
         userid: user.id,
         rewardid: "",
-        points: userActivity.useractivities.first.status == 2 ? "+20" : "+10",
+        points: isVolunteer ? "+20" : "+10",
         status: "CLAIMED",
         remarks: remarks,
       ));
@@ -265,44 +269,43 @@ class _ScannerPageState extends State<ScannerPage> {
                     child: Align(
                       alignment: Alignment.topLeft,
                       child: StreamBuilder(
-                          stream: controller.barcodes,
-                          builder: (context, snapshot) {
-                            final scannedBarcodes =
-                                snapshot.data?.barcodes ?? [];
+                        stream: controller.barcodes,
+                        builder: (context, snapshot) {
+                          final scannedBarcodes = snapshot.data?.barcodes ?? [];
 
-                            if (scannedBarcodes.isEmpty) {
-                              return const Text("");
-                            }
-
-                            String value = scannedBarcodes.first.displayValue ??
-                                'No display value.';
-
-                            if (value.length == 64) {
-                              if (mounted) {
-                                WidgetsBinding.instance
-                                    .addPostFrameCallback((_) {
-                                  controller.stop().then((_) {
-                                    if (mounted) {
-                                      controller.dispose();
-
-                                      if (widget.action == "register") {
-                                        _registerParticipant(value);
-                                      } else if (widget.action == "redeem") {
-                                        _redeemReward(value);
-                                      }
-                                    }
-                                  }).catchError((error) {
-                                    // Handle any errors during stop/disposal
-                                    print(
-                                        "Error stopping or disposing controller: $error");
-                                  });
-                                });
-                                return const SizedBox.shrink();
-                              }
-                            }
-
+                          if (scannedBarcodes.isEmpty) {
                             return const Text("");
-                          }),
+                          }
+
+                          String value = scannedBarcodes.first.displayValue ??
+                              'No display value.';
+
+                          if (value.length == 64) {
+                            if (mounted) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                controller.stop().then((_) {
+                                  if (mounted) {
+                                    controller.dispose();
+
+                                    if (widget.action == "register") {
+                                      _registerParticipant(value);
+                                    } else if (widget.action == "redeem") {
+                                      _redeemReward(value);
+                                    }
+                                  }
+                                }).catchError((error) {
+                                  // Handle any errors during stop/disposal
+                                  print(
+                                      "Error stopping or disposing controller: $error");
+                                });
+                              });
+                              return const SizedBox.shrink();
+                            }
+                          }
+
+                          return const Text("");
+                        },
+                      ),
                     ),
                   );
                 },
