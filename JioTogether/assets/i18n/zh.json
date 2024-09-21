@@ -31,6 +31,10 @@
     "qr": "我的二维码",
     "points": "积分",
     "distance": "{distance}公里远",
+    "tabs": {
+      "activities": "活动",
+      "centres": "中心"
+    },
     "activitystatus": {
       "rsvp": "已预约",
       "volunteer": "志愿者",

@@ -359,10 +359,13 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Reward redemption",
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            title: Text(
+              "Reward redemption",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onPrimary)),
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
             content: RichText(
               text: TextSpan(
                 style: DefaultTextStyle.of(context).style,
@@ -370,8 +373,9 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
                   TextSpan(
                     text: "Rewards redeemed successfully!",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onPrimary),
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
                   ),
                 ],
               ),

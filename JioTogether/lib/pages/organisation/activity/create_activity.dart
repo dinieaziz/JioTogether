@@ -69,8 +69,6 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
       TextEditingController();
   final TextEditingController _tagController = TextEditingController();
 
-  String _currentTab = 'name';
-
   @override
   void initState() {
     super.initState();

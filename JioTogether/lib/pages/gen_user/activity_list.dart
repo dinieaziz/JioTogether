@@ -4,6 +4,7 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
+import 'package:jio_together/pages/gen_user/contact.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/activity_service.dart';
@@ -282,6 +283,71 @@ class ActivityCard extends StatelessWidget {
   }
 }
 
+class CentreCard extends StatelessWidget {
+  final String name;
+  final String address;
+  final String id;
+
+  const CentreCard(this.name, this.address, this.id, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 20),
+      color: const Color(0xFFFFFEFD),
+      child: InkWell(
+        onTap: () => {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ContactPage(
+                organisationId: id,
+              ),
+            ),
+          )
+        },
+        splashColor: const Color(0xFFAEAEAE),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: const Color(0xFFFF3F25),
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      address,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: const Color(0xFF0C1619),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class ActivityListPage extends StatefulWidget {
   const ActivityListPage({super.key});
 
@@ -295,9 +361,13 @@ class _ActivityListPageState extends State<ActivityListPage> {
   String? userId;
 
   String? _name;
+
+  String _currentTab = 'activities';
   String _points = "0";
   bool _isLoading = true;
   List<Stack> _cards = [];
+  List<CentreCard> _centres = [];
+
   bool _locationServiceEnabled = false;
 
   @override
@@ -376,7 +446,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
                 const Duration(days: -3),
               ),
             )) {
-          print("Activity has passed: ${activityData.name}");
           continue;
         }
 
@@ -565,19 +634,38 @@ class _ActivityListPageState extends State<ActivityListPage> {
       if (mounted) {
         setState(() {
           _cards = List<Stack>.from(cards);
-          _isLoading = false;
         });
       }
     } catch (error) {
       print("Error fetching activities: $error");
 
       if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
+        setState(() {});
       }
     }
     return null;
+  }
+
+  Future<void> _fetchCentres() async {
+    // Fetch centres
+    // Read from json file
+    final String data =
+        await rootBundle.loadString('assets/active_ageing_centres.json');
+    final List<dynamic> centres = jsonDecode(data);
+
+    List<CentreCard> cards = [];
+
+    for (var centre in centres) {
+      cards.add(
+        CentreCard(centre["name"]!, centre["address"]!, centre['id']),
+      );
+    }
+
+    if (mounted) {
+      setState(() {
+        _centres = List<CentreCard>.from(cards);
+      });
+    }
   }
 
   Future<void> _checkLoginStatus() async {
@@ -609,7 +697,11 @@ class _ActivityListPageState extends State<ActivityListPage> {
     });
 
     // Get nearby activites available
-    await _fetchActivities();
+    await Future.wait([_fetchActivities(), _fetchCentres()]);
+
+    setState(() {
+      _isLoading = false;
+    });
   }
 
   @override
@@ -753,25 +845,72 @@ class _ActivityListPageState extends State<ActivityListPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
-              Row(children: [
-                Flexible(
-                  child: Text(
-                    translate("home.nearby"),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                    maxLines: 2,
-                  ),
-                ),
-                if (_locationServiceEnabled)
-                  IconButton(
-                    icon: const Icon(
-                      Icons.refresh,
-                      size: 28,
+              IntrinsicHeight(
+                  child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  GestureDetector(
+                    onTap: () => setState(() {
+                      _currentTab = 'activities';
+                    }),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: _currentTab == 'activities'
+                            ? const Border(
+                                bottom: BorderSide(
+                                  color: Color(0xFFFF3F25),
+                                  width: 1.5,
+                                ),
+                              )
+                            : null,
+                      ),
+                      margin: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      child: Text(
+                        translate("home.tabs.activities"),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: _currentTab == 'activities'
+                                ? Theme.of(context).colorScheme.tertiary
+                                : Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 18),
+                      ),
                     ),
-                    onPressed: _checkLoginStatus,
                   ),
-                const SizedBox(width: 28),
-              ]),
+                  const VerticalDivider(
+                    color: Color(0xFFAEAEAE),
+                    endIndent: 10,
+                  ),
+                  GestureDetector(
+                    onTap: () => setState(() {
+                      _currentTab = 'centres';
+                    }),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: _currentTab == 'centres'
+                            ? const Border(
+                                bottom: BorderSide(
+                                  color: Color(0xFFFF3F25),
+                                  width: 1.5,
+                                ),
+                              )
+                            : null,
+                      ),
+                      margin: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      child: Text(
+                        translate("home.tabs.centres"),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: _currentTab == 'centres'
+                                ? Theme.of(context).colorScheme.tertiary
+                                : Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 18),
+                      ),
+                    ),
+                  ),
+                ],
+              )),
               const SizedBox(height: 16),
               _isLoading
                   ? Expanded(
@@ -795,16 +934,27 @@ class _ActivityListPageState extends State<ActivityListPage> {
                         ),
                       ),
                     )
-                  : Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            ..._cards,
-                            const SizedBox(height: 50),
-                          ],
+                  : _currentTab == 'activities'
+                      ? Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                ..._cards,
+                                const SizedBox(height: 50),
+                              ],
+                            ),
+                          ),
+                        )
+                      : Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                ..._centres,
+                                const SizedBox(height: 50),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
             ],
           ),
         ),

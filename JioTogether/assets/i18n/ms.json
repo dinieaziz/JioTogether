@@ -31,6 +31,10 @@
     "qr": "QR Saya",
     "points": "Mata",
     "distance": "{distance}km jauh",
+    "tabs": {
+      "activities": "Aktiviti",
+      "centres": "Pusat"
+    },
     "activitystatus": {
       "rsvp": "Telah RSVP",
       "volunteer": "Sukarelawan",

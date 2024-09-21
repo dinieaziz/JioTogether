@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:path/path.dart';
@@ -29,7 +30,10 @@ class AiService {
       request.files.add(multipartFile);
 
       // Send
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(
+            const Duration(seconds: 120),
+            onTimeout: () => throw TimeoutException("timeout"),
+          );
 
       String body = await streamedResponse.stream.bytesToString();
       Map<String, dynamic> decodedResponse = jsonDecode(body);

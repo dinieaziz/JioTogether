@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/services/broadcast_service.dart';
 import 'package:jio_together/services/grpc/user/user.pbgrpc.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +31,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
   final TextEditingController _subjectController = TextEditingController();
   final TextEditingController _messageController = TextEditingController();
 
-  bool? _sendToAll = true;
+  bool _sendToAll = true;
 
   @override
   void initState() {
@@ -38,8 +41,84 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
 
   // Function to convert image to base64
   Future<void> _handleBroadcast() async {
-    print('Broadcasting activity');
-    // TODO
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    // Send the broadcast
+    final response = await BroadcastService().sendBroadcast(
+      _senderController.text,
+      _receipientController.text,
+      _subjectController.text,
+      _messageController.text,
+      _sendToAll,
+    );
+
+    if (response!["status"] = true) {
+      // Show a success dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              "Broadcast Sent",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            content: Text(
+              "Your broadcast has been sent successfully!",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 18,
+                  ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                },
+                child: const Text("OK"),
+              ),
+            ],
+          );
+        },
+      );
+    } else {
+      // Show an error dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              "Failed to send broadcast",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            content: Text(
+              "There was an error sending the broadcast. Please try again later.",
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontSize: 18,
+                  ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context);
+                },
+                child: const Text("OK"),
+              ),
+            ],
+          );
+        },
+      );
+    }
   }
 
   Future<void> _checkLoginStatus() async {
@@ -53,11 +132,13 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
         final user =
             await userClient.findOneUser(FindUserRequest(userid: userId));
 
+        final englishName = jsonDecode(widget.activity.name)['en'];
+
         setState(() {
           _senderController.text = user.email;
-          _subjectController.text = "Activity: ${widget.activity.name}";
+          _subjectController.text = "Activity: $englishName";
           _messageController.text =
-              "Hello from ${user.firstname}!\n\nWe are excited to announce our upcoming activtiy: ${widget.activity.name}\n\n${widget.activity.description}\nDate: ${widget.activity.startDate}\nTime: ${widget.activity.startTime}\n\nWe hope to see you there!";
+              "Hello from ${user.firstname}!\n\nWe are excited to announce our upcoming activtiy: $englishName\n\n${jsonDecode(widget.activity.description)['en']}\nDate: ${widget.activity.startDate}\nTime: ${widget.activity.startTime}\n\nWe hope to see you there!";
         });
       } catch (e) {
         print('Failed to get user details');
@@ -97,12 +178,12 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Broadcast activity - ${widget.activity.name}",
+                "Broadcast activity - ${jsonDecode(widget.activity.name)['en']}",
                 textAlign: TextAlign.start,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               Text(
-                "You can broadcast your activity to the community",
+                "You can broadcast your activity to the community!",
                 textAlign: TextAlign.start,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
@@ -139,7 +220,8 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
                           padding: const EdgeInsets.only(bottom: 0),
                           controller: _receipientController,
                           validator: (value) {
-                            if (value == null || value.isEmpty) {
+                            if ((value == null || value.isEmpty) &&
+                                _sendToAll == false) {
                               return "Please enter a receipient's email address";
                             }
                             return null;
@@ -160,7 +242,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
                           onChanged: (newValue) {
                             setState(() {
                               _receipientController.text = "";
-                              _sendToAll = newValue;
+                              _sendToAll = newValue!;
                             });
                           },
                           controlAffinity: ListTileControlAffinity

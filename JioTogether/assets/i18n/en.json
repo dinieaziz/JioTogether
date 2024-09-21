@@ -31,6 +31,10 @@
     "qr": "My QR",
     "points": "Points",
     "distance": "{distance}km away",
+    "tabs": {
+      "activities": "Activities",
+      "centres": "Centres"
+    },
     "activitystatus": {
       "rsvp": "RSVPed",
       "volunteer": "Volunteer",

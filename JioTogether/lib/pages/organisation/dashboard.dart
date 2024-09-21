@@ -411,7 +411,8 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
-  Future<ProtoActivity?> _getCurrentActivity(String organisationId) async {
+  Future<List<ProtoActivity>?> _getCurrentActivity(
+      String organisationId) async {
     // Get current activity
     final organisationId = await getUserId();
 
@@ -419,6 +420,8 @@ class _DashboardPageState extends State<DashboardPage> {
     ActivityService activityService = ActivityService(channel);
     final activities =
         await activityService.findAllActivities(organiserid: organisationId);
+
+    final List<ProtoActivity> activityList = [];
 
     final now = DateTime.now();
     final formatter = DateFormat('dd-MM-yyyy');
@@ -436,11 +439,11 @@ class _DashboardPageState extends State<DashboardPage> {
 
       // Check if the activity's organiser is the current organisation
       if (activity.organiserid == organisationId) {
-        return activity;
+        activityList.add(activity);
       }
     }
 
-    return null;
+    return activityList;
   }
 
   _registerParticipant() async {
@@ -449,12 +452,8 @@ class _DashboardPageState extends State<DashboardPage> {
     // Get orgnaization ID from shared preferences
     final String organisationId = getUserId().toString();
 
-    final activity = await _getCurrentActivity(organisationId);
-
-    final String activityName = activity?.name ?? "";
-    final String activityStartDate = activity?.startdate ?? "";
-    final String activityEndDate = activity?.enddate ?? "";
-    final String activityId = activity?.id ?? "";
+    final activities = await _getCurrentActivity(organisationId);
+    int chosenValue = 0;
 
     // Open dialog if there is an ongoing activity
     if (mounted) {
@@ -466,81 +465,63 @@ class _DashboardPageState extends State<DashboardPage> {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onPrimary)),
-            content: activity == null
+            content: activities == null || activities.isEmpty
                 ? Text(
                     "No ongoing activity found!",
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Theme.of(context).colorScheme.onPrimary),
                   )
-                : RichText(
-                    text: TextSpan(
-                      style: DefaultTextStyle.of(context).style,
-                      children: <TextSpan>[
-                        TextSpan(
-                            text: "Confirm registering for activity: ",
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimary)),
-                        TextSpan(
-                            text: jsonDecode(activityName)['en'],
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .tertiary)),
-                        TextSpan(
-                            text: ' from ',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onPrimary)),
-                        TextSpan(
-                            text: activityStartDate,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .tertiary)),
-                        TextSpan(
-                            text: ' to ',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .tertiary)),
-                        TextSpan(
-                            text: activityEndDate,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .tertiary)),
-                      ],
-                    ),
+                : StatefulBuilder(
+                    builder: (BuildContext context, StateSetter setState) {
+                      return Container(
+                        height: MediaQuery.of(context).size.height * 0.3,
+                        child: Column(
+                          children: [
+                            Text(
+                              "Confirm activity to register for:",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary),
+                            ),
+                            Flexible(
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  children: List.generate(
+                                    activities.length,
+                                    (i) {
+                                      return RadioListTile(
+                                        title: Text(
+                                          jsonDecode(activities[i].name)['en'],
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(fontSize: 18),
+                                        ),
+                                        value: i,
+                                        selected: chosenValue == i,
+                                        groupValue: chosenValue,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            chosenValue = value as int;
+                                          });
+                                        },
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
+                      );
+                    },
                   ),
-            actions: activity == null
+            actions: activities == null || activities.isEmpty
                 ? <Widget>[
                     TextButton(
                       onPressed: () {
@@ -566,7 +547,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           MaterialPageRoute(
                             builder: (context) => ScannerPage(
                               organisationId: organisationId,
-                              activityId: activityId,
+                              activityId: activities[chosenValue].id,
                               action: "register",
                             ),
                           ),

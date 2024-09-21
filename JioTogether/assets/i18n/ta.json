@@ -31,6 +31,10 @@
     "qr": "என் QR",
     "points": "புள்ளிகள்",
     "distance": "{distance} கிமீ தொலைவில்",
+    "tabs": {
+      "activities": "செயல்பாடுகள்",
+      "centres": "மையங்கள்"
+    },
     "activitystatus": {
       "rsvp": "RSVP செய்தது",
       "volunteer": "செயற்கைதிறன்",
