@@ -12,6 +12,7 @@ class TextInput extends StatelessWidget {
   final bool obscureText;
   final EdgeInsets padding;
   final void Function()? toggle;
+  final ValueChanged<String>? onChanged;
   final TextInputAction? textInputAction;
   final bool? enabled;
 
@@ -20,6 +21,7 @@ class TextInput extends StatelessWidget {
     required this.controller,
     required this.validator,
     required this.hintText,
+    this.onChanged,
     this.textInputAction,
     this.toggle,
     this.togglePassword = false,
@@ -37,6 +39,7 @@ class TextInput extends StatelessWidget {
     return Padding(
       padding: padding,
       child: TextFormField(
+        onChanged: onChanged,
         textInputAction: textInputAction,
         enabled: enabled,
         enableSuggestions: false,

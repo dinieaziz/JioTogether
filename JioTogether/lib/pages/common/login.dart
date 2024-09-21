@@ -103,39 +103,50 @@ class _LoginPageState extends State<LoginPage> {
         // Get the user's role
         int role = await _getRole(userId);
 
-        // Navigate to the home page based on user's role
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-              builder: (context) =>
-                  role == 1 ? const ActivityListPage() : const DashboardPage()),
-          (Route<dynamic> route) => false,
-        );
+        if (mounted) {
+          if (role == 2) {
+            // Only english
+            changeLocale(context, 'en_SG');
+          }
+
+          // Navigate to the home page based on user's role
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(
+                builder: (context) => role == 1
+                    ? const ActivityListPage()
+                    : const DashboardPage()),
+            (Route<dynamic> route) => false,
+          );
+        }
       } catch (e) {
         // Show general dialog for login failure
-        await showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            backgroundColor: Theme.of(context).colorScheme.secondary,
-            title: Text('Login Failed 😔',
-                style: Theme.of(context).textTheme.bodyLarge),
-            content: Text(
-              "Unable to login. Please try again.",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
-            ),
-            actions: [
-              TextButton(
-                child: const Text("OK"),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
+
+        if (mounted) {
+          await showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              backgroundColor: Theme.of(context).colorScheme.secondary,
+              title: Text('Login Failed 😔',
+                  style: Theme.of(context).textTheme.bodyLarge),
+              content: Text(
+                "Unable to login. Please try again.",
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
               ),
-            ],
-          ),
-        );
+              actions: [
+                TextButton(
+                  child: const Text("OK"),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          );
+        }
 
         print('Login failed: $e');
         // Show error message

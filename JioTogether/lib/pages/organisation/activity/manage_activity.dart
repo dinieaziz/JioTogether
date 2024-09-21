@@ -1,10 +1,11 @@
+import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/pages/organisation/activity/create_activity.dart';
+import 'package:jio_together/pages/organisation/activity/create/name_form.dart';
 import 'package:jio_together/pages/organisation/activity/edit_activity.dart';
 import 'package:jio_together/services/grpc/user/user.pbgrpc.dart';
 import 'package:jio_together/services/user_service.dart';
@@ -123,6 +124,14 @@ class ActivityCard extends StatelessWidget {
         ? Uint8List.fromList(media)
         : rootBundle.load('assets/activity_image.png') as Uint8List;
 
+    String languageCode = Localizations.localeOf(context).languageCode;
+
+    languageCode == "ms"
+        ? languageCode = "id"
+        : languageCode; // fallback language
+
+    languageCode == "ta" ? languageCode = "en" : languageCode;
+
     return Card(
         color: const Color(0xFFFFFEFD),
         child: InkWell(
@@ -149,7 +158,7 @@ class ActivityCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        name,
+                        jsonDecode(name)[languageCode]!,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: const Color(0xFFFF3F25),
                               fontWeight: FontWeight.w500,
@@ -441,7 +450,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                                           context,
                                           MaterialPageRoute(
                                             builder: (context) =>
-                                                const CreateActivityPage(),
+                                                const CreateActivityNameForm(),
                                           ),
                                         ),
                                         style: TextButton.styleFrom(

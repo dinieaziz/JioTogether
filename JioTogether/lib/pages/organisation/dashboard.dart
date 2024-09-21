@@ -488,7 +488,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                         .colorScheme
                                         .onPrimary)),
                         TextSpan(
-                            text: activityName,
+                            text: jsonDecode(activityName)['en'],
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall

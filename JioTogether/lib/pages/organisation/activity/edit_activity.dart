@@ -37,8 +37,8 @@ class _EditActivityPageState extends State<EditActivityPage> {
   String? _userId;
 
   // TextEditingControllers for each field
-  late TextEditingController _nameController;
-  late TextEditingController _descriptionController;
+  late Map<String, TextEditingController> _nameControllers;
+  late Map<String, TextEditingController> _descriptionControllers;
   late TextEditingController _noParticipantsController;
   late TextEditingController _noVolunteersController;
   late TextEditingController _startDateController;
@@ -61,9 +61,24 @@ class _EditActivityPageState extends State<EditActivityPage> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.activity.name);
-    _descriptionController =
-        TextEditingController(text: widget.activity.description);
+    _nameControllers = {
+      'en': TextEditingController(text: jsonDecode(widget.activity.name)['en']),
+      'zh': TextEditingController(text: jsonDecode(widget.activity.name)['zh']),
+      'id': TextEditingController(text: jsonDecode(widget.activity.name)['id']),
+      'hi': TextEditingController(text: jsonDecode(widget.activity.name)['hi']),
+    };
+
+    _descriptionControllers = {
+      'en': TextEditingController(
+          text: jsonDecode(widget.activity.description)['en']),
+      'zh': TextEditingController(
+          text: jsonDecode(widget.activity.description)['zh']),
+      'id': TextEditingController(
+          text: jsonDecode(widget.activity.description)['id']),
+      'hi': TextEditingController(
+          text: jsonDecode(widget.activity.description)['hi']),
+    };
+
     _noParticipantsController =
         TextEditingController(text: widget.activity.noParticipant.toString());
     _noVolunteersController =
@@ -294,10 +309,28 @@ class _EditActivityPageState extends State<EditActivityPage> {
       final duration = computeDuration(startDate, startTime, endDate, endTime);
 
       // Create a new Activity instance from form input
+      // Form the name json
+      Map<String, String> name = {};
+      _nameControllers.forEach((key, value) {
+        name[key] = value.text;
+      });
+
+      // Stringify the name json
+      final nameJson = jsonEncode(name);
+
+      // Form description json
+      Map<String, String> description = {};
+      _descriptionControllers.forEach((key, value) {
+        description[key] = value.text;
+      });
+
+      // Stringify the description json
+      final descriptionJson = jsonEncode(description);
+
       final newActivity = grpc_activity.UpdateOneActivity(
         id: widget.activity.id,
-        name: _nameController.text,
-        description: _descriptionController.text,
+        name: nameJson,
+        description: descriptionJson,
         noparticipants: int.parse(_noParticipantsController.text),
         novolunteers: int.parse(_noVolunteersController.text),
         startdate: _startDateController.text,
@@ -463,7 +496,7 @@ class _EditActivityPageState extends State<EditActivityPage> {
                     child: Wrap(
                       children: [
                         Text(
-                          widget.activity.name,
+                          jsonDecode(widget.activity.name)['en'],
                           textAlign: TextAlign.start,
                           style: Theme.of(context)
                               .textTheme
@@ -626,7 +659,7 @@ class _EditActivityPageState extends State<EditActivityPage> {
                               // Activity Name
                               TextInput(
                                 textInputAction: TextInputAction.next,
-                                controller: _nameController,
+                                controller: _nameControllers['en']!,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return 'Please enter the name of the activity';
@@ -637,10 +670,53 @@ class _EditActivityPageState extends State<EditActivityPage> {
                               ),
                               const SizedBox(height: 16),
 
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _nameControllers['zh'] ??
+                                    TextEditingController(),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the name of the activity';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Activity Name in Chinese',
+                              ),
+                              const SizedBox(height: 16),
+
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _nameControllers['id'] ??
+                                    TextEditingController(),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the name of the activity';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Activity Name in Malay',
+                              ),
+                              const SizedBox(height: 16),
+
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _nameControllers['hi'] ??
+                                    TextEditingController(),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter the name of the activity';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Activity Name in Hindi',
+                              ),
+                              const SizedBox(height: 16),
+
                               // Description
                               TextInput(
                                 textInputAction: TextInputAction.next,
-                                controller: _descriptionController,
+                                controller: _descriptionControllers['en'] ??
+                                    TextEditingController(),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return 'Please enter a description';
@@ -648,8 +724,50 @@ class _EditActivityPageState extends State<EditActivityPage> {
                                   return null;
                                 },
                                 hintText: '*Description',
-                                maxLength: 120,
-                                maxLines: 3,
+                                maxLength: 200,
+                                maxLines: 6,
+                              ),
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _descriptionControllers['zh'] ??
+                                    TextEditingController(),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter a description';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Description in Chinese',
+                                maxLength: 200,
+                                maxLines: 6,
+                              ),
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _descriptionControllers['id'] ??
+                                    TextEditingController(),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter a description';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Description in Malay',
+                                maxLength: 200,
+                                maxLines: 6,
+                              ),
+                              TextInput(
+                                textInputAction: TextInputAction.next,
+                                controller: _descriptionControllers['hi'] ??
+                                    TextEditingController(),
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter a description';
+                                  }
+                                  return null;
+                                },
+                                hintText: '*Description in Hindi',
+                                maxLength: 200,
+                                maxLines: 6,
                               ),
                               const SizedBox(height: 16),
 
