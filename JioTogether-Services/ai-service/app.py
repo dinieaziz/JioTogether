@@ -158,6 +158,7 @@ def get_insights():
     'data': None,
     'statistics': None,
     'wordcloud': None,
+    'legend': None,
     'message': "Erroneous response"
   }
     
@@ -237,7 +238,7 @@ def get_insights():
     df_user = df_user[['userid', 'username', 'name', 'dob', 'email', 'contact', 'interests']]
 
     # Preprocess user-activity
-    df_user_activity['status'] = df_user_activity['status'].replace({1: 'reserved',2: 'volunteered',3: 'attended'})
+    df_user_activity['status'] = df_user_activity['status'].replace({1: 'reserved',2: 'volunteered',3: 'attended', 4: 'volunteer_attended'})
     df_user_activity = df_user_activity[['userid', 'activityid', 'status', 'datetime', 'rating']]
 
     # Preprocess reward
@@ -255,10 +256,13 @@ def get_insights():
         reserved=('status', lambda x: (x == 'reserved').sum()),
         attended=('status', lambda x: (x == 'attended').sum()),
         volunteered=('status', lambda x: (x == 'volunteered').sum()),
+        volunteer_attended=('status', lambda x: (x == 'volunteer_attended').sum()),
         rating=('rating', 'mean')  # Calculate the average rating, ignoring NaN by default
     ).reset_index()
     activity_stats['noshow'] = activity_stats['reserved'] - activity_stats['attended']
     activity_stats['noshow'] = activity_stats['noshow'].clip(lower=0)
+    activity_stats['noshow_volunteer'] = activity_stats['volunteered'] - activity_stats['volunteer_attended']
+    activity_stats['noshow_volunteer'] = activity_stats['noshow_volunteer'].clip(lower=0)
 
     # Add statistics to the activity dataframe
     df_activity['activityid'] = df_activity['activityid'].astype(str)
@@ -266,33 +270,39 @@ def get_insights():
     df_activity = df_activity.merge(activity_stats, how='left', left_on='activityid', right_on='activityid')
 
     # Fill NaN values with 0 for the total columns, including the rating column
-    df_activity.fillna({'reserved': 0, 'attended': 0, 'volunteered': 0, 'noshow': 0, 'rating': 0}, inplace=True)
-    columns_to_convert = ['reserved', 'attended', 'volunteered', 'noshow']
+    df_activity.fillna({'reserved': 0, 'attended': 0, 'volunteered': 0, 'volunteer_attended': 0, 'noshow': 0, 'noshow_volunteer': 0, 'rating': 0}, inplace=True)
+    columns_to_convert = ['reserved', 'attended', 'volunteered', 'volunteer_attended', 'noshow', 'noshow_volunteer']
     df_activity[columns_to_convert] = df_activity[columns_to_convert].astype(int)
 
     # Calculate rates
     df_activity['participation_rate'] = (df_activity['attended'] / df_activity['participantcapacity']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
     df_activity['attendance_rate'] = (df_activity['attended'] / df_activity['reserved']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
     df_activity['no_show_rate'] = (df_activity['noshow'] / df_activity['reserved']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
-    df_activity['volunteer_rate'] = (df_activity['volunteered'] / df_activity['volunteercapacity']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
+    df_activity['volunteer_rate'] = (df_activity['volunteer_attended'] / df_activity['volunteercapacity']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
+    df_activity['volunteer_attendance_rate'] = (df_activity['volunteer_attended'] / df_activity['volunteered']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
+    df_activity['volunteer_no_show_rate'] = (df_activity['noshow_volunteer'] / df_activity['volunteered']).replace([float('inf'), -float('inf')], 0).clip(upper=1)
 
     # Convert rates to percentages (out of 100)
     df_activity['participation_rate'] = (df_activity['participation_rate'] * 100).round(2)
     df_activity['attendance_rate'] = (df_activity['attendance_rate'] * 100).round(2)
     df_activity['no_show_rate'] = (df_activity['no_show_rate'] * 100).round(2)
     df_activity['volunteer_rate'] = (df_activity['volunteer_rate'] * 100).round(2)
+    df_activity['volunteer_attendance_rate'] = (df_activity['volunteer_attendance_rate'] * 100).round(2)
+    df_activity['volunteer_no_show_rate'] = (df_activity['volunteer_no_show_rate'] * 100).round(2)
 
     # Fill any NaN values resulting from division with 0
-    df_activity.fillna({'participation_rate': 0, 'attendance_rate': 0, 'no_show_rate': 0, 'volunteer_rate': 0 }, inplace=True)
+    df_activity.fillna({'participation_rate': 0, 'attendance_rate': 0, 'no_show_rate': 0, 'volunteer_rate': 0, 'volunteer_attendance_rate': 0, 'volunteer_no_show_rate': 0 }, inplace=True)
 
     # Clean up column order
-    df_activity = df_activity[['activityid', 'name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
+    df_activity = df_activity[['activityid', 'name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 
+                            'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 
+                            'volunteercapacity', 'volunteered', 'volunteer_attended', 'noshow_volunteer',  'volunteer_rate', 'volunteer_attendance_rate', 'volunteer_no_show_rate']]
 
     # Prepare final activity dataframes
     df_activity.sort_values(by='activityid', inplace=True) # Default sort by activity ID
     all_activities = df_activity.copy()
     all_activities['hours'], all_activities['minutes'] = zip(*all_activities['duration'].apply(extract_duration)) # Extract hours and minutes into new columns
-    popular_activities = all_activities.sort_values(by=['participation_rate', 'rating', 'attendance_rate', 'volunteer_rate', 'no_show_rate'], ascending=[False, False, False, False, True]).head(20)
+    popular_activities = all_activities.sort_values(by=['participation_rate', 'rating', 'volunteer_rate', 'attendance_rate', 'volunteer_attendance_rate'], ascending=[False, False, False, False, False]).head(20)
     top_rated_activities = all_activities.sort_values(by='rating', ascending=False).head(20)
 
     # Compute statistics for all activities
@@ -319,7 +329,7 @@ def get_insights():
         user_records = user_records[['status', 'datetime', 'rating', 'username', 'name', 'dob', 'email', 'contact', 'interests']]
         dict_activity['records'] = user_records
         # Get activity data
-        activity_data = df_activity[df_activity['activityid'] == activity_id].copy()[['name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
+        activity_data = df_activity[df_activity['activityid'] == activity_id].copy()[['name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_attended', 'noshow_volunteer',  'volunteer_rate', 'volunteer_attendance_rate', 'volunteer_no_show_rate']]
         for i in activity_data.columns:
             value = activity_data[i].values[0]
             if isinstance(value, float):
@@ -333,7 +343,7 @@ def get_insights():
         if(activity not in dict_activities.keys()):
             dict_activity = {'records': pd.DataFrame(columns=['status', 'datetime', 'rating', 'username', 'name', 'dob', 'email', 'contact', 'interests'])}
             # Get activity data
-            activity_data = df_activity[df_activity['activityid'] == activity].copy()[['name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_rate']]
+            activity_data = df_activity[df_activity['activityid'] == activity].copy()[['name', 'location', 'tags', 'startdate', 'starttime', 'enddate', 'endtime', 'duration', 'rating', 'participantcapacity', 'reserved', 'attended', 'noshow', 'participation_rate', 'attendance_rate', 'no_show_rate', 'volunteercapacity', 'volunteered', 'volunteer_attended', 'noshow_volunteer',  'volunteer_rate', 'volunteer_attendance_rate', 'volunteer_no_show_rate']]
             for i in activity_data.columns:
                 value = activity_data[i].values[0]
                 if isinstance(value, float):
@@ -341,6 +351,16 @@ def get_insights():
                 else:
                     dict_activity[i] = str(value)
             dict_activities[activity] = dict_activity
+
+    # Legend for activity rates
+    legend = {
+        'Senior Participation Rate (%)': "Rate of total attendees over total capacity",
+        'Senior Attendance Rate (%)': "Rate of total attendees over total reservations",
+        'Senior No-Show Rate (%)': "Rate of total no-shows over total reservations",
+        'Volunteer Rate (%)': "Rate of total volunteers attendees over total volunteer capacity",
+        'Volunteer Attendance Rate (%)': "Rate of total volunteer attendees over total volunteered",
+        'Volunteer No-Show Rate (%)': "Rate of total volunteer no-shows over total volunteered",
+    }
 
     """ Generate Word Cloud """
     # Set miscellaneous variables
@@ -373,44 +393,65 @@ def get_insights():
     # Styles
     primary_fill = PatternFill(start_color="C5D8D1", end_color="C5D8D1", fill_type="solid")
     secondary_fill = PatternFill(start_color="EFC5CD", end_color="EFC5CD", fill_type="solid")
+    tertiary_fill = PatternFill(start_color="B3C2F2", end_color="B3C2F2", fill_type="solid")
     thin_border = Border(left=Side(style='thin'),
                             right=Side(style='thin'),
                             top=Side(style='thin'),
                             bottom=Side(style='thin'))
 
     with pd.ExcelWriter(export_filename, engine='openpyxl') as writer:      
+        """ Legend """
+        legend_df = pd.DataFrame(legend.items(), columns=['Field', 'Value'])
+        
+        # Write metadata to the sheet without headers
+        legend_df.to_excel(writer, sheet_name='Legend', index=False, startrow=2, header=False)
+        worksheet = writer.sheets['Legend']
+        adjust_sheet_width(worksheet)
+        text_cell = worksheet.cell(row=1, column=1, value="Guide to interpreting your organisation's JioTogether statistics!")
+        text_cell.font = Font(bold=True, size=14)
+        
+        # Bold the legend keys (first column in the first few rows)
+        for row in range(len(legend_df)):
+            cell = worksheet.cell(row=row + 3, column=1)  # +1 to account for 1-based index
+            cell.font = Font(bold=True)
+            cell.fill = tertiary_fill
+            cell.border = thin_border
+        worksheet.sheet_view.zoomScale = 150
+            
         """ Activity Records """
-        all_activities.to_excel(writer, sheet_name='Activity Records', index=False, startrow=14)        
-        worksheet = writer.sheets['Activity Records']
-        # Write metadata for 'Activity Records'
+        all_activities.to_excel(writer, sheet_name='All Activities', index=False, startrow=16)        
+        worksheet = writer.sheets['All Activities']
+        # Write metadata for 'All Activities'
         metadata = {
             'Total Activities': dict_statistics['all']['count'],
             'Average Rating': dict_statistics['all']['rating'],
             'Average Duration': dict_statistics['all']['duration'],
-            'Participation Rate (%)': dict_statistics['all']['participation_rate'],
-            'Attendance Rate (%)': dict_statistics['all']['attendance_rate'],
-            'No-Show Rate (%)': dict_statistics['all']['no_show_rate'],
-            'Volunteer Rate (%)': dict_statistics['all']['volunteer_rate']
+            'Senior Participation Rate (%)': dict_statistics['all']['participation_rate'],
+            'Senior Attendance Rate (%)': dict_statistics['all']['attendance_rate'],
+            'Senior No-Show Rate (%)': dict_statistics['all']['no_show_rate'],
+            'Volunteer Rate (%)': dict_statistics['all']['volunteer_rate'],
+            'Volunteer Attendance Rate (%)': dict_statistics['all']['volunteer_attendance_rate'],
+            'Volunteer No-Show Rate (%)': dict_statistics['all']['volunteer_no_show_rate']
         }
         metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
         
         # Write metadata to the sheet without headers
-        metadata_df.to_excel(writer, sheet_name='Activity Records', index=False, startrow=5, header=False)
+        metadata_df.to_excel(writer, sheet_name='All Activities', index=False, startrow=5, header=False)
         adjust_sheet_width(worksheet)
         text_cell = worksheet.cell(row=5, column=1, value="Statistics")
         text_cell.font = Font(bold=True, size=14)
-        text_cell = worksheet.cell(row=14, column=1, value="Records")
+        text_cell = worksheet.cell(row=16, column=1, value="Activity Records")
         text_cell.font = Font(bold=True, size=14)
         
-        text_cell = worksheet.cell(row=1, column=1, value="Activity Records")
+        text_cell = worksheet.cell(row=1, column=1, value="All Activities")
         text_cell.font = Font(bold=True, size=14)
         text_cell = worksheet.cell(row=2, column=1, value="Full record of all activities.")
         text_cell.font = Font(italic=True)
         text_cell = worksheet.cell(row=3, column=1, value=subheader)
         text_cell.font = Font(italic=True)
         
-        # Apply formatting for 'Activity Records'
-        for cell in worksheet[15]:  # Header row
+        # Apply formatting for 'All Activities'
+        for cell in worksheet[17]:  # Header row
             cell.fill = secondary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
@@ -423,17 +464,19 @@ def get_insights():
             cell.border = thin_border
         
         """ Popular Activities """
-        popular_activities.to_excel(writer, sheet_name='Popular Activities', index=False, startrow=14)
+        popular_activities.to_excel(writer, sheet_name='Popular Activities', index=False, startrow=16)
         worksheet = writer.sheets['Popular Activities']
         # Write metadata for 'Popular Records'
         metadata = {
             'Total Activities': dict_statistics['popular']['count'],
             'Average Rating': dict_statistics['popular']['rating'],
             'Average Duration': dict_statistics['popular']['duration'],
-            'Participation Rate (%)': dict_statistics['popular']['participation_rate'],
-            'Attendance Rate (%)': dict_statistics['popular']['attendance_rate'],
-            'No-Show Rate (%)': dict_statistics['popular']['no_show_rate'],
-            'Volunteer Rate (%)': dict_statistics['popular']['volunteer_rate']
+            'Senior Participation Rate (%)': dict_statistics['popular']['participation_rate'],
+            'Senior Attendance Rate (%)': dict_statistics['popular']['attendance_rate'],
+            'Senior No-Show Rate (%)': dict_statistics['popular']['no_show_rate'],
+            'Volunteer Rate (%)': dict_statistics['popular']['volunteer_rate'],
+            'Volunteer Attendance Rate (%)': dict_statistics['popular']['volunteer_attendance_rate'],
+            'Volunteer No-Show Rate (%)': dict_statistics['popular']['volunteer_no_show_rate']
         }
         metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
         
@@ -442,7 +485,7 @@ def get_insights():
         adjust_sheet_width(worksheet)
         text_cell = worksheet.cell(row=5, column=1, value="Statistics")
         text_cell.font = Font(bold=True, size=14)
-        text_cell = worksheet.cell(row=14, column=1, value="Records")
+        text_cell = worksheet.cell(row=16, column=1, value="Activity Records")
         text_cell.font = Font(bold=True, size=14)
         
         text_cell = worksheet.cell(row=1, column=1, value="Popular Activities")
@@ -453,7 +496,7 @@ def get_insights():
         text_cell.font = Font(italic=True)
         
         # Apply formatting for 'Popular Records'
-        for cell in worksheet[15]:  # Header row
+        for cell in worksheet[17]:  # Header row
             cell.fill = secondary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
@@ -466,17 +509,19 @@ def get_insights():
             cell.border = thin_border
         
         """ Top Rated Activities """
-        top_rated_activities.to_excel(writer, sheet_name='Top Activities', index=False, startrow=14)
+        top_rated_activities.to_excel(writer, sheet_name='Top Activities', index=False, startrow=16)
         worksheet = writer.sheets['Top Activities']
         # Write metadata for 'Top Rated Records'
         metadata = {
             'Total Activities': dict_statistics['top_rated']['count'],
             'Average Rating': dict_statistics['top_rated']['rating'],
             'Average Duration': dict_statistics['top_rated']['duration'],
-            'Participation Rate (%)': dict_statistics['top_rated']['participation_rate'],
-            'Attendance Rate (%)': dict_statistics['top_rated']['attendance_rate'],
-            'No-Show Rate (%)': dict_statistics['top_rated']['no_show_rate'],
-            'Volunteer Rate (%)': dict_statistics['top_rated']['volunteer_rate']
+            'Senior Participation Rate (%)': dict_statistics['top_rated']['participation_rate'],
+            'Senior Attendance Rate (%)': dict_statistics['top_rated']['attendance_rate'],
+            'Senior No-Show Rate (%)': dict_statistics['top_rated']['no_show_rate'],
+            'Volunteer Rate (%)': dict_statistics['top_rated']['volunteer_rate'],
+            'Volunteer Attendance Rate (%)': dict_statistics['top_rated']['volunteer_attendance_rate'],
+            'Volunteer No-Show Rate (%)': dict_statistics['top_rated']['volunteer_no_show_rate']
         }
         metadata_df = pd.DataFrame(metadata.items(), columns=['Field', 'Value'])
         
@@ -485,7 +530,7 @@ def get_insights():
         adjust_sheet_width(worksheet)
         text_cell = worksheet.cell(row=5, column=1, value="Statistics")
         text_cell.font = Font(bold=True, size=14)
-        text_cell = worksheet.cell(row=14, column=1, value="Records")
+        text_cell = worksheet.cell(row=16, column=1, value="Activity Records")
         text_cell.font = Font(bold=True, size=14)
         
         text_cell = worksheet.cell(row=1, column=1, value="Top Activities")
@@ -496,7 +541,7 @@ def get_insights():
         text_cell.font = Font(italic=True)
         
         # Apply formatting for 'Top Activities'
-        for cell in worksheet[15]:  # Header row
+        for cell in worksheet[17]:  # Header row
             cell.fill = secondary_fill
             cell.font = Font(bold=True)
             cell.border = thin_border
@@ -525,15 +570,19 @@ def get_insights():
                 'Duration': activity_info['duration'],
                 'Average Rating': activity_info['rating'],
                 'Participant Capacity': activity_info['participantcapacity'],
-                'Total Reserved': activity_info['reserved'],
-                'Total Attendees': activity_info['attended'],
-                'Total No-Shows': activity_info['noshow'],
-                'Participation Rate (%)': activity_info['participation_rate'],
-                'Attendance Rate (%)': activity_info['attendance_rate'],
-                'No-Show Rate (%)': activity_info['no_show_rate'],
+                'Total Seniors Reserved': activity_info['reserved'],
+                'Total Senior Attendees': activity_info['attended'],
+                'Total Senior No-Shows': activity_info['noshow'],
+                'Senior Participation Rate (%)': activity_info['participation_rate'],
+                'Senior Attendance Rate (%)': activity_info['attendance_rate'],
+                'Senior No-Show Rate (%)': activity_info['no_show_rate'],
                 'Volunteer Capacity': activity_info['volunteercapacity'],
                 'Total Volunteered': activity_info['volunteered'],
-                'Volunteer Rate (%)': activity_info['volunteer_rate']
+                'Total Volunteer Attendees': activity_info['volunteer_attended'],
+                'Total Volunteer No-Shows': activity_info['noshow_volunteer'],
+                'Volunteer Rate (%)': activity_info['volunteer_rate'],
+                'Volunteer Attendance Rate (%)': activity_info['volunteer_attendance_rate'],
+                'Volunteer No-Show Rate (%)': activity_info['volunteer_no_show_rate']
             }
 
             # Convert metadata into a DataFrame for writing into the sheet (without column headers)
@@ -588,6 +637,7 @@ def get_insights():
     response['data'] = encoded_string
     response['statistics'] = dict_statistics
     response['wordcloud'] = encoded_image
+    response['legend'] = legend
     response['message'] = "Successfully generated insights"
     
     # Email organisation

@@ -148,14 +148,19 @@ def extract_duration(duration):
 # Function to compute statistics
 def compute_statistics(df):
     activities = len(df)
+    # Attendees
     participation_rate = float(df['participation_rate'].mean().round(2))
     attendance_rate = float(df['attendance_rate'].mean().round(2))
     no_show_rate = float(df['no_show_rate'].mean().round(2))
+    # Volunteers
     volunteer_rate = float(df['volunteer_rate'].mean().round(2))
+    volunteer_attendance_rate = float(df['volunteer_attendance_rate'].mean().round(2))
+    volunteer_no_show_rate = float(df['volunteer_no_show_rate'].mean().round(2))
+    # Miscellaneous
     rating = float(df['rating'].mean().round(2))
     total_mins = float((df['hours'].mean().round(2) * 60) + df['minutes'].mean().round(2))
     duration = f"{int(total_mins // 60)} hour{'s' if (total_mins // 60) > 0 else ''} {int(total_mins % 60)} minute{'s' if (int(total_mins % 60)) > 0 else ''}"
-    return {'count': activities, 'participation_rate': participation_rate, 'attendance_rate': attendance_rate, 'no_show_rate': no_show_rate, 'volunteer_rate': volunteer_rate, 'rating': rating, 'duration': duration}
+    return {'count': activities, 'participation_rate': participation_rate, 'attendance_rate': attendance_rate, 'no_show_rate': no_show_rate, 'volunteer_rate': volunteer_rate, 'volunteer_attendance_rate': volunteer_attendance_rate, 'volunteer_no_show_rate': volunteer_no_show_rate, 'rating': rating, 'duration': duration}
 
 # Function to adjust cell width for excel sheets
 def adjust_sheet_width(worksheet):
@@ -174,7 +179,7 @@ def adjust_sheet_width(worksheet):
         for cell in col:
             try:
                 if len(str(cell.value).strip()) > max_length:
-                    max_length = len(cell.value)
+                    max_length = len(cell.value) + 2
             except:
                 pass
         dict_max_width[col[0].column_letter] = max_length
