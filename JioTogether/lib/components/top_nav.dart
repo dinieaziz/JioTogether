@@ -33,6 +33,8 @@ class TopNav extends StatelessWidget {
         return Icons.close;
       } else if (chosenAction == "Language") {
         return Icons.translate;
+      } else if (chosenAction == "Cancel") {
+        return Icons.cancel_outlined;
       }
     }
 

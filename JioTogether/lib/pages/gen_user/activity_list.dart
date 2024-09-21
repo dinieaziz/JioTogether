@@ -185,6 +185,13 @@ class ActivityCard extends StatelessWidget {
     Uint8List? imageBytes;
     imageBytes = Uint8List.fromList(media);
 
+    String languageCode = Localizations.localeOf(context).languageCode;
+    languageCode == "ms"
+        ? languageCode = "id"
+        : languageCode; // fallback language
+
+    languageCode == "ta" ? languageCode = "en" : languageCode;
+
     return Card(
       margin: const EdgeInsets.only(bottom: 20),
       color: const Color(0xFFFFFEFD),
@@ -226,7 +233,7 @@ class ActivityCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name,
+                      jsonDecode(name)[languageCode],
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: const Color(0xFFFF3F25),
                             fontWeight: FontWeight.w500,

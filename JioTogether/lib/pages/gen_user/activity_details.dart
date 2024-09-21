@@ -532,6 +532,13 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    String languageCode = Localizations.localeOf(context).languageCode;
+    languageCode == "ms"
+        ? languageCode = "id"
+        : languageCode; // fallback language
+
+    languageCode == "ta" ? languageCode = "en" : languageCode;
+
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(120),
@@ -580,7 +587,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                               fontSize: 16, color: Colors.black54),
                         ),
                         Text(
-                          widget.name,
+                          jsonDecode(widget.name)[languageCode],
                           style: const TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
@@ -667,7 +674,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          widget.description,
+                          jsonDecode(widget.description)[languageCode],
                           style: const TextStyle(
                               fontSize: 16, color: Colors.black),
                         ),

@@ -4,6 +4,7 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
+import 'package:jio_together/services/translation_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +15,9 @@ import 'package:jio_together/pages/organisation/activity/manage_activity.dart'
 import 'package:jio_together/services/grpc/activity/activity.pb.dart'
     as grpc_activity;
 import 'package:image_picker/image_picker.dart';
-import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:intl/intl.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-
 
 class CreateActivityPage extends StatefulWidget {
   const CreateActivityPage({super.key});
@@ -30,12 +28,30 @@ class CreateActivityPage extends StatefulWidget {
   }
 }
 
+class Debouncer {
+  final int milliseconds;
+  Timer? _timer;
+  Debouncer({required this.milliseconds});
+  void run(VoidCallback action) {
+    if (_timer != null) {
+      _timer!.cancel();
+    }
+    _timer = Timer(Duration(milliseconds: milliseconds), action);
+  }
+}
+
 class _CreateActivityPageState extends State<CreateActivityPage> {
   final _formKey = GlobalKey<FormState>();
   String? _userId;
 
+  final _debouncer = Debouncer(milliseconds: 1000);
+
   // TextEditingControllers for each field
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _nameControllerZh = TextEditingController();
+  final TextEditingController _nameControlleriD = TextEditingController();
+  final TextEditingController _nameControllerTa = TextEditingController();
+
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _noParticipantsController =
       TextEditingController();
@@ -52,6 +68,8 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
   final TextEditingController _locationPostalController =
       TextEditingController();
   final TextEditingController _tagController = TextEditingController();
+
+  String _currentTab = 'name';
 
   @override
   void initState() {
@@ -86,12 +104,6 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         });
       }
     }
-  }
-
-  // Function to convert image to base64
-  Future<String> _encodeImageToBase64(File image) async {
-    Uint8List imageBytes = await image.readAsBytes();
-    return base64Encode(imageBytes);
   }
 
   // Function to build media section
@@ -255,7 +267,7 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
           List<int>? compressedImage =
               await FlutterImageCompress.compressWithFile(
             imageFile.absolute.path,
-            quality: 70, 
+            quality: 70,
           );
 
           if (compressedImage != null) {
@@ -296,13 +308,9 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
         tags: _tags,
       );
 
-      print('New Activity Object: ${newActivity}');
-
       try {
         // Call the activity creation service
-        final createdActivity =
-            await activityService.createActivity(newActivity);
-        print('Created activity: $createdActivity');
+        await activityService.createActivity(newActivity);
 
         // Redirect to the next page (e.g., ManageActivityPage)
         Navigator.pushAndRemoveUntil(
@@ -342,8 +350,6 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
 
     final cameras = await availableCameras();
     final firstCamera = cameras.first;
-
-    print('First camera: ${cameras.length}');
 
     if (context.mounted) {
       Map<String, dynamic>? result = await Navigator.of(context).push(
@@ -523,6 +529,31 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
                       // Activity Name
                       TextInput(
                         controller: _nameController,
+                        onChanged: (value) {
+                          if (value.isEmpty) {
+                            _nameControllerZh.clear();
+                            _nameControlleriD.clear();
+                            _nameControllerTa.clear();
+                            return;
+                          }
+                          _debouncer.run(() {
+                            TranslationService().translate(value, 'zh').then(
+                                (response) => {
+                                      _nameControllerZh.text =
+                                          response.first.text
+                                    });
+                            TranslationService().translate(value, 'id').then(
+                                (response) => {
+                                      _nameControlleriD.text =
+                                          response.first.text
+                                    });
+                            TranslationService().translate(value, 'hi').then(
+                                (response) => {
+                                      _nameControllerTa.text =
+                                          response.first.text
+                                    });
+                          });
+                        },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Please enter the name of the activity';
@@ -530,6 +561,39 @@ class _CreateActivityPageState extends State<CreateActivityPage> {
                           return null;
                         },
                         hintText: '*Activity Name',
+                      ),
+                      const SizedBox(height: 16),
+                      TextInput(
+                        controller: _nameControllerZh,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter the name of the activity';
+                          }
+                          return null;
+                        },
+                        hintText: '*Activity Name in Chinese',
+                      ),
+                      const SizedBox(height: 16),
+                      TextInput(
+                        controller: _nameControlleriD,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter the name of the activity';
+                          }
+                          return null;
+                        },
+                        hintText: '*Activity Name in Malay',
+                      ),
+                      const SizedBox(height: 16),
+                      TextInput(
+                        controller: _nameControllerTa,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter the name of the activity';
+                          }
+                          return null;
+                        },
+                        hintText: '*Activity Name in Hindi',
                       ),
                       const SizedBox(height: 16),
 
