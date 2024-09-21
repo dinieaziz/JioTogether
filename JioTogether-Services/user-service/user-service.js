@@ -58,7 +58,7 @@ server.addService(userProto.user.UserService.service, {
 
       // Check if referalid is provided
       if (newUser.referralid && newUser.referralid.trim() !== "") {
-        const referalUser = await User.findOne({ username: newUser.referalid });
+        const referalUser = await User.findOne({ username: newUser.referralid });
         if (!referalUser) {
           callback({
             code: grpc.status.NOT_FOUND,
