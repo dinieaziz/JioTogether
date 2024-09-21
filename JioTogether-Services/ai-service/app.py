@@ -229,6 +229,10 @@ def get_insights():
     df_activity['participantcapacity'] = pd.to_numeric(df_activity['participantcapacity'], errors='coerce')
     df_activity['volunteercapacity'] = pd.to_numeric(df_activity['volunteercapacity'], errors='coerce')
     df_activity['tags'] = df_activity['tags'].apply(lambda x: ', '.join(x))
+    df_activity['name'] = df_activity['name'].apply(lambda x: json.loads(x))
+    df_activity['name'] = df_activity['name'].apply(lambda x: x.get('en') if isinstance(x, dict) else x)
+    df_activity['description'] = df_activity['description'].apply(lambda x: json.loads(x))
+    df_activity['description'] = df_activity['description'].apply(lambda x: x.get('en') if isinstance(x, dict) else x)
     df_activity = df_activity[['organiserid', 'activityid', 'name', 'duration', 'startdate', 'starttime', 'enddate', 'endtime', 'location', 'participantcapacity', 'volunteercapacity', 'tags']]
 
     # Preprocess user
