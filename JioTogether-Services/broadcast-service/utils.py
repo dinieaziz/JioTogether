@@ -17,6 +17,7 @@ client = redis.Redis(
     username="default", # use your Redis user. More info https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/
     password="3yPzE0ZIPZPDAmbqFrmGrBxv7IcySJG7", # use your Redis password
     ssl=True,
+    ssl_cert_reqs="required",
     ssl_certfile="/opt/app-root/src/tls/tls.crt",
     ssl_keyfile="/opt/app-root/src/tls/tls.key",
     ssl_ca_certs="/opt/app-root/src/tls/ca.crt",
