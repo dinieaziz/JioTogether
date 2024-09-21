@@ -10,7 +10,17 @@ from config import *
 import logging
 
 # Redis client
-client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, password=REDIS_PASSWORD)
+# client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, password=REDIS_PASSWORD)
+
+r = redis.Redis(
+    host="redis-12413.c1.ap-southeast-1-1.ec2.redns.redis-cloud.com", port=12413,
+    username="default", # use your Redis user. More info https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/
+    password="3yPzE0ZIPZPDAmbqFrmGrBxv7IcySJG7", # use your Redis password
+    ssl=True,
+    ssl_certfile="/opt/app-root/src/tls/tls.crt",
+    ssl_keyfile="/opt/app-root/src/tls/tls.key",
+    ssl_ca_certs="/opt/app-root/src/tls/ca.crt",
+)
 
 """ Functions """
 # Function to send an email
