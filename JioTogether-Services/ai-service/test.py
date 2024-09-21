@@ -1,7 +1,7 @@
 import redis, json
 
 # Redis client
-client = redis.Redis(host="redis", port=6379, password="sF4pUOTxatAB41uv")
+client = redis.Redis(host="redis", port=6379, password="redis_p@ssw0rd")
 
 # Function to add a new entry and publish the data as JSON
 def add_entry(key, sender, recipient, subject, message):
