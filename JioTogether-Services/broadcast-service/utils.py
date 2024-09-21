@@ -12,7 +12,7 @@ import logging
 # Redis client
 # client = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, password=REDIS_PASSWORD)
 
-r = redis.Redis(
+client = redis.Redis(
     host="redis-12413.c1.ap-southeast-1-1.ec2.redns.redis-cloud.com", port=12413,
     username="default", # use your Redis user. More info https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/
     password="3yPzE0ZIPZPDAmbqFrmGrBxv7IcySJG7", # use your Redis password

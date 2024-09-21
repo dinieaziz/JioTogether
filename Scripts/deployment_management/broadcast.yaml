@@ -28,6 +28,10 @@ spec:
         app: broadcast-service
         deployment: broadcast-service
     spec:
+      volumes:
+        - name: tls-secret
+          secret:
+            secretName: tls-secret
       containers:
         - name: broadcast-service
           image: 'ihl-harbor.apps.hackathon.cnasg.dellcsc.com/sit/broadcast:latest'
@@ -43,6 +47,10 @@ spec:
             requests:
               cpu: '1'
               memory: 250Mi 
+          volumeMounts:
+            - name: tls-secret
+              readOnly: true
+              mountPath: /opt/app-root/src/tls  
           env:
             - name: REDIS_PASSWORD
               valueFrom:
