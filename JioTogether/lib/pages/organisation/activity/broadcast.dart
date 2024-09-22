@@ -27,7 +27,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
 
   // TextEditingControllers for each field
   final TextEditingController _senderController = TextEditingController();
-  final TextEditingController _receipientController = TextEditingController();
+  final TextEditingController _recipientController = TextEditingController();
   final TextEditingController _subjectController = TextEditingController();
   final TextEditingController _messageController = TextEditingController();
 
@@ -48,7 +48,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
     // Send the broadcast
     final response = await BroadcastService().sendBroadcast(
       _senderController.text,
-      _receipientController.text,
+      _recipientController.text,
       _subjectController.text,
       _messageController.text,
       _sendToAll,
@@ -212,21 +212,21 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
                         ),
                         const SizedBox(height: 8),
 
-                        // Receipient
+                        // Recipient
                         TextInput(
                           textInputAction: TextInputAction.next,
                           keyboardType: TextInputType.emailAddress,
                           enabled: _sendToAll == false,
                           padding: const EdgeInsets.only(bottom: 0),
-                          controller: _receipientController,
+                          controller: _recipientController,
                           validator: (value) {
                             if ((value == null || value.isEmpty) &&
                                 _sendToAll == false) {
-                              return "Please enter a receipient's email address";
+                              return "Please enter a recipient's email address";
                             }
                             return null;
                           },
-                          hintText: '*Receipient',
+                          hintText: '*Recipient',
                         ),
                         CheckboxListTile(
                           title: Text(
@@ -241,7 +241,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
                           value: _sendToAll,
                           onChanged: (newValue) {
                             setState(() {
-                              _receipientController.text = "";
+                              _recipientController.text = "";
                               _sendToAll = newValue!;
                             });
                           },

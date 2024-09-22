@@ -11,7 +11,7 @@ class BroadcastService {
 
   Future<Map<String, dynamic>?> sendBroadcast(
     String sender,
-    String receipient,
+    String recipient,
     String subject,
     String message,
     bool isBroadcast,
@@ -23,7 +23,7 @@ class BroadcastService {
       http.Response response = await http.post(uri, body: {
         'key': key,
         'sender': sender,
-        'receipient': isBroadcast ? "*" : receipient,
+        'recipient': isBroadcast ? "*" : recipient,
         'subject': subject,
         'message': message,
       });
