@@ -225,7 +225,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       // Update UI
       setState(() {
         // Determine if the user has already RSVPed or volunteered
-        activity.status == 3
+        activity.status == 3 || activity.status == 4
             ? hasRegistered = true
             : activity.status == 2
                 ? hasVolunteered = true
