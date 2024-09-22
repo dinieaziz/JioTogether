@@ -19,7 +19,6 @@ import 'dart:convert';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-// Your API key should be stored securely, not hardcoded like this.
 const String googleAPIKey = 'AIzaSyBesfCKLgTgKIZTPVmJQwalsMi_DlO0V7c';
 
 class Activity {
@@ -287,8 +286,10 @@ class CentreCard extends StatelessWidget {
   final String name;
   final String address;
   final String id;
+  final String distance;
 
-  const CentreCard(this.name, this.address, this.id, {super.key});
+  const CentreCard(this.name, this.address, this.id, this.distance,
+      {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -334,6 +335,13 @@ class CentreCard extends StatelessWidget {
                             color: const Color(0xFF0C1619),
                             fontWeight: FontWeight.w500,
                             fontSize: 14,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '$distance km',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Colors.grey,
                           ),
                     ),
                     const SizedBox(height: 2),
@@ -648,23 +656,63 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
   Future<void> _fetchCentres() async {
     // Fetch centres
-    // Read from json file
     final String data =
         await rootBundle.loadString('assets/active_ageing_centres.json');
     final List<dynamic> centres = jsonDecode(data);
 
-    List<CentreCard> cards = [];
+    List<CentreCard> cards = []; 
 
-    for (var centre in centres) {
-      cards.add(
-        CentreCard(centre["name"]!, centre["address"]!, centre['id']),
-      );
-    }
+    try {
+      // Get the user's current location
+      Position currentPosition = await _getCurrentLocation();
 
-    if (mounted) {
-      setState(() {
-        _centres = List<CentreCard>.from(cards);
+      for (var centre in centres) {
+        String address = centre["address"]!;
+        String postalCode = address.substring(address.length - 6);
+        print(postalCode);
+
+        // Coordinates for the centre based on the postal code
+        LatLng centreCoordinates =
+            await getCoordinatesFromPostalCode(postalCode);
+
+        // Calculate the distance 
+        double distanceInMeters = Geolocator.distanceBetween(
+          currentPosition.latitude,
+          currentPosition.longitude,
+          centreCoordinates.lat,
+          centreCoordinates.lng,
+        );
+        double distanceInKm = distanceInMeters / 1000;
+
+        cards.add(
+          CentreCard(
+            centre["name"]!, 
+            centre["address"]!, 
+            centre['id'], 
+            distanceInKm
+                .toStringAsFixed(2), 
+          ),
+        );
+      }
+
+      // Sort the centres by distance
+      cards.sort((a, b) {
+        return a.distance.compareTo(b.distance);
       });
+
+      // Set the state with the fetched and sorted centres
+      if (mounted) {
+        setState(() {
+          _centres =
+              List<CentreCard>.from(cards); 
+        });
+      }
+    } catch (error) {
+      print("Error fetching centres: $error");
+
+      if (mounted) {
+        setState(() {});
+      }
     }
   }
 
