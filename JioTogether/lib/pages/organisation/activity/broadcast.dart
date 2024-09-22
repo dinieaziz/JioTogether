@@ -135,7 +135,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
         final englishName = jsonDecode(widget.activity.name)['en'];
 
         setState(() {
-          _senderController.text = user.email;
+          _senderController.text = user.firstname;
           _subjectController.text = "Activity: $englishName";
           _messageController.text =
               "Hello from ${user.firstname}!\n\nWe are excited to announce our upcoming activtiy: $englishName\n\n${jsonDecode(widget.activity.description)['en']}\nDate: ${widget.activity.startDate}\nTime: ${widget.activity.startTime}\n\nWe hope to see you there!";

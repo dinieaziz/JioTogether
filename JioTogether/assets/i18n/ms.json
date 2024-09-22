@@ -19,7 +19,7 @@
     "rewards": "Ganjaran",
     "profile": "Profil",
     "home": "Laman Utama",
-    "logout": "Log Keluar",
+    "logout": "Keluar",
     "close": "Tutup",
     "cancel": "Batal",
     "language": "Bahasa"
@@ -64,6 +64,12 @@
     "tags": "Tag",
     "map": "Lihat Peta",
     "dialog": {
+      "fullybooked": {
+        "title": "Sudah Penuh",
+        "message1": "{status} slot sudah penuh. Sila hubungi ",
+        "link": "penganjur",
+        "message2": " untuk maklumat lanjut."
+      },
       "cancelsuccess": {
         "title": "Tempahan Dibatalkan",
         "message": "Tempahan anda telah dibatalkan dengan jayanya!"

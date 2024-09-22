@@ -11,8 +11,6 @@ class AuthService {
   /* Auth functions */
   // Login
   Future<AuthToken> login(String? username, String? password) async {
-    print(username);
-    print(password);
     final request = LoginRequest()
       ..username = username ?? ''
       ..password = password ?? '';

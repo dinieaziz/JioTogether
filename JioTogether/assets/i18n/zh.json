@@ -32,8 +32,8 @@
     "points": "积分",
     "distance": "{distance}公里远",
     "tabs": {
-      "activities": "活动",
-      "centres": "中心"
+      "activities": "附近的活动",
+      "centres": "所有中心"
     },
     "activitystatus": {
       "rsvp": "已预约",
@@ -64,6 +64,12 @@
     "tags": "标签",
     "map": "查看地图",
     "dialog": {
+      "fullybooked": {
+        "title": "已满",
+        "message1": "{status} 名额已满。请联系 ",
+        "link": "组织者",
+        "message2": " 以获取更多信息。"
+      },
       "cancelsuccess": {
         "title": "预订取消",
         "message": "您的预订已成功取消！"

@@ -32,8 +32,8 @@
     "points": "Points",
     "distance": "{distance}km away",
     "tabs": {
-      "activities": "Activities",
-      "centres": "Centres"
+      "activities": "Nearby Activities",
+      "centres": "All Centres"
     },
     "activitystatus": {
       "rsvp": "RSVPed",
@@ -64,6 +64,12 @@
     "tags": "Tags",
     "map": "View Map",
     "dialog": {
+      "fullybooked": {
+        "title": "Fully Booked",
+        "message1": "{status} slots are fully booked. Please contact ",
+        "link": "the organiser",
+        "message2": " for more information."
+      },
       "cancelsuccess": {
         "title": "Reservation Cancelled",
         "message": "Your reservation has been cancelled successfully!"

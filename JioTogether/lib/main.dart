@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:jio_together/pages/common/splash_screen.dart';
@@ -10,9 +8,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:jio_together/utils/translate_preference.dart';
 
 void main() async {
-  final String defaultLocale = Platform.localeName;
-  print(defaultLocale);
-
   var delegate = await LocalizationDelegate.create(
       fallbackLocale: 'en_SG',
       preferences: TranslatePreferences(),
