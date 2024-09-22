@@ -372,7 +372,9 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
   String _currentTab = 'activities';
   String _points = "0";
-  bool _isLoading = true;
+  bool _isActivityLoading = true;
+  bool _isCentreLoading = true;
+
   List<Stack> _cards = [];
   List<CentreCard> _centres = [];
 
@@ -428,7 +430,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
   Future<Activities?> _fetchActivities() async {
     if (mounted) {
       setState(() {
-        _isLoading = true;
+        _isActivityLoading = true;
       });
     }
     List<Stack> cards = [];
@@ -749,11 +751,16 @@ class _ActivityListPageState extends State<ActivityListPage> {
       _points = currUser!.points.toString();
     });
 
-    // Get nearby activites available
-    await Future.wait([_fetchActivities(), _fetchCentres()]);
+    _fetchActivities().then((_) {
+      setState(() {
+        _isActivityLoading = false;
+      });
+    });
 
-    setState(() {
-      _isLoading = false;
+    _fetchCentres().then((_) {
+      setState(() {
+        _isCentreLoading = false;
+      });
     });
   }
 
@@ -969,35 +976,57 @@ class _ActivityListPageState extends State<ActivityListPage> {
                 ],
               )),
               const SizedBox(height: 16),
-              _isLoading
-                  ? Expanded(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const CircularProgressIndicator(),
-                            const SizedBox(height: 16),
-                            Text(
-                              translate("home.finding"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: Colors.grey,
-                                    fontSize: 16,
-                                  ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : _currentTab == 'activities'
+              _currentTab == 'activities'
+                  ? _isActivityLoading
                       ? Expanded(
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const CircularProgressIndicator(),
+                                const SizedBox(height: 16),
+                                Text(
+                                  translate("home.finding"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : Expanded(
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
                                 ..._cards,
                                 const SizedBox(height: 50),
+                              ],
+                            ),
+                          ),
+                        )
+                  : _isCentreLoading
+                      ? Expanded(
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const CircularProgressIndicator(),
+                                const SizedBox(height: 16),
+                                Text(
+                                  translate("home.finding"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                ),
                               ],
                             ),
                           ),
