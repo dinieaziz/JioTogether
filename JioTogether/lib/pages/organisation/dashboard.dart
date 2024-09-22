@@ -172,6 +172,7 @@ class _DashboardPageState extends State<DashboardPage> {
           MaterialPageRoute(
             builder: (context) => ViewInsightsPage(
                 stats: response?["statistics"],
+                legend: response?["legend"],
                 wordcloud: response?["wordcloud"]),
           ),
         );
