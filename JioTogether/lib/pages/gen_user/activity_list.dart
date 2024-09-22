@@ -660,7 +660,8 @@ class _ActivityListPageState extends State<ActivityListPage> {
         await rootBundle.loadString('assets/active_ageing_centres.json');
     final List<dynamic> centres = jsonDecode(data);
 
-    List<CentreCard> cards = []; 
+    List<CentreCard> cards = [];
+    List<Future<void>> futures = [];
 
     try {
       // Get the user's current location
@@ -669,42 +670,46 @@ class _ActivityListPageState extends State<ActivityListPage> {
       for (var centre in centres) {
         String address = centre["address"]!;
         String postalCode = address.substring(address.length - 6);
-        print(postalCode);
+
+        if (futures.length == 15) {
+          await Future.wait(futures);
+          futures.clear();
+        }
 
         // Coordinates for the centre based on the postal code
-        LatLng centreCoordinates =
-            await getCoordinatesFromPostalCode(postalCode);
 
-        // Calculate the distance 
-        double distanceInMeters = Geolocator.distanceBetween(
-          currentPosition.latitude,
-          currentPosition.longitude,
-          centreCoordinates.lat,
-          centreCoordinates.lng,
-        );
-        double distanceInKm = distanceInMeters / 1000;
+        futures.add(getCoordinatesFromPostalCode(postalCode)
+            .then((LatLng centreCoordinates) {
+          // Calculate the distance
+          double distanceInMeters = Geolocator.distanceBetween(
+            currentPosition.latitude,
+            currentPosition.longitude,
+            centreCoordinates.lat,
+            centreCoordinates.lng,
+          );
+          double distanceInKm = distanceInMeters / 1000;
 
-        cards.add(
-          CentreCard(
-            centre["name"]!, 
-            centre["address"]!, 
-            centre['id'], 
-            distanceInKm
-                .toStringAsFixed(2), 
-          ),
-        );
+          // Add to the list of CentreCards
+          cards.add(
+            CentreCard(
+              centre["name"]!,
+              centre["address"]!,
+              centre['id'],
+              distanceInKm.toStringAsFixed(2),
+            ),
+          );
+        }));
       }
 
       // Sort the centres by distance
       cards.sort((a, b) {
-        return a.distance.compareTo(b.distance);
+        return double.parse(a.distance).compareTo(double.parse(b.distance));
       });
 
       // Set the state with the fetched and sorted centres
       if (mounted) {
         setState(() {
-          _centres =
-              List<CentreCard>.from(cards); 
+          _centres = List<CentreCard>.from(cards);
         });
       }
     } catch (error) {
@@ -897,11 +902,13 @@ class _ActivityListPageState extends State<ActivityListPage> {
                   child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  const Spacer(),
                   GestureDetector(
                     onTap: () => setState(() {
                       _currentTab = 'activities';
                     }),
                     child: Container(
+                      width: (MediaQuery.of(context).size.width - 28) * 0.38,
                       decoration: BoxDecoration(
                         border: _currentTab == 'activities'
                             ? const Border(
@@ -912,10 +919,9 @@ class _ActivityListPageState extends State<ActivityListPage> {
                               )
                             : null,
                       ),
-                      margin: const EdgeInsets.symmetric(horizontal: 12),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
+                        textAlign: TextAlign.center,
                         translate("home.tabs.activities"),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: _currentTab == 'activities'
@@ -925,15 +931,18 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       ),
                     ),
                   ),
+                  const Spacer(),
                   const VerticalDivider(
                     color: Color(0xFFAEAEAE),
                     endIndent: 10,
                   ),
+                  const Spacer(),
                   GestureDetector(
                     onTap: () => setState(() {
                       _currentTab = 'centres';
                     }),
                     child: Container(
+                      width: (MediaQuery.of(context).size.width - 28) * 0.38,
                       decoration: BoxDecoration(
                         border: _currentTab == 'centres'
                             ? const Border(
@@ -944,10 +953,9 @@ class _ActivityListPageState extends State<ActivityListPage> {
                               )
                             : null,
                       ),
-                      margin: const EdgeInsets.symmetric(horizontal: 12),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
+                        textAlign: TextAlign.center,
                         translate("home.tabs.centres"),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: _currentTab == 'centres'
@@ -957,6 +965,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
                       ),
                     ),
                   ),
+                  const Spacer(),
                 ],
               )),
               const SizedBox(height: 16),
