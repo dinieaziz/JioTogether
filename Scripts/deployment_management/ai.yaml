@@ -133,6 +133,8 @@ metadata:
     app.kubernetes.io/name: ai-service
     app.kubernetes.io/part-of: JioTogether-app
     app.openshift.io/runtime-version: latest
+  annotations:
+    haproxy.router.openshift.io/timeout: 5m
 spec:
   host: ai-service-sit.apps.hackathon.cnasg.dellcsc.com
   # Secondary Host
