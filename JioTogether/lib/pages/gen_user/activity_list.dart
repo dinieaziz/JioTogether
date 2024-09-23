@@ -19,7 +19,7 @@ import 'dart:convert';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-const String googleAPIKey = 'AIzaSyBesfCKLgTgKIZTPVmJQwalsMi_DlO0V7c';
+const String googleAPIKey = 'AIzaSyDerDwd9Acg8bi-3jp4J9KVKYDxlqll1n4';
 
 class Activity {
   final String id;
