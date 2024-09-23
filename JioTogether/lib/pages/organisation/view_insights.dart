@@ -10,10 +10,15 @@ import 'dart:async';
 
 class ViewInsightsPage extends StatefulWidget {
   final Map<String, dynamic> stats;
+  final Map<String, dynamic> legend;
   final String wordcloud;
 
-  const ViewInsightsPage(
-      {super.key, required this.stats, required this.wordcloud});
+  const ViewInsightsPage({
+    super.key,
+    required this.stats,
+    required this.legend,
+    required this.wordcloud,
+  });
 
   @override
   State<ViewInsightsPage> createState() {
@@ -89,6 +94,7 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: Theme.of(context).primaryColor,
                               fontWeight: FontWeight.bold,
+                              fontSize: 28,
                             ),
                       ),
                       Text(
@@ -106,6 +112,15 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                               child: Image.memory(wordcloudBytes!),
                             ),
                       const SizedBox(height: 32.0),
+                      Text(
+                        "Statistics",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).primaryColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 28,
+                            ),
+                      ),
+                      const SizedBox(height: 16.0),
                       Text(
                         "All Activities",
                         overflow: TextOverflow.ellipsis,
@@ -125,20 +140,6 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                         ],
                         rows: [
                           DataRow(cells: [
-                            DataCell(
-                              Text(
-                                'Attendance Rate',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                            DataCell(
-                              Text(
-                                '${widget.stats['all']['attendance_rate']}%',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                          ]),
-                          DataRow(cells: [
                             DataCell(Text(
                               'Count',
                               style: Theme.of(context).textTheme.bodySmall,
@@ -151,13 +152,29 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                             ),
                           ]),
                           DataRow(cells: [
-                            DataCell(Text(
-                              'Duration',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            )),
                             DataCell(
                               Text(
-                                '${widget.stats['all']['duration']}',
+                                'Participation Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['all']['participation_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Attendance Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['all']['attendance_rate']}%',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -179,13 +196,41 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                           DataRow(cells: [
                             DataCell(
                               Text(
-                                'Participation Rate',
+                                'Volunteer Rate',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
                             DataCell(
                               Text(
-                                '${widget.stats['all']['participation_rate']}%',
+                                '${widget.stats['all']['volunteer_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Volunteer Attendance Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['all']['volunteer_attendance_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Volunteer No Show Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['all']['volunteer_no_show_rate']}%',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -203,15 +248,13 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                             ),
                           ]),
                           DataRow(cells: [
+                            DataCell(Text(
+                              'Duration',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            )),
                             DataCell(
                               Text(
-                                'Volunteer Rate',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                            DataCell(
-                              Text(
-                                '${widget.stats['all']['volunteer_rate']}%',
+                                '${widget.stats['all']['duration']}',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -236,20 +279,6 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                         ],
                         rows: [
                           DataRow(cells: [
-                            DataCell(
-                              Text(
-                                'Attendance Rate',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                            DataCell(
-                              Text(
-                                '${widget.stats['popular']['attendance_rate']}%',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                          ]),
-                          DataRow(cells: [
                             DataCell(Text(
                               'Count',
                               style: Theme.of(context).textTheme.bodySmall,
@@ -262,13 +291,29 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                             ),
                           ]),
                           DataRow(cells: [
-                            DataCell(Text(
-                              'Duration',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            )),
                             DataCell(
                               Text(
-                                '${widget.stats['popular']['duration']}',
+                                'Participation Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['popular']['participation_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Attendance Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['popular']['attendance_rate']}%',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -290,13 +335,41 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                           DataRow(cells: [
                             DataCell(
                               Text(
-                                'Participation Rate',
+                                'Volunteer Rate',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
                             DataCell(
                               Text(
-                                '${widget.stats['popular']['participation_rate']}%',
+                                '${widget.stats['popular']['volunteer_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Volunteer Attendance Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['popular']['volunteer_attendance_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Volunteer No Show Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['popular']['volunteer_no_show_rate']}%',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -314,15 +387,13 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                             ),
                           ]),
                           DataRow(cells: [
+                            DataCell(Text(
+                              'Duration',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            )),
                             DataCell(
                               Text(
-                                'Volunteer Rate',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                            DataCell(
-                              Text(
-                                '${widget.stats['popular']['volunteer_rate']}%',
+                                '${widget.stats['popular']['duration']}',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -346,20 +417,6 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                         ],
                         rows: [
                           DataRow(cells: [
-                            DataCell(
-                              Text(
-                                'Attendance Rate',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                            DataCell(
-                              Text(
-                                '${widget.stats['top_rated']['attendance_rate']}%',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                          ]),
-                          DataRow(cells: [
                             DataCell(Text(
                               'Count',
                               style: Theme.of(context).textTheme.bodySmall,
@@ -372,13 +429,29 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                             ),
                           ]),
                           DataRow(cells: [
-                            DataCell(Text(
-                              'Duration',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            )),
                             DataCell(
                               Text(
-                                '${widget.stats['top_rated']['duration']}',
+                                'Participation Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['top_rated']['participation_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Attendance Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['top_rated']['attendance_rate']}%',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -400,13 +473,41 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                           DataRow(cells: [
                             DataCell(
                               Text(
-                                'Participation Rate',
+                                'Volunteer Rate',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
                             DataCell(
                               Text(
-                                '${widget.stats['top_rated']['participation_rate']}%',
+                                '${widget.stats['top_rated']['volunteer_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Volunteer Attendance Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['top_rated']['volunteer_attendance_rate']}%',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                          ]),
+                          DataRow(cells: [
+                            DataCell(
+                              Text(
+                                'Volunteer No Show Rate',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ),
+                            DataCell(
+                              Text(
+                                '${widget.stats['top_rated']['volunteer_no_show_rate']}%',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
@@ -424,20 +525,52 @@ class _ViewInsightsPageState extends State<ViewInsightsPage> {
                             ),
                           ]),
                           DataRow(cells: [
+                            DataCell(Text(
+                              'Duration',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            )),
                             DataCell(
                               Text(
-                                'Volunteer Rate',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ),
-                            DataCell(
-                              Text(
-                                '${widget.stats['top_rated']['volunteer_rate']}%',
+                                '${widget.stats['top_rated']['duration']}',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                             ),
                           ]),
                         ],
+                      ),
+                      const SizedBox(height: 32.0),
+                      Text(
+                        "Legend",
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Theme.of(context).primaryColor,
+                              fontStyle: FontStyle.italic,
+                              fontSize: 22,
+                            ),
+                      ),
+                      const SizedBox(height: 16.0),
+                      DataTable(
+                        headingRowHeight: 0,
+                        dataRowMinHeight: 56,
+                        dataRowMaxHeight: 108,
+                        columns: const [
+                          DataColumn(
+                            label: SizedBox.shrink(),
+                          ),
+                          DataColumn(label: SizedBox.shrink()),
+                        ],
+                        rows: widget.legend.entries.map((entry) {
+                          return DataRow(cells: [
+                            DataCell(Text(
+                              entry.key,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            )),
+                            DataCell(Text(
+                              entry.value,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            )),
+                          ]);
+                        }).toList(),
                       ),
                       const SizedBox(height: 58.0),
                     ],

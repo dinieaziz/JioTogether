@@ -52,11 +52,6 @@ spec:
               readOnly: true
               mountPath: /opt/app-root/src/tls  
           env:
-            - name: REDIS_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: redis
-                  key: database-password
             - name: SERVER_IP
               valueFrom:
                 configMapKeyRef:

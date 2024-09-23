@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating/flutter_rating.dart';
 import 'package:flutter_translate/flutter_translate.dart';
@@ -21,16 +22,6 @@ import 'package:intl/intl.dart';
 import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:geolocator/geolocator.dart';
-
-// Method to decode base64 string to bytes
-Uint8List? decodeBase64(String base64String) {
-  try {
-    return base64.decode(base64String);
-  } catch (e) {
-    print('Error decoding base64: $e');
-    return null;
-  }
-}
 
 class ActivityDetailsPage extends StatefulWidget {
   final String id;
@@ -225,7 +216,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       // Update UI
       setState(() {
         // Determine if the user has already RSVPed or volunteered
-        activity.status == 3
+        activity.status == 3 || activity.status == 4
             ? hasRegistered = true
             : activity.status == 2
                 ? hasVolunteered = true
@@ -383,7 +374,6 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     ClientChannel channel = await createUserChannel();
     final userService = UserService(channel);
     try {
-      print(widget.organiserId);
       final user = await userService.findOneUser(id: widget.organiserId);
       setState(() {
         _organiserFirstName = user.firstname;
@@ -426,6 +416,102 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   }
 
   Future<void> _handleUserActivity(int status) async {
+    if ((status == 1 && fullyRSVPed) || (status == 2 && fullyVolunteered)) {
+      // Show full dialog
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(
+              translate("details.dialog.fullybooked.title"),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+            content: StatefulBuilder(
+                builder: (BuildContext context, StateSetter setState) {
+              return RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: translate("details.dialog.fullybooked.message1",
+                          args: {
+                            "status": status == 1
+                                ? translate("details.cta.rsvp")
+                                : translate("details.cta.rsvp")
+                          }),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.primary,
+                            fontSize: 18,
+                          ),
+                    ),
+                    TextSpan(
+                      text: translate("details.dialog.fullybooked.link"),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: _organiserLinkColor,
+                        decoration: TextDecoration.underline,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTapDown = (TapDownDetails details) {
+                          setState(() {
+                            _organiserLinkColor = Colors.blue[200]!;
+                          });
+                        }
+                        ..onTapUp = (TapUpDetails details) {
+                          setState(() {
+                            _organiserLinkColor = Colors.blue;
+                          });
+                        }
+                        ..onTapCancel = () {
+                          setState(() {
+                            _organiserLinkColor = Colors.blue;
+                          });
+                        }
+                        ..onTap = () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ContactPage(
+                                organisationId: widget.organiserId,
+                              ),
+                            ),
+                          );
+                        },
+                    ),
+                    TextSpan(
+                      text: translate("details.dialog.fullybooked.message2"),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.primary,
+                            fontSize: 18,
+                          ),
+                    ),
+                    const WidgetSpan(
+                      child: SizedBox(width: 10),
+                    ),
+                  ],
+                ),
+              );
+            }),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                },
+                child: Text(
+                  translate("button.ok"),
+                  style: const TextStyle(fontWeight: FontWeight.w500),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+      return;
+    }
+
     try {
       // Get the user ID, ensure the user is logged in.
       String? userId = await getUserId();
@@ -547,7 +633,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         ),
       ),
       body: RefreshIndicator(
-        onRefresh: _checkUserActivityStatus,
+        onRefresh: _checkActivityStatus,
         child: Container(
           width: double.infinity,
           decoration: const BoxDecoration(
@@ -887,8 +973,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             },
                             style: ElevatedButton.styleFrom(
                               elevation: 5,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.primary,
+                              backgroundColor: fullyRSVPed
+                                  ? const Color(0xFFAEAEAE)
+                                  : Theme.of(context).colorScheme.primary,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -914,7 +1001,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             },
                             style: ElevatedButton.styleFrom(
                               elevation: 8,
-                              backgroundColor: Colors.white,
+                              backgroundColor: fullyVolunteered
+                                  ? const Color(0xFFAEAEAE)
+                                  : Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
@@ -925,8 +1014,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                                   .textTheme
                                   .bodyMedium
                                   ?.copyWith(
-                                    color:
-                                        Theme.of(context).colorScheme.primary,
+                                    color: fullyVolunteered
+                                        ? Colors.white
+                                        : Theme.of(context).colorScheme.primary,
                                   ),
                             ),
                           ),

@@ -4,6 +4,7 @@ import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
+import 'package:jio_together/pages/gen_user/contact.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/activity_service.dart';
@@ -18,8 +19,7 @@ import 'dart:convert';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-// Your API key should be stored securely, not hardcoded like this.
-const String googleAPIKey = 'AIzaSyBesfCKLgTgKIZTPVmJQwalsMi_DlO0V7c';
+const String googleAPIKey = 'AIzaSyDerDwd9Acg8bi-3jp4J9KVKYDxlqll1n4';
 
 class Activity {
   final String id;
@@ -282,6 +282,80 @@ class ActivityCard extends StatelessWidget {
   }
 }
 
+class CentreCard extends StatelessWidget {
+  final String name;
+  final String address;
+  final String id;
+  final String distance;
+
+  const CentreCard(this.name, this.address, this.id, this.distance,
+      {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 20),
+      color: const Color(0xFFFFFEFD),
+      child: InkWell(
+        onTap: () => {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ContactPage(
+                organisationId: id,
+              ),
+            ),
+          )
+        },
+        splashColor: const Color(0xFFAEAEAE),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 18.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: const Color(0xFFFF3F25),
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      address,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: const Color(0xFF0C1619),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '$distance km',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Colors.grey,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class ActivityListPage extends StatefulWidget {
   const ActivityListPage({super.key});
 
@@ -295,9 +369,15 @@ class _ActivityListPageState extends State<ActivityListPage> {
   String? userId;
 
   String? _name;
+
+  String _currentTab = 'activities';
   String _points = "0";
-  bool _isLoading = true;
+  bool _isActivityLoading = true;
+  bool _isCentreLoading = true;
+
   List<Stack> _cards = [];
+  List<CentreCard> _centres = [];
+
   bool _locationServiceEnabled = false;
 
   @override
@@ -350,7 +430,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
   Future<Activities?> _fetchActivities() async {
     if (mounted) {
       setState(() {
-        _isLoading = true;
+        _isActivityLoading = true;
       });
     }
     List<Stack> cards = [];
@@ -376,7 +456,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
                 const Duration(days: -3),
               ),
             )) {
-          print("Activity has passed: ${activityData.name}");
           continue;
         }
 
@@ -565,19 +644,83 @@ class _ActivityListPageState extends State<ActivityListPage> {
       if (mounted) {
         setState(() {
           _cards = List<Stack>.from(cards);
-          _isLoading = false;
         });
       }
     } catch (error) {
       print("Error fetching activities: $error");
 
       if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
+        setState(() {});
       }
     }
     return null;
+  }
+
+  Future<void> _fetchCentres() async {
+    // Fetch centres
+    final String data =
+        await rootBundle.loadString('assets/active_ageing_centres.json');
+    final List<dynamic> centres = jsonDecode(data);
+
+    List<CentreCard> cards = [];
+    List<Future<void>> futures = [];
+
+    try {
+      // Get the user's current location
+      Position currentPosition = await _getCurrentLocation();
+
+      for (var centre in centres) {
+        String address = centre["address"]!;
+        String postalCode = address.substring(address.length - 6);
+
+        if (futures.length == 15) {
+          await Future.wait(futures);
+          futures.clear();
+        }
+
+        // Coordinates for the centre based on the postal code
+
+        futures.add(getCoordinatesFromPostalCode(postalCode)
+            .then((LatLng centreCoordinates) {
+          // Calculate the distance
+          double distanceInMeters = Geolocator.distanceBetween(
+            currentPosition.latitude,
+            currentPosition.longitude,
+            centreCoordinates.lat,
+            centreCoordinates.lng,
+          );
+          double distanceInKm = distanceInMeters / 1000;
+
+          // Add to the list of CentreCards
+          cards.add(
+            CentreCard(
+              centre["name"]!,
+              centre["address"]!,
+              centre['id'],
+              distanceInKm.toStringAsFixed(2),
+            ),
+          );
+        }));
+      }
+
+      // Sort the centres by distance
+      cards.sort((a, b) {
+        return double.parse(a.distance).compareTo(double.parse(b.distance));
+      });
+
+      // Set the state with the fetched and sorted centres
+      if (mounted) {
+        setState(() {
+          _centres = List<CentreCard>.from(cards);
+        });
+      }
+    } catch (error) {
+      print("Error fetching centres: $error");
+
+      if (mounted) {
+        setState(() {});
+      }
+    }
   }
 
   Future<void> _checkLoginStatus() async {
@@ -608,8 +751,17 @@ class _ActivityListPageState extends State<ActivityListPage> {
       _points = currUser!.points.toString();
     });
 
-    // Get nearby activites available
-    await _fetchActivities();
+    _fetchActivities().then((_) {
+      setState(() {
+        _isActivityLoading = false;
+      });
+    });
+
+    _fetchCentres().then((_) {
+      setState(() {
+        _isCentreLoading = false;
+      });
+    });
   }
 
   @override
@@ -753,58 +905,142 @@ class _ActivityListPageState extends State<ActivityListPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
-              Row(children: [
-                Flexible(
-                  child: Text(
-                    translate("home.nearby"),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                    maxLines: 2,
-                  ),
-                ),
-                if (_locationServiceEnabled)
-                  IconButton(
-                    icon: const Icon(
-                      Icons.refresh,
-                      size: 28,
+              IntrinsicHeight(
+                  child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () => setState(() {
+                      _currentTab = 'activities';
+                    }),
+                    child: Container(
+                      width: (MediaQuery.of(context).size.width - 28) * 0.38,
+                      decoration: BoxDecoration(
+                        border: _currentTab == 'activities'
+                            ? const Border(
+                                bottom: BorderSide(
+                                  color: Color(0xFFFF3F25),
+                                  width: 1.5,
+                                ),
+                              )
+                            : null,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Text(
+                        textAlign: TextAlign.center,
+                        translate("home.tabs.activities"),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: _currentTab == 'activities'
+                                ? Theme.of(context).colorScheme.tertiary
+                                : Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 18),
+                      ),
                     ),
-                    onPressed: _checkLoginStatus,
                   ),
-                const SizedBox(width: 28),
-              ]),
+                  const Spacer(),
+                  const VerticalDivider(
+                    color: Color(0xFFAEAEAE),
+                    endIndent: 10,
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () => setState(() {
+                      _currentTab = 'centres';
+                    }),
+                    child: Container(
+                      width: (MediaQuery.of(context).size.width - 28) * 0.38,
+                      decoration: BoxDecoration(
+                        border: _currentTab == 'centres'
+                            ? const Border(
+                                bottom: BorderSide(
+                                  color: Color(0xFFFF3F25),
+                                  width: 1.5,
+                                ),
+                              )
+                            : null,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Text(
+                        textAlign: TextAlign.center,
+                        translate("home.tabs.centres"),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: _currentTab == 'centres'
+                                ? Theme.of(context).colorScheme.tertiary
+                                : Theme.of(context).colorScheme.onPrimary,
+                            fontSize: 18),
+                      ),
+                    ),
+                  ),
+                  const Spacer(),
+                ],
+              )),
               const SizedBox(height: 16),
-              _isLoading
-                  ? Expanded(
-                      child: Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const CircularProgressIndicator(),
-                            const SizedBox(height: 16),
-                            Text(
-                              translate("home.finding"),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: Colors.grey,
-                                    fontSize: 16,
-                                  ),
+              _currentTab == 'activities'
+                  ? _isActivityLoading
+                      ? Expanded(
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const CircularProgressIndicator(),
+                                const SizedBox(height: 16),
+                                Text(
+                                  translate("home.finding"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
+                        )
+                      : Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                ..._cards,
+                                const SizedBox(height: 50),
+                              ],
+                            ),
+                          ),
+                        )
+                  : _isCentreLoading
+                      ? Expanded(
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const CircularProgressIndicator(),
+                                const SizedBox(height: 16),
+                                Text(
+                                  translate("home.finding"),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Colors.grey,
+                                        fontSize: 16,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                ..._centres,
+                                const SizedBox(height: 50),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    )
-                  : Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            ..._cards,
-                            const SizedBox(height: 50),
-                          ],
-                        ),
-                      ),
-                    ),
             ],
           ),
         ),

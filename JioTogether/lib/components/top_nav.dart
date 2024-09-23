@@ -47,7 +47,6 @@ class TopNav extends StatelessWidget {
       ClientChannel channel = await createUserChannel();
       ProtoUser user = await UserService(channel).findOneUser(id: userId);
 
-      print("User role: ${user.role}");
       nextPage =
           user.role == 2 ? const DashboardPage() : const ActivityListPage();
 

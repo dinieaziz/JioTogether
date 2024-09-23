@@ -34,6 +34,7 @@ dependencies:
   file_picker: ^8.1.2
   flutter_rating: ^2.0.2
   flutter_image_compress: ^1.1.0
+  uuid: ^4.4.2
 
 dev_dependencies:
   flutter_test:
@@ -55,3 +56,4 @@ flutter:
     - assets/manage_activities.png
     - assets/manage_rewards.png
     - assets/view_insights.png
+    - assets/active_ageing_centres.json
