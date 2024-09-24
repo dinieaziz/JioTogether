@@ -313,10 +313,6 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
       setState(() {
         _cards.removeWhere((card) => card.id == activityId);
       });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Activity deleted successfully')),
-      );
     } catch (error) {
       print("Error deleting activity: $error");
       ScaffoldMessenger.of(context).showSnackBar(
@@ -394,7 +390,8 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                             });
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text("${card.name} deleted"),
+                                content: Text(
+                                    "${jsonDecode(card.name)['en']} deleted successfully"),
                               ),
                             );
                           },
