@@ -272,8 +272,9 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
                             return null;
                           },
                           hintText: '*Message',
-                          maxLength: 120,
+                          maxLength: 20000,
                           maxLines: 10,
+                          hideCounterText: false,
                         ),
                         const SizedBox(height: 8),
 
@@ -299,6 +300,7 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
                             ),
                           ),
                         ),
+                        const SizedBox(height: 48),
                       ],
                     ),
                   ),

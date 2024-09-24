@@ -15,6 +15,7 @@ class TextInput extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final TextInputAction? textInputAction;
   final bool? enabled;
+  final bool hideCounterText;
 
   const TextInput({
     super.key,
@@ -32,6 +33,7 @@ class TextInput extends StatelessWidget {
     this.obscureText = false,
     this.maxLength,
     this.keyboardType = TextInputType.text,
+    this.hideCounterText = true,
   });
 
   @override
@@ -56,8 +58,7 @@ class TextInput extends StatelessWidget {
         maxLength: maxLength,
         keyboardType: maxLines == 1 ? keyboardType : TextInputType.multiline,
         decoration: InputDecoration(
-          counterText: '',
-          counterStyle: const TextStyle(fontSize: 0),
+          counterStyle: hideCounterText ? const TextStyle(fontSize: 0) : null,
           hintStyle: Theme.of(context)
               .textTheme
               .bodyMedium
