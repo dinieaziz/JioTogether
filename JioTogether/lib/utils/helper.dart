@@ -19,7 +19,7 @@ Future<void> removePref() async {
 
 Future<ClientChannel> createLocalAuthChannel() async {
   return ClientChannel(
-    '127.0.0.1', 
+    '127.0.0.1',
     port: 5000,
     options: const ChannelOptions(
       credentials: ChannelCredentials.insecure(),
@@ -29,27 +29,27 @@ Future<ClientChannel> createLocalAuthChannel() async {
 
 Future<ClientChannel> createLocalUserChannel() async {
   return ClientChannel(
-    '127.0.0.1', 
-    port: 5001, 
+    '127.0.0.1',
+    port: 5001,
     options: const ChannelOptions(
-      credentials: ChannelCredentials.insecure(), 
+      credentials: ChannelCredentials.insecure(),
     ),
   );
 }
 
 Future<ClientChannel> createLocalActivityChannel() async {
   return ClientChannel(
-    '127.0.0.1', 
-    port: 5002, 
+    '127.0.0.1',
+    port: 5002,
     options: const ChannelOptions(
-      credentials: ChannelCredentials.insecure(), 
+      credentials: ChannelCredentials.insecure(),
     ),
   );
 }
 
 Future<ClientChannel> createUserChannel() async {
   return ClientChannel(
-    'user-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    'user-service-sit.apps.innovate.sg-cna.com',
     port: 443,
     options: ChannelOptions(
       credentials: ChannelCredentials.secure(
@@ -64,7 +64,7 @@ Future<ClientChannel> createUserChannel() async {
 
 Future<ClientChannel> createActivityChannel() async {
   return ClientChannel(
-    'activity-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    'activity-service-sit.apps.innovate.sg-cna.com',
     port: 443,
     options: ChannelOptions(
       credentials: ChannelCredentials.secure(
@@ -79,7 +79,7 @@ Future<ClientChannel> createActivityChannel() async {
 
 Future<ClientChannel> createAuthChannel() async {
   return ClientChannel(
-    'authentication-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    'authentication-service-sit.apps.innovate.sg-cna.com',
     port: 443,
     options: ChannelOptions(
       credentials: ChannelCredentials.secure(
@@ -94,7 +94,7 @@ Future<ClientChannel> createAuthChannel() async {
 
 Future<ClientChannel> createRewardChannel() async {
   return ClientChannel(
-    'points-rewards-service-sit.apps.hackathon.cnasg.dellcsc.com',
+    'points-rewards-service-sit.apps.innovate.sg-cna.com',
     port: 443,
     options: ChannelOptions(
       credentials: ChannelCredentials.secure(
