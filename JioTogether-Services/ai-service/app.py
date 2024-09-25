@@ -186,8 +186,8 @@ def get_insights():
     
     """ Get database records """
     # Get Activity Records associated with the organisation
-    list_activities = list(db.Activity.find({}))
-    # list_activities = list(db.Activity.find({'organiserid': org_id})) # Filter activities by organiser ID
+    # list_activities = list(db.Activity.find({}))
+    list_activities = list(db.Activity.find({'organiserid': org_id})) # Filter activities by organiser ID
     list_activity_id = [str(activity["_id"]) for activity in list_activities]
 
     # Get all associated user_activity records

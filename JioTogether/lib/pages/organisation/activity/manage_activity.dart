@@ -215,9 +215,11 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
 
     List<ActivityCard> cards = [];
 
+    final organiserId = await getUserId();
+
     try {
       // Call the gRPC method to get activities from MongoDB
-      final allActivities = await activityService.findAllActivities();
+      final allActivities = await activityService.findAllActivities(organiserid: organiserId);
 
       final activitiesList = allActivities.activities;
 
