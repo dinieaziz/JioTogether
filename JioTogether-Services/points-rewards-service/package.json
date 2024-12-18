@@ -15,7 +15,7 @@
     "@grpc/reflection": "^1.0.4",
     "express": "^4.18.3",
     "mongodb": "^6.8.0",
-    "mongoose": "^8.6.1",
+    "mongoose": "^8.8.3",
     "sequelize": "^6.37.1",
     "uuid": "^9.0.1",
     "crypto": "^1.0.1"
