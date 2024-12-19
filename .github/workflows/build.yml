@@ -45,17 +45,17 @@ jobs:
         with:
           filters: |
             activity_service:
-              - 'activity-service/**'
+              - './JioTogether-Services/activity-service/**'
             ai_service:
-              - 'ai-service/**'
+              - './JioTogether-Services/ai-service/**'
             authentication_service:
-              - 'authentication-service/**'
+              - './JioTogether-Services/authentication-service/**'
             broadcast_service:
-              - 'broadcast-service/**'
+              - './JioTogether-Services/broadcast-service/**'
             points_rewards_service:
-              - 'points-rewards-service/**'
+              - './JioTogether-Services/points-rewards-service/**'
             user_service:
-              - 'user-service/**'
+              - './JioTogether-Services/user-service/**'
 
       - name: Activity Service
         if: steps.filter.outputs.activity_service == 'true'
