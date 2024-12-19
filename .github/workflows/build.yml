@@ -1,25 +1,88 @@
-name: Harbor CI/CD
+# name: Harbor CI/CD
+# on:
+#   push:
+#     paths:
+#       - 'JioTogether-Services/**'
+
+# jobs:
+#   build-and-push-images:
+#     runs-on: ubuntu-latest
+#     steps:
+#       # Continuous Integration (CI) job to build and push Docker images to Harbor
+#       - name: Login to Harbor
+#         uses: docker/login-action@v1
+#         with:
+#           registry: ${{ secrets.REGISTRY_SERVER }}
+#           username: ${{ secrets.REGISTRY_USERNAME  }}
+#           password: ${{ secrets.REGISTRY_PASSWORD }}
+
+#       - name: Checkout code
+#         uses: actions/checkout@v2
+      
+#       - name: Run Docker build script
+#         run: |
+#           chmod +x ./JioTogether-Services/build.sh
+#           ./JioTogether-Services/build.sh
+
+name: Deploy to GKE
+
 on:
   push:
-    paths:
-      - 'JioTogether-Services/**'
+    branches:
+      - main
 
 jobs:
-  build-and-push-images:
-    runs-on: ubuntu-latest
-    steps:
-      # Continuous Integration (CI) job to build and push Docker images to Harbor
-      - name: Login to Harbor
-        uses: docker/login-action@v1
-        with:
-          registry: ${{ secrets.REGISTRY_SERVER }}
-          username: ${{ secrets.REGISTRY_USERNAME  }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
+  changes:
+    runs-on: self-hosted
 
-      - name: Checkout code
-        uses: actions/checkout@v2
-      
-      - name: Run Docker build script
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Filter Changed Paths
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            activity_service:
+              - 'activity-service/**'
+            ai_service:
+              - 'ai-service/**'
+            authentication_service:
+              - 'authentication-service/**'
+            broadcast_service:
+              - 'broadcast-service/**'
+            points_rewards_service:
+              - 'points-rewards-service/**'
+            user_service:
+              - 'user-service/**'
+
+      - name: Activity Service
+        if: steps.filter.outputs.activity_service == 'true'
         run: |
-          chmod +x ./JioTogether-Services/build.sh
-          ./JioTogether-Services/build.sh
+          echo "Running Activity Service"
+
+      - name: AI Service
+        if: steps.filter.outputs.ai_service == 'true'
+        run: |
+          echo "Running AI Service"
+
+      - name: Authentication Service
+        if: steps.filter.outputs.authentication_service == 'true'
+        run: |
+          echo "Running Authentication Service"
+
+      - name: Broadcast Service
+        if: steps.filter.outputs.broadcast_service == 'true'
+        run: |
+          echo "Running Broadcast Service"
+
+      - name: Points & Rewards Service
+        if: steps.filter.outputs.points_rewards_service == 'true'
+        run: |
+          echo "Running Points & Rewards Service"
+
+      - name: User Service
+        if: steps.filter.outputs.user_service == 'true'
+        run: |
+          echo "Running User Service"
