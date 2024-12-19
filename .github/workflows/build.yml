@@ -109,3 +109,14 @@ jobs:
           docker build -t ${{ env.GAR_LOCATION }}/user-service:latest .
           docker push ${{ env.GAR_LOCATION }}/user-service:latest
         working-directory: JioTogether-Services/user-service/
+
+  cleanup:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Print File Contents
+      run: |
+        cat buddha.txt
