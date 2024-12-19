@@ -32,57 +32,62 @@ on:
       - main
 
 jobs:
-  changes:
+  activity-service:
     runs-on: ubuntu-latest
-
+    if: ${{ contains(github.event.head_commit.message, './JioTogether-Services/activity-service') }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v3
-
-      - name: Filter Changed Paths
-        id: filter
-        uses: dorny/paths-filter@v3
-        with:
-          filters: |
-            activity_service:
-              - './JioTogether-Services/activity-service/**'
-            ai_service:
-              - './JioTogether-Services/ai-service/**'
-            authentication_service:
-              - './JioTogether-Services/authentication-service/**'
-            broadcast_service:
-              - './JioTogether-Services/broadcast-service/**'
-            points_rewards_service:
-              - './JioTogether-Services/points-rewards-service/**'
-            user_service:
-              - './JioTogether-Services/user-service/**'
-
-      - name: Activity Service
-        if: steps.filter.outputs.activity_service == 'true'
+      - name: Run Activity Service
         run: |
           echo "Running Activity Service"
 
-      - name: AI Service
-        if: steps.filter.outputs.ai_service == 'true'
+  ai-service:
+    runs-on: ubuntu-latest
+    if: ${{ contains(github.event.head_commit.message, './JioTogether-Services/ai-service') }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Run AI Service
         run: |
           echo "Running AI Service"
 
-      - name: Authentication Service
-        if: steps.filter.outputs.authentication_service == 'true'
+  authentication-service:
+    runs-on: ubuntu-latest
+    if: ${{ contains(github.event.head_commit.message, './JioTogether-Services/authentication-service') }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Run Authentication Service
         run: |
           echo "Running Authentication Service"
 
-      - name: Broadcast Service
-        if: steps.filter.outputs.broadcast_service == 'true'
+  broadcast-service:
+    runs-on: ubuntu-latest
+    if: ${{ contains(github.event.head_commit.message, './JioTogether-Services/broadcast-service') }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Run Broadcast Service
         run: |
           echo "Running Broadcast Service"
 
-      - name: Points & Rewards Service
-        if: steps.filter.outputs.points_rewards_service == 'true'
+  points-rewards-service:
+    runs-on: ubuntu-latest
+    if: ${{ contains(github.event.head_commit.message, './JioTogether-Services/points-rewards-service') }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Run Points & Rewards Service
         run: |
           echo "Running Points & Rewards Service"
 
-      - name: User Service
-        if: steps.filter.outputs.user_service == 'true'
+  user-service:
+    runs-on: ubuntu-latest
+    if: ${{ contains(github.event.head_commit.message, './JioTogether-Services/user-service') }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Run User Service
         run: |
           echo "Running User Service"
