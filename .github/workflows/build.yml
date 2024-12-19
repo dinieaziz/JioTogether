@@ -31,6 +31,11 @@ on:
     branches:
       - main
 
+env:
+  PROJECT_ID: jiotogether
+  REGION: asia-southeast1
+  GAR_LOCATION: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/
+
 jobs:
   changes:
     runs-on: ubuntu-latest
@@ -38,6 +43,21 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v3
+
+      - id: "auth"
+        uses: "google-github-actions/auth@v1"
+        with:
+          credentials_json: "${{ secrets.GSERVICE_ACCOUNT_KEY }}"
+
+      - name: "Set up Cloud SDK"
+        uses: "google-github-actions/setup-gcloud@v1"
+
+      - name: "Use gcloud CLI"
+        run: "gcloud info"
+
+      - name: "Docker auth"
+        run: |-
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
 
       - name: Filter Changed Paths
         id: filter
@@ -86,3 +106,6 @@ jobs:
         if: steps.filter.outputs.user_service == 'true'
         run: |
           echo "Running User Service"
+          docker build . --tag latest
+          docker push ${{ env.GAR_LOCATION }}
+        working-directory: JioTogether-Services/user-service/
