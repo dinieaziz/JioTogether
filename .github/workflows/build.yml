@@ -37,7 +37,7 @@ env:
   GAR_LOCATION: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/
 
 jobs:
-  changes:
+  build-push-artifact:
     runs-on: ubuntu-latest
 
     steps:
