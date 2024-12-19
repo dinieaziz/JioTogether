@@ -104,9 +104,10 @@ jobs:
 
       - name: User Service
         if: steps.filter.outputs.user_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/user-service/
         run: |
           echo "Running User Service"
-          docker build -t ${{ env.GAR_LOCATION }}/user-service:latest .
+          cat ./.github/workflows/buddha.txt
+          docker build -t ${{ env.GAR_LOCATION }}/user-service:latest $build_folder
           docker push ${{ env.GAR_LOCATION }}/user-service:latest
-          cat ../../.github/workflows/buddha.txt
-        working-directory: JioTogether-Services/user-service/
