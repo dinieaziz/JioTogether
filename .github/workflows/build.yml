@@ -106,6 +106,6 @@ jobs:
         if: steps.filter.outputs.user_service == 'true'
         run: |
           echo "Running User Service"
-          docker build . --tag latest
-          docker push ${{ env.GAR_LOCATION }}
+          docker build -t ${{ env.GAR_LOCATION }}/user-service:latest .
+          docker push ${{ env.GAR_LOCATION }}/user-service:latest
         working-directory: JioTogether-Services/user-service/
