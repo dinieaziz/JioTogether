@@ -1,0 +1,534 @@
+basePath: /api/v1
+definitions:
+  httputil.HTTPError:
+    properties:
+      code:
+        example: 400
+        type: integer
+      message:
+        example: status bad request
+        type: string
+    type: object
+  models.Activity:
+    properties:
+      description:
+        type: string
+      duration:
+        type: string
+      end_date:
+        type: string
+      end_time:
+        type: string
+      location_line1:
+        type: string
+      location_line2:
+        type: string
+      location_name:
+        type: string
+      location_postal:
+        type: string
+      media:
+        items:
+          type: integer
+        type: array
+      name:
+        type: string
+      no_participants:
+        type: integer
+      no_volunteers:
+        type: integer
+      organiser_id:
+        type: string
+      start_date:
+        type: string
+      start_time:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+    required:
+    - description
+    - duration
+    - end_date
+    - end_time
+    - location_line1
+    - location_line2
+    - location_name
+    - location_postal
+    - media
+    - name
+    - no_participants
+    - no_volunteers
+    - organiser_id
+    - start_date
+    - start_time
+    - tags
+    type: object
+  models.UserActivity:
+    properties:
+      activity_id:
+        type: string
+      datetime:
+        type: integer
+      rating:
+        type: integer
+      status:
+        type: integer
+      user_id:
+        type: string
+    required:
+    - activity_id
+    - datetime
+    - rating
+    - status
+    - user_id
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: localhost:5002
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a sample server celler server.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Swagger Example API
+  version: "1.0"
+paths:
+  /activity:
+    delete:
+      consumes:
+      - application/json
+      description: Delete activity from the database
+      parameters:
+      - description: object_id
+        example: '""'
+        in: query
+        name: object_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Activity'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete activity
+      tags:
+      - activity
+    get:
+      consumes:
+      - application/json
+      description: Get activities based on dynamic filtering
+      parameters:
+      - description: organiser_id
+        example: '""'
+        in: query
+        name: organiser_id
+        type: string
+      - description: name
+        example: '""'
+        in: query
+        name: name
+        type: string
+      - description: no_participants
+        example: '""'
+        in: query
+        name: no_participants
+        type: string
+      - description: no_volunteers
+        example: '""'
+        in: query
+        name: no_volunteers
+        type: string
+      - description: start_date
+        example: '""'
+        in: query
+        name: start_date
+        type: string
+      - description: end_date
+        example: '""'
+        in: query
+        name: end_date
+        type: string
+      - description: start_time
+        example: '""'
+        in: query
+        name: start_time
+        type: string
+      - description: end_time
+        example: '""'
+        in: query
+        name: end_time
+        type: string
+      - description: location_name
+        example: '""'
+        in: query
+        name: location_name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Activity'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get activity/activities
+      tags:
+      - activity
+    post:
+      consumes:
+      - application/json
+      description: Add activity to the database
+      parameters:
+      - description: Activity to upload
+        in: body
+        name: activity
+        required: true
+        schema:
+          $ref: '#/definitions/models.Activity'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Activity'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Add activity
+      tags:
+      - activity
+    put:
+      consumes:
+      - application/json
+      description: Update activity in the database
+      parameters:
+      - description: organiser_id
+        example: '""'
+        in: query
+        name: organiser_id
+        type: string
+      - description: name
+        example: '""'
+        in: query
+        name: name
+        type: string
+      - description: description
+        example: '""'
+        in: query
+        name: description
+        type: string
+      - description: noparticipants
+        example: '""'
+        in: query
+        name: no_participants
+        type: string
+      - description: no_volunteers
+        example: '""'
+        in: query
+        name: no_volunteers
+        type: string
+      - description: start_date
+        example: '""'
+        in: query
+        name: start_date
+        type: string
+      - description: end_date
+        example: '""'
+        in: query
+        name: end_date
+        type: string
+      - description: start_time
+        example: '""'
+        in: query
+        name: start_time
+        type: string
+      - description: end_time
+        example: '""'
+        in: query
+        name: end_time
+        type: string
+      - description: duration
+        example: '""'
+        in: query
+        name: duration
+        type: string
+      - description: location_name
+        example: '""'
+        in: query
+        name: location_name
+        type: string
+      - description: location_line1
+        example: '""'
+        in: query
+        name: location_line1
+        type: string
+      - description: location_line2
+        example: '""'
+        in: query
+        name: location_line2
+        type: string
+      - description: location_postal
+        example: '""'
+        in: query
+        name: location_postal
+        type: string
+      - description: media
+        example: '""'
+        in: query
+        name: media
+        type: string
+      - description: tags
+        example: '""'
+        in: query
+        name: tags
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Activity'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update activity
+      tags:
+      - activity
+  /user-activity:
+    delete:
+      consumes:
+      - application/json
+      description: Delete user activity from the database
+      parameters:
+      - description: object_id
+        example: '""'
+        in: query
+        name: object_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.UserActivity'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete user activity
+      tags:
+      - user-activity
+    get:
+      consumes:
+      - application/json
+      description: Get user activities based on dynamic filtering
+      parameters:
+      - description: user_id
+        example: '""'
+        in: query
+        name: user_id
+        type: string
+      - description: activity_id
+        example: '""'
+        in: query
+        name: activity_id
+        type: string
+      - description: datetime
+        example: '""'
+        in: query
+        name: datetime
+        type: string
+      - description: status
+        example: '""'
+        in: query
+        name: status
+        type: string
+      - description: rating
+        example: '""'
+        in: query
+        name: rating
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.UserActivity'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get user activity/activities
+      tags:
+      - user-activity
+    post:
+      consumes:
+      - application/json
+      description: Add user-activity to the database
+      parameters:
+      - description: Activity to upload
+        in: body
+        name: activity
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserActivity'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.UserActivity'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Add user-activity
+      tags:
+      - user-activity
+    put:
+      consumes:
+      - application/json
+      description: Get user-activity in the database
+      parameters:
+      - description: user_id
+        example: '""'
+        in: query
+        name: user_id
+        type: string
+      - description: activity_id
+        example: '""'
+        in: query
+        name: activity_id
+        type: string
+      - description: datetime
+        example: '""'
+        in: query
+        name: datetime
+        type: string
+      - description: status
+        example: '""'
+        in: query
+        name: status
+        type: string
+      - description: rating
+        example: '""'
+        in: query
+        name: rating
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.UserActivity'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update user-activity
+      tags:
+      - user-activity
+securityDefinitions:
+  BasicAuth:
+    type: basic
+swagger: "2.0"
