@@ -8,9 +8,9 @@
 
 ## Repository Structure
 ```
-activity-service/ (code for activity CRUD)
+activity-service/ (code for activity and user activity CRUD)
 
-points-rewards-service/ (code for useractivity CRUD)
+points-rewards-service/ (code for reward and user reward CRUD)
 
 README.md (this file)
 ```
@@ -37,7 +37,7 @@ and add
 export PATH=$(go env GOPATH)/bin:$PATH
 ```
 
-4. Ensure services docs are updated
+4. Ensure services' docs are updated then run the service locally
 ```
 cd <service_folder>
 swag init
@@ -45,6 +45,6 @@ go run .
 ```
 
 5. Head to swagger documentations for testing!
-- activity-service [http://localhost:5002/swagger/index.html](http://localhost:5002/swagger/index.html)
-- point-reward-service [http://localhost:5003/swagger/index.html](http://localhost:5003/swagger/index.html)
+- activity-service: [http://localhost:5002/swagger/index.html](http://localhost:5002/swagger/index.html)
+- point-reward-service: [http://localhost:5003/swagger/index.html](http://localhost:5003/swagger/index.html)
 
