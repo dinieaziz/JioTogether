@@ -7,6 +7,13 @@
 ## Overview
 
 ## Repository Structure
+```
+activity-service/ (code for activity CRUD)
+
+points-rewards-service/ (code for useractivity CRUD)
+
+README.md (this file)
+```
 
 ## Getting Started
 1. Install GO
