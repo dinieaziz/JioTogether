@@ -11,7 +11,7 @@ import (
 // @Accept       json
 // @Produce      json
 // @Param        activity body 	models.UserActivity true  "Activity to upload"
-// @Success      200  {object}  models.UserActivity
+// @Success      200  {object}  models.UserActivity  "User activity created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
@@ -51,7 +51,7 @@ func (c *Controller) FindUserActivity(ctx *gin.Context) {
 // @Param 		 datetime query string false "datetime" example("")
 // @Param 		 status query string false "status" example("")
 // @Param 		 rating query string false "rating" example("")
-// @Success      200  {array}   models.UserActivity
+// @Success      200  {object}  models.UserActivity  "User activity updated successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
@@ -67,7 +67,7 @@ func (c *Controller) UpdateUserActivity(ctx *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Param 		 object_id query string false "object_id" example("")
-// @Success      200  {array}   models.UserActivity
+// @Success      200  {object}  models.UserActivity  "User activity deleted successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError

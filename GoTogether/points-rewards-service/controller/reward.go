@@ -1,0 +1,77 @@
+package controller
+
+import (
+	"github.com/gin-gonic/gin"
+)
+
+// CreateReward godoc
+// @Summary      Add reward
+// @Description  Add reward to the database
+// @Tags         reward
+// @Accept       json
+// @Produce      json
+// @Param        reward body 	models.Reward true  "Reward to upload"
+// @Success      200  {object}  models.Reward       "Reward created successfully"
+// @Failure      400  {object}  httputil.HTTPError
+// @Failure      404  {object}  httputil.HTTPError
+// @Failure      500  {object}  httputil.HTTPError
+// @Router       /reward [post]
+func (c *Controller) CreateReward(ctx *gin.Context) {
+
+}
+
+// FindReward godoc
+// @Summary      Get reward/rewards
+// @Description  Get rewards based on dynamic filtering
+// @Tags         reward
+// @Accept       json
+// @Produce      json
+// @Param 		 name query string false "name" example("")
+// @Param 		 description query string false "description" example("")
+// @Param 		 quantity query string false "quantity" example("")
+// @Param 		 available_quantity query string false "available_quantity" example("")
+// @Param 		 points query string false "points" example("")
+// @Success      200  {array}   models.Reward
+// @Failure      400  {object}  httputil.HTTPError
+// @Failure      404  {object}  httputil.HTTPError
+// @Failure      500  {object}  httputil.HTTPError
+// @Router       /reward [get]
+func (c *Controller) FindReward(ctx *gin.Context) {
+
+}
+
+// UpdateReward godoc
+// @Summary      Update reward
+// @Description  Update reward in the database
+// @Tags         reward
+// @Accept       json
+// @Produce      json
+// @Param 		 name query string false "name" example("")
+// @Param 		 description query string false "description" example("")
+// @Param 		 quantity query string false "quantity" example("")
+// @Param 		 available_quantity query string false "available_quantity" example("")
+// @Param 		 points query string false "points" example("")
+// @Success      200  {object}  models.Reward       "Reward updated successfully"
+// @Failure      400  {object}  httputil.HTTPError
+// @Failure      404  {object}  httputil.HTTPError
+// @Failure      500  {object}  httputil.HTTPError
+// @Router       /reward [put]
+func (c *Controller) UpdateReward(ctx *gin.Context) {
+
+}
+
+// DeleteReward godoc
+// @Summary      Delete reward
+// @Description  Delete reward from the database
+// @Tags         reward
+// @Accept       json
+// @Produce      json
+// @Param 		 object_id query string false "object_id" example("")
+// @Success      200  {object}  models.Reward       "Reward deleted successfully"
+// @Failure      400  {object}  httputil.HTTPError
+// @Failure      404  {object}  httputil.HTTPError
+// @Failure      500  {object}  httputil.HTTPError
+// @Router       /reward [delete]
+func (c *Controller) DeleteReward(ctx *gin.Context) {
+
+}

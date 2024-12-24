@@ -46,8 +46,8 @@ func main() {
 		}
 		userActivity := v1.Group("/user-activity")
 		{
-			userActivity.POST("", c.CreateActivity)
-			userActivity.GET("", c.FindActivity)
+			userActivity.POST("", c.CreateUserActivity)
+			userActivity.GET("", c.FindUserActivity)
 			userActivity.PUT("", c.UpdateUserActivity)
 			userActivity.DELETE("", c.DeleteUserActivity)
 		}
