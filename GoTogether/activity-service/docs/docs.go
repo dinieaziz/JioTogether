@@ -260,12 +260,9 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK",
+                        "description": "Activity updated successfully",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.Activity"
-                            }
+                            "$ref": "#/definitions/models.Activity"
                         }
                     },
                     "400": {
@@ -313,7 +310,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK",
+                        "description": "Activity created successfully",
                         "schema": {
                             "$ref": "#/definitions/models.Activity"
                         }
@@ -361,12 +358,9 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK",
+                        "description": "Activity deleted successfully",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.Activity"
-                            }
+                            "$ref": "#/definitions/models.Activity"
                         }
                     },
                     "400": {
@@ -521,12 +515,9 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK",
+                        "description": "User activity updated successfully",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.UserActivity"
-                            }
+                            "$ref": "#/definitions/models.UserActivity"
                         }
                     },
                     "400": {
@@ -574,7 +565,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK",
+                        "description": "User activity created successfully",
                         "schema": {
                             "$ref": "#/definitions/models.UserActivity"
                         }
@@ -622,12 +613,9 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "OK",
+                        "description": "User activity deleted successfully",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.UserActivity"
-                            }
+                            "$ref": "#/definitions/models.UserActivity"
                         }
                     },
                     "400": {

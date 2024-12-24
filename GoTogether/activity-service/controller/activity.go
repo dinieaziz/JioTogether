@@ -11,7 +11,7 @@ import (
 // @Accept       json
 // @Produce      json
 // @Param        activity body 	models.Activity true  "Activity to upload"
-// @Success      200  {object}  models.Activity
+// @Success      200  {object}  models.Activity     "Activity created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
@@ -66,7 +66,7 @@ func (c *Controller) FindActivity(ctx *gin.Context) {
 // @Param 		 location_postal query string false "location_postal" example("")
 // @Param 		 media query string false "media" example("")
 // @Param 		 tags query string false "tags" example("")
-// @Success      200  {array}   models.Activity
+// @Success      200  {object}  models.Activity     "Activity updated successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
@@ -82,7 +82,7 @@ func (c *Controller) UpdateActivity(ctx *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Param 		 object_id query string false "object_id" example("")
-// @Success      200  {array}   models.Activity
+// @Success      200  {object}   models.Activity     "Activity deleted successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError

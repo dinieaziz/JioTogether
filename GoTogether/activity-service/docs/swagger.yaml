@@ -116,11 +116,9 @@ paths:
       - application/json
       responses:
         "200":
-          description: OK
+          description: Activity deleted successfully
           schema:
-            items:
-              $ref: '#/definitions/models.Activity'
-            type: array
+            $ref: '#/definitions/models.Activity'
         "400":
           description: Bad Request
           schema:
@@ -225,7 +223,7 @@ paths:
       - application/json
       responses:
         "200":
-          description: OK
+          description: Activity created successfully
           schema:
             $ref: '#/definitions/models.Activity'
         "400":
@@ -332,11 +330,9 @@ paths:
       - application/json
       responses:
         "200":
-          description: OK
+          description: Activity updated successfully
           schema:
-            items:
-              $ref: '#/definitions/models.Activity'
-            type: array
+            $ref: '#/definitions/models.Activity'
         "400":
           description: Bad Request
           schema:
@@ -367,11 +363,9 @@ paths:
       - application/json
       responses:
         "200":
-          description: OK
+          description: User activity deleted successfully
           schema:
-            items:
-              $ref: '#/definitions/models.UserActivity'
-            type: array
+            $ref: '#/definitions/models.UserActivity'
         "400":
           description: Bad Request
           schema:
@@ -456,7 +450,7 @@ paths:
       - application/json
       responses:
         "200":
-          description: OK
+          description: User activity created successfully
           schema:
             $ref: '#/definitions/models.UserActivity'
         "400":
@@ -508,11 +502,9 @@ paths:
       - application/json
       responses:
         "200":
-          description: OK
+          description: User activity updated successfully
           schema:
-            items:
-              $ref: '#/definitions/models.UserActivity'
-            type: array
+            $ref: '#/definitions/models.UserActivity'
         "400":
           description: Bad Request
           schema:
