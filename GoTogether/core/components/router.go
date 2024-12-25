@@ -29,7 +29,7 @@ func CreateRoutes(r *gin.Engine) {
 			userActivityApi.PUT("", userActivityController.UpdateUserActivity)
 			userActivityApi.DELETE("", userActivityController.DeleteUserActivity)
 		}
-		rewardApi := v1.Group("/points")
+		rewardApi := v1.Group("/reward")
 		{
 			rewardController := reward.NewRewardController()
 
