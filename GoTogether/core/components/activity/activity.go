@@ -13,8 +13,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-type ActivityController struct{
-
+type ActivityController struct {
 }
 
 func NewActivityController() *ActivityController {
@@ -41,7 +40,7 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Extract database and collection names from context
+	// Get database and collection names from context
 	database_name, _ := ctx.Get("database_name")
 	activity_collection, _ := ctx.Get("activity_collection")
 	db := client.Database(database_name.(string))
@@ -120,7 +119,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Extract database and collection names from context
+	// Get database and collection names from context
 	databaseName, _ := ctx.Get("database_name")
 	activityCollection, _ := ctx.Get("activity_collection")
 	db := client.Database(databaseName.(string))
@@ -129,7 +128,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	// Build dynamic filter for MongoDB query
 	filter := bson.M{}
 
-	// Extract query parameters from incoming JSON request
+	// Get query parameters from incoming JSON request
 	organiserID := ctx.DefaultQuery("organiser_id", "")
 	name := ctx.DefaultQuery("name", "")
 	noParticipants := ctx.DefaultQuery("no_participants", "")
@@ -139,8 +138,6 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	startTime := ctx.DefaultQuery("start_time", "")
 	endTime := ctx.DefaultQuery("end_time", "")
 	locationName := ctx.DefaultQuery("location_name", "")
-
-	fmt.Println("location_name: ", locationName)
 
 	// Add conditions to the filter based on provided query params
 	if organiserID != "" {
@@ -170,8 +167,6 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	if locationName != "" {
 		filter["locationname"] = bson.M{"$regex": locationName, "$options": "i"} // Case-insensitive search
 	}
-
-	fmt.Println("filter: ", filter)
 
 	// // Define options for pagination if needed. Eg: limit to 10 results and skip 0
 	// limit := ctx.DefaultQuery("limit", "10")
@@ -229,29 +224,115 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 // @Tags         activity
 // @Accept       json
 // @Produce      json
-// @Param 		 organiser_id query string false "organiser_id" example("")
-// @Param 		 name query string false "name" example("")
-// @Param 		 description query string false "description" example("")
-// @Param 		 no_participants query string false "noparticipants" example("")
-// @Param 		 no_volunteers query string false "no_volunteers" example("")
-// @Param 		 start_date query string false "start_date" example("")
-// @Param 		 end_date query string false "end_date" example("")
-// @Param 		 start_time query string false "start_time" example("")
-// @Param 		 end_time query string false "end_time" example("")
-// @Param 		 duration query string false "duration" example("")
-// @Param 		 location_name query string false "location_name" example("")
-// @Param 		 location_line1 query string false "location_line1" example("")
-// @Param 		 location_line2 query string false "location_line2" example("")
-// @Param 		 location_postal query string false "location_postal" example("")
-// @Param 		 media query string false "media" example("")
-// @Param 		 tags query string false "tags" example("")
-// @Success      200  {object}  models.Activity     "Activity updated successfully"
+// @Param        activity  body  models.UpdateActivity true "Activity data to update"
+// @Success      200  {object}  models.UpdateActivity     "Activity updated successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [put]
 func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
+	// Get MongoDB client from context
+	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
+	if !ok {
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Mongo client"})
+		return
+	}
 
+	// Get database and collection names from context
+	databaseName, _ := ctx.Get("database_name")
+	activityCollection, _ := ctx.Get("activity_collection")
+	db := client.Database(databaseName.(string))
+	collection := db.Collection(activityCollection.(string))
+
+	// Declare an Activity model to hold the incoming JSON payload
+	var activity models.UpdateActivity
+
+	// Bind JSON body to the Activity struct
+	if err := ctx.ShouldBindJSON(&activity); err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input, please check the data"})
+		return
+	}
+
+	// Convert object_id from string to ObjectID
+	objectID, err := primitive.ObjectIDFromHex(activity.ObjectID)
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectID format"})
+		return
+	}
+
+	// Prepare update data using a map to only include provided fields
+	updateData := bson.M{}
+	if activity.OrganiserID != "" {
+		updateData["organiserid"] = activity.OrganiserID
+	}
+	if activity.Name != "" {
+		updateData["name"] = activity.Name
+	}
+	if activity.Description != "" {
+		updateData["description"] = activity.Description
+	}
+	if activity.NoParticipants != nil && *activity.NoParticipants > 0 {
+		updateData["noparticipants"] = activity.NoParticipants
+	}
+	if activity.NoVolunteers != nil && *activity.NoVolunteers > 0 {
+		updateData["novolunteers"] = activity.NoVolunteers
+	}
+	if activity.StartDate != "" {
+		updateData["startdate"] = activity.StartDate
+	}
+	if activity.EndDate != "" {
+		updateData["enddate"] = activity.EndDate
+	}
+	if activity.StartTime != "" {
+		updateData["starttime"] = activity.StartTime
+	}
+	if activity.EndTime != "" {
+		updateData["endtime"] = activity.EndTime
+	}
+	if activity.Duration != "" {
+		updateData["duration"] = activity.Duration
+	}
+	if activity.LocationName != "" {
+		updateData["locationname"] = activity.LocationName
+	}
+	if activity.LocationLine1 != "" {
+		updateData["locationline1"] = activity.LocationLine1
+	}
+	if activity.LocationLine2 != "" {
+		updateData["locationline2"] = activity.LocationLine2
+	}
+	if activity.LocationPostal != "" {
+		updateData["locationpostal"] = activity.LocationPostal
+	}
+	if len(activity.Media) > 0 {
+		updateData["media"] = activity.Media
+	}
+	if len(activity.Tags) > 0 {
+		updateData["tags"] = activity.Tags
+	}
+
+	// Get objectID from incoming JSON request and filter based on it
+	filter := bson.M{
+		"_id": objectID,
+	}
+
+	// Perform update
+	updateResult, err := collection.UpdateOne(context.TODO(), filter, bson.M{
+		"$set": updateData,
+	})
+	if err != nil {
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Check if document was modified
+	if updateResult.MatchedCount == 0 {
+		ctx.JSON(http.StatusNotFound, gin.H{"message": "Activity not found"})
+		return
+	}
+
+	// Respond with success message
+	ctx.JSON(http.StatusOK, gin.H{"message": "Activity updated successfully"})
 }
 
 // DeleteActivity godoc
@@ -267,19 +348,59 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [delete]
 func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
+	// Get MongoDB client from context
+	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
+	if !ok {
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Mongo client"})
+		return
+	}
 
-}
+	// Extract the database and collection names from context
+	databaseName, _ := ctx.Get("database_name")
+	activityCollection, _ := ctx.Get("activity_collection")
+	db := client.Database(databaseName.(string))
+	collection := db.Collection(activityCollection.(string))
 
-func find(mongo_collection *mongo.Collection, filter primitive.M) (log []primitive.M) {
-	// Query the collection based on the filter
-	cursor, err := mongo_collection.Find(context.TODO(), filter)
+	// Get object_id from the query string
+	objectID := ctx.DefaultQuery("object_id", "")
+	if objectID == "" {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "object_id is required"})
+		return
+	}
+
+	// Convert object_id from string to ObjectID
+	objectIDHex, err := primitive.ObjectIDFromHex(objectID)
 	if err != nil {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
 		return
 	}
-	defer cursor.Close(context.TODO())
 
-	if err = cursor.All(context.TODO(), &log); err != nil {
+	// Check if activity exists before deleting it
+	filter := bson.M{"_id": objectIDHex}
+	result := collection.FindOne(context.TODO(), filter)
+	if result.Err() != nil {
+		// Activity not found
+		if result.Err() == mongo.ErrNoDocuments {
+			ctx.JSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+		} else {
+			ctx.JSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+		}
 		return
 	}
-	return log
+
+	// Perform delete
+	deleteResult, err := collection.DeleteOne(context.TODO(), filter)
+	if err != nil {
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete activity"})
+		return
+	}
+
+	// Check if document was deleted
+	if deleteResult.DeletedCount == 0 {
+		ctx.JSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+		return
+	}
+
+	// Respond with success message
+	ctx.JSON(http.StatusOK, gin.H{"message": "Activity deleted successfully"})
 }

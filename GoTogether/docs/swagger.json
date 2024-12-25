@@ -140,123 +140,20 @@
                 "summary": "Update activity",
                 "parameters": [
                     {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "organiser_id",
-                        "name": "organiser_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "name",
-                        "name": "name",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "description",
-                        "name": "description",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "noparticipants",
-                        "name": "no_participants",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "no_volunteers",
-                        "name": "no_volunteers",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "start_date",
-                        "name": "start_date",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "end_date",
-                        "name": "end_date",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "start_time",
-                        "name": "start_time",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "end_time",
-                        "name": "end_time",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "duration",
-                        "name": "duration",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "location_name",
-                        "name": "location_name",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "location_line1",
-                        "name": "location_line1",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "location_line2",
-                        "name": "location_line2",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "location_postal",
-                        "name": "location_postal",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "media",
-                        "name": "media",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "tags",
-                        "name": "tags",
-                        "in": "query"
+                        "description": "Activity data to update",
+                        "name": "activity",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.UpdateActivity"
+                        }
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "Activity updated successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.Activity"
+                            "$ref": "#/definitions/models.UpdateActivity"
                         }
                     },
                     "400": {
@@ -1273,6 +1170,71 @@
                 },
                 "quantity": {
                     "type": "integer"
+                }
+            }
+        },
+        "models.UpdateActivity": {
+            "type": "object",
+            "required": [
+                "object_id"
+            ],
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "duration": {
+                    "type": "string"
+                },
+                "end_date": {
+                    "type": "string"
+                },
+                "end_time": {
+                    "type": "string"
+                },
+                "location_line1": {
+                    "type": "string"
+                },
+                "location_line2": {
+                    "type": "string"
+                },
+                "location_name": {
+                    "type": "string"
+                },
+                "location_postal": {
+                    "type": "string"
+                },
+                "media": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "no_participants": {
+                    "type": "integer"
+                },
+                "no_volunteers": {
+                    "type": "integer"
+                },
+                "object_id": {
+                    "type": "string"
+                },
+                "organiser_id": {
+                    "type": "string"
+                },
+                "start_date": {
+                    "type": "string"
+                },
+                "start_time": {
+                    "type": "string"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
