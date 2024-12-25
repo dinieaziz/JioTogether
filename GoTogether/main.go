@@ -7,8 +7,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	controller "activity-service/controller"
-
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 
@@ -16,7 +14,9 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
-	_ "activity-service/docs"
+	_ "jiotogether/docs"
+
+	"jiotogether/core/components"
 )
 
 // Define database name, collection name and API keys
@@ -56,8 +56,6 @@ func main() {
 
 	r := gin.Default()
 
-	c := controller.NewController()
-
 	serverAPI := options.ServerAPI(options.ServerAPIVersion1)
 	opts := options.Client().ApplyURI(MONGODB_URL).SetServerAPIOptions(serverAPI)
 
@@ -83,37 +81,11 @@ func main() {
 	r.Use(MongoDBMiddleWare(client))
 	r.Use(DBConfigMiddleWare(appEnv))
 
-	v1 := r.Group("/api/v1")
-	{
-		activity := v1.Group("/activity")
-		{
-			activity.POST("", c.CreateActivity)
-			activity.GET("", c.FindActivity)
-			activity.PUT("", c.UpdateActivity)
-			activity.DELETE("", c.DeleteActivity)
-		}
-		userActivity := v1.Group("/user-activity")
-		{
-			userActivity.POST("", c.CreateUserActivity)
-			userActivity.GET("", c.FindUserActivity)
-			userActivity.PUT("", c.UpdateUserActivity)
-			userActivity.DELETE("", c.DeleteUserActivity)
-		}
-		reward := v1.Group("/points")
-		{
-			reward.POST("", c.CreateReward)
-			reward.GET("", c.FindReward)
-			reward.PUT("", c.UpdateReward)
-			reward.DELETE("", c.DeleteReward)
-		}
-		UserReward := v1.Group("/user-reward")
-		{
-			UserReward.POST("", c.CreateUserReward)
-			UserReward.GET("", c.FindUserReward)
-			UserReward.PUT("", c.UpdateUserReward)
-			UserReward.DELETE("", c.DeleteUserReward)
-		}
-	}
+
+	// Create routes
+	components.CreateRoutes(r)
+
+	// Swagger API documentation
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	r.Run(":5002")
 }

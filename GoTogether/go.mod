@@ -1,4 +1,4 @@
-module activity-service
+module jiotogether
 
 go 1.23.4
 

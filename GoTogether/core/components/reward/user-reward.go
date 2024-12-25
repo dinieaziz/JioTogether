@@ -1,8 +1,15 @@
-package controller
+package reward
 
 import (
 	"github.com/gin-gonic/gin"
 )
+
+type UserRewardController struct {
+}
+
+func NewUserRewardController() *UserRewardController {
+	return &UserRewardController{}
+}
 
 // CreateUserReward godoc
 // @Summary      Add user-reward
@@ -16,7 +23,7 @@ import (
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-reward [post]
-func (c *Controller) CreateUserReward(ctx *gin.Context) {
+func (c *UserRewardController) CreateUserReward(ctx *gin.Context) {
 
 }
 
@@ -37,7 +44,7 @@ func (c *Controller) CreateUserReward(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-reward [get]
-func (c *Controller) FindUserReward(ctx *gin.Context) {
+func (c *UserRewardController) FindUserReward(ctx *gin.Context) {
 
 }
 
@@ -58,7 +65,7 @@ func (c *Controller) FindUserReward(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-reward [put]
-func (c *Controller) UpdateUserReward(ctx *gin.Context) {
+func (c *UserRewardController) UpdateUserReward(ctx *gin.Context) {
 
 }
 
@@ -74,6 +81,6 @@ func (c *Controller) UpdateUserReward(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-reward [delete]
-func (c *Controller) DeleteUserReward(ctx *gin.Context) {
+func (c *UserRewardController) DeleteUserReward(ctx *gin.Context) {
 
 }

@@ -1,9 +1,9 @@
-package controller
+package activity
 
 import (
-	"activity-service/models"
 	"context"
 	"fmt"
+	"jiotogether/models"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -12,6 +12,14 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
+
+type ActivityController struct{
+
+}
+
+func NewActivityController() *ActivityController {
+	return &ActivityController{}
+}
 
 // CreateActivity godoc
 // @Summary      Add activity
@@ -25,7 +33,7 @@ import (
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [post]
-func (c *Controller) CreateActivity(ctx *gin.Context) {
+func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	// Get MongoDB client from context
 	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
 	if !ok {
@@ -104,7 +112,7 @@ func (c *Controller) CreateActivity(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [get]
-func (c *Controller) FindActivity(ctx *gin.Context) {
+func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	// Get MongoDB client from context
 	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
 	if !ok {
@@ -242,7 +250,7 @@ func (c *Controller) FindActivity(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [put]
-func (c *Controller) UpdateActivity(ctx *gin.Context) {
+func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 
 }
 
@@ -258,7 +266,7 @@ func (c *Controller) UpdateActivity(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [delete]
-func (c *Controller) DeleteActivity(ctx *gin.Context) {
+func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 
 }
 

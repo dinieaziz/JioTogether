@@ -1,8 +1,16 @@
-package controller
+package reward
 
 import (
 	"github.com/gin-gonic/gin"
 )
+
+type RewardController struct {
+
+}
+
+func NewRewardController() *RewardController {
+	return &RewardController{}
+}
 
 // CreateReward godoc
 // @Summary      Add reward
@@ -16,7 +24,7 @@ import (
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /reward [post]
-func (c *Controller) CreateReward(ctx *gin.Context) {
+func (c *RewardController) CreateReward(ctx *gin.Context) {
 
 }
 
@@ -36,7 +44,7 @@ func (c *Controller) CreateReward(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /reward [get]
-func (c *Controller) FindReward(ctx *gin.Context) {
+func (c *RewardController) FindReward(ctx *gin.Context) {
 
 }
 
@@ -56,7 +64,7 @@ func (c *Controller) FindReward(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /reward [put]
-func (c *Controller) UpdateReward(ctx *gin.Context) {
+func (c *RewardController) UpdateReward(ctx *gin.Context) {
 
 }
 
@@ -72,6 +80,6 @@ func (c *Controller) UpdateReward(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /reward [delete]
-func (c *Controller) DeleteReward(ctx *gin.Context) {
+func (c *RewardController) DeleteReward(ctx *gin.Context) {
 
 }
