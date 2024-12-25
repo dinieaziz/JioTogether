@@ -1,4 +1,4 @@
-package controller
+package components
 
 // Controller example
 type Controller struct {

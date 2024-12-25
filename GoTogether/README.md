@@ -8,9 +8,6 @@
 
 ## Repository Structure
 ```
-activity-service/ (code for activity and user activity CRUD)
-
-points-rewards-service/ (code for reward and user reward CRUD)
 
 README.md (this file)
 ```
@@ -39,7 +36,6 @@ export PATH=$(go env GOPATH)/bin:$PATH
 
 4. Ensure services' docs are updated then run the service locally
 ```
-cd <service_folder>
 swag init
 go run .
 ```

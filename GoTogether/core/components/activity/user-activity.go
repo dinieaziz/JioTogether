@@ -1,8 +1,16 @@
-package controller
+package activity
 
 import (
 	"github.com/gin-gonic/gin"
 )
+
+type UserActivityController struct {
+
+}
+
+func NewUserActivityController() *UserActivityController {
+	return &UserActivityController{}
+}
 
 // CreateUserActivity godoc
 // @Summary      Add user-activity
@@ -16,7 +24,7 @@ import (
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [post]
-func (c *Controller) CreateUserActivity(ctx *gin.Context) {
+func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 
 }
 
@@ -36,7 +44,7 @@ func (c *Controller) CreateUserActivity(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [get]
-func (c *Controller) FindUserActivity(ctx *gin.Context) {
+func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 
 }
 
@@ -56,7 +64,7 @@ func (c *Controller) FindUserActivity(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [put]
-func (c *Controller) UpdateUserActivity(ctx *gin.Context) {
+func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 
 }
 
@@ -72,6 +80,6 @@ func (c *Controller) UpdateUserActivity(ctx *gin.Context) {
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [delete]
-func (c *Controller) DeleteUserActivity(ctx *gin.Context) {
+func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 
 }
