@@ -1,6 +1,12 @@
 package reward
 
 import (
+	"jiotogether/core/utils"
+	"jiotogether/models"
+	"net/http"
+	"strconv"
+	"time"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -25,7 +31,59 @@ func NewRewardController() *RewardController {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /reward [post]
 func (c *RewardController) CreateReward(ctx *gin.Context) {
+	var body models.Reward
+	err := ctx.ShouldBindJSON(&body)
+	
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for rewards are missing: " + err.Error()})
+		return
+	} 
 
+	if body.Quantity <= 0 {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Quantity cannot be negative"})
+		return
+	}
+
+	pointsInt, convErr := strconv.Atoi(body.Points)
+	if convErr != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Error converting points to integer"})
+		return
+	}
+
+	if pointsInt >= 0 {	
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Points cannot be postitive"})
+		return
+	}
+
+	if body.AvailableQuantity == nil {
+		body.AvailableQuantity = &body.Quantity
+	} else if *body.AvailableQuantity > body.Quantity {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Available quantity cannot be greater than quantity"})
+		return
+	}
+
+	collection, err := utils.GetCollection(ctx, "reward_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Insert reward into database
+	// Add created_at and updated_at timestamps
+	body.CreatedAt = time.Now()
+	body.UpdatedAt = time.Now()
+	
+	res, insertErr := collection.InsertOne(ctx, body)
+	if insertErr != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": insertErr.Error()})
+		return
+	}
+
+	ctx.JSON(http.StatusCreated, gin.H{
+		"message":  "Reward created successfully",
+		"objectID": res.InsertedID, 
+		"object":   body,
+	})
 }
 
 // FindReward godoc
