@@ -29,7 +29,7 @@ definitions:
         type: string
       media:
         items:
-          type: integer
+          type: string
         type: array
       name:
         type: string
@@ -65,6 +65,25 @@ definitions:
     - start_time
     - tags
     type: object
+  models.Reward:
+    properties:
+      available_quantity:
+        type: integer
+      description:
+        type: string
+      name:
+        type: string
+      points:
+        type: string
+      quantity:
+        type: integer
+    required:
+    - available_quantity
+    - description
+    - name
+    - points
+    - quantity
+    type: object
   models.UserActivity:
     properties:
       activity_id:
@@ -81,6 +100,28 @@ definitions:
     - activity_id
     - datetime
     - rating
+    - status
+    - user_id
+    type: object
+  models.UserReward:
+    properties:
+      datetime:
+        type: string
+      points:
+        type: string
+      remarks:
+        type: string
+      reward_id:
+        type: string
+      status:
+        type: string
+      user_id:
+        type: string
+    required:
+    - datetime
+    - points
+    - remarks
+    - reward_id
     - status
     - user_id
     type: object
@@ -348,6 +389,178 @@ paths:
       summary: Update activity
       tags:
       - activity
+  /reward:
+    delete:
+      consumes:
+      - application/json
+      description: Delete reward from the database
+      parameters:
+      - description: object_id
+        example: '""'
+        in: query
+        name: object_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Reward deleted successfully
+          schema:
+            $ref: '#/definitions/models.Reward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete reward
+      tags:
+      - reward
+    get:
+      consumes:
+      - application/json
+      description: Get rewards based on dynamic filtering
+      parameters:
+      - description: name
+        example: '""'
+        in: query
+        name: name
+        type: string
+      - description: description
+        example: '""'
+        in: query
+        name: description
+        type: string
+      - description: quantity
+        example: '""'
+        in: query
+        name: quantity
+        type: string
+      - description: available_quantity
+        example: '""'
+        in: query
+        name: available_quantity
+        type: string
+      - description: points
+        example: '""'
+        in: query
+        name: points
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Reward'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get reward/rewards
+      tags:
+      - reward
+    post:
+      consumes:
+      - application/json
+      description: Add reward to the database
+      parameters:
+      - description: Reward to upload
+        in: body
+        name: reward
+        required: true
+        schema:
+          $ref: '#/definitions/models.Reward'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Reward created successfully
+          schema:
+            $ref: '#/definitions/models.Reward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Add reward
+      tags:
+      - reward
+    put:
+      consumes:
+      - application/json
+      description: Update reward in the database
+      parameters:
+      - description: name
+        example: '""'
+        in: query
+        name: name
+        type: string
+      - description: description
+        example: '""'
+        in: query
+        name: description
+        type: string
+      - description: quantity
+        example: '""'
+        in: query
+        name: quantity
+        type: string
+      - description: available_quantity
+        example: '""'
+        in: query
+        name: available_quantity
+        type: string
+      - description: points
+        example: '""'
+        in: query
+        name: points
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Reward updated successfully
+          schema:
+            $ref: '#/definitions/models.Reward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update reward
+      tags:
+      - reward
   /user-activity:
     delete:
       consumes:
@@ -520,6 +733,188 @@ paths:
       summary: Update user-activity
       tags:
       - user-activity
+  /user-reward:
+    delete:
+      consumes:
+      - application/json
+      description: Delete user reward from the database
+      parameters:
+      - description: object_id
+        example: '""'
+        in: query
+        name: object_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User reward deleted successfully
+          schema:
+            $ref: '#/definitions/models.UserReward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete user reward
+      tags:
+      - user-reward
+    get:
+      consumes:
+      - application/json
+      description: Get user rewards based on dynamic filtering
+      parameters:
+      - description: user_id
+        example: '""'
+        in: query
+        name: user_id
+        type: string
+      - description: reward_id
+        example: '""'
+        in: query
+        name: reward_id
+        type: string
+      - description: datetime
+        example: '""'
+        in: query
+        name: datetime
+        type: string
+      - description: points
+        example: '""'
+        in: query
+        name: points
+        type: string
+      - description: status
+        example: '""'
+        in: query
+        name: status
+        type: string
+      - description: remarks
+        example: '""'
+        in: query
+        name: remarks
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.UserReward'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get user reward/rewards
+      tags:
+      - user-reward
+    post:
+      consumes:
+      - application/json
+      description: Add user-reward to the database
+      parameters:
+      - description: User reward to upload
+        in: body
+        name: user-reward
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserReward'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User reward created successfully
+          schema:
+            $ref: '#/definitions/models.UserReward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Add user-reward
+      tags:
+      - user-reward
+    put:
+      consumes:
+      - application/json
+      description: Get user-reward in the database
+      parameters:
+      - description: user_id
+        example: '""'
+        in: query
+        name: user_id
+        type: string
+      - description: reward_id
+        example: '""'
+        in: query
+        name: reward_id
+        type: string
+      - description: datetime
+        example: '""'
+        in: query
+        name: datetime
+        type: string
+      - description: points
+        example: '""'
+        in: query
+        name: points
+        type: string
+      - description: status
+        example: '""'
+        in: query
+        name: status
+        type: string
+      - description: remarks
+        example: '""'
+        in: query
+        name: remarks
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User reward updated successfully
+          schema:
+            $ref: '#/definitions/models.UserReward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update user-reward
+      tags:
+      - user-reward
 securityDefinitions:
   BasicAuth:
     type: basic
