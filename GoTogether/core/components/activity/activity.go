@@ -41,10 +41,10 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	}
 
 	// Get database and collection names from context
-	database_name, _ := ctx.Get("database_name")
-	activity_collection, _ := ctx.Get("activity_collection")
-	db := client.Database(database_name.(string))
-	collection := db.Collection(activity_collection.(string))
+	databaseName, _ := ctx.Get("database_name")
+	activityCollection, _ := ctx.Get("activity_collection")
+	db := client.Database(databaseName.(string))
+	collection := db.Collection(activityCollection.(string))
 
 	// Variable to bind incoming JSON request
 	var activity models.Activity
@@ -244,7 +244,7 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	db := client.Database(databaseName.(string))
 	collection := db.Collection(activityCollection.(string))
 
-	// Declare an Activity model to hold the incoming JSON payload
+	// Declare an Activity model to hold incoming JSON payload
 	var activity models.UpdateActivity
 
 	// Bind JSON body to the Activity struct
@@ -375,7 +375,7 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Check if activity exists before deleting it
+	// Check if activity exists before deleting
 	filter := bson.M{"_id": objectIDHex}
 	result := collection.FindOne(context.TODO(), filter)
 	if result.Err() != nil {

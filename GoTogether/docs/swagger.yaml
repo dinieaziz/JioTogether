@@ -127,12 +127,29 @@ definitions:
     required:
     - object_id
     type: object
+  models.UpdateUserActivity:
+    properties:
+      activity_id:
+        type: string
+      datetime:
+        type: string
+      object_id:
+        type: string
+      rating:
+        type: integer
+      status:
+        type: integer
+      user_id:
+        type: string
+    required:
+    - object_id
+    type: object
   models.UserActivity:
     properties:
       activity_id:
         type: string
       datetime:
-        type: integer
+        type: string
       rating:
         type: integer
       status:
@@ -622,7 +639,7 @@ paths:
       - application/json
       description: Add user-activity to the database
       parameters:
-      - description: Activity to upload
+      - description: User activity to upload
         in: body
         name: activity
         required: true
@@ -655,38 +672,19 @@ paths:
       - application/json
       description: Get user-activity in the database
       parameters:
-      - description: user_id
-        example: '""'
-        in: query
-        name: user_id
-        type: string
-      - description: activity_id
-        example: '""'
-        in: query
-        name: activity_id
-        type: string
-      - description: datetime
-        example: '""'
-        in: query
-        name: datetime
-        type: string
-      - description: status
-        example: '""'
-        in: query
-        name: status
-        type: string
-      - description: rating
-        example: '""'
-        in: query
-        name: rating
-        type: string
+      - description: User activity data to update
+        in: body
+        name: userActivity
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateUserActivity'
       produces:
       - application/json
       responses:
         "200":
           description: User activity updated successfully
           schema:
-            $ref: '#/definitions/models.UserActivity'
+            $ref: '#/definitions/models.UpdateUserActivity'
         "400":
           description: Bad Request
           schema:

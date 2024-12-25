@@ -630,46 +630,20 @@ const docTemplate = `{
                 "summary": "Update user-activity",
                 "parameters": [
                     {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "user_id",
-                        "name": "user_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "activity_id",
-                        "name": "activity_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "datetime",
-                        "name": "datetime",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "status",
-                        "name": "status",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "rating",
-                        "name": "rating",
-                        "in": "query"
+                        "description": "User activity data to update",
+                        "name": "userActivity",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.UpdateUserActivity"
+                        }
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "User activity updated successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.UserActivity"
+                            "$ref": "#/definitions/models.UpdateUserActivity"
                         }
                     },
                     "400": {
@@ -706,7 +680,7 @@ const docTemplate = `{
                 "summary": "Add user-activity",
                 "parameters": [
                     {
-                        "description": "Activity to upload",
+                        "description": "User activity to upload",
                         "name": "activity",
                         "in": "body",
                         "required": true,
@@ -1244,6 +1218,32 @@ const docTemplate = `{
                 }
             }
         },
+        "models.UpdateUserActivity": {
+            "type": "object",
+            "required": [
+                "object_id"
+            ],
+            "properties": {
+                "activity_id": {
+                    "type": "string"
+                },
+                "datetime": {
+                    "type": "string"
+                },
+                "object_id": {
+                    "type": "string"
+                },
+                "rating": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
         "models.UserActivity": {
             "type": "object",
             "required": [
@@ -1258,7 +1258,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "datetime": {
-                    "type": "integer"
+                    "type": "string"
                 },
                 "rating": {
                     "type": "integer"
