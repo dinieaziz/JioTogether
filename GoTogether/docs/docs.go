@@ -1129,7 +1129,6 @@ const docTemplate = `{
         "models.Reward": {
             "type": "object",
             "required": [
-                "available_quantity",
                 "description",
                 "name",
                 "points",
@@ -1138,6 +1137,9 @@ const docTemplate = `{
             "properties": {
                 "available_quantity": {
                     "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
                 },
                 "description": {
                     "type": "string"
@@ -1150,6 +1152,9 @@ const docTemplate = `{
                 },
                 "quantity": {
                     "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
                 }
             }
         },

@@ -1123,7 +1123,6 @@
         "models.Reward": {
             "type": "object",
             "required": [
-                "available_quantity",
                 "description",
                 "name",
                 "points",
@@ -1132,6 +1131,9 @@
             "properties": {
                 "available_quantity": {
                     "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
                 },
                 "description": {
                     "type": "string"
@@ -1144,6 +1146,9 @@
                 },
                 "quantity": {
                     "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
                 }
             }
         },

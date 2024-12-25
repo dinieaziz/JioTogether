@@ -2,7 +2,7 @@ package activity
 
 import (
 	"context"
-	"fmt"
+	"jiotogether/core/utils"
 	"jiotogether/models"
 	"net/http"
 
@@ -33,18 +33,12 @@ func NewActivityController() *ActivityController {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [post]
 func (c *ActivityController) CreateActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		fmt.Printf("Failed to create mongo client")
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "activity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	activityCollection, _ := ctx.Get("activity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(activityCollection.(string))
 
 	// Variable to bind incoming JSON request
 	var activity models.Activity
@@ -112,18 +106,12 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [get]
 func (c *ActivityController) FindActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create mongo client"})
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "activity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	activityCollection, _ := ctx.Get("activity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(activityCollection.(string))
 
 	// Build dynamic filter for MongoDB query
 	filter := bson.M{}
@@ -231,18 +219,12 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [put]
 func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Mongo client"})
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "activity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	activityCollection, _ := ctx.Get("activity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(activityCollection.(string))
 
 	// Declare an Activity model to hold incoming JSON payload
 	var activity models.UpdateActivity
@@ -348,18 +330,12 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [delete]
 func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Mongo client"})
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "activity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Extract the database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	activityCollection, _ := ctx.Get("activity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(activityCollection.(string))
 
 	// Get object_id from the query string
 	objectID := ctx.DefaultQuery("object_id", "")

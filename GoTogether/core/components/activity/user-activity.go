@@ -2,7 +2,7 @@ package activity
 
 import (
 	"context"
-	"fmt"
+	"jiotogether/core/utils"
 	"jiotogether/models"
 	"net/http"
 	"time"
@@ -34,18 +34,12 @@ func NewUserActivityController() *UserActivityController {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [post]
 func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		fmt.Printf("Failed to create mongo client")
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "userActivity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	userActivityCollection, _ := ctx.Get("userActivity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(userActivityCollection.(string))
 
 	// Variable to bind incoming JSON request
 	var userActivity models.UserActivity
@@ -105,18 +99,12 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [get]
 func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create mongo client"})
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "userActivity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	userActivityCollection, _ := ctx.Get("userActivity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(userActivityCollection.(string))
 
 	// Build dynamic filter for MongoDB query
 	filter := bson.M{}
@@ -190,18 +178,12 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [put]
 func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Mongo client"})
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "userActivity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	userActivityCollection, _ := ctx.Get("userActivity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(userActivityCollection.(string))
 
 	// Declare a userActivity model to hold incoming JSON payload
 	var userActivity models.UpdateUserActivity
@@ -253,12 +235,12 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 
 	// Check if document was modified
 	if updateResult.MatchedCount == 0 {
-		ctx.JSON(http.StatusNotFound, gin.H{"message": "Activity not found"})
+		ctx.JSON(http.StatusNotFound, gin.H{"message": "User activity not found"})
 		return
 	}
 
 	// Respond with success message
-	ctx.JSON(http.StatusOK, gin.H{"message": "Activity updated successfully"})
+	ctx.JSON(http.StatusOK, gin.H{"message": "User activity updated successfully"})
 }
 
 // DeleteUserActivity godoc
@@ -274,18 +256,12 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [delete]
 func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
-	// Get MongoDB client from context
-	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
-	if !ok {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create Mongo client"})
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "userActivity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
-	// Get database and collection names from context
-	databaseName, _ := ctx.Get("database_name")
-	userActivityCollection, _ := ctx.Get("userActivity_collection")
-	db := client.Database(databaseName.(string))
-	collection := db.Collection(userActivityCollection.(string))
 
 	// Get object_id from query string
 	objectID := ctx.DefaultQuery("object_id", "")
@@ -307,7 +283,7 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 	if result.Err() != nil {
 		// Activity not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.JSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+			ctx.JSON(http.StatusNotFound, gin.H{"error": "User activity not found"})
 		} else {
 			ctx.JSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
 		}
@@ -323,10 +299,10 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 
 	// Check if document was deleted
 	if deleteResult.DeletedCount == 0 {
-		ctx.JSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+		ctx.JSON(http.StatusNotFound, gin.H{"error": "User activity not found"})
 		return
 	}
 
 	// Respond with success message
-	ctx.JSON(http.StatusOK, gin.H{"message": "Activity deleted successfully"})
+	ctx.JSON(http.StatusOK, gin.H{"message": "User activity deleted successfully"})
 }

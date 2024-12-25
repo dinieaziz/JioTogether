@@ -69,6 +69,8 @@ definitions:
     properties:
       available_quantity:
         type: integer
+      created_at:
+        type: string
       description:
         type: string
       name:
@@ -77,8 +79,9 @@ definitions:
         type: string
       quantity:
         type: integer
+      updated_at:
+        type: string
     required:
-    - available_quantity
     - description
     - name
     - points
