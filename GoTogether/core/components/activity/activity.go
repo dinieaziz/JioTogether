@@ -91,21 +91,62 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 // @Tags         activity
 // @Accept       json
 // @Produce      json
-// @Param 		 organiser_id query string false "organiser_id" example("")
-// @Param 		 name query string false "name" example("")
-// @Param 		 no_participants query string false "no_participants" example("")
-// @Param 		 no_volunteers query string false "no_volunteers" example("")
-// @Param 		 start_date query string false "start_date" example("")
-// @Param 		 end_date query string false "end_date" example("")
-// @Param 		 start_time query string false "start_time" example("")
-// @Param 		 end_time query string false "end_time" example("")
-// @Param 		 location_name query string false "location_name" example("")
-// @Success      200  {array}   models.Activity
+// @Param 		 query  body    ActivityQueryRequest  true  "Query parameters"
+// @Success      200  {object}  ActivityQueryResponse
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
-// @Router       /activity [get]
+// @Router       /activity/search [post]
 func (c *ActivityController) FindActivity(ctx *gin.Context) {
+	var query ActivityQueryRequest
+
+	// Allowed keys for filtering
+	var allowedKeys = map[string]bool{
+		"organiserID":    true,
+		"name":           true,
+		"noParticipants": true,
+		"noVolunteers":   true,
+		"startDate":      true,
+		"endDate":        true,
+		"startTime":      true,
+		"endTime":        true,
+		"locationName":   true,
+		"locationLine1":  true,
+		"locationLine2":  true,
+		"locationPostal": true,
+		"media":          true,
+		"tags":           true,
+	}
+
+	// Bind query parameters to the struct
+	err := ctx.ShouldBindJSON(&query)
+
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Get limit and page query parameters
+	limit := query.Limit
+	page := query.Page
+
+	if page == 0 {
+		page = 1
+	}
+
+	if limit == 0 {
+		limit = 20
+	}
+
+	skip := (page - 1) * limit
+
+	// Check if query parameters are allowed
+	err = utils.ValidateKeys(query.FilterParams, allowedKeys)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
 	// Get collection and connection
 	collection, err := utils.GetCollection(ctx, "activity_collection")
 	if err != nil {
@@ -113,97 +154,41 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Build dynamic filter for MongoDB query
-	filter := bson.M{}
-
-	// Get query parameters from incoming JSON request
-	organiserID := ctx.DefaultQuery("organiser_id", "")
-	name := ctx.DefaultQuery("name", "")
-	noParticipants := ctx.DefaultQuery("no_participants", "")
-	noVolunteers := ctx.DefaultQuery("no_volunteers", "")
-	startDate := ctx.DefaultQuery("start_date", "")
-	endDate := ctx.DefaultQuery("end_date", "")
-	startTime := ctx.DefaultQuery("start_time", "")
-	endTime := ctx.DefaultQuery("end_time", "")
-	locationName := ctx.DefaultQuery("location_name", "")
-
-	// Add conditions to the filter based on provided query params
-	if organiserID != "" {
-		filter["organiserid"] = organiserID
-	}
-	if name != "" {
-		filter["name"] = bson.M{"$regex": name, "$options": "i"} // Case-insensitive search
-	}
-	if noParticipants != "" {
-		filter["noparticipants"] = noParticipants
-	}
-	if noVolunteers != "" {
-		filter["novolunteers"] = noVolunteers
-	}
-	if startDate != "" {
-		filter["startdate"] = startDate
-	}
-	if endDate != "" {
-		filter["enddate"] = endDate
-	}
-	if startTime != "" {
-		filter["starttime"] = startTime
-	}
-	if endTime != "" {
-		filter["endtime"] = endTime
-	}
-	if locationName != "" {
-		filter["locationname"] = bson.M{"$regex": locationName, "$options": "i"} // Case-insensitive search
-	}
-
-	// // Define options for pagination if needed. Eg: limit to 10 results and skip 0
-	// limit := ctx.DefaultQuery("limit", "10")
-	// skip := ctx.DefaultQuery("skip", "0")
-
-	// // Convert limit and skip to integers
-	// limitInt, err := strconv.Atoi(limit)
-	// if err != nil {
-	// 	ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid limit value"})
-	// 	return
-	// }
-	// skipInt, err := strconv.Atoi(skip)
-	// if err != nil {
-	// 	ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid skip value"})
-	// 	return
-	// }
-
-	// Prepare find options with limit and skip for pagination
-	findOptions := options.Find()
-	// findOptions.SetLimit(int64(limitInt))
-	// findOptions.SetSkip(int64(skipInt))
-
-	// Perform query to find activities
-	cursor, err := collection.Find(context.TODO(), filter, findOptions)
+	// Build query based on filter parameters
+	queryParams, err := utils.BuildQuery(query.FilterParams)
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	defer cursor.Close(context.TODO())
 
-	// Fetch results into a slice
+	findOptions := options.Find()
+	findOptions.SetLimit(int64(limit))
+	findOptions.SetSkip(int64(skip))
+
+	total, err := collection.CountDocuments(ctx, queryParams)
+	cursor, err := collection.Find(ctx, queryParams, findOptions)
+
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
 	var activities []models.Activity
-	for cursor.Next(context.TODO()) {
-		var activity models.Activity
-		if err := cursor.Decode(&activity); err != nil {
-			ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-		activities = append(activities, activity)
-	}
-
-	// Check if any activities were found
-	if len(activities) == 0 {
-		ctx.JSON(http.StatusNotFound, gin.H{"message": "No activities found"})
+	if err = cursor.All(ctx, &activities); err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	// Return the activities
-	ctx.JSON(http.StatusOK, activities)
+	// Formulate response
+	response := ActivityQueryResponse{
+		Page:       page,
+		Limit:      limit,
+		TotalRows:  int(total),
+		TotalPages: int(int(total)/limit) + 1,
+		Activities: activities,
+	}
+
+	ctx.JSON(http.StatusOK, response)
 }
 
 // UpdateActivity godoc

@@ -25,113 +25,6 @@ const docTemplate = `{
     "basePath": "{{.BasePath}}",
     "paths": {
         "/activity": {
-            "get": {
-                "description": "Get activities based on dynamic filtering",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "activity"
-                ],
-                "summary": "Get activity/activities",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "organiser_id",
-                        "name": "organiser_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "name",
-                        "name": "name",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "no_participants",
-                        "name": "no_participants",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "no_volunteers",
-                        "name": "no_volunteers",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "start_date",
-                        "name": "start_date",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "end_date",
-                        "name": "end_date",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "start_time",
-                        "name": "start_time",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "end_time",
-                        "name": "end_time",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "location_name",
-                        "name": "location_name",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.Activity"
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    }
-                }
-            },
             "put": {
                 "description": "Update activity in the database",
                 "consumes": [
@@ -258,6 +151,58 @@ const docTemplate = `{
                         "description": "Activity deleted successfully",
                         "schema": {
                             "$ref": "#/definitions/models.Activity"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/activity/search": {
+            "post": {
+                "description": "Get activities based on dynamic filtering",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "activity"
+                ],
+                "summary": "Get activity/activities",
+                "parameters": [
+                    {
+                        "description": "Query parameters",
+                        "name": "query",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/activity.ActivityQueryRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/activity.ActivityQueryResponse"
                         }
                     },
                     "400": {
@@ -1009,6 +954,50 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "activity.ActivityQueryRequest": {
+            "type": "object",
+            "properties": {
+                "filterParams": {
+                    "description": "Filter blocks",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common.Block"
+                    }
+                },
+                "limit": {
+                    "description": "Limit the number of records, minimum 1 and maximum 20000",
+                    "type": "integer",
+                    "maximum": 20000
+                },
+                "page": {
+                    "description": "Page number, minimum 1",
+                    "type": "integer"
+                }
+            }
+        },
+        "activity.ActivityQueryResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Activity"
+                    }
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                },
+                "total_rows": {
+                    "type": "integer"
+                }
+            }
+        },
         "common.Block": {
             "type": "object",
             "required": [
@@ -1054,14 +1043,11 @@ const docTemplate = `{
                 "location_line2",
                 "location_name",
                 "location_postal",
-                "media",
                 "name",
                 "no_participants",
-                "no_volunteers",
                 "organiser_id",
                 "start_date",
-                "start_time",
-                "tags"
+                "start_time"
             ],
             "properties": {
                 "description": {

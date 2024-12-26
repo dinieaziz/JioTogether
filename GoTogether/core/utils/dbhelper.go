@@ -23,9 +23,9 @@ func GetCollection(ctx *gin.Context, collectionName string) (*mongo.Collection, 
 
 	// Get database and collection names from context
 	database_name, _ := ctx.Get("database_name")
-	reward_collection, _ := ctx.Get(collectionName)
+	collection_name, _ := ctx.Get(collectionName)
 	db := client.Database(database_name.(string))
-	collection := db.Collection(reward_collection.(string))
+	collection := db.Collection(collection_name.(string))
 
 	return collection, nil
 }
@@ -43,16 +43,16 @@ func BuildQuery(filterParams []common.Block) (bson.M, error) {
 		case string:
 			// Escape special characters
 			block.Value = EscapeRegex(block.Value.(string))
-			
+
 			if block.Operation == "gte" || block.Operation == "lte" || block.Operation == "gt" || block.Operation == "lt" {
 				// Check if value is a time string
 				if _, err := time.Parse(time.RFC3339, block.Value.(string)); err != nil {
 					return nil, errors.New("operation not supported for string values: " + block.Operation)
 				} else {
 					block.Value, _ = time.Parse(time.RFC3339, block.Value.(string))
-				}	
+				}
 			}
-			
+
 		default:
 			return nil, errors.New("invalid value type: " + fmt.Sprintf("%T", block.Value))
 		}
@@ -82,7 +82,7 @@ func BuildQuery(filterParams []common.Block) (bson.M, error) {
 func EscapeRegex(input string) string {
 	// List of special regex characters that need escaping
 	specialChars := `.*+?^${}()|[\]\`
-	
+
 	// Create a replacer for each special character
 	var replacer []string
 	for _, char := range specialChars {

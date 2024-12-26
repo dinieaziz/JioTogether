@@ -5,7 +5,7 @@ type Activity struct {
 	Name           string   `json:"name" binding:"required"`
 	Description    string   `json:"description" binding:"required"`
 	NoParticipants *int32   `json:"no_participants" binding:"required"`
-	NoVolunteers   *int32   `json:"no_volunteers" binding:"required"`
+	NoVolunteers   *int32   `json:"no_volunteers"`
 	StartDate      string   `json:"start_date" binding:"required"`
 	EndDate        string   `json:"end_date" binding:"required"`
 	StartTime      string   `json:"start_time" binding:"required"`
@@ -15,8 +15,8 @@ type Activity struct {
 	LocationLine1  string   `json:"location_line1" binding:"required"`
 	LocationLine2  string   `json:"location_line2" binding:"required"`
 	LocationPostal string   `json:"location_postal" binding:"required"`
-	Media          []string `json:"media" binding:"required"`
-	Tags           []string `json:"tags" binding:"required"`
+	Media          []string `json:"media"`
+	Tags           []string `json:"tags"`
 }
 
 type UpdateActivity struct {

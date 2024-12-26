@@ -16,7 +16,7 @@ func CreateRoutes(r *gin.Engine) {
 			activityController := activity.NewActivityController()
 
 			activityApi.POST("", activityController.CreateActivity)
-			activityApi.GET("", activityController.FindActivity)
+			activityApi.POST("/search", activityController.FindActivity)
 			activityApi.PUT("", activityController.UpdateActivity)
 			activityApi.DELETE("", activityController.DeleteActivity)
 		}
@@ -38,14 +38,14 @@ func CreateRoutes(r *gin.Engine) {
 			rewardApi.PUT("", rewardController.UpdateReward)
 			rewardApi.DELETE("", rewardController.DeleteReward)
 		}
-		UserRewardApi := v1.Group("/user-reward")
+		userRewardApi := v1.Group("/user-reward")
 		{
 			userRewardController := reward.NewUserRewardController()
 
-			UserRewardApi.POST("", userRewardController.CreateUserReward)
-			UserRewardApi.GET("", userRewardController.FindUserReward)
-			UserRewardApi.PUT("", userRewardController.UpdateUserReward)
-			UserRewardApi.DELETE("", userRewardController.DeleteUserReward)
+			userRewardApi.POST("", userRewardController.CreateUserReward)
+			userRewardApi.GET("", userRewardController.FindUserReward)
+			userRewardApi.PUT("", userRewardController.UpdateUserReward)
+			userRewardApi.DELETE("", userRewardController.DeleteUserReward)
 		}
 	}
 }
