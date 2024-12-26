@@ -282,85 +282,6 @@ const docTemplate = `{
             }
         },
         "/reward": {
-            "get": {
-                "description": "Get rewards based on dynamic filtering",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "reward"
-                ],
-                "summary": "Get reward/rewards",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "name",
-                        "name": "name",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "description",
-                        "name": "description",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "quantity",
-                        "name": "quantity",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "available_quantity",
-                        "name": "available_quantity",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "points",
-                        "name": "points",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.Reward"
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    }
-                }
-            },
             "put": {
                 "description": "Update reward in the database",
                 "consumes": [
@@ -513,6 +434,58 @@ const docTemplate = `{
                         "description": "Reward deleted successfully",
                         "schema": {
                             "$ref": "#/definitions/models.Reward"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/reward/search": {
+            "post": {
+                "description": "Get rewards based on dynamic filtering",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "reward"
+                ],
+                "summary": "Get reward/rewards",
+                "parameters": [
+                    {
+                        "description": "Query parameters",
+                        "name": "query",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/reward.RewardQueryRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/reward.RewardQueryResponse"
                         }
                     },
                     "400": {
@@ -1036,6 +1009,27 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "common.Block": {
+            "type": "object",
+            "required": [
+                "key",
+                "operation",
+                "value"
+            ],
+            "properties": {
+                "key": {
+                    "description": "Key to compare (e.g. \"name\", \"created_at\")",
+                    "type": "string"
+                },
+                "operation": {
+                    "description": "Operation to perform, list of operations include \"equal\" and \"contains\" (for strings); \"gte\", \"lte\", \"gt\", \"lt\" (for integers or time strings)",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "Value to compare, can be string, int, or time string"
+                }
+            }
+        },
         "httputil.HTTPError": {
             "type": "object",
             "properties": {
@@ -1304,6 +1298,50 @@ const docTemplate = `{
                 },
                 "user_id": {
                     "type": "string"
+                }
+            }
+        },
+        "reward.RewardQueryRequest": {
+            "type": "object",
+            "properties": {
+                "filterParams": {
+                    "description": "Filter blocks",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common.Block"
+                    }
+                },
+                "limit": {
+                    "description": "Limit the number of records, minimum 1 and maximum 20000",
+                    "type": "integer",
+                    "maximum": 20000
+                },
+                "page": {
+                    "description": "Page number, minimum 1",
+                    "type": "integer"
+                }
+            }
+        },
+        "reward.RewardQueryResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Reward"
+                    }
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                },
+                "total_rows": {
+                    "type": "integer"
                 }
             }
         }

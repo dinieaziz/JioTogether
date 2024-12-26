@@ -3,8 +3,13 @@ package utils
 import (
 	"errors"
 	"fmt"
+	"strings"
+	"time"
+
+	"jiotogether/core/components/common"
 
 	"github.com/gin-gonic/gin"
+	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
@@ -23,4 +28,76 @@ func GetCollection(ctx *gin.Context, collectionName string) (*mongo.Collection, 
 	collection := db.Collection(reward_collection.(string))
 
 	return collection, nil
+}
+
+func BuildQuery(filterParams []common.Block) (bson.M, error) {
+	query := bson.M{}
+
+	for _, block := range filterParams {
+		switch block.Value.(type) {
+		case int:
+		case float64:
+			if block.Operation == "contains" {
+				return nil, errors.New("contains operation is not supported for numbers")
+			}
+		case string:
+			// Escape special characters
+			block.Value = EscapeRegex(block.Value.(string))
+			
+			if block.Operation == "gte" || block.Operation == "lte" || block.Operation == "gt" || block.Operation == "lt" {
+				// Check if value is a time string
+				if _, err := time.Parse(time.RFC3339, block.Value.(string)); err != nil {
+					return nil, errors.New("operation not supported for string values: " + block.Operation)
+				} else {
+					block.Value, _ = time.Parse(time.RFC3339, block.Value.(string))
+				}	
+			}
+			
+		default:
+			return nil, errors.New("invalid value type: " + fmt.Sprintf("%T", block.Value))
+		}
+
+		switch block.Operation {
+		case "equal":
+			query[block.Key] = block.Value
+		case "contains":
+			query[block.Key] = bson.M{"$regex": fmt.Sprintf(".*%s.*", block.Value), "$options": "i"}
+		case "gte":
+			query[block.Key] = bson.M{"$gte": block.Value}
+		case "lte":
+			query[block.Key] = bson.M{"$lte": block.Value}
+		case "gt":
+			query[block.Key] = bson.M{"$gt": block.Value}
+		case "lt":
+			query[block.Key] = bson.M{"$lt": block.Value}
+		default:
+			// Handle unsupported operations
+			return nil, errors.New("unsupported operation: " + block.Operation)
+		}
+	}
+
+	return query, nil
+}
+
+func EscapeRegex(input string) string {
+	// List of special regex characters that need escaping
+	specialChars := `.*+?^${}()|[\]\`
+	
+	// Create a replacer for each special character
+	var replacer []string
+	for _, char := range specialChars {
+		replacer = append(replacer, string(char), `\`+string(char))
+	}
+
+	// Replace all special characters with their escaped versions
+	return strings.NewReplacer(replacer...).Replace(input)
+}
+
+func ValidateKeys(filterParams []common.Block, allowedKeys map[string]bool) error {
+	for _, block := range filterParams {
+		if !allowedKeys[block.Key] {
+			return errors.New("invalid key: " + block.Key)
+		}
+	}
+	return nil
 }

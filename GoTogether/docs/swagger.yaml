@@ -1,5 +1,22 @@
 basePath: /api/v1
 definitions:
+  common.Block:
+    properties:
+      key:
+        description: Key to compare (e.g. "name", "created_at")
+        type: string
+      operation:
+        description: Operation to perform, list of operations include "equal" and
+          "contains" (for strings); "gte", "lte", "gt", "lt" (for integers or time
+          strings)
+        type: string
+      value:
+        description: Value to compare, can be string, int, or time string
+    required:
+    - key
+    - operation
+    - value
+    type: object
   httputil.HTTPError:
     properties:
       code:
@@ -187,6 +204,36 @@ definitions:
     - reward_id
     - status
     - user_id
+    type: object
+  reward.RewardQueryRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
+  reward.RewardQueryResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Reward'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total_pages:
+        type: integer
+      total_rows:
+        type: integer
     type: object
 externalDocs:
   description: OpenAPI
@@ -411,60 +458,6 @@ paths:
       summary: Delete reward
       tags:
       - reward
-    get:
-      consumes:
-      - application/json
-      description: Get rewards based on dynamic filtering
-      parameters:
-      - description: name
-        example: '""'
-        in: query
-        name: name
-        type: string
-      - description: description
-        example: '""'
-        in: query
-        name: description
-        type: string
-      - description: quantity
-        example: '""'
-        in: query
-        name: quantity
-        type: string
-      - description: available_quantity
-        example: '""'
-        in: query
-        name: available_quantity
-        type: string
-      - description: points
-        example: '""'
-        in: query
-        name: points
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            items:
-              $ref: '#/definitions/models.Reward'
-            type: array
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Get reward/rewards
-      tags:
-      - reward
     post:
       consumes:
       - application/json
@@ -548,6 +541,40 @@ paths:
           schema:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Update reward
+      tags:
+      - reward
+  /reward/search:
+    post:
+      consumes:
+      - application/json
+      description: Get rewards based on dynamic filtering
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/reward.RewardQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/reward.RewardQueryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get reward/rewards
       tags:
       - reward
   /user-activity:

@@ -34,7 +34,7 @@ func CreateRoutes(r *gin.Engine) {
 			rewardController := reward.NewRewardController()
 
 			rewardApi.POST("", rewardController.CreateReward)
-			rewardApi.GET("", rewardController.FindReward)
+			rewardApi.POST("/search", rewardController.FindReward)
 			rewardApi.PUT("", rewardController.UpdateReward)
 			rewardApi.DELETE("", rewardController.DeleteReward)
 		}

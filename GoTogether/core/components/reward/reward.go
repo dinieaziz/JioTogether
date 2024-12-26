@@ -8,9 +8,11 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 type RewardController struct {
+
 }
 
 func NewRewardController() *RewardController {
@@ -80,7 +82,7 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusCreated, gin.H{
 		"message":  "Reward created successfully",
-		"objectID": res.InsertedID,
+		"objectID": res.InsertedID, 
 		"object":   body,
 	})
 }
@@ -91,18 +93,95 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 // @Tags         reward
 // @Accept       json
 // @Produce      json
-// @Param 		 name query string false "name" example("")
-// @Param 		 description query string false "description" example("")
-// @Param 		 quantity query string false "quantity" example("")
-// @Param 		 available_quantity query string false "available_quantity" example("")
-// @Param 		 points query string false "points" example("")
-// @Success      200  {array}   models.Reward
-// @Failure      400  {object}  httputil.HTTPError
-// @Failure      404  {object}  httputil.HTTPError
-// @Failure      500  {object}  httputil.HTTPError
-// @Router       /reward [get]
+// @Param 		 query  body     RewardQueryRequest  true  "Query parameters"
+// @Success      200   {object}  RewardQueryResponse
+// @Failure      400   {object}  httputil.HTTPError
+// @Failure      404   {object}  httputil.HTTPError
+// @Failure      500   {object}  httputil.HTTPError
+// @Router       /reward/search [post]
 func (c *RewardController) FindReward(ctx *gin.Context) {
+	var query RewardQueryRequest
 
+	var allowedKeys = map[string]bool{
+		"name":              true,
+		"points":            true,
+		"description":       true,
+		"availableQuantity": true,
+		"quantity":          true,
+		"createdAt":         true,
+		"updatedAt":         true,
+	}
+
+	// Bind query parameters to the struct
+	err := ctx.ShouldBindJSON(&query); 
+	
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Get limit and skip query parameters
+	limit := query.Limit
+	page := query.Page
+
+	if page == 0 {
+		page = 1 
+	}
+
+	if limit == 0 {
+		limit = 20 
+	}
+
+	skip := (page - 1) * limit
+
+	// Check if query parameters are allowed
+	err = utils.ValidateKeys(query.FilterParams, allowedKeys)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	collection, err := utils.GetCollection(ctx, "reward_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Build query based on filter parameters
+	queryParams, err := utils.BuildQuery(query.FilterParams)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	findOptions := options.Find()
+	findOptions.SetLimit(int64(limit))
+	findOptions.SetSkip(int64(skip))
+	
+	total, err := collection.CountDocuments(ctx, queryParams)
+	cursor, err := collection.Find(ctx, queryParams, findOptions)
+
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	var rewards []models.Reward
+	if err = cursor.All(ctx, &rewards); err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Formulate response
+	response := RewardQueryResponse{		
+		Page:       page,
+		Limit:      limit,
+		TotalRows:  int(total),
+		TotalPages: int(int(total)/limit) + 1,
+		Rewards:    rewards,
+	}
+
+	ctx.JSON(http.StatusOK, response)
 }
 
 // UpdateReward godoc
