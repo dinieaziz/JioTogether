@@ -12,7 +12,6 @@ import (
 )
 
 type RewardController struct {
-
 }
 
 func NewRewardController() *RewardController {
@@ -82,7 +81,7 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusCreated, gin.H{
 		"message":  "Reward created successfully",
-		"objectID": res.InsertedID, 
+		"objectID": res.InsertedID,
 		"object":   body,
 	})
 }
@@ -113,8 +112,8 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	}
 
 	// Bind query parameters to the struct
-	err := ctx.ShouldBindJSON(&query); 
-	
+	err := ctx.ShouldBindJSON(&query)
+
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -125,11 +124,11 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	page := query.Page
 
 	if page == 0 {
-		page = 1 
+		page = 1
 	}
 
 	if limit == 0 {
-		limit = 20 
+		limit = 20
 	}
 
 	skip := (page - 1) * limit
@@ -157,7 +156,7 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	findOptions := options.Find()
 	findOptions.SetLimit(int64(limit))
 	findOptions.SetSkip(int64(skip))
-	
+
 	total, err := collection.CountDocuments(ctx, queryParams)
 	cursor, err := collection.Find(ctx, queryParams, findOptions)
 
@@ -173,7 +172,7 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	}
 
 	// Formulate response
-	response := RewardQueryResponse{		
+	response := RewardQueryResponse{
 		Page:       page,
 		Limit:      limit,
 		TotalRows:  int(total),

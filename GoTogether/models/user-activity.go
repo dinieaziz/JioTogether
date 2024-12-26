@@ -1,6 +1,8 @@
 package models
 
-import "time"
+import (
+	"time"
+)
 
 type UserActivity struct {
 	UserID     string     `json:"user_id" binding:"required"`
@@ -11,10 +13,10 @@ type UserActivity struct {
 }
 
 type UpdateUserActivity struct {
-	ObjectID   string     `json:"object_id" binding:"required"`
-	UserID     string     `json:"user_id"`
-	ActivityID string     `json:"activity_id"`
-	DateTime   *time.Time `json:"datetime"`
-	Status     *int32     `json:"status"`
-	Rating     *int32     `json:"rating"`
+	ObjectID   string     `json:"object_id" bson:"_id" binding:"required"`
+	UserID     string     `json:"user_id" bson:"userID"`
+	ActivityID string     `json:"activity_id" bson:"activityID"`
+	DateTime   *time.Time `json:"datetime" bson:"dateTime"`
+	Status     *int32     `json:"status" bson:"status"`
+	Rating     *int32     `json:"rating" bson:"rating"`
 }

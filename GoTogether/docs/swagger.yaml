@@ -30,6 +30,36 @@ definitions:
       total_rows:
         type: integer
     type: object
+  activity.UserActivityQueryRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
+  activity.UserActivityQueryResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.UserActivity'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total_pages:
+        type: integer
+      total_rows:
+        type: integer
+    type: object
   common.Block:
     properties:
       key:
@@ -597,60 +627,6 @@ paths:
       summary: Delete user activity
       tags:
       - user-activity
-    get:
-      consumes:
-      - application/json
-      description: Get user activities based on dynamic filtering
-      parameters:
-      - description: user_id
-        example: '""'
-        in: query
-        name: user_id
-        type: string
-      - description: activity_id
-        example: '""'
-        in: query
-        name: activity_id
-        type: string
-      - description: datetime
-        example: '""'
-        in: query
-        name: datetime
-        type: string
-      - description: status
-        example: '""'
-        in: query
-        name: status
-        type: string
-      - description: rating
-        example: '""'
-        in: query
-        name: rating
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            items:
-              $ref: '#/definitions/models.UserActivity'
-            type: array
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Get user activity/activities
-      tags:
-      - user-activity
     post:
       consumes:
       - application/json
@@ -715,6 +691,40 @@ paths:
           schema:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Update user-activity
+      tags:
+      - user-activity
+  /user-activity/search:
+    post:
+      consumes:
+      - application/json
+      description: Get user activities based on dynamic filtering
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/activity.UserActivityQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/activity.UserActivityQueryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get user activity/activities
       tags:
       - user-activity
   /user-reward:

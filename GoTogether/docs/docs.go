@@ -455,85 +455,6 @@ const docTemplate = `{
             }
         },
         "/user-activity": {
-            "get": {
-                "description": "Get user activities based on dynamic filtering",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "user-activity"
-                ],
-                "summary": "Get user activity/activities",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "user_id",
-                        "name": "user_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "activity_id",
-                        "name": "activity_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "datetime",
-                        "name": "datetime",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "status",
-                        "name": "status",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "rating",
-                        "name": "rating",
-                        "in": "query"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.UserActivity"
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    }
-                }
-            },
             "put": {
                 "description": "Get user-activity in the database",
                 "consumes": [
@@ -660,6 +581,58 @@ const docTemplate = `{
                         "description": "User activity deleted successfully",
                         "schema": {
                             "$ref": "#/definitions/models.UserActivity"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/user-activity/search": {
+            "post": {
+                "description": "Get user activities based on dynamic filtering",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user-activity"
+                ],
+                "summary": "Get user activity/activities",
+                "parameters": [
+                    {
+                        "description": "Query parameters",
+                        "name": "query",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/activity.UserActivityQueryRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/activity.UserActivityQueryResponse"
                         }
                     },
                     "400": {
@@ -982,6 +955,50 @@ const docTemplate = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/models.Activity"
+                    }
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                },
+                "total_rows": {
+                    "type": "integer"
+                }
+            }
+        },
+        "activity.UserActivityQueryRequest": {
+            "type": "object",
+            "properties": {
+                "filterParams": {
+                    "description": "Filter blocks",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common.Block"
+                    }
+                },
+                "limit": {
+                    "description": "Limit the number of records, minimum 1 and maximum 20000",
+                    "type": "integer",
+                    "maximum": 20000
+                },
+                "page": {
+                    "description": "Page number, minimum 1",
+                    "type": "integer"
+                }
+            }
+        },
+        "activity.UserActivityQueryResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UserActivity"
                     }
                 },
                 "limit": {

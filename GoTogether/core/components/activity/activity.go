@@ -33,6 +33,29 @@ func NewActivityController() *ActivityController {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [post]
 func (c *ActivityController) CreateActivity(ctx *gin.Context) {
+	var body models.Activity
+	err := ctx.ShouldBindJSON(&body)
+
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for activity are missing: " + err.Error()})
+		return
+	}
+
+	if *body.NoParticipants <= 0 {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Number of participants cannot be zero or negative"})
+		return
+	}
+
+	if *body.NoVolunteers < 0 {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Number of volunteers cannot be negative"})
+		return
+	}
+
+	if body.Duration == "0" {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Duration is cannot be zero"})
+		return
+	}
+
 	// Get collection and connection
 	collection, err := utils.GetCollection(ctx, "activity_collection")
 	if err != nil {
@@ -40,48 +63,37 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Variable to bind incoming JSON request
-	var activity models.Activity
-
-	// Bind JSON request body to activity struct
-	if err := ctx.ShouldBindJSON(&activity); err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid data"})
-		return
-	}
-
 	// Create a MongoDB document for the activity
 	data_for_mongo := bson.M{
-		"organiserid":    activity.OrganiserID,
-		"name":           activity.Name,
-		"description":    activity.Description,
-		"noparticipants": activity.NoParticipants,
-		"novolunteers":   activity.NoVolunteers,
-		"startdate":      activity.StartDate,
-		"enddate":        activity.EndDate,
-		"starttime":      activity.StartTime,
-		"endtime":        activity.EndTime,
-		"duration":       activity.Duration,
-		"locationname":   activity.LocationName,
-		"locationline1":  activity.LocationLine1,
-		"locationline2":  activity.LocationLine2,
-		"locationpostal": activity.LocationPostal,
-		"media":          activity.Media,
-		"tags":           activity.Tags,
+		"organiserID":    body.OrganiserID,
+		"name":           body.Name,
+		"description":    body.Description,
+		"noParticipants": body.NoParticipants,
+		"noVolunteers":   body.NoVolunteers,
+		"startDate":      body.StartDate,
+		"endDate":        body.EndDate,
+		"startTime":      body.StartTime,
+		"endTime":        body.EndTime,
+		"duration":       body.Duration,
+		"locationName":   body.LocationName,
+		"locationLine1":  body.LocationLine1,
+		"locationLine2":  body.LocationLine2,
+		"locationPostal": body.LocationPostal,
+		"media":          body.Media,
+		"tags":           body.Tags,
 	}
 
 	// Insert activity into MongoDB
 	insertResult, err := collection.InsertOne(context.TODO(), data_for_mongo)
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	// Return ObjectID of inserted activity
-	objectID := insertResult.InsertedID.(primitive.ObjectID) // Cast to ObjectID
-
 	ctx.JSON(http.StatusCreated, gin.H{
 		"message":  "Activity created successfully!",
-		"objectID": objectID.Hex(), // Return ObjectID as a string
+		"objectID": insertResult.InsertedID,
+		"object":   body,
 	})
 }
 
@@ -227,56 +239,8 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Prepare update data using a map to only include provided fields
-	updateData := bson.M{}
-	if activity.OrganiserID != "" {
-		updateData["organiserid"] = activity.OrganiserID
-	}
-	if activity.Name != "" {
-		updateData["name"] = activity.Name
-	}
-	if activity.Description != "" {
-		updateData["description"] = activity.Description
-	}
-	if activity.NoParticipants != nil && *activity.NoParticipants > 0 {
-		updateData["noparticipants"] = activity.NoParticipants
-	}
-	if activity.NoVolunteers != nil && *activity.NoVolunteers > 0 {
-		updateData["novolunteers"] = activity.NoVolunteers
-	}
-	if activity.StartDate != "" {
-		updateData["startdate"] = activity.StartDate
-	}
-	if activity.EndDate != "" {
-		updateData["enddate"] = activity.EndDate
-	}
-	if activity.StartTime != "" {
-		updateData["starttime"] = activity.StartTime
-	}
-	if activity.EndTime != "" {
-		updateData["endtime"] = activity.EndTime
-	}
-	if activity.Duration != "" {
-		updateData["duration"] = activity.Duration
-	}
-	if activity.LocationName != "" {
-		updateData["locationname"] = activity.LocationName
-	}
-	if activity.LocationLine1 != "" {
-		updateData["locationline1"] = activity.LocationLine1
-	}
-	if activity.LocationLine2 != "" {
-		updateData["locationline2"] = activity.LocationLine2
-	}
-	if activity.LocationPostal != "" {
-		updateData["locationpostal"] = activity.LocationPostal
-	}
-	if len(activity.Media) > 0 {
-		updateData["media"] = activity.Media
-	}
-	if len(activity.Tags) > 0 {
-		updateData["tags"] = activity.Tags
-	}
+	// Build update data using to only include provided fields
+	updateData := utils.BuildUpdateData(activity)
 
 	// Get objectID from incoming JSON request and filter based on it
 	filter := bson.M{

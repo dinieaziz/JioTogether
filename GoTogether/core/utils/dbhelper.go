@@ -3,6 +3,7 @@ package utils
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 	"time"
 
@@ -100,4 +101,36 @@ func ValidateKeys(filterParams []common.Block, allowedKeys map[string]bool) erro
 		}
 	}
 	return nil
+}
+
+func BuildUpdateData(data interface{}) bson.M {
+	updateData := bson.M{}
+
+	// Use reflection to dynamically inspect the struct fields
+	val := reflect.ValueOf(data)
+	typ := reflect.TypeOf(data)
+
+	// Iterate over struct fields
+	for i := 0; i < val.NumField(); i++ {
+		field := val.Field(i)
+		fieldType := typ.Field(i)
+
+		// Get bson tag value
+		bsonTag := fieldType.Tag.Get("bson")
+
+		// Skip field if no bson tag or if "_id" field
+		if bsonTag == "" || bsonTag == "_id" {
+			continue
+		}
+
+		// Check if field is zero value (empty or nil) and skip it
+		if field.IsZero() {
+			continue
+		}
+
+		// Add field value to updateData with the bson tag value
+		updateData[bsonTag] = field.Interface()
+	}
+
+	return updateData
 }

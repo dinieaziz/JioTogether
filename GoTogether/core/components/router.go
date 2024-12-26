@@ -25,7 +25,7 @@ func CreateRoutes(r *gin.Engine) {
 			userActivityController := activity.NewUserActivityController()
 
 			userActivityApi.POST("", userActivityController.CreateUserActivity)
-			userActivityApi.GET("", userActivityController.FindUserActivity)
+			userActivityApi.POST("/search", userActivityController.FindUserActivity)
 			userActivityApi.PUT("", userActivityController.UpdateUserActivity)
 			userActivityApi.DELETE("", userActivityController.DeleteUserActivity)
 		}
