@@ -7,9 +7,9 @@ import (
 )
 
 type CreateRewardResponse struct {
-	ObjectID string        `json:"objectID"`
-	Object   models.Reward `json:"object"`
-	Message  string        `json:"message"`
+	ObjectID string        `json:"objectID"` // Mongo ObjectID of the reward as string
+	Object   models.Reward `json:"object"`   // Reward object
+	Message  string        `json:"message"`  // Success message
 }
 
 type RewardQueryRequest struct {
@@ -17,11 +17,11 @@ type RewardQueryRequest struct {
 }
 
 type RewardQueryResponse struct {
-	Page       int             `json:"page"`
-	Limit      int             `json:"limit"`
-	TotalRows  int             `json:"total_rows"`
-	TotalPages int             `json:"total_pages"`
-	Rewards    []models.Reward `json:"data"`
+	Page       int             `json:"page"`        // Current page
+	Limit      int             `json:"limit"`       // Number of items per page
+	TotalRows  int             `json:"total_rows"`  // Total number of rows
+	TotalPages int             `json:"total_pages"` // Total number of pages
+	Rewards    []models.Reward `json:"data"`        // List of rewards
 }
 
 type UpdateRewardRequest struct {
@@ -34,12 +34,12 @@ type UpdateRewardRequest struct {
 }
 
 type UpdateRewardApiRequest struct {
-	ObjectID string              `json:"object_id" bson:"_id" binding:"required"`
-	Reward   UpdateRewardRequest `json:"reward" binding:"required"`
+	ObjectID string              `json:"object_id" bson:"_id" binding:"required"` // Mongo ObjectID of reward as string
+	Reward   UpdateRewardRequest `json:"reward" binding:"required"`               // Reward object
 }
 
 type UpdateRewardResponse struct {
-	ObjectID string              `json:"object_id"`
-	Object   UpdateRewardRequest `json:"updated_reward"`
-	Message  string              `json:"message"`
+	ObjectID string              `json:"object_id"`      // Mongo ObjectID of reward as string
+	Object   UpdateRewardRequest `json:"updated_reward"` // Updated reward object
+	Message  string              `json:"message"`        // Success message
 }

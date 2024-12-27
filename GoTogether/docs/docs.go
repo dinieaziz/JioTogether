@@ -1303,21 +1303,26 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {
+                    "description": "List of rewards",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/models.Reward"
                     }
                 },
                 "limit": {
+                    "description": "Number of items per page",
                     "type": "integer"
                 },
                 "page": {
+                    "description": "Current page",
                     "type": "integer"
                 },
                 "total_pages": {
+                    "description": "Total number of pages",
                     "type": "integer"
                 },
                 "total_rows": {
+                    "description": "Total number of rows",
                     "type": "integer"
                 }
             }
@@ -1361,13 +1366,20 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "message": {
+                    "description": "Success message",
                     "type": "string"
                 },
                 "object_id": {
+                    "description": "Mongo ObjectID of reward as string",
                     "type": "string"
                 },
                 "updated_reward": {
-                    "$ref": "#/definitions/reward.UpdateRewardRequest"
+                    "description": "Updated reward object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/reward.UpdateRewardRequest"
+                        }
+                    ]
                 }
             }
         }
