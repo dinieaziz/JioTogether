@@ -1035,6 +1035,9 @@
                 "start_time"
             ],
             "properties": {
+                "created_at": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 },
@@ -1088,6 +1091,9 @@
                     "items": {
                         "type": "string"
                     }
+                },
+                "updated_at": {
+                    "type": "string"
                 }
             }
         },
@@ -1129,6 +1135,9 @@
                 "object_id"
             ],
             "properties": {
+                "created_at": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 },
@@ -1185,6 +1194,9 @@
                     "items": {
                         "type": "string"
                     }
+                },
+                "updated_at": {
+                    "type": "string"
                 }
             }
         },
@@ -1195,6 +1207,9 @@
             ],
             "properties": {
                 "activity_id": {
+                    "type": "string"
+                },
+                "created_at": {
                     "type": "string"
                 },
                 "datetime": {
@@ -1208,6 +1223,9 @@
                 },
                 "status": {
                     "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
                 },
                 "user_id": {
                     "type": "string"
@@ -1227,6 +1245,9 @@
                 "activity_id": {
                     "type": "string"
                 },
+                "created_at": {
+                    "type": "string"
+                },
                 "datetime": {
                     "type": "string"
                 },
@@ -1235,6 +1256,9 @@
                 },
                 "status": {
                     "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
                 },
                 "user_id": {
                     "type": "string"

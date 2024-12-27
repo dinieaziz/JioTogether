@@ -1041,6 +1041,9 @@ const docTemplate = `{
                 "start_time"
             ],
             "properties": {
+                "created_at": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 },
@@ -1094,6 +1097,9 @@ const docTemplate = `{
                     "items": {
                         "type": "string"
                     }
+                },
+                "updated_at": {
+                    "type": "string"
                 }
             }
         },
@@ -1135,6 +1141,9 @@ const docTemplate = `{
                 "object_id"
             ],
             "properties": {
+                "created_at": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 },
@@ -1191,6 +1200,9 @@ const docTemplate = `{
                     "items": {
                         "type": "string"
                     }
+                },
+                "updated_at": {
+                    "type": "string"
                 }
             }
         },
@@ -1201,6 +1213,9 @@ const docTemplate = `{
             ],
             "properties": {
                 "activity_id": {
+                    "type": "string"
+                },
+                "created_at": {
                     "type": "string"
                 },
                 "datetime": {
@@ -1214,6 +1229,9 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
                 },
                 "user_id": {
                     "type": "string"
@@ -1233,6 +1251,9 @@ const docTemplate = `{
                 "activity_id": {
                     "type": "string"
                 },
+                "created_at": {
+                    "type": "string"
+                },
                 "datetime": {
                     "type": "string"
                 },
@@ -1241,6 +1262,9 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
                 },
                 "user_id": {
                     "type": "string"
