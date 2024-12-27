@@ -42,11 +42,9 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Handle zero or invalid DateTime
-	if body.DateTime != nil && body.DateTime.IsZero() {
-		// Set to current time if datetime is zero (optional)
-		now := time.Now().UTC()
-		body.DateTime = &now
+	// Set to current time if datetime is zero or invalid
+	if body.DateTime.IsZero() {
+		body.DateTime = time.Now().UTC()
 	}
 
 	// Get collection and connection
@@ -65,7 +63,9 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 		"rating":     body.Rating,
 	}
 
-	// Insert activity into MongoDB
+	// Insert into MongoDB with necessary timestamps
+	body.CreatedAt = time.Now()
+	body.UpdatedAt = time.Now()
 	insertResult, err := collection.InsertOne(context.TODO(), dataForMongo)
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
@@ -189,14 +189,6 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [put]
 func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
-	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "userActivity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
-	// Declare a userActivity model to hold incoming JSON payload
 	var userActivity models.UpdateUserActivity
 
 	// Bind JSON body to the userActivity struct
@@ -212,6 +204,13 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 		return
 	}
 
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "userActivity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
 	// Build update data using to only include provided fields
 	updateData := utils.BuildUpdateData(userActivity)
 
@@ -219,6 +218,8 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	filter := bson.M{
 		"_id": objectID,
 	}
+
+	// TO DO: Update updatedAt timestamp
 
 	// Perform update
 	updateResult, err := collection.UpdateOne(context.TODO(), filter, bson.M{
@@ -252,13 +253,6 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /user-activity [delete]
 func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
-	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "userActivity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
 	// Get object_id from query string
 	objectID := ctx.DefaultQuery("object_id", "")
 	if objectID == "" {
@@ -273,11 +267,17 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Check if user activity exists before deleting
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "userActivity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Check if document exists before deleting
 	filter := bson.M{"_id": objectIDHex}
 	result := collection.FindOne(context.TODO(), filter)
 	if result.Err() != nil {
-		// Activity not found
 		if result.Err() == mongo.ErrNoDocuments {
 			ctx.JSON(http.StatusNotFound, gin.H{"error": "User activity not found"})
 		} else {
@@ -286,10 +286,11 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 		return
 	}
 
+	// TO DO: Soft delete by adding deletedAt timestamp
 	// Perform delete
 	deleteResult, err := collection.DeleteOne(context.TODO(), filter)
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete activity"})
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete user activity"})
 		return
 	}
 

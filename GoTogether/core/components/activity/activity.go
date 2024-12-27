@@ -5,6 +5,7 @@ import (
 	"jiotogether/core/utils"
 	"jiotogether/models"
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/bson"
@@ -83,7 +84,9 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 		"tags":           body.Tags,
 	}
 
-	// Insert activity into MongoDB
+	// Insert into MongoDB with necessary timestamps
+	body.CreatedAt = time.Now()
+	body.UpdatedAt = time.Now()
 	insertResult, err := collection.InsertOne(context.TODO(), data_for_mongo)
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
@@ -216,14 +219,6 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [put]
 func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
-	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
-	// Declare an Activity model to hold incoming JSON payload
 	var activity models.UpdateActivity
 
 	// Bind JSON body to the Activity struct
@@ -239,6 +234,13 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 		return
 	}
 
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "activity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
 	// Build update data using to only include provided fields
 	updateData := utils.BuildUpdateData(activity)
 
@@ -246,6 +248,8 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	filter := bson.M{
 		"_id": objectID,
 	}
+
+	// TO DO: Update updatedAt timestamp
 
 	// Perform update
 	updateResult, err := collection.UpdateOne(context.TODO(), filter, bson.M{
@@ -279,14 +283,6 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /activity [delete]
 func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
-	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
-	// Get object_id from the query string
 	objectID := ctx.DefaultQuery("object_id", "")
 	if objectID == "" {
 		ctx.JSON(http.StatusBadRequest, gin.H{"error": "object_id is required"})
@@ -300,11 +296,17 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 		return
 	}
 
-	// Check if activity exists before deleting
+	// Get collection and connection
+	collection, err := utils.GetCollection(ctx, "activity_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Check if document exists before deleting
 	filter := bson.M{"_id": objectIDHex}
 	result := collection.FindOne(context.TODO(), filter)
 	if result.Err() != nil {
-		// Activity not found
 		if result.Err() == mongo.ErrNoDocuments {
 			ctx.JSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
 		} else {
@@ -313,6 +315,7 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 		return
 	}
 
+	// TO DO: Soft delete by adding deletedAt timestamp
 	// Perform delete
 	deleteResult, err := collection.DeleteOne(context.TODO(), filter)
 	if err != nil {
