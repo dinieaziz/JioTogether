@@ -5,11 +5,11 @@ import (
 )
 
 type Reward struct {
-	Name              string    `json:"name" bson:"name" binding:"required"`
-	Description       string    `json:"description" bson:"description" binding:"required"`
-	Quantity          int32     `json:"quantity" bson:"quantity" binding:"required"`
-	AvailableQuantity *int32    `json:"available_quantity" bson:"availableQuantity"`
-	Points            string    `json:"points" bson:"points" binding:"required"`
-	CreatedAt         time.Time `json:"created_at" bson:"createdAt"`
-	UpdatedAt         time.Time `json:"updated_at" bson:"updatedAt"`
+	Name              string    `json:"name" bson:"name" binding:"required"`               // Name of reward
+	Description       string    `json:"description" bson:"description" binding:"required"` // Description of reward
+	Quantity          int32     `json:"quantity" bson:"quantity" binding:"required"`       // Total quantity of reward
+	AvailableQuantity *int32    `json:"availableQuantity" bson:"availableQuantity"`        // Available quantity of reward, must be less than or equal to quantity
+	Points            string    `json:"points" bson:"points" binding:"required"`           // Negative points in string to be deducted
+	CreatedAt         time.Time `json:"createdAt" bson:"createdAt"`                        // Created at time
+	UpdatedAt         time.Time `json:"updatedAt" bson:"updatedAt"`                        // Updated at time
 }

@@ -1,10 +1,13 @@
 package models
 
+import "time"
+
 type UserReward struct {
-	UserID   string `json:"user_id" binding:"required"`
-	RewardID string `json:"reward_id" binding:"required"`
-	DateTime string `json:"datetime" binding:"required"`
-	Points   string `json:"points" binding:"required"`
-	Status   string `json:"status" binding:"required"`
-	Remarks  string `json:"remarks" binding:"required"`
+	UserID    string    `json:"userId" bson:"userID" binding:"required"`
+	RewardID  string    `json:"rewardId" bson:"rewardID"`
+	Points    string    `json:"points" bson:"points" binding:"required"`
+	Status    string    `json:"status" bson:"status" binding:"required"`
+	Remarks   string    `json:"remarks" bson:"remarks" binding:"required"`
+	CreatedAt time.Time `json:"createdAt" bson:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt" bson:"updatedAt"`
 }

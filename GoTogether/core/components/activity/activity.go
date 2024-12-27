@@ -23,7 +23,7 @@ func NewActivityController() *ActivityController {
 // CreateActivity godoc
 // @Summary      Add activity
 // @Description  Add activity to the database
-// @Tags         activity
+// @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param        activity body 	models.Activity true  "Activity to upload"
@@ -100,7 +100,7 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 // FindActivity godoc
 // @Summary      Get activity/activities
 // @Description  Get activities based on dynamic filtering
-// @Tags         activity
+// @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param 		 query  body    ActivityQueryRequest  true  "Query parameters"
@@ -177,7 +177,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	findOptions.SetLimit(int64(limit))
 	findOptions.SetSkip(int64(skip))
 
-	total, err := collection.CountDocuments(ctx, queryParams)
+	total, _ := collection.CountDocuments(ctx, queryParams)
 	cursor, err := collection.Find(ctx, queryParams, findOptions)
 
 	if err != nil {
@@ -206,7 +206,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 // UpdateActivity godoc
 // @Summary      Update activity
 // @Description  Update activity in the database
-// @Tags         activity
+// @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param        activity  body  models.UpdateActivity true "Activity data to update"
@@ -269,7 +269,7 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 // DeleteActivity godoc
 // @Summary      Delete activity
 // @Description  Delete activity from the database
-// @Tags         activity
+// @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param 		 object_id query string false "object_id" example("")

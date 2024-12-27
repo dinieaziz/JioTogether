@@ -25,7 +25,7 @@ func NewRewardController() *RewardController {
 // CreateReward godoc
 // @Summary      Add reward
 // @Description  Add reward to the database
-// @Tags         reward
+// @Tags         Reward Controller
 // @Accept       json
 // @Produce      json
 // @Param        reward body 	models.Reward true  "Reward to upload"
@@ -95,7 +95,7 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 // FindReward godoc
 // @Summary      Get reward/rewards
 // @Description  Get rewards based on dynamic filtering
-// @Tags         reward
+// @Tags         Reward Controller
 // @Accept       json
 // @Produce      json
 // @Param 		 query  body     RewardQueryRequest  true  "Query parameters"
@@ -152,19 +152,40 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 		return
 	}
 
+	filterQuery := bson.M{}
+
+	// If objectid is provided, filter by objectid
+	if query.ObjectID != "" {
+		objectID, err := primitive.ObjectIDFromHex(query.ObjectID)
+		if err != nil {
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+			return
+		}
+
+		filterQuery["_id"] = objectID
+	}
+
 	// Build query based on filter parameters
 	queryParams, err := utils.BuildQuery(query.FilterParams)
+
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
+	// Merge queryParams into filterQuery
+	for key, value := range queryParams {
+		filterQuery[key] = value
+	}
+
+	filterQuery["deletedAt"] = bson.M{"$exists": false}
+
 	findOptions := options.Find()
 	findOptions.SetLimit(int64(limit))
 	findOptions.SetSkip(int64(skip))
 
-	total, err := collection.CountDocuments(context.Background(), queryParams)
-	cursor, err := collection.Find(context.Background(), queryParams, findOptions)
+	total, _ := collection.CountDocuments(context.Background(), filterQuery)
+	cursor, err := collection.Find(context.Background(), filterQuery, findOptions)
 
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
@@ -192,7 +213,7 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 // UpdateReward godoc
 // @Summary      Update reward
 // @Description  Update reward in the database
-// @Tags         reward
+// @Tags         Reward Controller
 // @Accept       json
 // @Produce      json
 // @Param 		 reward  body   UpdateRewardRequest  true  "Reward data to update"
@@ -246,7 +267,7 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 		return
 	}
 
-	result := collection.FindOne(context.Background(), bson.M{"_id": id})
+	result := collection.FindOne(context.Background(), bson.M{"_id": id, "deletedAt": bson.M{"$exists": false}})
 	if result.Err() != nil {
 		// Reward not found
 		if result.Err() == mongo.ErrNoDocuments {
@@ -280,17 +301,16 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 // DeleteReward godoc
 // @Summary      Delete reward
 // @Description  Delete reward from the database
-// @Tags         reward
+// @Tags         Reward Controller
 // @Accept       json
 // @Produce      json
-// @Param 		 object_id query string false "object_id" example("")
+// @Param 		 objectid query string false "objectid" example("")
 // @Success      204  {object}  models.Reward
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
 // @Router       /reward [delete]
 func (c *RewardController) DeleteReward(ctx *gin.Context) {
-	// TODO: Should look into soft delete instead of hard delete
 	// Get collection and connection
 	collection, err := utils.GetCollection(ctx, "reward_collection")
 	if err != nil {
@@ -298,14 +318,14 @@ func (c *RewardController) DeleteReward(ctx *gin.Context) {
 		return
 	}
 
-	// Get object_id from the query string
-	objectID := ctx.DefaultQuery("object_id", "")
+	// Get objectid from the query string
+	objectID := ctx.DefaultQuery("objectid", "")
 	if objectID == "" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "object_id is required"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "objectid is required"})
 		return
 	}
 
-	// Convert object_id from string to ObjectID
+	// Convert objectid from string to ObjectID
 	objectIDHex, err := primitive.ObjectIDFromHex(objectID)
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
@@ -313,7 +333,7 @@ func (c *RewardController) DeleteReward(ctx *gin.Context) {
 	}
 
 	// Check if reward exists before deleting
-	filter := bson.M{"_id": objectIDHex}
+	filter := bson.M{"_id": objectIDHex, "deletedAt": bson.M{"$exists": false}}
 	result := collection.FindOne(context.Background(), filter)
 	if result.Err() != nil {
 		// Reward not found
@@ -325,16 +345,11 @@ func (c *RewardController) DeleteReward(ctx *gin.Context) {
 		return
 	}
 
-	// Perform delete
-	deleteResult, err := collection.DeleteOne(context.Background(), filter)
+	// Perform soft delete
+	_, err = collection.UpdateOne(context.Background(), filter, bson.M{"$set": bson.M{"deletedAt": time.Now()}})
+
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete reward"})
-		return
-	}
-
-	// Check if document was deleted
-	if deleteResult.DeletedCount == 0 {
-		ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Reward not found"})
 		return
 	}
 

@@ -7,7 +7,7 @@ type QueryRequest struct {
 }
 
 type Block struct {
-	Key       string      `json:"key" binding:"required"`       // Key to compare (e.g. "name", "created_at")
+	Key       string      `json:"key" binding:"required"`       // Key to compare (e.g. "name", "createdAt")
 	Value     interface{} `json:"value" binding:"required"`     // Value to compare, can be string, int, or time string
 	Operation string      `json:"operation" binding:"required"` // Operation to perform, list of operations include "equal" and "contains" (for strings); "gte", "lte", "gt", "lt" (for integers or time strings)
 }

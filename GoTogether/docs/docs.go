@@ -9,16 +9,7 @@ const docTemplate = `{
     "info": {
         "description": "{{escape .Description}}",
         "title": "{{.Title}}",
-        "termsOfService": "http://swagger.io/terms/",
-        "contact": {
-            "name": "API Support",
-            "url": "http://www.swagger.io/support",
-            "email": "support@swagger.io"
-        },
-        "license": {
-            "name": "Apache 2.0",
-            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
-        },
+        "contact": {},
         "version": "{{.Version}}"
     },
     "host": "{{.Host}}",
@@ -34,7 +25,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "activity"
+                    "Activity Controller"
                 ],
                 "summary": "Update activity",
                 "parameters": [
@@ -84,7 +75,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "activity"
+                    "Activity Controller"
                 ],
                 "summary": "Add activity",
                 "parameters": [
@@ -134,7 +125,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "activity"
+                    "Activity Controller"
                 ],
                 "summary": "Delete activity",
                 "parameters": [
@@ -184,7 +175,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "activity"
+                    "Activity Controller"
                 ],
                 "summary": "Get activity/activities",
                 "parameters": [
@@ -236,7 +227,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "reward"
+                    "Reward Controller"
                 ],
                 "summary": "Update reward",
                 "parameters": [
@@ -286,7 +277,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "reward"
+                    "Reward Controller"
                 ],
                 "summary": "Add reward",
                 "parameters": [
@@ -336,15 +327,15 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "reward"
+                    "Reward Controller"
                 ],
                 "summary": "Delete reward",
                 "parameters": [
                     {
                         "type": "string",
                         "example": "\"\"",
-                        "description": "object_id",
-                        "name": "object_id",
+                        "description": "objectid",
+                        "name": "objectid",
                         "in": "query"
                     }
                 ],
@@ -386,7 +377,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "reward"
+                    "Reward Controller"
                 ],
                 "summary": "Get reward/rewards",
                 "parameters": [
@@ -438,7 +429,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-activity"
+                    "User Activity Controller"
                 ],
                 "summary": "Update user-activity",
                 "parameters": [
@@ -488,7 +479,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-activity"
+                    "User Activity Controller"
                 ],
                 "summary": "Add user-activity",
                 "parameters": [
@@ -538,7 +529,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-activity"
+                    "User Activity Controller"
                 ],
                 "summary": "Delete user activity",
                 "parameters": [
@@ -588,7 +579,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-activity"
+                    "User Activity Controller"
                 ],
                 "summary": "Get user activity/activities",
                 "parameters": [
@@ -631,8 +622,8 @@ const docTemplate = `{
             }
         },
         "/user-reward": {
-            "get": {
-                "description": "Get user rewards based on dynamic filtering",
+            "delete": {
+                "description": "Delete user reward from the database",
                 "consumes": [
                     "application/json"
                 ],
@@ -640,62 +631,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-reward"
+                    "User Reward Controller"
                 ],
-                "summary": "Get user reward/rewards",
+                "summary": "Delete user reward",
                 "parameters": [
                     {
                         "type": "string",
                         "example": "\"\"",
-                        "description": "user_id",
-                        "name": "user_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "reward_id",
-                        "name": "reward_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "datetime",
-                        "name": "datetime",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "points",
-                        "name": "points",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "status",
-                        "name": "status",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "remarks",
-                        "name": "remarks",
+                        "description": "objectId",
+                        "name": "objectId",
                         "in": "query"
                     }
                 ],
                 "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/models.UserReward"
-                            }
-                        }
+                    "204": {
+                        "description": "No Content"
                     },
                     "400": {
                         "description": "Bad Request",
@@ -716,9 +666,11 @@ const docTemplate = `{
                         }
                     }
                 }
-            },
-            "put": {
-                "description": "Get user-reward in the database",
+            }
+        },
+        "/user-reward/collect": {
+            "patch": {
+                "description": "Update existing user reward to set their status to 'CLAIMED'",
                 "consumes": [
                     "application/json"
                 ],
@@ -726,59 +678,23 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-reward"
+                    "User Reward Controller"
                 ],
-                "summary": "Update user-reward",
+                "summary": "Claim user reward",
                 "parameters": [
                     {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "user_id",
-                        "name": "user_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "reward_id",
-                        "name": "reward_id",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "datetime",
-                        "name": "datetime",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "points",
-                        "name": "points",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "status",
-                        "name": "status",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "remarks",
-                        "name": "remarks",
-                        "in": "query"
+                        "description": "User reward to update",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/reward.SingleUserRewardRequest"
+                        }
                     }
                 ],
                 "responses": {
-                    "200": {
-                        "description": "User reward updated successfully",
-                        "schema": {
-                            "$ref": "#/definitions/models.UserReward"
-                        }
+                    "204": {
+                        "description": "No Content"
                     },
                     "400": {
                         "description": "Bad Request",
@@ -799,9 +715,11 @@ const docTemplate = `{
                         }
                     }
                 }
-            },
+            }
+        },
+        "/user-reward/redeem": {
             "post": {
-                "description": "Add user-reward to the database",
+                "description": "Validate points, deduct or add from user's account, and store user reward mapping\nIn current use case, user can earn points through rating and participating in activities\nUser can deduct points through redeeming rewards, in such case will need to send in rewardId",
                 "consumes": [
                     "application/json"
                 ],
@@ -809,22 +727,22 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-reward"
+                    "User Reward Controller"
                 ],
-                "summary": "Add user-reward",
+                "summary": "Redeem user reward",
                 "parameters": [
                     {
-                        "description": "User reward to upload",
+                        "description": "User reward request",
                         "name": "user-reward",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/models.UserReward"
+                            "$ref": "#/definitions/reward.RedeemRewardRequest"
                         }
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "201": {
                         "description": "User reward created successfully",
                         "schema": {
                             "$ref": "#/definitions/models.UserReward"
@@ -849,9 +767,11 @@ const docTemplate = `{
                         }
                     }
                 }
-            },
-            "delete": {
-                "description": "Delete user reward from the database",
+            }
+        },
+        "/user-reward/search": {
+            "post": {
+                "description": "Search user rewards based on dynamic filtering",
                 "consumes": [
                     "application/json"
                 ],
@@ -859,23 +779,28 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "user-reward"
+                    "User Reward Controller"
                 ],
-                "summary": "Delete user reward",
+                "summary": "Search user reward",
                 "parameters": [
                     {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "object_id",
-                        "name": "object_id",
-                        "in": "query"
+                        "description": "Query parameters",
+                        "name": "query",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/reward.UserRewardQueryRequest"
+                        }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "User reward deleted successfully",
+                        "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/models.UserReward"
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.UserReward"
+                            }
                         }
                     },
                     "400": {
@@ -998,7 +923,7 @@ const docTemplate = `{
             ],
             "properties": {
                 "key": {
-                    "description": "Key to compare (e.g. \"name\", \"created_at\")",
+                    "description": "Key to compare (e.g. \"name\", \"createdAt\")",
                     "type": "string"
                 },
                 "operation": {
@@ -1106,25 +1031,32 @@ const docTemplate = `{
                 "quantity"
             ],
             "properties": {
-                "available_quantity": {
+                "availableQuantity": {
+                    "description": "Available quantity of reward, must be less than or equal to quantity",
                     "type": "integer"
                 },
-                "created_at": {
+                "createdAt": {
+                    "description": "Created at time",
                     "type": "string"
                 },
                 "description": {
+                    "description": "Description of reward",
                     "type": "string"
                 },
                 "name": {
+                    "description": "Name of reward",
                     "type": "string"
                 },
                 "points": {
+                    "description": "Negative points in string to be deducted",
                     "type": "string"
                 },
                 "quantity": {
+                    "description": "Total quantity of reward",
                     "type": "integer"
                 },
-                "updated_at": {
+                "updatedAt": {
+                    "description": "Updated at time",
                     "type": "string"
                 }
             }
@@ -1250,15 +1182,13 @@ const docTemplate = `{
         "models.UserReward": {
             "type": "object",
             "required": [
-                "datetime",
                 "points",
                 "remarks",
-                "reward_id",
                 "status",
-                "user_id"
+                "userId"
             ],
             "properties": {
-                "datetime": {
+                "createdAt": {
                     "type": "string"
                 },
                 "points": {
@@ -1267,13 +1197,47 @@ const docTemplate = `{
                 "remarks": {
                     "type": "string"
                 },
-                "reward_id": {
+                "rewardId": {
                     "type": "string"
                 },
                 "status": {
                     "type": "string"
                 },
-                "user_id": {
+                "updatedAt": {
+                    "type": "string"
+                },
+                "userId": {
+                    "type": "string"
+                }
+            }
+        },
+        "reward.RedeemRewardRequest": {
+            "type": "object",
+            "required": [
+                "points",
+                "remarks",
+                "status",
+                "userId"
+            ],
+            "properties": {
+                "points": {
+                    "description": "Points to redeem, format of string should include either minus or plus sign (e.g. \"-10\" or \"+10\")",
+                    "type": "string"
+                },
+                "remarks": {
+                    "description": "Remarks of user reward in json string",
+                    "type": "string"
+                },
+                "rewardId": {
+                    "description": "Reward ID if redeeming a reward",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "Status of user reward, either \"PENDING\" or \"CLAIMED\"",
+                    "type": "string"
+                },
+                "userId": {
+                    "description": "User ID",
                     "type": "string"
                 }
             }
@@ -1292,6 +1256,10 @@ const docTemplate = `{
                     "description": "Limit the number of records, minimum 1 and maximum 20000",
                     "type": "integer",
                     "maximum": 20000
+                },
+                "objectId": {
+                    "description": "Mongo ObjectID of reward as string",
+                    "type": "string"
                 },
                 "page": {
                     "description": "Page number, minimum 1",
@@ -1317,27 +1285,39 @@ const docTemplate = `{
                     "description": "Current page",
                     "type": "integer"
                 },
-                "total_pages": {
+                "totalPages": {
                     "description": "Total number of pages",
                     "type": "integer"
                 },
-                "total_rows": {
+                "totalRows": {
                     "description": "Total number of rows",
                     "type": "integer"
+                }
+            }
+        },
+        "reward.SingleUserRewardRequest": {
+            "type": "object",
+            "required": [
+                "userRewardId"
+            ],
+            "properties": {
+                "userRewardId": {
+                    "description": "User reward ID",
+                    "type": "string"
                 }
             }
         },
         "reward.UpdateRewardRequest": {
             "type": "object",
             "required": [
-                "available_quantity",
+                "availableQuantity",
                 "description",
                 "name",
                 "points",
                 "quantity"
             ],
             "properties": {
-                "available_quantity": {
+                "availableQuantity": {
                     "description": "Available quantity of reward, must be less than or equal to quantity",
                     "type": "integer"
                 },
@@ -1357,7 +1337,7 @@ const docTemplate = `{
                     "description": "Total quantity of reward",
                     "type": "integer"
                 },
-                "updated_at": {
+                "updatedAt": {
                     "type": "string"
                 }
             }
@@ -1369,11 +1349,11 @@ const docTemplate = `{
                     "description": "Success message",
                     "type": "string"
                 },
-                "object_id": {
+                "objectId": {
                     "description": "Mongo ObjectID of reward as string",
                     "type": "string"
                 },
-                "updated_reward": {
+                "updatedReward": {
                     "description": "Updated reward object",
                     "allOf": [
                         {
@@ -1382,27 +1362,43 @@ const docTemplate = `{
                     ]
                 }
             }
+        },
+        "reward.UserRewardQueryRequest": {
+            "type": "object",
+            "properties": {
+                "filterParams": {
+                    "description": "Filter blocks",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common.Block"
+                    }
+                },
+                "limit": {
+                    "description": "Limit the number of records, minimum 1 and maximum 20000",
+                    "type": "integer",
+                    "maximum": 20000
+                },
+                "objectId": {
+                    "description": "Mongo ObjectID of user reward as string",
+                    "type": "string"
+                },
+                "page": {
+                    "description": "Page number, minimum 1",
+                    "type": "integer"
+                }
+            }
         }
-    },
-    "securityDefinitions": {
-        "BasicAuth": {
-            "type": "basic"
-        }
-    },
-    "externalDocs": {
-        "description": "OpenAPI",
-        "url": "https://swagger.io/resources/open-api/"
     }
 }`
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
 	Version:          "1.0",
-	Host:             "localhost:5002",
+	Host:             "",
 	BasePath:         "/api/v1",
 	Schemes:          []string{},
-	Title:            "Swagger Example API",
-	Description:      "This is a sample server celler server.",
+	Title:            "JioTogether Backend APIs",
+	Description:      "A activity and reward management system that includes creating, updating, deleting, and searching activities and rewards.",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

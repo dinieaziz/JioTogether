@@ -61,6 +61,7 @@ func DBConfigMiddleWare() gin.HandlerFunc {
 	const userActivity_collection = "UserActivity"
 	const reward_collection = "Reward"
 	const userReward_collection = "UserReward"
+	const user_collection = "User"
 
 	return func(c *gin.Context) {
 		c.Set("database_name", database_name)
@@ -68,6 +69,7 @@ func DBConfigMiddleWare() gin.HandlerFunc {
 		c.Set("userActivity_collection", userActivity_collection)
 		c.Set("reward_collection", reward_collection)
 		c.Set("userReward_collection", userReward_collection)
+		c.Set("user_collection", user_collection)
 		c.Next()
 	}
 }

@@ -24,7 +24,7 @@ func NewUserActivityController() *UserActivityController {
 // CreateUserActivity godoc
 // @Summary      Add user-activity
 // @Description  Add user-activity to the database
-// @Tags         user-activity
+// @Tags         User Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param        activity body 	models.UserActivity true  "User activity to upload"
@@ -82,7 +82,7 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 // FindUserActivity godoc
 // @Summary      Get user activity/activities
 // @Description  Get user activities based on dynamic filtering
-// @Tags         user-activity
+// @Tags         User Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param 		 query  body    UserActivityQueryRequest  true  "Query parameters"
@@ -150,7 +150,7 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	findOptions.SetLimit(int64(limit))
 	findOptions.SetSkip(int64(skip))
 
-	total, err := collection.CountDocuments(ctx, queryParams)
+	total, _ := collection.CountDocuments(ctx, queryParams)
 	cursor, err := collection.Find(ctx, queryParams, findOptions)
 
 	if err != nil {
@@ -179,7 +179,7 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 // UpdateUserActivity godoc
 // @Summary      Update user-activity
 // @Description  Get user-activity in the database
-// @Tags         user-activity
+// @Tags         User Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param        userActivity  body  models.UpdateUserActivity true "User activity data to update"
@@ -242,7 +242,7 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 // DeleteUserActivity godoc
 // @Summary      Delete user activity
 // @Description  Delete user activity from the database
-// @Tags         user-activity
+// @Tags         User Activity Controller
 // @Accept       json
 // @Produce      json
 // @Param 		 object_id query string false "object_id" example("")

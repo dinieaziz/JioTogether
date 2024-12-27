@@ -63,7 +63,7 @@ definitions:
   common.Block:
     properties:
       key:
-        description: Key to compare (e.g. "name", "created_at")
+        description: Key to compare (e.g. "name", "createdAt")
         type: string
       operation:
         description: Operation to perform, list of operations include "equal" and
@@ -141,19 +141,26 @@ definitions:
     type: object
   models.Reward:
     properties:
-      available_quantity:
+      availableQuantity:
+        description: Available quantity of reward, must be less than or equal to quantity
         type: integer
-      created_at:
+      createdAt:
+        description: Created at time
         type: string
       description:
+        description: Description of reward
         type: string
       name:
+        description: Name of reward
         type: string
       points:
+        description: Negative points in string to be deducted
         type: string
       quantity:
+        description: Total quantity of reward
         type: integer
-      updated_at:
+      updatedAt:
+        description: Updated at time
         type: string
     required:
     - description
@@ -242,25 +249,49 @@ definitions:
     type: object
   models.UserReward:
     properties:
-      datetime:
+      createdAt:
         type: string
       points:
         type: string
       remarks:
         type: string
-      reward_id:
+      rewardId:
         type: string
       status:
         type: string
-      user_id:
+      updatedAt:
+        type: string
+      userId:
         type: string
     required:
-    - datetime
     - points
     - remarks
-    - reward_id
     - status
-    - user_id
+    - userId
+    type: object
+  reward.RedeemRewardRequest:
+    properties:
+      points:
+        description: Points to redeem, format of string should include either minus
+          or plus sign (e.g. "-10" or "+10")
+        type: string
+      remarks:
+        description: Remarks of user reward in json string
+        type: string
+      rewardId:
+        description: Reward ID if redeeming a reward
+        type: string
+      status:
+        description: Status of user reward, either "PENDING" or "CLAIMED"
+        type: string
+      userId:
+        description: User ID
+        type: string
+    required:
+    - points
+    - remarks
+    - status
+    - userId
     type: object
   reward.RewardQueryRequest:
     properties:
@@ -273,6 +304,9 @@ definitions:
         description: Limit the number of records, minimum 1 and maximum 20000
         maximum: 20000
         type: integer
+      objectId:
+        description: Mongo ObjectID of reward as string
+        type: string
       page:
         description: Page number, minimum 1
         type: integer
@@ -290,16 +324,24 @@ definitions:
       page:
         description: Current page
         type: integer
-      total_pages:
+      totalPages:
         description: Total number of pages
         type: integer
-      total_rows:
+      totalRows:
         description: Total number of rows
         type: integer
     type: object
+  reward.SingleUserRewardRequest:
+    properties:
+      userRewardId:
+        description: User reward ID
+        type: string
+    required:
+    - userRewardId
+    type: object
   reward.UpdateRewardRequest:
     properties:
-      available_quantity:
+      availableQuantity:
         description: Available quantity of reward, must be less than or equal to quantity
         type: integer
       description:
@@ -314,10 +356,10 @@ definitions:
       quantity:
         description: Total quantity of reward
         type: integer
-      updated_at:
+      updatedAt:
         type: string
     required:
-    - available_quantity
+    - availableQuantity
     - description
     - name
     - points
@@ -328,29 +370,37 @@ definitions:
       message:
         description: Success message
         type: string
-      object_id:
+      objectId:
         description: Mongo ObjectID of reward as string
         type: string
-      updated_reward:
+      updatedReward:
         allOf:
         - $ref: '#/definitions/reward.UpdateRewardRequest'
         description: Updated reward object
     type: object
-externalDocs:
-  description: OpenAPI
-  url: https://swagger.io/resources/open-api/
-host: localhost:5002
+  reward.UserRewardQueryRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      objectId:
+        description: Mongo ObjectID of user reward as string
+        type: string
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
 info:
-  contact:
-    email: support@swagger.io
-    name: API Support
-    url: http://www.swagger.io/support
-  description: This is a sample server celler server.
-  license:
-    name: Apache 2.0
-    url: http://www.apache.org/licenses/LICENSE-2.0.html
-  termsOfService: http://swagger.io/terms/
-  title: Swagger Example API
+  contact: {}
+  description: A activity and reward management system that includes creating, updating,
+    deleting, and searching activities and rewards.
+  title: JioTogether Backend APIs
   version: "1.0"
 paths:
   /activity:
@@ -385,7 +435,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Delete activity
       tags:
-      - activity
+      - Activity Controller
     post:
       consumes:
       - application/json
@@ -418,7 +468,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Add activity
       tags:
-      - activity
+      - Activity Controller
     put:
       consumes:
       - application/json
@@ -451,7 +501,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Update activity
       tags:
-      - activity
+      - Activity Controller
   /activity/search:
     post:
       consumes:
@@ -485,17 +535,17 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Get activity/activities
       tags:
-      - activity
+      - Activity Controller
   /reward:
     delete:
       consumes:
       - application/json
       description: Delete reward from the database
       parameters:
-      - description: object_id
+      - description: objectid
         example: '""'
         in: query
-        name: object_id
+        name: objectid
         type: string
       produces:
       - application/json
@@ -518,7 +568,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Delete reward
       tags:
-      - reward
+      - Reward Controller
     post:
       consumes:
       - application/json
@@ -551,7 +601,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Add reward
       tags:
-      - reward
+      - Reward Controller
     put:
       consumes:
       - application/json
@@ -584,7 +634,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Update reward
       tags:
-      - reward
+      - Reward Controller
   /reward/search:
     post:
       consumes:
@@ -618,7 +668,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Get reward/rewards
       tags:
-      - reward
+      - Reward Controller
   /user-activity:
     delete:
       consumes:
@@ -651,7 +701,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Delete user activity
       tags:
-      - user-activity
+      - User Activity Controller
     post:
       consumes:
       - application/json
@@ -684,7 +734,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Add user-activity
       tags:
-      - user-activity
+      - User Activity Controller
     put:
       consumes:
       - application/json
@@ -717,7 +767,7 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Update user-activity
       tags:
-      - user-activity
+      - User Activity Controller
   /user-activity/search:
     post:
       consumes:
@@ -751,25 +801,23 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Get user activity/activities
       tags:
-      - user-activity
+      - User Activity Controller
   /user-reward:
     delete:
       consumes:
       - application/json
       description: Delete user reward from the database
       parameters:
-      - description: object_id
+      - description: objectId
         example: '""'
         in: query
-        name: object_id
+        name: objectId
         type: string
       produces:
       - application/json
       responses:
-        "200":
-          description: User reward deleted successfully
-          schema:
-            $ref: '#/definitions/models.UserReward'
+        "204":
+          description: No Content
         "400":
           description: Bad Request
           schema:
@@ -784,42 +832,88 @@ paths:
             $ref: '#/definitions/httputil.HTTPError'
       summary: Delete user reward
       tags:
-      - user-reward
-    get:
+      - User Reward Controller
+  /user-reward/collect:
+    patch:
       consumes:
       - application/json
-      description: Get user rewards based on dynamic filtering
+      description: Update existing user reward to set their status to 'CLAIMED'
       parameters:
-      - description: user_id
-        example: '""'
-        in: query
-        name: user_id
-        type: string
-      - description: reward_id
-        example: '""'
-        in: query
-        name: reward_id
-        type: string
-      - description: datetime
-        example: '""'
-        in: query
-        name: datetime
-        type: string
-      - description: points
-        example: '""'
-        in: query
-        name: points
-        type: string
-      - description: status
-        example: '""'
-        in: query
-        name: status
-        type: string
-      - description: remarks
-        example: '""'
-        in: query
-        name: remarks
-        type: string
+      - description: User reward to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/reward.SingleUserRewardRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Claim user reward
+      tags:
+      - User Reward Controller
+  /user-reward/redeem:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Validate points, deduct or add from user's account, and store user reward mapping
+        In current use case, user can earn points through rating and participating in activities
+        User can deduct points through redeeming rewards, in such case will need to send in rewardId
+      parameters:
+      - description: User reward request
+        in: body
+        name: user-reward
+        required: true
+        schema:
+          $ref: '#/definitions/reward.RedeemRewardRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User reward created successfully
+          schema:
+            $ref: '#/definitions/models.UserReward'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Redeem user reward
+      tags:
+      - User Reward Controller
+  /user-reward/search:
+    post:
+      consumes:
+      - application/json
+      description: Search user rewards based on dynamic filtering
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/reward.UserRewardQueryRequest'
       produces:
       - application/json
       responses:
@@ -841,100 +935,7 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/httputil.HTTPError'
-      summary: Get user reward/rewards
+      summary: Search user reward
       tags:
-      - user-reward
-    post:
-      consumes:
-      - application/json
-      description: Add user-reward to the database
-      parameters:
-      - description: User reward to upload
-        in: body
-        name: user-reward
-        required: true
-        schema:
-          $ref: '#/definitions/models.UserReward'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: User reward created successfully
-          schema:
-            $ref: '#/definitions/models.UserReward'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Add user-reward
-      tags:
-      - user-reward
-    put:
-      consumes:
-      - application/json
-      description: Get user-reward in the database
-      parameters:
-      - description: user_id
-        example: '""'
-        in: query
-        name: user_id
-        type: string
-      - description: reward_id
-        example: '""'
-        in: query
-        name: reward_id
-        type: string
-      - description: datetime
-        example: '""'
-        in: query
-        name: datetime
-        type: string
-      - description: points
-        example: '""'
-        in: query
-        name: points
-        type: string
-      - description: status
-        example: '""'
-        in: query
-        name: status
-        type: string
-      - description: remarks
-        example: '""'
-        in: query
-        name: remarks
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: User reward updated successfully
-          schema:
-            $ref: '#/definitions/models.UserReward'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Update user-reward
-      tags:
-      - user-reward
-securityDefinitions:
-  BasicAuth:
-    type: basic
+      - User Reward Controller
 swagger: "2.0"

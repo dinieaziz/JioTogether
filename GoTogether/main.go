@@ -15,25 +15,12 @@ import (
 	"jiotogether/core/database"
 )
 
-// @title           Swagger Example API
+// @title           JioTogether Backend APIs
 // @version         1.0
-// @description     This is a sample server celler server.
-// @termsOfService  http://swagger.io/terms/
-
-// @contact.name   API Support
-// @contact.url    http://www.swagger.io/support
-// @contact.email  support@swagger.io
-
-// @license.name  Apache 2.0
-// @license.url   http://www.apache.org/licenses/LICENSE-2.0.html
-
-// @host      localhost:5002
+// @description     A activity and reward management system that includes creating, updating, deleting, and searching activities and rewards.
+// @query.collectionFormat multi
 // @BasePath  /api/v1
 
-// @securityDefinitions.basic  BasicAuth
-
-// @externalDocs.description  OpenAPI
-// @externalDocs.url          https://swagger.io/resources/open-api/
 func main() {
 	appEnv := configuration.GetConfig().AppEnv
 
