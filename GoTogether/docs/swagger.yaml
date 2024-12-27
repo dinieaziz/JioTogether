@@ -292,6 +292,41 @@ definitions:
       total_rows:
         type: integer
     type: object
+  reward.UpdateRewardRequest:
+    properties:
+      available_quantity:
+        description: Available quantity of reward, must be less than or equal to quantity
+        type: integer
+      description:
+        description: Description of reward
+        type: string
+      name:
+        description: Name of reward
+        type: string
+      points:
+        description: Negative points in string to be deducted
+        type: string
+      quantity:
+        description: Total quantity of reward
+        type: integer
+      updated_at:
+        type: string
+    required:
+    - available_quantity
+    - description
+    - name
+    - points
+    - quantity
+    type: object
+  reward.UpdateRewardResponse:
+    properties:
+      message:
+        type: string
+      object_id:
+        type: string
+      updated_reward:
+        $ref: '#/definitions/reward.UpdateRewardRequest'
+    type: object
 externalDocs:
   description: OpenAPI
   url: https://swagger.io/resources/open-api/
@@ -456,8 +491,8 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
-          description: Reward deleted successfully
+        "204":
+          description: No Content
           schema:
             $ref: '#/definitions/models.Reward'
         "400":
@@ -489,7 +524,7 @@ paths:
       produces:
       - application/json
       responses:
-        "200":
+        "201":
           description: Reward created successfully
           schema:
             $ref: '#/definitions/models.Reward'
@@ -513,38 +548,19 @@ paths:
       - application/json
       description: Update reward in the database
       parameters:
-      - description: name
-        example: '""'
-        in: query
-        name: name
-        type: string
-      - description: description
-        example: '""'
-        in: query
-        name: description
-        type: string
-      - description: quantity
-        example: '""'
-        in: query
-        name: quantity
-        type: string
-      - description: available_quantity
-        example: '""'
-        in: query
-        name: available_quantity
-        type: string
-      - description: points
-        example: '""'
-        in: query
-        name: points
-        type: string
+      - description: Reward data to update
+        in: body
+        name: reward
+        required: true
+        schema:
+          $ref: '#/definitions/reward.UpdateRewardRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Reward updated successfully
           schema:
-            $ref: '#/definitions/models.Reward'
+            $ref: '#/definitions/reward.UpdateRewardResponse'
         "400":
           description: Bad Request
           schema:

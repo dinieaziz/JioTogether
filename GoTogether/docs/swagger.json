@@ -235,46 +235,20 @@
                 "summary": "Update reward",
                 "parameters": [
                     {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "name",
-                        "name": "name",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "description",
-                        "name": "description",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "quantity",
-                        "name": "quantity",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "available_quantity",
-                        "name": "available_quantity",
-                        "in": "query"
-                    },
-                    {
-                        "type": "string",
-                        "example": "\"\"",
-                        "description": "points",
-                        "name": "points",
-                        "in": "query"
+                        "description": "Reward data to update",
+                        "name": "reward",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/reward.UpdateRewardRequest"
+                        }
                     }
                 ],
                 "responses": {
                     "200": {
                         "description": "Reward updated successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.Reward"
+                            "$ref": "#/definitions/reward.UpdateRewardResponse"
                         }
                     },
                     "400": {
@@ -321,7 +295,7 @@
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "201": {
                         "description": "Reward created successfully",
                         "schema": {
                             "$ref": "#/definitions/models.Reward"
@@ -369,8 +343,8 @@
                     }
                 ],
                 "responses": {
-                    "200": {
-                        "description": "Reward deleted successfully",
+                    "204": {
+                        "description": "No Content",
                         "schema": {
                             "$ref": "#/definitions/models.Reward"
                         }
@@ -1339,6 +1313,55 @@
                 },
                 "total_rows": {
                     "type": "integer"
+                }
+            }
+        },
+        "reward.UpdateRewardRequest": {
+            "type": "object",
+            "required": [
+                "available_quantity",
+                "description",
+                "name",
+                "points",
+                "quantity"
+            ],
+            "properties": {
+                "available_quantity": {
+                    "description": "Available quantity of reward, must be less than or equal to quantity",
+                    "type": "integer"
+                },
+                "description": {
+                    "description": "Description of reward",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "Name of reward",
+                    "type": "string"
+                },
+                "points": {
+                    "description": "Negative points in string to be deducted",
+                    "type": "string"
+                },
+                "quantity": {
+                    "description": "Total quantity of reward",
+                    "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "reward.UpdateRewardResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "object_id": {
+                    "type": "string"
+                },
+                "updated_reward": {
+                    "$ref": "#/definitions/reward.UpdateRewardRequest"
                 }
             }
         }
