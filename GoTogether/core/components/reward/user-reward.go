@@ -352,19 +352,19 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 		return
 	}
 
-	var rewards []models.Reward
-	if err = cursor.All(ctx, &rewards); err != nil {
+	var userRewards []models.UserReward
+	if err = cursor.All(ctx, &userRewards); err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
 	// Formulate response
-	response := RewardQueryResponse{
-		Page:       page,
-		Limit:      limit,
-		TotalRows:  int(total),
-		TotalPages: int(int(total)/limit) + 1,
-		Rewards:    rewards,
+	response := UserRewardQueryResponse{
+		Page:        page,
+		Limit:       limit,
+		TotalRows:   int(total),
+		TotalPages:  int(int(total)/limit) + 1,
+		UserRewards: userRewards,
 	}
 
 	ctx.JSON(http.StatusOK, response)

@@ -86,8 +86,4 @@ type UserRewardQueryResponse struct {
 	UserRewards []models.UserReward `json:"data"`       // List of user rewards
 }
 
-type FindByIdRequest struct {
-	ObjectID string `json:"objectId" bson:"_id" binding:"required"`      // Mongo ObjectID of user reward as string
-	UserID   string `json:"userId" bson:"userId" binding:"required"`     // User ID
-	RewardID string `json:"rewardId" bson:"rewardId" binding:"required"` // Reward ID
-}
+// #endregion User Reward API Contract

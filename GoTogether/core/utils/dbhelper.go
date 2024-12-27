@@ -73,7 +73,7 @@ func BuildQuery(filterParams []common.Block) (bson.M, error) {
 			query[block.Key] = bson.M{"$lt": block.Value}
 		default:
 			// Handle unsupported operations
-			return nil, errors.New("unsupported operation: " + block.Operation)
+			return nil, errors.New("unsupported operation: " + block.Operation + ", allowed operations: equal, contains, gte, lte, gt, lt")
 		}
 	}
 
@@ -97,7 +97,11 @@ func EscapeRegex(input string) string {
 func ValidateKeys(filterParams []common.Block, allowedKeys map[string]bool) error {
 	for _, block := range filterParams {
 		if !allowedKeys[block.Key] {
-			return errors.New("invalid key: " + block.Key)
+			var keys []string
+			for key := range allowedKeys {
+				keys = append(keys, key)
+			}
+			return errors.New("invalid key: " + block.Key + ", allowed keys: " + fmt.Sprintf("%v", keys))
 		}
 	}
 	return nil
