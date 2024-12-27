@@ -262,7 +262,7 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 	requestBody.UpdatedAt = time.Now()
 
 	// Update the reward
-	_, err = collection.UpdateOne(context.Background(), bson.M{"_id":id}, bson.M{"$set": requestBody})
+	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": id}, bson.M{"$set": requestBody})
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -284,7 +284,7 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Param 		 object_id query string false "object_id" example("")
-// @Success      204  {object}  models.Reward       
+// @Success      204  {object}  models.Reward
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError

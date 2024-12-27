@@ -1,9 +1,9 @@
 package common
 
 type QueryRequest struct {
-	Page         int     `json:"page,omitempty" binding:"omitempty,gt=0"` 		     // Page number, minimum 1
+	Page         int     `json:"page,omitempty" binding:"omitempty,gt=0"`            // Page number, minimum 1
 	Limit        int     `json:"limit,omitempty" binding:"omitempty,gt=0,lte=20000"` // Limit the number of records, minimum 1 and maximum 20000
-	FilterParams []Block `json:"filterParams" binding:"omitempty"`                  // Filter blocks
+	FilterParams []Block `json:"filterParams" binding:"omitempty"`                   // Filter blocks
 }
 
 type Block struct {

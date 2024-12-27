@@ -25,12 +25,12 @@ type RewardQueryResponse struct {
 }
 
 type UpdateRewardRequest struct {
-	Name              string    `json:"name" bson:"name" binding:"required"` // Name of reward
-	Description       string    `json:"description" bson:"description" binding:"required"` // Description of reward
-	Quantity          int32     `json:"quantity" bson:"quantity" binding:"required"` // Total quantity of reward
+	Name              string    `json:"name" bson:"name" binding:"required"`                            // Name of reward
+	Description       string    `json:"description" bson:"description" binding:"required"`              // Description of reward
+	Quantity          int32     `json:"quantity" bson:"quantity" binding:"required"`                    // Total quantity of reward
 	AvailableQuantity int32     `json:"available_quantity" bson:"availableQuantity" binding:"required"` // Available quantity of reward, must be less than or equal to quantity
-	Points            string    `json:"points" bson:"points" binding:"required"` // Negative points in string to be deducted 
-	UpdatedAt 	      time.Time `json:"updated_at" bson:"updatedAt"` 
+	Points            string    `json:"points" bson:"points" binding:"required"`                        // Negative points in string to be deducted
+	UpdatedAt         time.Time `json:"updated_at" bson:"updatedAt"`
 }
 
 type UpdateRewardApiRequest struct {

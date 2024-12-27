@@ -15,23 +15,23 @@ import (
 
 var (
 	database_name = configuration.GetConfig().DBName
-	mongoUrl = configuration.GetConfig().MongoUrl
-	client *mongo.Client
-	err error
-	once sync.Once
+	mongoUrl      = configuration.GetConfig().MongoUrl
+	client        *mongo.Client
+	err           error
+	once          sync.Once
 )
 
 func InitDB() *mongo.Client {
 	once.Do(func() {
 		serverAPI := options.ServerAPI(options.ServerAPIVersion1)
 		opts := options.Client().ApplyURI(mongoUrl).SetServerAPIOptions(serverAPI)
-	
+
 		// Create a client and connect to MongoDB server
 		client, err = mongo.Connect(context.TODO(), opts)
 		if err != nil {
 			panic(err)
 		}
-	
+
 		// Send a ping to confirm successful connection
 		var result bson.M
 		if err := client.Database("admin").RunCommand(context.TODO(), bson.D{{Key: "ping", Value: 1}}).Decode(&result); err != nil {
