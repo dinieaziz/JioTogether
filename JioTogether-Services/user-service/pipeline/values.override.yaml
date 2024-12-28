@@ -1,13 +1,14 @@
 fullnameOverride: user-service
 
 image: 
-  repository: asia.gcr.io/jio-project/user-service
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/user-service
   tag: latest
 
 service:
-  name: user-5001-tcp 
+  type: LoadBalancer
+  name: user-service-tcp
   port: 5001
-  targetPort: 5001
+  targetPort: 5001 
   
 resources: 
   limits:

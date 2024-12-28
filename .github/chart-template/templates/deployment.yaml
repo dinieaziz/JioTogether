@@ -3,7 +3,9 @@ kind: Deployment
 metadata:
   name: {{ include "chart-template.fullname" . }}
   labels:
+    app: {{ include "chart-template.fullname" . }}
     {{- include "chart-template.labels" . | nindent 4 }}
+    {{- include "chart-template.selectorLabels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.autoscaling.minReplicas }}
@@ -11,7 +13,6 @@ spec:
   selector:
     matchLabels:
       app: {{ include "chart-template.fullname" . }}
-      {{- include "chart-template.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- with .Values.podAnnotations }}
@@ -19,10 +20,12 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        {{- include "chart-template.labels" . | nindent 8 }}
-        {{- with .Values.podLabels }}
-        {{- toYaml . | nindent 8 }}
-        {{- end }}
+        app: {{ include "chart-template.fullname" . }}
+        deployment: {{ include "chart-template.fullname" . }}
+        # {{- include "chart-template.labels" . | nindent 8 }}
+        # {{- with .Values.podLabels }}
+        # {{- toYaml . | nindent 8 }}
+        # {{- end }}
     spec:
       # {{- with .Values.imagePullSecrets }}
       # imagePullSecrets:
@@ -33,19 +36,15 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: Always
           ports:
-              containerPort: {{ .Values.service.port }}
+            - containerPort: {{ .Values.service.port }}
               protocol: TCP
-          # livenessProbe:
-          #   {{- toYaml .Values.livenessProbe | nindent 12 }}
-          # readinessProbe:
-          #   {{- toYaml .Values.readinessProbe | nindent 12 }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- with .Values.volumeMounts }}
           volumeMounts:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with .Values.envFrom: }}
+          {{- with .Values.envFrom }}
           envFrom:
             {{- toYaml . | nindent 12 }}
           {{- end }}
