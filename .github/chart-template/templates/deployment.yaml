@@ -4,8 +4,8 @@ metadata:
   name: {{ include "chart-template.fullname" . }}
   labels:
     app: {{ include "chart-template.fullname" . }}
-    {{- include "chart-template.labels" . | nindent 4 }}
-    {{- include "chart-template.selectorLabels" . | nindent 4 }}
+    # {{- include "chart-template.labels" . | nindent 4 }}
+    # {{- include "chart-template.selectorLabels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.autoscaling.minReplicas }}
@@ -13,8 +13,8 @@ spec:
   selector:
     matchLabels:
       app: {{ include "chart-template.fullname" . }}
-      {{- include "chart-template.labels" . | nindent 6 }}
-      {{- include "chart-template.selectorLabels" . | nindent 6 }}
+      # {{- include "chart-template.labels" . | nindent 6 }}
+      # {{- include "chart-template.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- with .Values.podAnnotations }}
