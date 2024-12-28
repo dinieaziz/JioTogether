@@ -118,7 +118,7 @@ jobs:
           cat ./.github/workflows/buddha.txt
           docker build -t ${{ env.GAR_LOCATION }}/user-service:latest $build_folder
           docker push ${{ env.GAR_LOCATION }}/user-service:latest
-          helm upgrade --install user-service ./github/chart-template \
+          helm upgrade --install user-service ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/user-service \
             --set image.tag=latest \
