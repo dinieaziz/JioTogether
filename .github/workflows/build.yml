@@ -35,7 +35,8 @@ env:
   PROJECT_ID: jiotogether
   REGION: asia-southeast1
   GAR_LOCATION: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo
-
+  CLUSTER_NAME: cyte-cluster
+  
 jobs:
   build-push-artifact:
     runs-on: ubuntu-latest
@@ -58,6 +59,10 @@ jobs:
       - name: "Docker auth"
         run: |-
           gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - name: "Configure kubectl"
+        run: |
+          gcloud container clusters get-credentials ${{ env.CLUSTER_NAME }} --region ${{ env.REGION }} --project ${{ env.PROJECT_ID }}
 
       - name: Filter Changed Paths
         id: filter
@@ -111,3 +116,8 @@ jobs:
           cat ./.github/workflows/buddha.txt
           docker build -t ${{ env.GAR_LOCATION }}/user-service:latest $build_folder
           docker push ${{ env.GAR_LOCATION }}/user-service:latest
+          helm upgrade --install user-service ./github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/user-service \
+            --set image.tag=latest \
+            --namespace cyte-app --create-namespace
