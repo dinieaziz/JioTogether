@@ -1,6 +1,15 @@
 basePath: /api/v1
 definitions:
-  activity.ActivityQueryRequest:
+  activity.CreateActivityResponse:
+    properties:
+      message:
+        type: string
+      object:
+        $ref: '#/definitions/models.Activity'
+      objectId:
+        type: string
+    type: object
+  activity.QueryActivityRequest:
     properties:
       filterParams:
         description: Filter blocks
@@ -11,11 +20,13 @@ definitions:
         description: Limit the number of records, minimum 1 and maximum 20000
         maximum: 20000
         type: integer
+      objectId:
+        type: string
       page:
         description: Page number, minimum 1
         type: integer
     type: object
-  activity.ActivityQueryResponse:
+  activity.QueryActivityResponse:
     properties:
       data:
         items:
@@ -25,12 +36,12 @@ definitions:
         type: integer
       page:
         type: integer
-      total_pages:
+      totalPages:
         type: integer
-      total_rows:
+      totalRows:
         type: integer
     type: object
-  activity.UserActivityQueryRequest:
+  activity.QueryUserActivityRequest:
     properties:
       filterParams:
         description: Filter blocks
@@ -45,7 +56,7 @@ definitions:
         description: Page number, minimum 1
         type: integer
     type: object
-  activity.UserActivityQueryResponse:
+  activity.QueryUserActivityResponse:
     properties:
       data:
         items:
@@ -55,10 +66,29 @@ definitions:
         type: integer
       page:
         type: integer
-      total_pages:
+      totalPages:
         type: integer
-      total_rows:
+      totalRows:
         type: integer
+    type: object
+  activity.UpdateActivityRequest:
+    properties:
+      activity:
+        $ref: '#/definitions/models.UpdateActivity'
+      objectId:
+        type: string
+    required:
+    - activity
+    - objectId
+    type: object
+  activity.UpdateActivityResponse:
+    properties:
+      data:
+        $ref: '#/definitions/models.UpdateActivity'
+      message:
+        type: string
+      objectId:
+        type: string
     type: object
   common.Block:
     properties:
@@ -88,60 +118,78 @@ definitions:
     type: object
   models.Activity:
     properties:
-      created_at:
+      createdAt:
+        description: Created at time
         type: string
       description:
+        description: Description of activity
         type: string
       duration:
+        description: Duration of activity in hours and minutes
         type: string
-      end_date:
+      endDate:
+        description: End date of activity in DD-MM-YYYY format
         type: string
-      end_time:
+      endTime:
+        description: End time of activity in 24-hour format
         type: string
-      location_line1:
+      locationLine1:
+        description: Street address
         type: string
-      location_line2:
+      locationLine2:
+        description: Unit number (if any)
         type: string
-      location_name:
+      locationName:
+        description: Name of location
         type: string
-      location_postal:
+      locationPostal:
+        description: Postal code of location
         type: string
       media:
+        description: Images for the activity
         items:
           type: string
         type: array
       name:
+        description: Name of activity
         type: string
-      no_participants:
+      noParticipants:
+        description: Number of participants for the activity, must be zero or more
         type: integer
-      no_volunteers:
+      noVolunteers:
+        description: Number of volunteers for the activity, must be zero or more
         type: integer
-      organiser_id:
+      organiserId:
+        description: ID of organiser
         type: string
-      start_date:
+      startDate:
+        description: Start date of activity in DD-MM-YYYY format
         type: string
-      start_time:
+      startTime:
+        description: Start time of activity in 24-hour format
         type: string
       tags:
+        description: Tags to categorise the activity
         items:
           type: string
         type: array
-      updated_at:
+      updatedAt:
+        description: Updated at time
         type: string
     required:
     - description
     - duration
-    - end_date
-    - end_time
-    - location_line1
-    - location_line2
-    - location_name
-    - location_postal
+    - endDate
+    - endTime
+    - locationLine1
+    - locationLine2
+    - locationName
+    - locationPostal
     - name
-    - no_participants
-    - organiser_id
-    - start_date
-    - start_time
+    - noParticipants
+    - organiserId
+    - startDate
+    - startTime
     type: object
   models.Reward:
     properties:
@@ -174,23 +222,21 @@ definitions:
     type: object
   models.UpdateActivity:
     properties:
-      created_at:
-        type: string
       description:
         type: string
       duration:
         type: string
-      end_date:
+      endDate:
         type: string
-      end_time:
+      endTime:
         type: string
-      location_line1:
+      locationLine1:
         type: string
-      location_line2:
+      locationLine2:
         type: string
-      location_name:
+      locationName:
         type: string
-      location_postal:
+      locationPostal:
         type: string
       media:
         items:
@@ -198,70 +244,66 @@ definitions:
         type: array
       name:
         type: string
-      no_participants:
+      noParticipants:
         type: integer
-      no_volunteers:
+      noVolunteers:
         type: integer
-      object_id:
+      organiserId:
         type: string
-      organiser_id:
+      startDate:
         type: string
-      start_date:
-        type: string
-      start_time:
+      startTime:
         type: string
       tags:
         items:
           type: string
         type: array
-      updated_at:
+      updatedAt:
         type: string
-    required:
-    - object_id
     type: object
   models.UpdateUserActivity:
     properties:
-      activity_id:
+      activityId:
         type: string
-      created_at:
+      createdAt:
         type: string
-      datetime:
+      dateTime:
         type: string
-      object_id:
+      objectId:
         type: string
       rating:
         type: integer
       status:
         type: integer
-      updated_at:
+      updatedAt:
         type: string
-      user_id:
+      userId:
         type: string
     required:
-    - object_id
+    - objectId
     type: object
   models.UserActivity:
     properties:
-      activity_id:
+      activityId:
         type: string
-      created_at:
+      createdAt:
         type: string
-      datetime:
+      dateTime:
         type: string
       rating:
         type: integer
       status:
         type: integer
-      updated_at:
+      updatedAt:
         type: string
-      user_id:
+      userId:
         type: string
     required:
-    - activity_id
-    - datetime
+    - activityId
+    - dateTime
     - rating
     - status
-    - user_id
+    - userId
     type: object
   models.UserReward:
     properties:
@@ -425,10 +467,9 @@ paths:
       - application/json
       description: Delete activity from the database
       parameters:
-      - description: object_id
-        example: '""'
+      - description: objectId
         in: query
-        name: object_id
+        name: objectId
         type: string
       produces:
       - application/json
@@ -469,7 +510,7 @@ paths:
         "200":
           description: Activity created successfully
           schema:
-            $ref: '#/definitions/models.Activity'
+            $ref: '#/definitions/activity.CreateActivityResponse'
         "400":
           description: Bad Request
           schema:
@@ -495,14 +536,14 @@ paths:
         name: activity
         required: true
         schema:
-          $ref: '#/definitions/models.UpdateActivity'
+          $ref: '#/definitions/activity.UpdateActivityRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Activity updated successfully
           schema:
-            $ref: '#/definitions/models.UpdateActivity'
+            $ref: '#/definitions/activity.UpdateActivityResponse'
         "400":
           description: Bad Request
           schema:
@@ -529,14 +570,14 @@ paths:
         name: query
         required: true
         schema:
-          $ref: '#/definitions/activity.ActivityQueryRequest'
+          $ref: '#/definitions/activity.QueryActivityRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/activity.ActivityQueryResponse'
+            $ref: '#/definitions/activity.QueryActivityResponse'
         "400":
           description: Bad Request
           schema:
@@ -795,14 +836,14 @@ paths:
         name: query
         required: true
         schema:
-          $ref: '#/definitions/activity.UserActivityQueryRequest'
+          $ref: '#/definitions/activity.QueryUserActivityRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/activity.UserActivityQueryResponse'
+            $ref: '#/definitions/activity.QueryUserActivityResponse'
         "400":
           description: Bad Request
           schema:

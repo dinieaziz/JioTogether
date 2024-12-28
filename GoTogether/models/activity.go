@@ -5,44 +5,42 @@ import (
 )
 
 type Activity struct {
-	OrganiserID    string    `json:"organiser_id" binding:"required"`
-	Name           string    `json:"name" binding:"required"`
-	Description    string    `json:"description" binding:"required"`
-	NoParticipants *int32    `json:"no_participants" binding:"required"`
-	NoVolunteers   *int32    `json:"no_volunteers"`
-	StartDate      string    `json:"start_date" binding:"required"`
-	EndDate        string    `json:"end_date" binding:"required"`
-	StartTime      string    `json:"start_time" binding:"required"`
-	EndTime        string    `json:"end_time" binding:"required"`
-	Duration       string    `json:"duration" binding:"required"`
-	LocationName   string    `json:"location_name" binding:"required"`
-	LocationLine1  string    `json:"location_line1" binding:"required"`
-	LocationLine2  string    `json:"location_line2" binding:"required"`
-	LocationPostal string    `json:"location_postal" binding:"required"`
-	Media          []string  `json:"media"`
-	Tags           []string  `json:"tags"`
-	CreatedAt      time.Time `json:"created_at"`
-	UpdatedAt      time.Time `json:"updated_at"`
+	OrganiserId    string    `json:"organiserId" bson:"organiserId" binding:"required"`       // ID of organiser
+	Name           string    `json:"name" bson:"name" binding:"required"`                     // Name of activity
+	Description    string    `json:"description" bson:"description" binding:"required"`       // Description of activity
+	NoParticipants *int32    `json:"noParticipants" bson:"noParticipants" binding:"required"` // Number of participants for the activity, must be zero or more
+	NoVolunteers   *int32    `json:"noVolunteers" bson:"noVolunteers"`                        // Number of volunteers for the activity, must be zero or more
+	StartDate      string    `json:"startDate" bson:"startDate" binding:"required"`           // Start date of activity in DD-MM-YYYY format
+	EndDate        string    `json:"endDate" bson:"endDate" binding:"required"`               // End date of activity in DD-MM-YYYY format
+	StartTime      string    `json:"startTime" bson:"startTime" binding:"required"`           // Start time of activity in 24-hour format
+	EndTime        string    `json:"endTime" bson:"endTime" binding:"required"`               // End time of activity in 24-hour format
+	Duration       string    `json:"duration" bson:"duration" binding:"required"`             // Duration of activity in hours and minutes
+	LocationName   string    `json:"locationName" bson:"locationName" binding:"required"`     // Name of location
+	LocationLine1  string    `json:"locationLine1" bson:"locationLine1" binding:"required"`   // Street address
+	LocationLine2  string    `json:"locationLine2" bson:"locationLine2" binding:"required"`   // Unit number (if any)
+	LocationPostal string    `json:"locationPostal" bson:"locationPostal" binding:"required"` // Postal code of location
+	Media          []string  `json:"media" bson:"media"`                                      // Images for the activity
+	Tags           []string  `json:"tags" bson:"tags"`                                        // Tags to categorise the activity
+	CreatedAt      time.Time `json:"createdAt" bson:"createdAt"`                              // Created at time
+	UpdatedAt      time.Time `json:"updatedAt" bson:"updatedAt"`                              // Updated at time
 }
 
 type UpdateActivity struct {
-	ObjectID       string    `json:"object_id" bson:"_id" binding:"required"`
-	OrganiserID    string    `json:"organiser_id" bson:"organiserID"`
+	OrganiserId    string    `json:"organiserId" bson:"organiserId"`
 	Name           string    `json:"name" bson:"name"`
 	Description    string    `json:"description" bson:"description"`
-	NoParticipants *int32    `json:"no_participants" bson:"noParticipants"`
-	NoVolunteers   *int32    `json:"no_volunteers" bson:"noVolunteers"`
-	StartDate      string    `json:"start_date" bson:"startDate"`
-	EndDate        string    `json:"end_date" bson:"endDate"`
-	StartTime      string    `json:"start_time" bson:"startTime"`
-	EndTime        string    `json:"end_time" bson:"endTime"`
+	NoParticipants *int32    `json:"noParticipants" bson:"noParticipants"`
+	NoVolunteers   *int32    `json:"noVolunteers" bson:"noVolunteers"`
+	StartDate      string    `json:"startDate" bson:"startDate"`
+	EndDate        string    `json:"endDate" bson:"endDate"`
+	StartTime      string    `json:"startTime" bson:"startTime"`
+	EndTime        string    `json:"endTime" bson:"endTime"`
 	Duration       string    `json:"duration" bson:"duration"`
-	LocationName   string    `json:"location_name" bson:"locationName"`
-	LocationLine1  string    `json:"location_line1" bson:"locationLine1"`
-	LocationLine2  string    `json:"location_line2" bson:"locationLine2"`
-	LocationPostal string    `json:"location_postal" bson:"locationPostal"`
+	LocationName   string    `json:"locationName" bson:"locationName"`
+	LocationLine1  string    `json:"locationLine1" bson:"locationLine1"`
+	LocationLine2  string    `json:"locationLine2" bson:"locationLine2"`
+	LocationPostal string    `json:"locationPostal" bson:"locationPostal"`
 	Media          []string  `json:"media" bson:"media"`
 	Tags           []string  `json:"tags" bson:"tags"`
-	CreatedAt      time.Time `json:"created_at" bson:"createdAt"`
-	UpdatedAt      time.Time `json:"updated_at" bson:"updatedAt"`
+	UpdatedAt      time.Time `json:"updatedAt" bson:"updatedAt"`
 }

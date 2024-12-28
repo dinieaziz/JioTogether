@@ -35,7 +35,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/models.UpdateActivity"
+                            "$ref": "#/definitions/activity.UpdateActivityRequest"
                         }
                     }
                 ],
@@ -43,7 +43,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Activity updated successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.UpdateActivity"
+                            "$ref": "#/definitions/activity.UpdateActivityResponse"
                         }
                     },
                     "400": {
@@ -93,7 +93,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Activity created successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.Activity"
+                            "$ref": "#/definitions/activity.CreateActivityResponse"
                         }
                     },
                     "400": {
@@ -131,9 +131,8 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "example": "\"\"",
-                        "description": "object_id",
-                        "name": "object_id",
+                        "description": "objectId",
+                        "name": "objectId",
                         "in": "query"
                     }
                 ],
@@ -185,7 +184,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/activity.ActivityQueryRequest"
+                            "$ref": "#/definitions/activity.QueryActivityRequest"
                         }
                     }
                 ],
@@ -193,7 +192,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/activity.ActivityQueryResponse"
+                            "$ref": "#/definitions/activity.QueryActivityResponse"
                         }
                     },
                     "400": {
@@ -589,7 +588,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/activity.UserActivityQueryRequest"
+                            "$ref": "#/definitions/activity.QueryUserActivityRequest"
                         }
                     }
                 ],
@@ -597,7 +596,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/activity.UserActivityQueryResponse"
+                            "$ref": "#/definitions/activity.QueryUserActivityResponse"
                         }
                     },
                     "400": {
@@ -826,7 +825,21 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "activity.ActivityQueryRequest": {
+        "activity.CreateActivityResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "object": {
+                    "$ref": "#/definitions/models.Activity"
+                },
+                "objectId": {
+                    "type": "string"
+                }
+            }
+        },
+        "activity.QueryActivityRequest": {
             "type": "object",
             "properties": {
                 "filterParams": {
@@ -841,13 +854,16 @@ const docTemplate = `{
                     "type": "integer",
                     "maximum": 20000
                 },
+                "objectId": {
+                    "type": "string"
+                },
                 "page": {
                     "description": "Page number, minimum 1",
                     "type": "integer"
                 }
             }
         },
-        "activity.ActivityQueryResponse": {
+        "activity.QueryActivityResponse": {
             "type": "object",
             "properties": {
                 "data": {
@@ -862,15 +878,15 @@ const docTemplate = `{
                 "page": {
                     "type": "integer"
                 },
-                "total_pages": {
+                "totalPages": {
                     "type": "integer"
                 },
-                "total_rows": {
+                "totalRows": {
                     "type": "integer"
                 }
             }
         },
-        "activity.UserActivityQueryRequest": {
+        "activity.QueryUserActivityRequest": {
             "type": "object",
             "properties": {
                 "filterParams": {
@@ -891,7 +907,7 @@ const docTemplate = `{
                 }
             }
         },
-        "activity.UserActivityQueryResponse": {
+        "activity.QueryUserActivityResponse": {
             "type": "object",
             "properties": {
                 "data": {
@@ -906,11 +922,40 @@ const docTemplate = `{
                 "page": {
                     "type": "integer"
                 },
-                "total_pages": {
+                "totalPages": {
                     "type": "integer"
                 },
-                "total_rows": {
+                "totalRows": {
                     "type": "integer"
+                }
+            }
+        },
+        "activity.UpdateActivityRequest": {
+            "type": "object",
+            "required": [
+                "activity",
+                "objectId"
+            ],
+            "properties": {
+                "activity": {
+                    "$ref": "#/definitions/models.UpdateActivity"
+                },
+                "objectId": {
+                    "type": "string"
+                }
+            }
+        },
+        "activity.UpdateActivityResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/models.UpdateActivity"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "objectId": {
+                    "type": "string"
                 }
             }
         },
@@ -953,77 +998,95 @@ const docTemplate = `{
             "required": [
                 "description",
                 "duration",
-                "end_date",
-                "end_time",
-                "location_line1",
-                "location_line2",
-                "location_name",
-                "location_postal",
+                "endDate",
+                "endTime",
+                "locationLine1",
+                "locationLine2",
+                "locationName",
+                "locationPostal",
                 "name",
-                "no_participants",
-                "organiser_id",
-                "start_date",
-                "start_time"
+                "noParticipants",
+                "organiserId",
+                "startDate",
+                "startTime"
             ],
             "properties": {
-                "created_at": {
+                "createdAt": {
+                    "description": "Created at time",
                     "type": "string"
                 },
                 "description": {
+                    "description": "Description of activity",
                     "type": "string"
                 },
                 "duration": {
+                    "description": "Duration of activity in hours and minutes",
                     "type": "string"
                 },
-                "end_date": {
+                "endDate": {
+                    "description": "End date of activity in DD-MM-YYYY format",
                     "type": "string"
                 },
-                "end_time": {
+                "endTime": {
+                    "description": "End time of activity in 24-hour format",
                     "type": "string"
                 },
-                "location_line1": {
+                "locationLine1": {
+                    "description": "Street address",
                     "type": "string"
                 },
-                "location_line2": {
+                "locationLine2": {
+                    "description": "Unit number (if any)",
                     "type": "string"
                 },
-                "location_name": {
+                "locationName": {
+                    "description": "Name of location",
                     "type": "string"
                 },
-                "location_postal": {
+                "locationPostal": {
+                    "description": "Postal code of location",
                     "type": "string"
                 },
                 "media": {
+                    "description": "Images for the activity",
                     "type": "array",
                     "items": {
                         "type": "string"
                     }
                 },
                 "name": {
+                    "description": "Name of activity",
                     "type": "string"
                 },
-                "no_participants": {
+                "noParticipants": {
+                    "description": "Number of participants for the activity, must be zero or more",
                     "type": "integer"
                 },
-                "no_volunteers": {
+                "noVolunteers": {
+                    "description": "Number of volunteers for the activity, must be zero or more",
                     "type": "integer"
                 },
-                "organiser_id": {
+                "organiserId": {
+                    "description": "ID of organiser",
                     "type": "string"
                 },
-                "start_date": {
+                "startDate": {
+                    "description": "Start date of activity in DD-MM-YYYY format",
                     "type": "string"
                 },
-                "start_time": {
+                "startTime": {
+                    "description": "Start time of activity in 24-hour format",
                     "type": "string"
                 },
                 "tags": {
+                    "description": "Tags to categorise the activity",
                     "type": "array",
                     "items": {
                         "type": "string"
                     }
                 },
-                "updated_at": {
+                "updatedAt": {
+                    "description": "Updated at time",
                     "type": "string"
                 }
             }
@@ -1069,35 +1132,29 @@ const docTemplate = `{
         },
         "models.UpdateActivity": {
             "type": "object",
-            "required": [
-                "object_id"
-            ],
             "properties": {
-                "created_at": {
-                    "type": "string"
-                },
                 "description": {
                     "type": "string"
                 },
                 "duration": {
                     "type": "string"
                 },
-                "end_date": {
+                "endDate": {
                     "type": "string"
                 },
-                "end_time": {
+                "endTime": {
                     "type": "string"
                 },
-                "location_line1": {
+                "locationLine1": {
                     "type": "string"
                 },
-                "location_line2": {
+                "locationLine2": {
                     "type": "string"
                 },
-                "location_name": {
+                "locationName": {
                     "type": "string"
                 },
-                "location_postal": {
+                "locationPostal": {
                     "type": "string"
                 },
                 "media": {
@@ -1109,22 +1166,19 @@ const docTemplate = `{
                 "name": {
                     "type": "string"
                 },
-                "no_participants": {
+                "noParticipants": {
                     "type": "integer"
                 },
-                "no_volunteers": {
+                "noVolunteers": {
                     "type": "integer"
                 },
-                "object_id": {
+                "organiserId": {
                     "type": "string"
                 },
-                "organiser_id": {
+                "startDate": {
                     "type": "string"
                 },
-                "start_date": {
-                    "type": "string"
-                },
-                "start_time": {
+                "startTime": {
                     "type": "string"
                 },
                 "tags": {
@@ -1133,7 +1187,7 @@ const docTemplate = `{
                         "type": "string"
                     }
                 },
-                "updated_at": {
+                "updatedAt": {
                     "type": "string"
                 }
             }
@@ -1141,19 +1195,19 @@ const docTemplate = `{
         "models.UpdateUserActivity": {
             "type": "object",
             "required": [
-                "object_id"
+                "objectId"
             ],
             "properties": {
-                "activity_id": {
+                "activityId": {
                     "type": "string"
                 },
-                "created_at": {
+                "createdAt": {
                     "type": "string"
                 },
-                "datetime": {
+                "dateTime": {
                     "type": "string"
                 },
-                "object_id": {
+                "objectId": {
                     "type": "string"
                 },
                 "rating": {
@@ -1162,10 +1216,10 @@ const docTemplate = `{
                 "status": {
                     "type": "integer"
                 },
-                "updated_at": {
+                "updatedAt": {
                     "type": "string"
                 },
-                "user_id": {
+                "userId": {
                     "type": "string"
                 }
             }
@@ -1173,20 +1227,20 @@ const docTemplate = `{
         "models.UserActivity": {
             "type": "object",
             "required": [
-                "activity_id",
-                "datetime",
+                "activityId",
+                "dateTime",
                 "rating",
                 "status",
-                "user_id"
+                "userId"
             ],
             "properties": {
-                "activity_id": {
+                "activityId": {
                     "type": "string"
                 },
-                "created_at": {
+                "createdAt": {
                     "type": "string"
                 },
-                "datetime": {
+                "dateTime": {
                     "type": "string"
                 },
                 "rating": {
@@ -1195,10 +1249,10 @@ const docTemplate = `{
                 "status": {
                     "type": "integer"
                 },
-                "updated_at": {
+                "updatedAt": {
                     "type": "string"
                 },
-                "user_id": {
+                "userId": {
                     "type": "string"
                 }
             }
