@@ -30,7 +30,9 @@ on:
   push:
     branches:
       - main
-
+    paths:
+      - 'JioTogether-Services/**'
+      
 env:
   PROJECT_ID: jiotogether
   REGION: asia-southeast1
@@ -118,7 +120,11 @@ jobs:
           cat ./.github/workflows/buddha.txt
           docker build -t ${{ env.GAR_LOCATION }}/user-service:latest $build_folder
           docker push ${{ env.GAR_LOCATION }}/user-service:latest
-          helm template ./.github/chart-template
+          helm template ./.github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/user-service \
+            --set image.tag=latest \
+            --namespace cyte-app --create-namespace
           helm upgrade --install user-service ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/user-service \
