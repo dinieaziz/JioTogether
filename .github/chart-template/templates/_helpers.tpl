@@ -46,7 +46,7 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 Selector labels
 */}}
 {{- define "chart-template.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "chart-template.name" . }}
+app.kubernetes.io/name: {{ include "chart-template.fullname" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
