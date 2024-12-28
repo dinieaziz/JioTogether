@@ -7,7 +7,7 @@ image:
 service:
   name: user-service-tcp
   port: 5001
-  targetPort: 5001
+  targetPort: 5001 
   
 resources: 
   limits:
