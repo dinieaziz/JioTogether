@@ -1,7 +1,7 @@
 fullnameOverride: user-service
 
 image: 
-  repository: asia.gcr.io/jio-project/user-service
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/user-service
   tag: latest
 
 service:
