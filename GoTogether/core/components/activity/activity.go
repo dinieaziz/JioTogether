@@ -22,8 +22,9 @@ func NewActivityController() *ActivityController {
 }
 
 // CreateActivity godoc
-// @Summary      Add activity
-// @Description  Add activity to the database
+// @Summary      Create an activity
+// @Description  Post an activity
+// @Description  Currently only verified organisations are able to post activities
 // @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
@@ -32,7 +33,7 @@ func NewActivityController() *ActivityController {
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
-// @Router       /activity [post]
+// @Router       /activity/upload [post]
 func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	var body models.Activity
 	err := ctx.ShouldBindJSON(&body)
@@ -76,16 +77,18 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 
 	response := CreateActivityResponse{
 		ObjectId: insertResult.InsertedID.(primitive.ObjectID).Hex(),
-		Object:   body,
 		Message:  "Activity created successfully",
+		Object:   body,
 	}
 
 	ctx.JSON(http.StatusCreated, response)
 }
 
 // FindActivity godoc
-// @Summary      Get activity/activities
-// @Description  Get activities based on dynamic filtering
+// @Summary      Search for 1 or more activity
+// @Description  Find activities and filter dynamically
+// @Description  To get all activities, send an empty JSON object {}
+// @Description  To filter dynamically, either send an objectId or filterParams accordingly
 // @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
@@ -100,7 +103,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 
 	// Allowed keys for filtering
 	var allowedKeys = map[string]bool{
-		"organiserID":    true,
+		"organiserId":    true,
 		"name":           true,
 		"noParticipants": true,
 		"noVolunteers":   true,
@@ -158,7 +161,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	if query.ObjectId != "" {
 		ObjectId, err := primitive.ObjectIDFromHex(query.ObjectId)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
 			return
 		}
 
@@ -210,8 +213,8 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 }
 
 // UpdateActivity godoc
-// @Summary      Update activity
-// @Description  Update activity in the database
+// @Summary      Update an activity
+// @Description  Update an activity for fields that are required
 // @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
@@ -220,7 +223,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
-// @Router       /activity [put]
+// @Router       /activity/edit [put]
 func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	var body UpdateActivityRequest
 
@@ -253,7 +256,7 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	// Convert objectId from string to MongoDB objectId format
 	objectId, err := primitive.ObjectIDFromHex(body.ObjectId)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
 		return
 	}
 
@@ -299,8 +302,8 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 }
 
 // DeleteActivity godoc
-// @Summary      Delete activity
-// @Description  Delete activity from the database
+// @Summary      Delete an activity
+// @Description  Delete an activity
 // @Tags         Activity Controller
 // @Accept       json
 // @Produce      json
@@ -309,18 +312,18 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
-// @Router       /activity [delete]
+// @Router       /activity/remove [delete]
 func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	objectId := ctx.DefaultQuery("objectId", "")
 	if objectId == "" {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "object_id is required"})
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "objectId is required"})
 		return
 	}
 
 	// Convert objectId from string to MongoDB objectId format
 	objectIdHex, err := primitive.ObjectIDFromHex(objectId)
 	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
 		return
 	}
 
@@ -332,7 +335,7 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	}
 
 	// Check if document exists before deleting
-	filter := bson.M{"_id": objectIdHex}
+	filter := bson.M{"_id": objectIdHex, "deletedAt": bson.M{"$exists": false}}
 	result := collection.FindOne(context.Background(), filter)
 	if result.Err() != nil {
 		if result.Err() == mongo.ErrNoDocuments {

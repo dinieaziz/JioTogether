@@ -15,9 +15,9 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/activity": {
+        "/activity/edit": {
             "put": {
-                "description": "Update activity in the database",
+                "description": "Update an activity for fields that are required",
                 "consumes": [
                     "application/json"
                 ],
@@ -27,7 +27,7 @@ const docTemplate = `{
                 "tags": [
                     "Activity Controller"
                 ],
-                "summary": "Update activity",
+                "summary": "Update an activity",
                 "parameters": [
                     {
                         "description": "Activity data to update",
@@ -65,59 +65,11 @@ const docTemplate = `{
                         }
                     }
                 }
-            },
-            "post": {
-                "description": "Add activity to the database",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Activity Controller"
-                ],
-                "summary": "Add activity",
-                "parameters": [
-                    {
-                        "description": "Activity to upload",
-                        "name": "activity",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/models.Activity"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Activity created successfully",
-                        "schema": {
-                            "$ref": "#/definitions/activity.CreateActivityResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    }
-                }
-            },
+            }
+        },
+        "/activity/remove": {
             "delete": {
-                "description": "Delete activity from the database",
+                "description": "Delete an activity",
                 "consumes": [
                     "application/json"
                 ],
@@ -127,7 +79,7 @@ const docTemplate = `{
                 "tags": [
                     "Activity Controller"
                 ],
-                "summary": "Delete activity",
+                "summary": "Delete an activity",
                 "parameters": [
                     {
                         "type": "string",
@@ -166,7 +118,7 @@ const docTemplate = `{
         },
         "/activity/search": {
             "post": {
-                "description": "Get activities based on dynamic filtering",
+                "description": "Find activities and filter dynamically\nTo get all activities, send an empty JSON object {}\nTo filter dynamically, either send an objectId or filterParams accordingly",
                 "consumes": [
                     "application/json"
                 ],
@@ -176,7 +128,7 @@ const docTemplate = `{
                 "tags": [
                     "Activity Controller"
                 ],
-                "summary": "Get activity/activities",
+                "summary": "Search for 1 or more activity",
                 "parameters": [
                     {
                         "description": "Query parameters",
@@ -193,6 +145,58 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/activity.QueryActivityResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/activity/upload": {
+            "post": {
+                "description": "Post an activity\nCurrently only verified organisations are able to post activities",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Activity Controller"
+                ],
+                "summary": "Create an activity",
+                "parameters": [
+                    {
+                        "description": "Activity to upload",
+                        "name": "activity",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.Activity"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Activity created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/activity.CreateActivityResponse"
                         }
                     },
                     "400": {
@@ -420,7 +424,7 @@ const docTemplate = `{
         },
         "/user-activity": {
             "put": {
-                "description": "Get user-activity in the database",
+                "description": "Update a user activity for fields that are required",
                 "consumes": [
                     "application/json"
                 ],
@@ -430,7 +434,7 @@ const docTemplate = `{
                 "tags": [
                     "User Activity Controller"
                 ],
-                "summary": "Update user-activity",
+                "summary": "Update a user activity",
                 "parameters": [
                     {
                         "description": "User activity data to update",
@@ -438,7 +442,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/models.UpdateUserActivity"
+                            "$ref": "#/definitions/activity.UpdateUserActivityRequest"
                         }
                     }
                 ],
@@ -446,7 +450,7 @@ const docTemplate = `{
                     "200": {
                         "description": "User activity updated successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.UpdateUserActivity"
+                            "$ref": "#/definitions/activity.UpdateUserActivityResponse"
                         }
                     },
                     "400": {
@@ -468,59 +472,11 @@ const docTemplate = `{
                         }
                     }
                 }
-            },
-            "post": {
-                "description": "Add user-activity to the database",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "User Activity Controller"
-                ],
-                "summary": "Add user-activity",
-                "parameters": [
-                    {
-                        "description": "User activity to upload",
-                        "name": "activity",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/models.UserActivity"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "User activity created successfully",
-                        "schema": {
-                            "$ref": "#/definitions/models.UserActivity"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "404": {
-                        "description": "Not Found",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal Server Error",
-                        "schema": {
-                            "$ref": "#/definitions/httputil.HTTPError"
-                        }
-                    }
-                }
-            },
+            }
+        },
+        "/user-activity/cancel": {
             "delete": {
-                "description": "Delete user activity from the database",
+                "description": "Delete user activity",
                 "consumes": [
                     "application/json"
                 ],
@@ -534,9 +490,8 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "example": "\"\"",
-                        "description": "object_id",
-                        "name": "object_id",
+                        "description": "objectId",
+                        "name": "objectId",
                         "in": "query"
                     }
                 ],
@@ -570,7 +525,7 @@ const docTemplate = `{
         },
         "/user-activity/search": {
             "post": {
-                "description": "Get user activities based on dynamic filtering",
+                "description": "Find user activities and filter dynamically\nTo get all user activities, send an empty JSON object {}\nTo filter dynamically, either send an objectId or filterParams accordingly",
                 "consumes": [
                     "application/json"
                 ],
@@ -580,7 +535,7 @@ const docTemplate = `{
                 "tags": [
                     "User Activity Controller"
                 ],
-                "summary": "Get user activity/activities",
+                "summary": "Get a user activity/activities",
                 "parameters": [
                     {
                         "description": "Query parameters",
@@ -597,6 +552,58 @@ const docTemplate = `{
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/activity.QueryUserActivityResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/user-activity/sign-up": {
+            "post": {
+                "description": "Sign up a user to an activity based on the option they selected\nStatus accepted are: 1 - RSVPed, 2 - Volunteer, 3 - Registered\nOnly activities that are posted can be signed up",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Activity Controller"
+                ],
+                "summary": "Create a user activity",
+                "parameters": [
+                    {
+                        "description": "User activity to upload",
+                        "name": "activity",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.UserActivity"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User activity created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/activity.CreateUserActivityResponse"
                         }
                     },
                     "400": {
@@ -829,12 +836,40 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "message": {
+                    "description": "Success message",
                     "type": "string"
                 },
                 "object": {
-                    "$ref": "#/definitions/models.Activity"
+                    "description": "Updated object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.Activity"
+                        }
+                    ]
                 },
                 "objectId": {
+                    "description": "ID of created object in MongoDB",
+                    "type": "string"
+                }
+            }
+        },
+        "activity.CreateUserActivityResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "description": "Success message",
+                    "type": "string"
+                },
+                "object": {
+                    "description": "Updated object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.UserActivity"
+                        }
+                    ]
+                },
+                "objectId": {
+                    "description": "ID of created object in MongoDB",
                     "type": "string"
                 }
             }
@@ -855,6 +890,7 @@ const docTemplate = `{
                     "maximum": 20000
                 },
                 "objectId": {
+                    "description": "ID of object in MongoDB",
                     "type": "string"
                 },
                 "page": {
@@ -867,21 +903,26 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {
+                    "description": "List of object or objects found",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/models.Activity"
                     }
                 },
                 "limit": {
+                    "description": "Number of rows per page",
                     "type": "integer"
                 },
                 "page": {
+                    "description": "Current page number",
                     "type": "integer"
                 },
                 "totalPages": {
+                    "description": "Total number of pages",
                     "type": "integer"
                 },
                 "totalRows": {
+                    "description": "Total number of rows",
                     "type": "integer"
                 }
             }
@@ -901,6 +942,10 @@ const docTemplate = `{
                     "type": "integer",
                     "maximum": 20000
                 },
+                "objectId": {
+                    "description": "ID of object in MongoDB",
+                    "type": "string"
+                },
                 "page": {
                     "description": "Page number, minimum 1",
                     "type": "integer"
@@ -911,21 +956,26 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {
+                    "description": "List of object or objects found",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/models.UserActivity"
                     }
                 },
                 "limit": {
+                    "description": "Number of rows per page",
                     "type": "integer"
                 },
                 "page": {
+                    "description": "Current page number",
                     "type": "integer"
                 },
                 "totalPages": {
+                    "description": "Total number of pages",
                     "type": "integer"
                 },
                 "totalRows": {
+                    "description": "Total number of rows",
                     "type": "integer"
                 }
             }
@@ -941,6 +991,7 @@ const docTemplate = `{
                     "$ref": "#/definitions/models.UpdateActivity"
                 },
                 "objectId": {
+                    "description": "ID of object in MongoDB",
                     "type": "string"
                 }
             }
@@ -949,12 +1000,56 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/models.UpdateActivity"
+                    "description": "Updated object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.UpdateActivity"
+                        }
+                    ]
                 },
                 "message": {
+                    "description": "Success message",
                     "type": "string"
                 },
                 "objectId": {
+                    "description": "ID of updated object in MongoDB",
+                    "type": "string"
+                }
+            }
+        },
+        "activity.UpdateUserActivityRequest": {
+            "type": "object",
+            "required": [
+                "objectId",
+                "userActivity"
+            ],
+            "properties": {
+                "objectId": {
+                    "description": "ID of object in MongoDB",
+                    "type": "string"
+                },
+                "userActivity": {
+                    "$ref": "#/definitions/models.UpdateUserActivity"
+                }
+            }
+        },
+        "activity.UpdateUserActivityResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "description": "Updated object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.UpdateUserActivity"
+                        }
+                    ]
+                },
+                "message": {
+                    "description": "Success message",
+                    "type": "string"
+                },
+                "objectId": {
+                    "description": "ID of updated object in MongoDB",
                     "type": "string"
                 }
             }
@@ -1194,9 +1289,6 @@ const docTemplate = `{
         },
         "models.UpdateUserActivity": {
             "type": "object",
-            "required": [
-                "objectId"
-            ],
             "properties": {
                 "activityId": {
                     "type": "string"
@@ -1204,16 +1296,11 @@ const docTemplate = `{
                 "createdAt": {
                     "type": "string"
                 },
-                "dateTime": {
-                    "type": "string"
-                },
-                "objectId": {
-                    "type": "string"
-                },
                 "rating": {
                     "type": "integer"
                 },
                 "status": {
+                    "description": "DateTime   time.Time ` + "`" + `json:\"dateTime\" bson:\"dateTime\"` + "`" + `",
                     "type": "integer"
                 },
                 "updatedAt": {
@@ -1228,7 +1315,6 @@ const docTemplate = `{
             "type": "object",
             "required": [
                 "activityId",
-                "dateTime",
                 "rating",
                 "status",
                 "userId"
@@ -1240,13 +1326,11 @@ const docTemplate = `{
                 "createdAt": {
                     "type": "string"
                 },
-                "dateTime": {
-                    "type": "string"
-                },
                 "rating": {
                     "type": "integer"
                 },
                 "status": {
+                    "description": "DateTime   time.Time ` + "`" + `json:\"dateTime\" bson:\"dateTime\" binding:\"required\"` + "`" + `",
                     "type": "integer"
                 },
                 "updatedAt": {

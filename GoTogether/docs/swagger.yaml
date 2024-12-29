@@ -3,10 +3,27 @@ definitions:
   activity.CreateActivityResponse:
     properties:
       message:
+        description: Success message
         type: string
       object:
-        $ref: '#/definitions/models.Activity'
+        allOf:
+        - $ref: '#/definitions/models.Activity'
+        description: Updated object
       objectId:
+        description: ID of created object in MongoDB
+        type: string
+    type: object
+  activity.CreateUserActivityResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.UserActivity'
+        description: Updated object
+      objectId:
+        description: ID of created object in MongoDB
         type: string
     type: object
   activity.QueryActivityRequest:
@@ -21,6 +38,7 @@ definitions:
         maximum: 20000
         type: integer
       objectId:
+        description: ID of object in MongoDB
         type: string
       page:
         description: Page number, minimum 1
@@ -29,16 +47,21 @@ definitions:
   activity.QueryActivityResponse:
     properties:
       data:
+        description: List of object or objects found
         items:
           $ref: '#/definitions/models.Activity'
         type: array
       limit:
+        description: Number of rows per page
         type: integer
       page:
+        description: Current page number
         type: integer
       totalPages:
+        description: Total number of pages
         type: integer
       totalRows:
+        description: Total number of rows
         type: integer
     type: object
   activity.QueryUserActivityRequest:
@@ -52,6 +75,9 @@ definitions:
         description: Limit the number of records, minimum 1 and maximum 20000
         maximum: 20000
         type: integer
+      objectId:
+        description: ID of object in MongoDB
+        type: string
       page:
         description: Page number, minimum 1
         type: integer
@@ -59,16 +85,21 @@ definitions:
   activity.QueryUserActivityResponse:
     properties:
       data:
+        description: List of object or objects found
         items:
           $ref: '#/definitions/models.UserActivity'
         type: array
       limit:
+        description: Number of rows per page
         type: integer
       page:
+        description: Current page number
         type: integer
       totalPages:
+        description: Total number of pages
         type: integer
       totalRows:
+        description: Total number of rows
         type: integer
     type: object
   activity.UpdateActivityRequest:
@@ -76,6 +107,7 @@ definitions:
       activity:
         $ref: '#/definitions/models.UpdateActivity'
       objectId:
+        description: ID of object in MongoDB
         type: string
     required:
     - activity
@@ -84,10 +116,38 @@ definitions:
   activity.UpdateActivityResponse:
     properties:
       data:
-        $ref: '#/definitions/models.UpdateActivity'
+        allOf:
+        - $ref: '#/definitions/models.UpdateActivity'
+        description: Updated object
       message:
+        description: Success message
         type: string
       objectId:
+        description: ID of updated object in MongoDB
+        type: string
+    type: object
+  activity.UpdateUserActivityRequest:
+    properties:
+      objectId:
+        description: ID of object in MongoDB
+        type: string
+      userActivity:
+        $ref: '#/definitions/models.UpdateUserActivity'
+    required:
+    - objectId
+    - userActivity
+    type: object
+  activity.UpdateUserActivityResponse:
+    properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/models.UpdateUserActivity'
+        description: Updated object
+      message:
+        description: Success message
+        type: string
+      objectId:
+        description: ID of updated object in MongoDB
         type: string
     type: object
   common.Block:
@@ -267,20 +327,15 @@ definitions:
         type: string
       createdAt:
         type: string
-      dateTime:
-        type: string
-      objectId:
-        type: string
       rating:
         type: integer
       status:
+        description: DateTime   time.Time `json:"dateTime" bson:"dateTime"`
         type: integer
       updatedAt:
         type: string
       userId:
         type: string
-    required:
-    - objectId
     type: object
   models.UserActivity:
     properties:
@@ -288,11 +343,10 @@ definitions:
         type: string
       createdAt:
         type: string
-      dateTime:
-        type: string
       rating:
         type: integer
       status:
+        description: DateTime   time.Time `json:"dateTime" bson:"dateTime" binding:"required"`
         type: integer
       updatedAt:
         type: string
@@ -300,7 +354,6 @@ definitions:
         type: string
     required:
     - activityId
-    - dateTime
     - rating
     - status
     - userId
@@ -461,75 +514,11 @@ info:
   title: JioTogether Backend APIs
   version: "1.0"
 paths:
-  /activity:
-    delete:
-      consumes:
-      - application/json
-      description: Delete activity from the database
-      parameters:
-      - description: objectId
-        in: query
-        name: objectId
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: Activity deleted successfully
-          schema:
-            $ref: '#/definitions/models.Activity'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Delete activity
-      tags:
-      - Activity Controller
-    post:
-      consumes:
-      - application/json
-      description: Add activity to the database
-      parameters:
-      - description: Activity to upload
-        in: body
-        name: activity
-        required: true
-        schema:
-          $ref: '#/definitions/models.Activity'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: Activity created successfully
-          schema:
-            $ref: '#/definitions/activity.CreateActivityResponse'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Add activity
-      tags:
-      - Activity Controller
+  /activity/edit:
     put:
       consumes:
       - application/json
-      description: Update activity in the database
+      description: Update an activity for fields that are required
       parameters:
       - description: Activity data to update
         in: body
@@ -556,14 +545,49 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/httputil.HTTPError'
-      summary: Update activity
+      summary: Update an activity
+      tags:
+      - Activity Controller
+  /activity/remove:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an activity
+      parameters:
+      - description: objectId
+        in: query
+        name: objectId
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Activity deleted successfully
+          schema:
+            $ref: '#/definitions/models.Activity'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete an activity
       tags:
       - Activity Controller
   /activity/search:
     post:
       consumes:
       - application/json
-      description: Get activities based on dynamic filtering
+      description: |-
+        Find activities and filter dynamically
+        To get all activities, send an empty JSON object {}
+        To filter dynamically, either send an objectId or filterParams accordingly
       parameters:
       - description: Query parameters
         in: body
@@ -590,7 +614,43 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/httputil.HTTPError'
-      summary: Get activity/activities
+      summary: Search for 1 or more activity
+      tags:
+      - Activity Controller
+  /activity/upload:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Post an activity
+        Currently only verified organisations are able to post activities
+      parameters:
+      - description: Activity to upload
+        in: body
+        name: activity
+        required: true
+        schema:
+          $ref: '#/definitions/models.Activity'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Activity created successfully
+          schema:
+            $ref: '#/definitions/activity.CreateActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Create an activity
       tags:
       - Activity Controller
   /reward:
@@ -727,15 +787,48 @@ paths:
       tags:
       - Reward Controller
   /user-activity:
+    put:
+      consumes:
+      - application/json
+      description: Update a user activity for fields that are required
+      parameters:
+      - description: User activity data to update
+        in: body
+        name: userActivity
+        required: true
+        schema:
+          $ref: '#/definitions/activity.UpdateUserActivityRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User activity updated successfully
+          schema:
+            $ref: '#/definitions/activity.UpdateUserActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update a user activity
+      tags:
+      - User Activity Controller
+  /user-activity/cancel:
     delete:
       consumes:
       - application/json
-      description: Delete user activity from the database
+      description: Delete user activity
       parameters:
-      - description: object_id
-        example: '""'
+      - description: objectId
         in: query
-        name: object_id
+        name: objectId
         type: string
       produces:
       - application/json
@@ -759,77 +852,14 @@ paths:
       summary: Delete user activity
       tags:
       - User Activity Controller
-    post:
-      consumes:
-      - application/json
-      description: Add user-activity to the database
-      parameters:
-      - description: User activity to upload
-        in: body
-        name: activity
-        required: true
-        schema:
-          $ref: '#/definitions/models.UserActivity'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: User activity created successfully
-          schema:
-            $ref: '#/definitions/models.UserActivity'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Add user-activity
-      tags:
-      - User Activity Controller
-    put:
-      consumes:
-      - application/json
-      description: Get user-activity in the database
-      parameters:
-      - description: User activity data to update
-        in: body
-        name: userActivity
-        required: true
-        schema:
-          $ref: '#/definitions/models.UpdateUserActivity'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: User activity updated successfully
-          schema:
-            $ref: '#/definitions/models.UpdateUserActivity'
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/httputil.HTTPError'
-      summary: Update user-activity
-      tags:
-      - User Activity Controller
   /user-activity/search:
     post:
       consumes:
       - application/json
-      description: Get user activities based on dynamic filtering
+      description: |-
+        Find user activities and filter dynamically
+        To get all user activities, send an empty JSON object {}
+        To filter dynamically, either send an objectId or filterParams accordingly
       parameters:
       - description: Query parameters
         in: body
@@ -856,7 +886,44 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/httputil.HTTPError'
-      summary: Get user activity/activities
+      summary: Get a user activity/activities
+      tags:
+      - User Activity Controller
+  /user-activity/sign-up:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Sign up a user to an activity based on the option they selected
+        Status accepted are: 1 - RSVPed, 2 - Volunteer, 3 - Registered
+        Only activities that are posted can be signed up
+      parameters:
+      - description: User activity to upload
+        in: body
+        name: activity
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserActivity'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User activity created successfully
+          schema:
+            $ref: '#/definitions/activity.CreateUserActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Create a user activity
       tags:
       - User Activity Controller
   /user-reward:

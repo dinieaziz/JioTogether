@@ -15,19 +15,19 @@ func CreateRoutes(r *gin.Engine) {
 		{
 			activityController := activity.NewActivityController()
 
-			activityApi.POST("", activityController.CreateActivity)
+			activityApi.POST("/upload", activityController.CreateActivity)
 			activityApi.POST("/search", activityController.FindActivity)
-			activityApi.PUT("", activityController.UpdateActivity)
-			activityApi.DELETE("", activityController.DeleteActivity)
+			activityApi.PUT("/edit", activityController.UpdateActivity)
+			activityApi.DELETE("/remove", activityController.DeleteActivity)
 		}
 		userActivityApi := v1.Group("/user-activity")
 		{
 			userActivityController := activity.NewUserActivityController()
 
-			userActivityApi.POST("", userActivityController.CreateUserActivity)
+			userActivityApi.POST("/sign-up", userActivityController.CreateUserActivity)
 			userActivityApi.POST("/search", userActivityController.FindUserActivity)
 			userActivityApi.PUT("", userActivityController.UpdateUserActivity)
-			userActivityApi.DELETE("", userActivityController.DeleteUserActivity)
+			userActivityApi.DELETE("/cancel", userActivityController.DeleteUserActivity)
 		}
 		rewardApi := v1.Group("/reward")
 		{
