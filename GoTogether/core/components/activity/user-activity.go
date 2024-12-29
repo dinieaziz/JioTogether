@@ -127,9 +127,9 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	var allowedKeys = map[string]bool{
 		"userId":     true,
 		"activityId": true,
-		"dateTime":   true,
-		"status":     true,
-		"rating":     true,
+		// "dateTime":   true,
+		"status": true,
+		"rating": true,
 	}
 
 	// Bind query parameters to the struct
@@ -174,7 +174,7 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	if query.ObjectId != "" {
 		ObjectId, err := primitive.ObjectIDFromHex(query.ObjectId)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
 			return
 		}
 

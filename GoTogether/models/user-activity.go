@@ -20,6 +20,5 @@ type UpdateUserActivity struct {
 	// DateTime   time.Time `json:"dateTime" bson:"dateTime"`
 	Status    *int32    `json:"status" bson:"status"`
 	Rating    *int32    `json:"rating" bson:"rating"`
-	CreatedAt time.Time `json:"createdAt" bson:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt" bson:"updatedAt"`
 }

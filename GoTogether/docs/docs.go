@@ -1293,9 +1293,6 @@ const docTemplate = `{
                 "activityId": {
                     "type": "string"
                 },
-                "createdAt": {
-                    "type": "string"
-                },
                 "rating": {
                     "type": "integer"
                 },
