@@ -1,29 +1,3 @@
-# name: Harbor CI/CD
-# on:
-#   push:
-#     paths:
-#       - 'JioTogether-Services/**'
-
-# jobs:
-#   build-and-push-images:
-#     runs-on: ubuntu-latest
-#     steps:
-#       # Continuous Integration (CI) job to build and push Docker images to Harbor
-#       - name: Login to Harbor
-#         uses: docker/login-action@v1
-#         with:
-#           registry: ${{ secrets.REGISTRY_SERVER }}
-#           username: ${{ secrets.REGISTRY_USERNAME  }}
-#           password: ${{ secrets.REGISTRY_PASSWORD }}
-
-#       - name: Checkout code
-#         uses: actions/checkout@v2
-      
-#       - name: Run Docker build script
-#         run: |
-#           chmod +x ./JioTogether-Services/build.sh
-#           ./JioTogether-Services/build.sh
-
 name: Deploy to GKE
 
 on:
@@ -108,8 +82,23 @@ jobs:
 
       - name: Points & Rewards Service
         if: steps.filter.outputs.points_rewards_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/points-rewards-service/
         run: |
           echo "Running Points & Rewards Service"
+          cat ./.github/workflows/buddha.txt
+          docker build -t ${{ env.GAR_LOCATION }}/points-rewards-service:latest $build_folder
+          docker push ${{ env.GAR_LOCATION }}/points-rewards-service:latest
+          # helm template ./.github/chart-template \
+          #   --values $build_folder/pipeline/values.override.yaml \
+          #   --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-service \
+          #   --set image.tag=latest \
+          #   --namespace cyte-app --create-namespace
+          helm upgrade --install points-rewards-service ./.github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-service \
+            --set image.tag=latest \
+            --namespace cyte-app --create-namespace
 
       - name: User Service
         if: steps.filter.outputs.user_service == 'true'
@@ -120,11 +109,11 @@ jobs:
           cat ./.github/workflows/buddha.txt
           docker build -t ${{ env.GAR_LOCATION }}/user-service:latest $build_folder
           docker push ${{ env.GAR_LOCATION }}/user-service:latest
-          helm template ./.github/chart-template \
-            --values $build_folder/pipeline/values.override.yaml \
-            --set image.repository=${{ env.GAR_LOCATION }}/user-service \
-            --set image.tag=latest \
-            --namespace cyte-app --create-namespace
+          # helm template ./.github/chart-template \
+          #   --values $build_folder/pipeline/values.override.yaml \
+          #   --set image.repository=${{ env.GAR_LOCATION }}/user-service \
+          #   --set image.tag=latest \
+          #   --namespace cyte-app --create-namespace
           helm upgrade --install user-service ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/user-service \
