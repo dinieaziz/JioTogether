@@ -81,14 +81,3 @@ func JWEAuthMiddleware() gin.HandlerFunc {
 		c.Next()
 	}
 }
-
-func ReadHeaders() gin.HandlerFunc {
-	return func(c *gin.Context) {
-		for key, values := range c.Request.Header {
-			for _, value := range values {
-				c.Set(key, value)
-			}
-		}
-		c.Next()
-	}
-}
