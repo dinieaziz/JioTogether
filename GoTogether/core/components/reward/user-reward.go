@@ -31,6 +31,11 @@ func NewUserRewardController() *UserRewardController {
 // @Accept       json
 // @Produce      json
 // @Param        user-reward body 	RedeemRewardRequest true  "User reward request"
+// @Param        jt-access-token header string false "Access Token"
+// @Param        jt-user-id      header string true "User Object ID"
+// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
 // @Success      201  {object}  models.UserReward  "User reward created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -174,6 +179,11 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Param        body body 	SingleUserRewardRequest true  "User reward to update"
+// @Param        jt-access-token header string false "Access Token"
+// @Param        jt-user-id      header string true "User Object ID"
+// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
 // @Success      204
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -258,7 +268,12 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 // @Tags         User Reward Controller
 // @Accept       json
 // @Produce      json
-// @Param 		 query  body     UserRewardQueryRequest  true  "Query parameters"
+// @Param 		 query           body   UserRewardQueryRequest  true  "Query parameters"
+// @Param        jt-access-token header string false "Access Token"
+// @Param        jt-user-id      header string true "User Object ID"
+// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
 // @Success      200  {array}   models.UserReward
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -376,7 +391,12 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 // @Tags         User Reward Controller
 // @Accept       json
 // @Produce      json
-// @Param 		 objectId query string false "objectId" example("")
+// @Param 		 objectId        query  string false "objectId"
+// @Param        jt-access-token header string false "Access Token"
+// @Param        jt-user-id      header string true "User Object ID"
+// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
 // @Success      204
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError

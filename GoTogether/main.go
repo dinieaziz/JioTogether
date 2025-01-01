@@ -13,6 +13,7 @@ import (
 	"jiotogether/core/components"
 	"jiotogether/core/configuration"
 	"jiotogether/core/database"
+	"jiotogether/core/middleware"
 )
 
 // @title           JioTogether Backend APIs
@@ -40,6 +41,7 @@ func main() {
 	client := database.InitDB()
 	r.Use(database.MongoDBMiddleWare(client))
 	r.Use(database.DBConfigMiddleWare())
+	r.Use(middleware.JWEAuthMiddleware())
 
 	// #endregion Middleware
 

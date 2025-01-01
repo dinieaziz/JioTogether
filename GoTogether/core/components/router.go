@@ -3,6 +3,7 @@ package components
 import (
 	activity "jiotogether/core/components/activity"
 	reward "jiotogether/core/components/reward"
+	"jiotogether/core/components/user"
 
 	"github.com/gin-gonic/gin"
 )
@@ -46,6 +47,13 @@ func CreateRoutes(r *gin.Engine) {
 			userRewardApi.POST("/search", userRewardController.SearchUserReward)
 			userRewardApi.PATCH("/collect", userRewardController.CollectReward)
 			userRewardApi.DELETE("", userRewardController.DeleteUserReward)
+		}
+		userApi := v1.Group("/user")
+		{
+			userController := user.NewUserController()
+
+			userApi.POST("/login", userController.Login)
+			userApi.POST("", userController.CreateUser)
 		}
 	}
 }

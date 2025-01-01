@@ -505,6 +505,60 @@ definitions:
         description: Page number, minimum 1
         type: integer
     type: object
+  user.CreateUserRequest:
+    properties:
+      contact:
+        type: integer
+      description:
+        type: string
+      dob:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      interests:
+        items:
+          type: string
+        type: array
+      lastName:
+        type: string
+      password:
+        type: string
+      points:
+        type: integer
+      qrhash:
+        type: string
+      referralId:
+        type: string
+      role:
+        type: integer
+      userName:
+        type: string
+    required:
+    - contact
+    - description
+    - dob
+    - email
+    - firstName
+    - interests
+    - lastName
+    - password
+    - points
+    - referralId
+    - role
+    - userName
+    type: object
+  user.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
 info:
   contact: {}
   description: A activity and reward management system that includes creating, updating,
@@ -524,6 +578,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/activity.UpdateActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -555,6 +635,32 @@ paths:
       - description: objectId
         in: query
         name: objectId
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
         type: string
       produces:
       - application/json
@@ -593,6 +699,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/activity.QueryActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -629,6 +761,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/models.Activity'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -651,6 +809,42 @@ paths:
       summary: Create an activity
       tags:
       - Activity Controller
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a user and returns a JWE token upon successful login.
+      parameters:
+      - description: Login request payload
+        in: body
+        name: loginRequest
+        required: true
+        schema:
+          $ref: '#/definitions/user.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: authToken
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: User login
+      tags:
+      - User Controller
   /reward:
     delete:
       consumes:
@@ -658,9 +852,34 @@ paths:
       description: Delete reward from the database
       parameters:
       - description: objectid
-        example: '""'
         in: query
         name: objectid
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
         type: string
       produces:
       - application/json
@@ -695,6 +914,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/models.Reward'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -728,6 +973,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/reward.UpdateRewardRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -762,6 +1033,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/reward.RewardQueryRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -784,6 +1081,68 @@ paths:
       summary: Get reward/rewards
       tags:
       - Reward Controller
+  /user:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user
+      parameters:
+      - description: User object
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/user.CreateUserRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: message
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new user
+      tags:
+      - User Controller
   /user-activity:
     put:
       consumes:
@@ -796,6 +1155,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/activity.UpdateUserActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -827,6 +1212,32 @@ paths:
       - description: objectId
         in: query
         name: objectId
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
         type: string
       produces:
       - application/json
@@ -865,6 +1276,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/activity.QueryUserActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -902,6 +1339,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/models.UserActivity'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -931,9 +1394,34 @@ paths:
       description: Delete user reward from the database
       parameters:
       - description: objectId
-        example: '""'
         in: query
         name: objectId
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
         type: string
       produces:
       - application/json
@@ -967,6 +1455,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/reward.SingleUserRewardRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -1002,6 +1516,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/reward.RedeemRewardRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:
@@ -1036,6 +1576,32 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/reward.UserRewardQueryRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
       produces:
       - application/json
       responses:

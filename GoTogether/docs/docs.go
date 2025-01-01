@@ -37,6 +37,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/activity.UpdateActivityRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -86,6 +122,42 @@ const docTemplate = `{
                         "description": "objectId",
                         "name": "objectId",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -138,6 +210,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/activity.QueryActivityRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -190,6 +298,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/models.Activity"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -220,6 +364,61 @@ const docTemplate = `{
                 }
             }
         },
+        "/login": {
+            "post": {
+                "description": "Authenticates a user and returns a JWE token upon successful login.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "User login",
+                "parameters": [
+                    {
+                        "description": "Login request payload",
+                        "name": "loginRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/user.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "authToken",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/reward": {
             "put": {
                 "description": "Update reward in the database",
@@ -242,6 +441,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/reward.UpdateRewardRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -292,6 +527,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/models.Reward"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -336,10 +607,45 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "example": "\"\"",
                         "description": "objectid",
                         "name": "objectid",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -392,6 +698,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/reward.RewardQueryRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -422,6 +764,97 @@ const docTemplate = `{
                 }
             }
         },
+        "/user": {
+            "post": {
+                "description": "Creates a new user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "Create a new user",
+                "parameters": [
+                    {
+                        "description": "User object",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/user.CreateUserRequest"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "message",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/user-activity": {
             "put": {
                 "description": "Update a user activity for fields that are required",
@@ -444,6 +877,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/activity.UpdateUserActivityRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -493,6 +962,42 @@ const docTemplate = `{
                         "description": "objectId",
                         "name": "objectId",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -545,6 +1050,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/activity.QueryUserActivityRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -597,6 +1138,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/models.UserActivity"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -643,10 +1220,45 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "string",
-                        "example": "\"\"",
                         "description": "objectId",
                         "name": "objectId",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -696,6 +1308,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/reward.SingleUserRewardRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -745,6 +1393,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/reward.RedeemRewardRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -797,6 +1481,42 @@ const docTemplate = `{
                         "schema": {
                             "$ref": "#/definitions/reward.UserRewardQueryRequest"
                         }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
                     }
                 ],
                 "responses": {
@@ -1544,6 +2264,82 @@ const docTemplate = `{
                 "page": {
                     "description": "Page number, minimum 1",
                     "type": "integer"
+                }
+            }
+        },
+        "user.CreateUserRequest": {
+            "type": "object",
+            "required": [
+                "contact",
+                "description",
+                "dob",
+                "email",
+                "firstName",
+                "interests",
+                "lastName",
+                "password",
+                "points",
+                "referralId",
+                "role",
+                "userName"
+            ],
+            "properties": {
+                "contact": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "dob": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "interests": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "points": {
+                    "type": "integer"
+                },
+                "qrhash": {
+                    "type": "string"
+                },
+                "referralId": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "userName": {
+                    "type": "string"
+                }
+            }
+        },
+        "user.LoginRequest": {
+            "type": "object",
+            "required": [
+                "password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
                 }
             }
         }
