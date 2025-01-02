@@ -49,7 +49,7 @@ jobs:
         run: |
           for file in ${build_folder}/*.yaml; do
             echo "Applying $file..."
-            if kubectl apply -f "$file" --save-config; then
+            if kubectl apply -f "$file"; then
               echo "$file applied successfully."
             else
               echo "Error applying $file" >&2
