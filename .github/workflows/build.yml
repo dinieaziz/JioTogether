@@ -49,7 +49,7 @@ jobs:
         run: |
           for file in ${build_folder}/*.yaml; do
             echo "Applying $file..."
-            if kubectl apply -f "$file"; then
+            if kubectl apply -f "$file" -n cyte-app --create-namespace; then
               echo "$file applied successfully."
             else
               echo "Error applying $file" >&2
