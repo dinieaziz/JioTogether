@@ -5,7 +5,7 @@ image:
   tag: latest
 
 service:
-  type: ClusterIP 
+  type: LoadBalancer 
   name: points-rewards-service
   port: 5003
   targetPort: 5003 
