@@ -52,7 +52,7 @@ env:
         name: deployment-secret
         key: SOURCE_EMAIL_PASSWORD
 
-envFrom:
+envFrom: 
   - configMapRef:
       name: jiotogether-email
   - secretRef:

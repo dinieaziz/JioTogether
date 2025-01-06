@@ -2,7 +2,7 @@ kind: Secret
 apiVersion: v1
 metadata:
   name: ai-api
-  namespace: sit
+  namespace: cyte-app
 data:
   LLM_URL: aHR0cHM6Ly9pbnRlZ3JhdGUuYXBpLm52aWRpYS5jb20vdjE=
   NVAPI: bnZhcGktMFlkMkRhanV5TGxULTNNTDJNLVYtVGkyWlN2NnQwQlNiLUh2VXQxekVIMHplVVJMZmp5UkprdmR3NkVtbUlwZA==
