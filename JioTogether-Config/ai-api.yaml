@@ -5,6 +5,6 @@ metadata:
   namespace: cyte-app
 data:
   LLM_URL: aHR0cHM6Ly9pbnRlZ3JhdGUuYXBpLm52aWRpYS5jb20vdjE=
-  NVAPI: bnZhcGktMFlkMkRhanV5TGxULTNNTDJNLVYtVGkyWlN2NnQwQlNiLUh2VXQxekVIMHplVVJMZmp5UkprdmR3NkVtbUlwZA==
+  NVAPI: bnZhcGktVmVpVWlaeWdkX2h4ZVBXNFBJWTR1SnNSUmc0anN5WXgzdkNsQmVtVUNKc2JhdXZqNzNxSmhRR1VUbkpZa3pVaw==
   OCR_URL: aHR0cHM6Ly9haS5hcGkubnZpZGlhLmNvbS92MS9jdi9udmlkaWEvb2Nkcm5ldA==
 type: Opaque
