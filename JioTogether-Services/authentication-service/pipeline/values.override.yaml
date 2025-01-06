@@ -5,11 +5,12 @@ image:
   tag: latest
 
 service:
-  type: LoadBalancer 
+  type: NodePort 
   name: authentication-service
   port: 5000
   targetPort: 5000
-  
+  nodePort: 31000  
+
 resources: 
   limits:
     cpu: 0.25
