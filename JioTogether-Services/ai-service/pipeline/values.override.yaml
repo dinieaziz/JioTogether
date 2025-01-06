@@ -9,6 +9,7 @@ service:
   name: ai-service 
   port: 5004
   targetPort: 8080
+  nodePort: 31004 
   
 resources:
   limits:
