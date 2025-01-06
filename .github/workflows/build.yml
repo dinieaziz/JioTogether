@@ -120,16 +120,16 @@ jobs:
         run: |
           echo "Running Points & Rewards Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/points-rewards-service:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/points-rewards-service:latest
+          docker build -t ${{ env.GAR_LOCATION }}/points-rewards-deployment-image:latest $build_folder
+          docker push ${{ env.GAR_LOCATION }}/points-rewards-deployment-image:latest
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-service \
           #   --set image.tag=latest \
           #   --namespace cyte-app --create-namespace
-          helm upgrade --install points-rewards-service ./.github/chart-template \
+          helm upgrade --install points-rewards-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
-            --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-service \
+            --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-deployment-image \
             --set image.tag=latest \
             --namespace cyte-app --create-namespace
 
@@ -138,17 +138,17 @@ jobs:
         env:
           build_folder: ./JioTogether-Services/user-service/
         run: |
-          echo "Running User Service"
+          echo "Running User Service Deployment"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/user-service:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/user-service:latest
+          docker build -t ${{ env.GAR_LOCATION }}/user-deployment-image:latest $build_folder
+          docker push ${{ env.GAR_LOCATION }}/user-deployment-image:latest
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/user-service \
           #   --set image.tag=latest \
           #   --namespace cyte-app --create-namespace
-          helm upgrade --install user-service ./.github/chart-template \
+          helm upgrade --install user-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
-            --set image.repository=${{ env.GAR_LOCATION }}/user-service \
+            --set image.repository=${{ env.GAR_LOCATION }}/user-deployment-image \
             --set image.tag=latest \
             --namespace cyte-app --create-namespace
