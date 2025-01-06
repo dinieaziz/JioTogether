@@ -1,7 +1,7 @@
 fullnameOverride: activity-deployment
 
 image: 
-  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/activity-deployment
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/activity-deployment-image
   tag: latest
 
 service:
