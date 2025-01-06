@@ -100,8 +100,23 @@ jobs:
 
       - name: AI Service
         if: steps.filter.outputs.ai_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/ai-service/
         run: |
           echo "Running AI Service"
+          cat ./.github/workflows/buddha.txt
+          docker build -t ${{ env.GAR_LOCATION }}/ai-deployment-image:latest $build_folder/old
+          docker push ${{ env.GAR_LOCATION }}/ai-deployment-image:latest
+          # helm template ./.github/chart-template \
+          #   --values $build_folder/pipeline/values.override.yaml \
+          #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
+          #   --set image.tag=latest \
+          #   --namespace cyte-app --create-namespace
+          helm upgrade --install ai-deployment-chart ./.github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/ai-deployment-image \
+            --set image.tag=latest \
+            --namespace cyte-app --create-namespace
 
       - name: Authentication Service
         if: steps.filter.outputs.authentication_service == 'true'
