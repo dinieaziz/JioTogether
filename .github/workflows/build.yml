@@ -80,6 +80,8 @@ jobs:
 
       - name: Activity Service
         if: steps.filter.outputs.activity_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/activity-service/
         run: |
           echo "Running Activity Service"
           cat ./.github/workflows/buddha.txt
