@@ -5,11 +5,12 @@ image:
   tag: latest
 
 service:
-  type: LoadBalancer 
+  type: NodePort 
   name: points-rewards-service
   port: 5003
   targetPort: 5003 
-  
+  nodePort: 31003
+
 resources: 
   limits:
     cpu: 0.25
