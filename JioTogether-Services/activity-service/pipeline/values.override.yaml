@@ -1,12 +1,12 @@
-fullnameOverride: activity-service
+fullnameOverride: activity-deployment
 
 image: 
-  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/activity-service 
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/activity-deployment
   tag: latest
 
 service:
   type: LoadBalancer
-  name: activity-service
+  name: activity-service 
   port: 5002
   targetPort: 5002 
   
