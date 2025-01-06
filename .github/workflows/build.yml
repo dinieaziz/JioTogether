@@ -85,16 +85,16 @@ jobs:
         run: |
           echo "Running Activity Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/activity-service:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/activity-service:latest
+          docker build -t ${{ env.GAR_LOCATION }}/activity-deployment-image:latest $build_folder
+          docker push ${{ env.GAR_LOCATION }}/activity-deployment-image:latest
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
           #   --set image.tag=latest \
           #   --namespace cyte-app --create-namespace
-          helm upgrade --install activity-service ./.github/chart-template \
+          helm upgrade --install activity-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
-            --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
+            --set image.repository=${{ env.GAR_LOCATION }}/activity-deployment-image \
             --set image.tag=latest \
             --namespace cyte-app --create-namespace
 
