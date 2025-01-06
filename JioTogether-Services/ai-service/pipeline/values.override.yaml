@@ -10,7 +10,7 @@ service:
   port: 8080
   targetPort: 8080
   
-resources: 
+resources:
   limits:
     cpu: 0.5
     memory: 520Mi
@@ -51,7 +51,7 @@ env:
       secretKeyRef:
         name: deployment-secret
         key: SOURCE_EMAIL_PASSWORD
-        
+
 envFrom:
   - configMapRef:
       name: jiotogether-email
