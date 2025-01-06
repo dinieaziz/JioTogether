@@ -5,10 +5,10 @@ image:
   tag: latest
 
 service:
-  type: LoadBalancer
+  type: NodePort
   name: ai-service 
   port: 8080 
-  targetPort: 8080
+  targetPort: 30036
   
 resources:
   limits:
