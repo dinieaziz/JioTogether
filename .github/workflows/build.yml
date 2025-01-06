@@ -105,13 +105,23 @@ jobs:
 
       - name: Authentication Service
         if: steps.filter.outputs.authentication_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/authentication-service/
         run: |
           echo "Running Authentication Service"
-
-      - name: Broadcast Service
-        if: steps.filter.outputs.broadcast_service == 'true'
-        run: |
-          echo "Running Broadcast Service"
+          cat ./.github/workflows/buddha.txt
+          docker build -t ${{ env.GAR_LOCATION }}/authentication-deployment-image:latest $build_folder
+          docker push ${{ env.GAR_LOCATION }}/authentication-deployment-image:latest
+          # helm template ./.github/chart-template \
+          #   --values $build_folder/pipeline/values.override.yaml \
+          #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
+          #   --set image.tag=latest \
+          #   --namespace cyte-app --create-namespace
+          helm upgrade --install authentication-deployment-chart ./.github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/authentication-deployment-image \
+            --set image.tag=latest \
+            --namespace cyte-app --create-namespace
 
       - name: Points & Rewards Service
         if: steps.filter.outputs.points_rewards_service == 'true'
