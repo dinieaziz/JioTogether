@@ -5,10 +5,11 @@ image:
   tag: latest
 
 service:
-  type: LoadBalancer
+  type: NodePort
   name: user-service
   port: 5001
-  targetPort: 5001 
+  targetPort: 5001
+  nodePort: 31001
   
 resources: 
   limits:
