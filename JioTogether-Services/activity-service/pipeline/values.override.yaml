@@ -5,10 +5,11 @@ image:
   tag: latest
 
 service:
-  type: LoadBalancer
+  type: NodePort
   name: activity-service 
   port: 5002
-  targetPort: 5002 
+  targetPort: 5002
+  nodePort: 31002 
   
 resources: 
   limits:
