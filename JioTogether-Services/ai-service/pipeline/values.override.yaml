@@ -1,0 +1,60 @@
+fullnameOverride: ai-deployment
+
+image: 
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/ai-deployment-image
+  tag: latest
+
+service:
+  type: NodePort
+  name: ai-service 
+  port: 5004
+  targetPort: 8080
+  nodePort: 31004
+  
+resources:
+  limits:
+    cpu: 0.5
+    memory: 520Mi
+  requests:
+    cpu: 0.5
+    memory: 250Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 2
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+env:
+  - name: AI_PORT
+    valueFrom:
+      configMapKeyRef:
+        name: deployment-config
+        key: AI_PORT
+  - name: SERVER_IP
+    valueFrom:
+      configMapKeyRef:
+        name: deployment-config
+        key: SERVER_IP
+  - name: DATABASE
+    valueFrom:
+      secretKeyRef:
+        name: deployment-secret
+        key: DATABASE
+  - name: DB_URL
+    valueFrom:
+      secretKeyRef:
+        name: deployment-secret
+        key: DB_URL
+  - name: SOURCE_EMAIL_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: deployment-secret
+        key: SOURCE_EMAIL_PASSWORD
+
+envFrom: 
+  - configMapRef:
+      name: jiotogether-email
+  - secretRef:
+      name: ai-api   
