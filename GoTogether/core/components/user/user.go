@@ -3,6 +3,7 @@ package user
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"jiotogether/core/utils"
 	"jiotogether/models"
 	"net/http"
@@ -11,6 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 type UserController struct {
@@ -118,6 +120,7 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 		return
 	}
 
+	// Get user collection
 	collection, err := utils.GetCollection(ctx, "user_collection")
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
@@ -133,11 +136,129 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 
 	user.Password = hashedPassword
 
-	_, err = collection.InsertOne(context.Background(), user)
+	// Create new user
+	insertResult, err := collection.InsertOne(context.Background(), user)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Get user ID
+	userId := insertResult.InsertedID.(primitive.ObjectID).Hex()
+
+	// Create unique QR
+	fileName, filePath, qrHash, err := utils.GenerateQR(userId, user.UserName)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Upload QR to GridFS
+	utils.InitGridFS()
+	utils.UploadFileToBucket(filePath, fileName)
+
+	userIdObjectID, err := primitive.ObjectIDFromHex(userId)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Invalid user ID format"})
+		return
+	}
+
+	// Perform update
+	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": userIdObjectID}, bson.M{"$set": bson.M{"qrHash": qrHash, "qrFile": fileName}})
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
 	ctx.JSON(http.StatusOK, gin.H{"message": "User created successfully"})
+}
+
+// FindUser godoc
+// @Summary Find a user
+// @Description Search for a user based on userId and QR
+// @Tags User Controller
+// @Accept json
+// @Produce json
+// @Param   _id query     string false    "User id"
+// @Param   qrHash query  string false    "QR hash"
+// @Param   jt-access-token header string false "Access Token"
+// @Param   jt-user-id      header string true "User Object ID"
+// @Param   jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
+// @Param   jt-agency-id    header string true "Agency Object ID (unimplemented)"
+// @Param   jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Success 200 {object} map[string]string "message"
+// @Failure 400 {object} map[string]string "error"
+// @Failure 500 {object} map[string]string "error"
+// @Router /user/search [get]
+func (uc *UserController) FindUser(ctx *gin.Context) {
+	type RequestParams struct {
+		UserID string `form:"_id"`
+		QrHash string `form:"qrHash"`
+	}
+
+	// Bind incoming query parameters to RequestParams struct
+	var params RequestParams
+	if err := ctx.ShouldBindQuery(&params); err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid query parameters: " + err.Error()})
+		return
+	}
+
+	// Convert UserID to ObjectID
+	var userIdObjectID primitive.ObjectID
+	var err error
+	if params.UserID != "" {
+		userIdObjectID, err = primitive.ObjectIDFromHex(params.UserID)
+		if err != nil {
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Invalid user ID format"})
+			return
+		}
+	}
+
+	// Get user collection
+	collection, err := utils.GetCollection(ctx, "user_collection")
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// Construct query to search UserID or QrHash
+	filter := bson.M{}
+	if params.UserID != "" || params.QrHash != "" {
+		// Build the filter with the available parameters
+		if params.UserID != "" {
+			filter["_id"] = userIdObjectID
+		}
+		if params.QrHash != "" {
+			filter["qrHash"] = params.QrHash
+		}
+	} else {
+		// If both not provided, return error
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Either UserID or QRHash must be provided"})
+		return
+	}
+
+	// Attempt to find the user in the collection
+	var user bson.M
+	err = collection.FindOne(ctx, filter).Decode(&user)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User not found"})
+		} else {
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		}
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{"message": "User found successfully", "user": user})
+}
+
+func GetQR(qrFile string) []byte {
+	// Get file from bucket
+	qrBuffer, err := utils.DownloadFileFromBucket(qrFile)
+	if err != nil {
+		fmt.Println(http.StatusInternalServerError, gin.H{"error": "Failed to get QR code file", "details": err.Error()})
+		return nil
+	}
+
+	return qrBuffer
 }

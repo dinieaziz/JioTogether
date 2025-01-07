@@ -54,6 +54,7 @@ func CreateRoutes(r *gin.Engine) {
 
 			userApi.POST("/login", userController.Login)
 			userApi.POST("", userController.CreateUser)
+			userApi.GET("/search", userController.FindUser)
 		}
 	}
 }

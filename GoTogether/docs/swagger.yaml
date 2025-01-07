@@ -328,7 +328,6 @@ definitions:
       rating:
         type: integer
       status:
-        description: DateTime   time.Time `json:"dateTime" bson:"dateTime"`
         type: integer
       updatedAt:
         type: string
@@ -344,7 +343,6 @@ definitions:
       rating:
         type: integer
       status:
-        description: DateTime   time.Time `json:"dateTime" bson:"dateTime" binding:"required"`
         type: integer
       updatedAt:
         type: string
@@ -527,7 +525,9 @@ definitions:
         type: string
       points:
         type: integer
-      qrhash:
+      qrFile:
+        type: string
+      qrHash:
         type: string
       referralId:
         type: string
@@ -1626,4 +1626,68 @@ paths:
       summary: Search user reward
       tags:
       - User Reward Controller
+  /user/search:
+    get:
+      consumes:
+      - application/json
+      description: Search for a user based on userId and QR
+      parameters:
+      - description: User id
+        in: query
+        name: _id
+        type: string
+      - description: QR hash
+        in: query
+        name: qrHash
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        required: true
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        required: true
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        required: true
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: message
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Find a user
+      tags:
+      - User Controller
 swagger: "2.0"

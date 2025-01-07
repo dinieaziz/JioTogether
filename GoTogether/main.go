@@ -14,6 +14,7 @@ import (
 	"jiotogether/core/configuration"
 	"jiotogether/core/database"
 	"jiotogether/core/middleware"
+	"jiotogether/core/utils"
 )
 
 // @title           JioTogether Backend APIs
@@ -57,6 +58,8 @@ func main() {
 		fmt.Println("PORT is not set. Using default value.")
 		port = "5002"
 	}
+
+	utils.InitGridFS()
 
 	err := r.Run(":" + port)
 	if err != nil {

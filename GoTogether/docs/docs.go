@@ -1549,6 +1549,100 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/user/search": {
+            "get": {
+                "description": "Search for a user based on userId and QR",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "Find a user",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User id",
+                        "name": "_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "QR hash",
+                        "name": "qrHash",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "message",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -2017,7 +2111,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "status": {
-                    "description": "DateTime   time.Time ` + "`" + `json:\"dateTime\" bson:\"dateTime\"` + "`" + `",
                     "type": "integer"
                 },
                 "updatedAt": {
@@ -2047,7 +2140,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "status": {
-                    "description": "DateTime   time.Time ` + "`" + `json:\"dateTime\" bson:\"dateTime\" binding:\"required\"` + "`" + `",
                     "type": "integer"
                 },
                 "updatedAt": {
@@ -2314,7 +2406,10 @@ const docTemplate = `{
                 "points": {
                     "type": "integer"
                 },
-                "qrhash": {
+                "qrFile": {
+                    "type": "string"
+                },
+                "qrHash": {
                     "type": "string"
                 },
                 "referralId": {
