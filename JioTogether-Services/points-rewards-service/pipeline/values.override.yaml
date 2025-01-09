@@ -1,0 +1,45 @@
+fullnameOverride: points-rewards-deployment
+
+image: 
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/points-rewards-deployment-image
+  tag: latest
+
+service:
+  type: NodePort 
+  name: points-rewards-service
+  port: 5003
+  targetPort: 5003 
+  nodePort: 31003
+
+resources: 
+  limits:
+    cpu: 0.25
+    memory: 520Mi
+  requests:
+    cpu: 0.25
+    memory: 250Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+volumeMounts:
+  - name: tls-secret
+    readOnly: true
+    mountPath: /opt/app-root/src/tls   
+
+volumes:
+  - name: tls-secret
+    secret:
+      secretName: tls-secret
+
+envFrom:
+  - configMapRef:
+      name: database-config
+  - configMapRef:
+      name: deployment-config
+  - secretRef:
+      name: deployment-secret

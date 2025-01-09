@@ -1,25 +1,26 @@
-fullnameOverride: user-service
+fullnameOverride: user-deployment
 
 image: 
-  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/user-service
+  repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/user-deployment-image
   tag: latest
 
 service:
-  type: LoadBalancer
-  name: user-service-tcp
+  type: NodePort
+  name: user-service
   port: 5001
-  targetPort: 5001 
+  targetPort: 5001
+  nodePort: 31001
   
 resources: 
   limits:
-    cpu: 1
+    cpu: 0.25
     memory: 520Mi
   requests:
-    cpu: 1
+    cpu: 0.25
     memory: 250Mi
 
 autoscaling:
-  enabled: true
+  enabled: false
   minReplicas: 1
   maxReplicas: 3
   targetCPUUtilizationPercentage: 80
