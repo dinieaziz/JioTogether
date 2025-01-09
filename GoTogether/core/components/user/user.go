@@ -147,15 +147,19 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 	userId := insertResult.InsertedID.(primitive.ObjectID).Hex()
 
 	// Create unique QR
-	fileName, filePath, qrHash, err := utils.GenerateQR(userId, user.UserName)
+	qrFile, qrBytes, qrHash, err := utils.GenerateQR(userId, user.UserName)
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	// Upload QR to GridFS
+	// Upload QR to GridFS directly as a buffer
 	utils.InitGridFS()
-	utils.UploadFileToBucket(filePath, fileName)
+	err = utils.UploadFileToGridFS(qrBytes, qrFile)
+	if err != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to upload QR code"})
+		return
+	}
 
 	userIdObjectID, err := primitive.ObjectIDFromHex(userId)
 	if err != nil {
@@ -164,7 +168,7 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 	}
 
 	// Perform update
-	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": userIdObjectID}, bson.M{"$set": bson.M{"qrHash": qrHash, "qrFile": fileName}})
+	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": userIdObjectID}, bson.M{"$set": bson.M{"qrHash": qrHash, "qrFile": qrFile}})
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -254,11 +258,11 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 
 func GetQR(qrFile string) []byte {
 	// Get file from bucket
-	qrBuffer, err := utils.DownloadFileFromBucket(qrFile)
+	_, err := utils.DownloadFileFromGridFS(qrFile)
 	if err != nil {
 		fmt.Println(http.StatusInternalServerError, gin.H{"error": "Failed to get QR code file", "details": err.Error()})
 		return nil
 	}
 
-	return qrBuffer
+	return nil
 }

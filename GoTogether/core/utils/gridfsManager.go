@@ -7,7 +7,6 @@ import (
 	"jiotogether/core/configuration"
 	"jiotogether/core/database"
 	"log"
-	"os"
 
 	"go.mongodb.org/mongo-driver/mongo/gridfs"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -31,13 +30,9 @@ func InitGridFS() {
 	fmt.Println("GridFS bucket initialized successfully")
 }
 
-func UploadFileToBucket(filePath string, fileName string) error {
-	// Open file
-	file, err := os.Open(filePath)
-	if err != nil {
-		return fmt.Errorf("failed to open file: %v", err)
-	}
-	defer file.Close()
+func UploadFileToGridFS(fileBytes []byte, fileName string) error {
+	// Create an in-memory reader from the byte slice
+	fileReader := bytes.NewReader(fileBytes)
 
 	// Define upload options
 	uploadOpts := options.GridFSUpload()
@@ -50,7 +45,7 @@ func UploadFileToBucket(filePath string, fileName string) error {
 	defer uploadStream.Close()
 
 	// Copy file to GridFS
-	_, err = io.Copy(uploadStream, file)
+	_, err = io.Copy(uploadStream, fileReader)
 	if err != nil {
 		return fmt.Errorf("failed to copy file to GridFS: %v", err)
 	}
@@ -58,7 +53,7 @@ func UploadFileToBucket(filePath string, fileName string) error {
 	return nil
 }
 
-func DownloadFileFromBucket(fileName string) ([]byte, error) {
+func DownloadFileFromGridFS(fileName string) ([]byte, error) {
 	downloadStream, err := gridFSBucket.OpenDownloadStreamByName(fileName)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open download stream: %v", err)
