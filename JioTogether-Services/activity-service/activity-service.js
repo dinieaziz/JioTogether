@@ -14,11 +14,13 @@ const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
 const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
 const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
 
-const credentials = grpc.ServerCredentials.createSsl(
-  ca,
-  [{ cert_chain: certificate, private_key: privateKey }],
-  false
-);
+// const credentials = grpc.ServerCredentials.createSsl(
+//   ca,
+//   [{ cert_chain: certificate, private_key: privateKey }],
+//   false
+// );
+
+const credentials = grpc.ServerCredentials.createInsecure();
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
