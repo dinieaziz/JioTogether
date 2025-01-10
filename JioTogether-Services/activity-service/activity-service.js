@@ -8,7 +8,7 @@ import * as fs from 'fs';
 
 const PROTO_PATH = "proto/activity.proto";
 const SERVER_IP = process.env.SERVER_IP;
-const PORT = process.env.ACTIVITY_PORT;
+const PORT = process.env.ACTIVITY_PORT; 
 
 const privateKey = fs.readFileSync('/opt/app-root/src/tls/tls.key');
 const certificate = fs.readFileSync('/opt/app-root/src/tls/tls.crt');
@@ -18,9 +18,9 @@ const ca = fs.readFileSync('/opt/app-root/src/tls/ca.crt');
 //   ca,
 //   [{ cert_chain: certificate, private_key: privateKey }],
 //   false
-// );
+// ); 
 
-const credentials = grpc.ServerCredentials.createInsecure();
+const credentials = grpc.ServerCredentials.createInsecure(); 
 
 // Load the .proto file
 const packageDefinition = protoLoader.loadSync(PROTO_PATH, {

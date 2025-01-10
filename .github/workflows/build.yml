@@ -85,8 +85,9 @@ jobs:
         run: |
           echo "Running Activity Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/activity-deployment-image:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/activity-deployment-image:latest
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+          docker build -t ${{ env.GAR_LOCATION }}/activity-deployment-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/activity-deployment-image:$VERSION
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
@@ -95,7 +96,7 @@ jobs:
           helm upgrade --install activity-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/activity-deployment-image \
-            --set image.tag=latest \
+            --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace
 
       - name: AI Service
