@@ -1,0 +1,17 @@
+# openapi.model.ActivityUpdateActivityResponse
+
+## Load the model package
+```dart
+import 'package:openapi/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**data** | [**ModelsUpdateActivity**](ModelsUpdateActivity.md) | Updated object | [optional] 
+**message** | **String** | Success message | [optional] 
+**objectId** | **String** | ID of updated object in MongoDB | [optional] 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
