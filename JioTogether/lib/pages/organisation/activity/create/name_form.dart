@@ -130,40 +130,47 @@ class _CreateActivityNameForm extends State<CreateActivityNameForm> {
   }
 
   Future<void> _runTranslationName(String value) async {
-    if (value.isEmpty) {
-      _nameControllers['zh']!.text = "";
-      _nameControllers['id']!.text = "";
-      _nameControllers['hi']!.text = "";
+    _nameControllers['zh']!.text = value;
+    _nameControllers['id']!.text = value;
+    _nameControllers['hi']!.text = value;
 
-      return;
-    }
+    return;
+    
+    // DEPRECATED: Waste money
 
-    await Future.wait([
-      TranslationService().translate(value, 'zh').then(
-            (response) => {_nameControllers['zh']!.text = response.first.text},
-          ),
-      TranslationService().translate(value, 'id').then(
-            (response) => {_nameControllers['id']!.text = response.first.text},
-          ),
-      TranslationService().translate(value, 'hi').then(
-            (response) => {_nameControllers['hi']!.text = response.first.text},
-          )
-    ]);
+    // await Future.wait([
+    //   TranslationService().translate(value, 'zh').then(
+    //         (response) => {_nameControllers['zh']!.text = response.first.text},
+    //       ),
+    //   TranslationService().translate(value, 'id').then(
+    //         (response) => {_nameControllers['id']!.text = response.first.text},
+    //       ),
+    //   TranslationService().translate(value, 'hi').then(
+    //         (response) => {_nameControllers['hi']!.text = response.first.text},
+    //       )
+    // ]);
   }
 
   Future<void> _runTranslationDescription(String value) async {
-    TranslationService().translate(value, 'zh').then(
-          (response) =>
-              {_descriptionControllers['zh']!.text = response.first.text},
-        );
-    TranslationService().translate(value, 'id').then(
-          (response) =>
-              {_descriptionControllers['id']!.text = response.first.text},
-        );
-    TranslationService().translate(value, 'hi').then(
-          (response) =>
-              {_descriptionControllers['hi']!.text = response.first.text},
-        );
+    _descriptionControllers['zh']!.text = value;
+    _descriptionControllers['id']!.text = value;
+    _descriptionControllers['hi']!.text = value;
+
+    return;
+
+    // DEPRECATED: Waste money
+    // TranslationService().translate(value, 'zh').then(
+    //       (response) =>
+    //           {_descriptionControllers['zh']!.text = response.first.text},
+    //     );
+    // TranslationService().translate(value, 'id').then(
+    //       (response) =>
+    //           {_descriptionControllers['id']!.text = response.first.text},
+    //     );
+    // TranslationService().translate(value, 'hi').then(
+    //       (response) =>
+    //           {_descriptionControllers['hi']!.text = response.first.text},
+    //     );
   }
 
   void showScanPopup({required BuildContext context}) {
@@ -337,7 +344,7 @@ class _CreateActivityNameForm extends State<CreateActivityNameForm> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Enter the name of the activity in English and we will translate it for you!",
+                        "Enter the name of the activity in English and we will (use to) translate it for you!",
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: Theme.of(context).colorScheme.tertiary,
                               fontWeight: FontWeight.bold,
@@ -379,39 +386,39 @@ class _CreateActivityNameForm extends State<CreateActivityNameForm> {
                           child: LinearProgressIndicator(),
                         ),
                       ] else ...[
-                        TextInput(
-                          controller: _nameControllers['zh']!,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the name of the activity';
-                            }
-                            return null;
-                          },
-                          hintText: '*Activity Name in Chinese',
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          controller: _nameControllers['id']!,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the name of the activity';
-                            }
-                            return null;
-                          },
-                          hintText: '*Activity Name in Malay',
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          controller: _nameControllers['hi']!,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter the name of the activity';
-                            }
-                            return null;
-                          },
-                          hintText: '*Activity Name in Hindi',
-                        ),
-                        const SizedBox(height: 16),
+                        // TextInput(
+                        //   controller: _nameControllers['zh']!,
+                        //   validator: (value) {
+                        //     if (value == null || value.isEmpty) {
+                        //       return 'Please enter the name of the activity';
+                        //     }
+                        //     return null;
+                        //   },
+                        //   hintText: '*Activity Name in Chinese',
+                        // ),
+                        // const SizedBox(height: 16),
+                        // TextInput(
+                        //   controller: _nameControllers['id']!,
+                        //   validator: (value) {
+                        //     if (value == null || value.isEmpty) {
+                        //       return 'Please enter the name of the activity';
+                        //     }
+                        //     return null;
+                        //   },
+                        //   hintText: '*Activity Name in Malay',
+                        // ),
+                        // const SizedBox(height: 16),
+                        // TextInput(
+                        //   controller: _nameControllers['hi']!,
+                        //   validator: (value) {
+                        //     if (value == null || value.isEmpty) {
+                        //       return 'Please enter the name of the activity';
+                        //     }
+                        //     return null;
+                        //   },
+                        //   hintText: '*Activity Name in Hindi',
+                        // ),
+                        // const SizedBox(height: 16),
 
                         // Submit Button
                         Padding(

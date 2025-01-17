@@ -63,20 +63,23 @@ class _EditActivityPageState extends State<EditActivityPage> {
     super.initState();
     _nameControllers = {
       'en': TextEditingController(text: jsonDecode(widget.activity.name)['en']),
-      'zh': TextEditingController(text: jsonDecode(widget.activity.name)['zh']),
-      'id': TextEditingController(text: jsonDecode(widget.activity.name)['id']),
-      'hi': TextEditingController(text: jsonDecode(widget.activity.name)['hi']),
+      'zh': TextEditingController(
+          text: jsonDecode(widget.activity.name)['zh']), // Deprecated
+      'id': TextEditingController(
+          text: jsonDecode(widget.activity.name)['id']), // Deprecated
+      'hi': TextEditingController(
+          text: jsonDecode(widget.activity.name)['hi']), // Deprecated
     };
 
     _descriptionControllers = {
       'en': TextEditingController(
           text: jsonDecode(widget.activity.description)['en']),
       'zh': TextEditingController(
-          text: jsonDecode(widget.activity.description)['zh']),
+          text: jsonDecode(widget.activity.description)['zh']), // Deprecated
       'id': TextEditingController(
-          text: jsonDecode(widget.activity.description)['id']),
+          text: jsonDecode(widget.activity.description)['id']), // Deprecated
       'hi': TextEditingController(
-          text: jsonDecode(widget.activity.description)['hi']),
+          text: jsonDecode(widget.activity.description)['hi']), // Deprecated
     };
 
     _noParticipantsController =
@@ -670,47 +673,48 @@ class _EditActivityPageState extends State<EditActivityPage> {
                               ),
                               const SizedBox(height: 16),
 
-                              TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _nameControllers['zh'] ??
-                                    TextEditingController(),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the name of the activity';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Activity Name in Chinese',
-                              ),
-                              const SizedBox(height: 16),
+                              // NOTES: The following fields are deprecated                  
+                              // TextInput(
+                              //   textInputAction: TextInputAction.next,
+                              //   controller: _nameControllers['zh'] ??
+                              //       TextEditingController(),
+                              //   validator: (value) {
+                              //     if (value == null || value.isEmpty) {
+                              //       return 'Please enter the name of the activity';
+                              //     }
+                              //     return null;
+                              //   },
+                              //   hintText: '*Activity Name in Chinese',
+                              // ),
+                              // const SizedBox(height: 16),
 
-                              TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _nameControllers['id'] ??
-                                    TextEditingController(),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the name of the activity';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Activity Name in Malay',
-                              ),
-                              const SizedBox(height: 16),
+                              // TextInput(
+                              //   textInputAction: TextInputAction.next,
+                              //   controller: _nameControllers['id'] ??
+                              //       TextEditingController(),
+                              //   validator: (value) {
+                              //     if (value == null || value.isEmpty) {
+                              //       return 'Please enter the name of the activity';
+                              //     }
+                              //     return null;
+                              //   },
+                              //   hintText: '*Activity Name in Malay',
+                              // ),
+                              // const SizedBox(height: 16),
 
-                              TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _nameControllers['hi'] ??
-                                    TextEditingController(),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter the name of the activity';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Activity Name in Hindi',
-                              ),
-                              const SizedBox(height: 16),
+                              // TextInput(
+                              //   textInputAction: TextInputAction.next,
+                              //   controller: _nameControllers['hi'] ??
+                              //       TextEditingController(),
+                              //   validator: (value) {
+                              //     if (value == null || value.isEmpty) {
+                              //       return 'Please enter the name of the activity';
+                              //     }
+                              //     return null;
+                              //   },
+                              //   hintText: '*Activity Name in Hindi',
+                              // ),
+                              // const SizedBox(height: 16),
 
                               // Description
                               TextInput(
@@ -727,48 +731,48 @@ class _EditActivityPageState extends State<EditActivityPage> {
                                 maxLength: 200,
                                 maxLines: 6,
                               ),
-                              TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _descriptionControllers['zh'] ??
-                                    TextEditingController(),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter a description';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Description in Chinese',
-                                maxLength: 200,
-                                maxLines: 6,
-                              ),
-                              TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _descriptionControllers['id'] ??
-                                    TextEditingController(),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter a description';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Description in Malay',
-                                maxLength: 200,
-                                maxLines: 6,
-                              ),
-                              TextInput(
-                                textInputAction: TextInputAction.next,
-                                controller: _descriptionControllers['hi'] ??
-                                    TextEditingController(),
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Please enter a description';
-                                  }
-                                  return null;
-                                },
-                                hintText: '*Description in Hindi',
-                                maxLength: 200,
-                                maxLines: 6,
-                              ),
+                              // TextInput(
+                              //   textInputAction: TextInputAction.next,
+                              //   controller: _descriptionControllers['zh'] ??
+                              //       TextEditingController(),
+                              //   validator: (value) {
+                              //     if (value == null || value.isEmpty) {
+                              //       return 'Please enter a description';
+                              //     }
+                              //     return null;
+                              //   },
+                              //   hintText: '*Description in Chinese',
+                              //   maxLength: 200,
+                              //   maxLines: 6,
+                              // ),
+                              // TextInput(
+                              //   textInputAction: TextInputAction.next,
+                              //   controller: _descriptionControllers['id'] ??
+                              //       TextEditingController(),
+                              //   validator: (value) {
+                              //     if (value == null || value.isEmpty) {
+                              //       return 'Please enter a description';
+                              //     }
+                              //     return null;
+                              //   },
+                              //   hintText: '*Description in Malay',
+                              //   maxLength: 200,
+                              //   maxLines: 6,
+                              // ),
+                              // TextInput(
+                              //   textInputAction: TextInputAction.next,
+                              //   controller: _descriptionControllers['hi'] ??
+                              //       TextEditingController(),
+                              //   validator: (value) {
+                              //     if (value == null || value.isEmpty) {
+                              //       return 'Please enter a description';
+                              //     }
+                              //     return null;
+                              //   },
+                              //   hintText: '*Description in Hindi',
+                              //   maxLength: 200,
+                              //   maxLines: 6,
+                              // ),
                               const SizedBox(height: 16),
 
                               // Number of Participants
