@@ -132,31 +132,32 @@ class _CreateActivityDescriptionForm
   }
 
   Future<void> _runTranslation(String value) async {
-    if (value.isEmpty) {
-      widget.descriptionControllers['zh']!.text = "";
-      widget.descriptionControllers['id']!.text = "";
-      widget.descriptionControllers['hi']!.text = "";
 
-      return;
-    }
+    widget.descriptionControllers['zh']!.text = value;
+    widget.descriptionControllers['id']!.text = value;
+    widget.descriptionControllers['hi']!.text = value;
 
-    await Future.wait([
-      TranslationService().translate(value, 'zh').then(
-            (response) => {
-              widget.descriptionControllers['zh']!.text = response.first.text
-            },
-          ),
-      TranslationService().translate(value, 'id').then(
-            (response) => {
-              widget.descriptionControllers['id']!.text = response.first.text
-            },
-          ),
-      TranslationService().translate(value, 'hi').then(
-            (response) => {
-              widget.descriptionControllers['hi']!.text = response.first.text
-            },
-          )
-    ]);
+    return;
+
+    // DEPRECATED: Waste money
+
+    // await Future.wait([
+    //   TranslationService().translate(value, 'zh').then(
+    //         (response) => {
+    //           widget.descriptionControllers['zh']!.text = response.first.text
+    //         },
+    //       ),
+    //   TranslationService().translate(value, 'id').then(
+    //         (response) => {
+    //           widget.descriptionControllers['id']!.text = response.first.text
+    //         },
+    //       ),
+    //   TranslationService().translate(value, 'hi').then(
+    //         (response) => {
+    //           widget.descriptionControllers['hi']!.text = response.first.text
+    //         },
+    //       )
+    // ]);
   }
 
   void showScanPopup({required BuildContext context}) {
@@ -318,7 +319,7 @@ class _CreateActivityDescriptionForm
                   child: Column(
                     children: [
                       Text(
-                        "Enter the description of the activity in English and we will translate it for you!",
+                        "Enter the description of the activity in English and we will (use to) translate it for you!",
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: Theme.of(context).colorScheme.tertiary,
                               fontWeight: FontWeight.bold,
@@ -362,45 +363,45 @@ class _CreateActivityDescriptionForm
                         ),
                       ] else ...[
                         const SizedBox(height: 16),
-                        TextInput(
-                          controller: widget.descriptionControllers['zh']!,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter a description';
-                            }
-                            return null;
-                          },
-                          hintText: '*Description in Chinese',
-                          maxLength: 200,
-                          maxLines: 6,
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          controller: widget.descriptionControllers['id']!,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter a description';
-                            }
-                            return null;
-                          },
-                          hintText: '*Description in Malay',
-                          maxLength: 200,
-                          maxLines: 6,
-                        ),
-                        const SizedBox(height: 16),
-                        TextInput(
-                          controller: widget.descriptionControllers['hi']!,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter a description';
-                            }
-                            return null;
-                          },
-                          hintText: '*Description in Hindi',
-                          maxLength: 200,
-                          maxLines: 6,
-                        ),
-                        const SizedBox(height: 16),
+                        // TextInput(
+                        //   controller: widget.descriptionControllers['zh']!,
+                        //   validator: (value) {
+                        //     if (value == null || value.isEmpty) {
+                        //       return 'Please enter a description';
+                        //     }
+                        //     return null;
+                        //   },
+                        //   hintText: '*Description in Chinese',
+                        //   maxLength: 200,
+                        //   maxLines: 6,
+                        // ),
+                        // const SizedBox(height: 16),
+                        // TextInput(
+                        //   controller: widget.descriptionControllers['id']!,
+                        //   validator: (value) {
+                        //     if (value == null || value.isEmpty) {
+                        //       return 'Please enter a description';
+                        //     }
+                        //     return null;
+                        //   },
+                        //   hintText: '*Description in Malay',
+                        //   maxLength: 200,
+                        //   maxLines: 6,
+                        // ),
+                        // const SizedBox(height: 16),
+                        // TextInput(
+                        //   controller: widget.descriptionControllers['hi']!,
+                        //   validator: (value) {
+                        //     if (value == null || value.isEmpty) {
+                        //       return 'Please enter a description';
+                        //     }
+                        //     return null;
+                        //   },
+                        //   hintText: '*Description in Hindi',
+                        //   maxLength: 200,
+                        //   maxLines: 6,
+                        // ),
+                        // const SizedBox(height: 16),
                         // Submit Button
                         Padding(
                           padding: const EdgeInsets.only(bottom: 38.0),
