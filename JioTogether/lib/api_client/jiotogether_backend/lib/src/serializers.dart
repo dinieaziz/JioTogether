@@ -39,6 +39,8 @@ import 'package:openapi/src/model/reward_single_user_reward_request.dart';
 import 'package:openapi/src/model/reward_update_reward_request.dart';
 import 'package:openapi/src/model/reward_update_reward_response.dart';
 import 'package:openapi/src/model/reward_user_reward_query_request.dart';
+import 'package:openapi/src/model/user_create_user_request.dart';
+import 'package:openapi/src/model/user_login_request.dart';
 
 part 'serializers.g.dart';
 
@@ -68,8 +70,14 @@ part 'serializers.g.dart';
   RewardUpdateRewardRequest,
   RewardUpdateRewardResponse,
   RewardUserRewardQueryRequest,
+  UserCreateUserRequest,
+  UserLoginRequest,
 ])
 Serializers serializers = (_$serializers.toBuilder()
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(String)]),
+        () => MapBuilder<String, String>(),
+      )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ModelsUserReward)]),
         () => ListBuilder<ModelsUserReward>(),

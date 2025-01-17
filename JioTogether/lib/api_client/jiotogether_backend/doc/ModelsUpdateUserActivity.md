@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **activityId** | **String** |  | [optional] 
 **rating** | **int** |  | [optional] 
-**status** | **int** | DateTime   time.Time `json:\"dateTime\" bson:\"dateTime\"` | [optional] 
+**status** | **int** |  | [optional] 
 **updatedAt** | **String** |  | [optional] 
 **userId** | **String** |  | [optional] 
 

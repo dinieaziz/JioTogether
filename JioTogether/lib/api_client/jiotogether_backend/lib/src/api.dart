@@ -12,6 +12,7 @@ import 'package:openapi/src/auth/oauth.dart';
 import 'package:openapi/src/api/activity_controller_api.dart';
 import 'package:openapi/src/api/reward_controller_api.dart';
 import 'package:openapi/src/api/user_activity_controller_api.dart';
+import 'package:openapi/src/api/user_controller_api.dart';
 import 'package:openapi/src/api/user_reward_controller_api.dart';
 
 class Openapi {
@@ -84,6 +85,12 @@ class Openapi {
   /// by doing that all interceptors will not be executed
   UserActivityControllerApi getUserActivityControllerApi() {
     return UserActivityControllerApi(dio, serializers);
+  }
+
+  /// Get UserControllerApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  UserControllerApi getUserControllerApi() {
+    return UserControllerApi(dio, serializers);
   }
 
   /// Get UserRewardControllerApi instance, base route and serializer can be overridden by a given but be careful,

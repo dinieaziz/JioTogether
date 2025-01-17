@@ -18,6 +18,7 @@ import 'package:openapi/src/model/httputil_http_error.dart';
 import 'package:openapi/src/model/models_activity.dart';
 
 class ActivityControllerApi {
+
   final Dio _dio;
 
   final Serializers _serializers;
@@ -28,7 +29,12 @@ class ActivityControllerApi {
   /// Update an activity for fields that are required
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [activity] - Activity data to update
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -38,8 +44,13 @@ class ActivityControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [ActivityUpdateActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ActivityUpdateActivityResponse>> activityEditPut({
+  Future<Response<ActivityUpdateActivityResponse>> activityEditPut({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ActivityUpdateActivityRequest activity,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -51,6 +62,11 @@ class ActivityControllerApi {
     final _options = Options(
       method: r'PUT',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -66,9 +82,10 @@ class ActivityControllerApi {
     try {
       const _type = FullType(ActivityUpdateActivityRequest);
       _bodyData = _serializers.serialize(activity, specifiedType: _type);
-    } catch (error, stackTrace) {
+
+    } catch(error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(
+         requestOptions: _options.compose(
           _dio.options,
           _path,
         ),
@@ -91,12 +108,11 @@ class ActivityControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ActivityUpdateActivityResponse),
-            ) as ActivityUpdateActivityResponse;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ActivityUpdateActivityResponse),
+      ) as ActivityUpdateActivityResponse;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -123,7 +139,12 @@ class ActivityControllerApi {
   /// Delete an activity
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [objectId] - objectId
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -133,8 +154,13 @@ class ActivityControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [ModelsActivity] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ModelsActivity>> activityRemoveDelete({
+  Future<Response<ModelsActivity>> activityRemoveDelete({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     String? objectId,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -146,6 +172,11 @@ class ActivityControllerApi {
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -156,9 +187,7 @@ class ActivityControllerApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (objectId != null)
-        r'objectId': encodeQueryParameter(
-            _serializers, objectId, const FullType(String)),
+      if (objectId != null) r'objectId': encodeQueryParameter(_serializers, objectId, const FullType(String)),
     };
 
     final _response = await _dio.request<Object>(
@@ -174,12 +203,11 @@ class ActivityControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ModelsActivity),
-            ) as ModelsActivity;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ModelsActivity),
+      ) as ModelsActivity;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -206,7 +234,12 @@ class ActivityControllerApi {
   /// Find activities and filter dynamically To get all activities, send an empty JSON object {} To filter dynamically, either send an objectId or filterParams accordingly
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [query] - Query parameters
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -216,8 +249,13 @@ class ActivityControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [ActivityQueryActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ActivityQueryActivityResponse>> activitySearchPost({
+  Future<Response<ActivityQueryActivityResponse>> activitySearchPost({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ActivityQueryActivityRequest query,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -229,6 +267,11 @@ class ActivityControllerApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -244,9 +287,10 @@ class ActivityControllerApi {
     try {
       const _type = FullType(ActivityQueryActivityRequest);
       _bodyData = _serializers.serialize(query, specifiedType: _type);
-    } catch (error, stackTrace) {
+
+    } catch(error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(
+         requestOptions: _options.compose(
           _dio.options,
           _path,
         ),
@@ -269,12 +313,11 @@ class ActivityControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ActivityQueryActivityResponse),
-            ) as ActivityQueryActivityResponse;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ActivityQueryActivityResponse),
+      ) as ActivityQueryActivityResponse;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -301,7 +344,12 @@ class ActivityControllerApi {
   /// Post an activity Currently only verified organisations are able to post activities
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [activity] - Activity to upload
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -311,8 +359,13 @@ class ActivityControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [ActivityCreateActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ActivityCreateActivityResponse>> activityUploadPost({
+  Future<Response<ActivityCreateActivityResponse>> activityUploadPost({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ModelsActivity activity,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -324,6 +377,11 @@ class ActivityControllerApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -339,9 +397,10 @@ class ActivityControllerApi {
     try {
       const _type = FullType(ModelsActivity);
       _bodyData = _serializers.serialize(activity, specifiedType: _type);
-    } catch (error, stackTrace) {
+
+    } catch(error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(
+         requestOptions: _options.compose(
           _dio.options,
           _path,
         ),
@@ -364,12 +423,11 @@ class ActivityControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ActivityCreateActivityResponse),
-            ) as ActivityCreateActivityResponse;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ActivityCreateActivityResponse),
+      ) as ActivityCreateActivityResponse;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -391,4 +449,5 @@ class ActivityControllerApi {
       extra: _response.extra,
     );
   }
+
 }

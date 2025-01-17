@@ -48,10 +48,15 @@ import 'package:openapi/openapi.dart';
 
 
 final api = Openapi().getActivityControllerApi();
+final String jtUserId = jtUserId_example; // String | User Object ID
+final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
+final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
+final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
 final ActivityUpdateActivityRequest activity = ; // ActivityUpdateActivityRequest | Activity data to update
+final String jtAccessToken = jtAccessToken_example; // String | Access Token
 
 try {
-    final response = await api.activityEditPut(activity);
+    final response = await api.activityEditPut(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, activity, jtAccessToken);
     print(response);
 } catch on DioException (e) {
     print("Exception when calling ActivityControllerApi->activityEditPut: $e\n");
@@ -77,6 +82,9 @@ Class | Method | HTTP request | Description
 [*UserActivityControllerApi*](doc/UserActivityControllerApi.md) | [**userActivityPut**](doc/UserActivityControllerApi.md#useractivityput) | **PUT** /user-activity | Update a user activity
 [*UserActivityControllerApi*](doc/UserActivityControllerApi.md) | [**userActivitySearchPost**](doc/UserActivityControllerApi.md#useractivitysearchpost) | **POST** /user-activity/search | Get a user activity/activities
 [*UserActivityControllerApi*](doc/UserActivityControllerApi.md) | [**userActivitySignUpPost**](doc/UserActivityControllerApi.md#useractivitysignuppost) | **POST** /user-activity/sign-up | Create a user activity
+[*UserControllerApi*](doc/UserControllerApi.md) | [**loginPost**](doc/UserControllerApi.md#loginpost) | **POST** /login | User login
+[*UserControllerApi*](doc/UserControllerApi.md) | [**userPost**](doc/UserControllerApi.md#userpost) | **POST** /user | Create a new user
+[*UserControllerApi*](doc/UserControllerApi.md) | [**userSearchGet**](doc/UserControllerApi.md#usersearchget) | **GET** /user/search | Find a user
 [*UserRewardControllerApi*](doc/UserRewardControllerApi.md) | [**userRewardCollectPatch**](doc/UserRewardControllerApi.md#userrewardcollectpatch) | **PATCH** /user-reward/collect | Claim user reward
 [*UserRewardControllerApi*](doc/UserRewardControllerApi.md) | [**userRewardDelete**](doc/UserRewardControllerApi.md#userrewarddelete) | **DELETE** /user-reward | Delete user reward
 [*UserRewardControllerApi*](doc/UserRewardControllerApi.md) | [**userRewardRedeemPost**](doc/UserRewardControllerApi.md#userrewardredeempost) | **POST** /user-reward/redeem | Redeem user reward
@@ -110,6 +118,8 @@ Class | Method | HTTP request | Description
  - [RewardUpdateRewardRequest](doc/RewardUpdateRewardRequest.md)
  - [RewardUpdateRewardResponse](doc/RewardUpdateRewardResponse.md)
  - [RewardUserRewardQueryRequest](doc/RewardUserRewardQueryRequest.md)
+ - [UserCreateUserRequest](doc/UserCreateUserRequest.md)
+ - [UserLoginRequest](doc/UserLoginRequest.md)
 
 
 ## Documentation For Authorization

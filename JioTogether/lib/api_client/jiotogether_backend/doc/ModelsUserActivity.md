@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **activityId** | **String** |  | 
 **createdAt** | **String** |  | [optional] 
 **rating** | **int** |  | 
-**status** | **int** | DateTime   time.Time `json:\"dateTime\" bson:\"dateTime\" binding:\"required\"` | 
+**status** | **int** |  | 
 **updatedAt** | **String** |  | [optional] 
 **userId** | **String** |  | 
 

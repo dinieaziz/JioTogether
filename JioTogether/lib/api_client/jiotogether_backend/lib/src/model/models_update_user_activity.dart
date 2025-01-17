@@ -13,7 +13,7 @@ part 'models_update_user_activity.g.dart';
 /// Properties:
 /// * [activityId] 
 /// * [rating] 
-/// * [status] - DateTime   time.Time `json:\"dateTime\" bson:\"dateTime\"`
+/// * [status] 
 /// * [updatedAt] 
 /// * [userId] 
 @BuiltValue()
@@ -24,7 +24,6 @@ abstract class ModelsUpdateUserActivity implements Built<ModelsUpdateUserActivit
   @BuiltValueField(wireName: r'rating')
   int? get rating;
 
-  /// DateTime   time.Time `json:\"dateTime\" bson:\"dateTime\"`
   @BuiltValueField(wireName: r'status')
   int? get status;
 

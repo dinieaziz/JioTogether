@@ -13,6 +13,7 @@ export 'package:openapi/src/model/date.dart';
 export 'package:openapi/src/api/activity_controller_api.dart';
 export 'package:openapi/src/api/reward_controller_api.dart';
 export 'package:openapi/src/api/user_activity_controller_api.dart';
+export 'package:openapi/src/api/user_controller_api.dart';
 export 'package:openapi/src/api/user_reward_controller_api.dart';
 
 export 'package:openapi/src/model/activity_create_activity_response.dart';
@@ -40,4 +41,6 @@ export 'package:openapi/src/model/reward_single_user_reward_request.dart';
 export 'package:openapi/src/model/reward_update_reward_request.dart';
 export 'package:openapi/src/model/reward_update_reward_response.dart';
 export 'package:openapi/src/model/reward_user_reward_query_request.dart';
+export 'package:openapi/src/model/user_create_user_request.dart';
+export 'package:openapi/src/model/user_login_request.dart';
 

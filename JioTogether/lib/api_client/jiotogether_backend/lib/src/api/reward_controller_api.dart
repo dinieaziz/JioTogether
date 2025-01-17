@@ -17,6 +17,7 @@ import 'package:openapi/src/model/reward_update_reward_request.dart';
 import 'package:openapi/src/model/reward_update_reward_response.dart';
 
 class RewardControllerApi {
+
   final Dio _dio;
 
   final Serializers _serializers;
@@ -27,7 +28,12 @@ class RewardControllerApi {
   /// Delete reward from the database
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [objectid] - objectid
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -37,8 +43,13 @@ class RewardControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [ModelsReward] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ModelsReward>> rewardDelete({
+  Future<Response<ModelsReward>> rewardDelete({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     String? objectid,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -50,6 +61,11 @@ class RewardControllerApi {
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -60,9 +76,7 @@ class RewardControllerApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (objectid != null)
-        r'objectid': encodeQueryParameter(
-            _serializers, objectid, const FullType(String)),
+      if (objectid != null) r'objectid': encodeQueryParameter(_serializers, objectid, const FullType(String)),
     };
 
     final _response = await _dio.request<Object>(
@@ -78,12 +92,11 @@ class RewardControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ModelsReward),
-            ) as ModelsReward;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ModelsReward),
+      ) as ModelsReward;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -110,7 +123,12 @@ class RewardControllerApi {
   /// Add reward to the database
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [reward] - Reward to upload
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -120,8 +138,13 @@ class RewardControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [ModelsReward] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ModelsReward>> rewardPost({
+  Future<Response<ModelsReward>> rewardPost({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ModelsReward reward,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -133,6 +156,11 @@ class RewardControllerApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -148,9 +176,10 @@ class RewardControllerApi {
     try {
       const _type = FullType(ModelsReward);
       _bodyData = _serializers.serialize(reward, specifiedType: _type);
-    } catch (error, stackTrace) {
+
+    } catch(error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(
+         requestOptions: _options.compose(
           _dio.options,
           _path,
         ),
@@ -173,12 +202,11 @@ class RewardControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(ModelsReward),
-            ) as ModelsReward;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ModelsReward),
+      ) as ModelsReward;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -205,7 +233,12 @@ class RewardControllerApi {
   /// Update reward in the database
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [reward] - Reward data to update
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -215,8 +248,13 @@ class RewardControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [RewardUpdateRewardResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<RewardUpdateRewardResponse>> rewardPut({
+  Future<Response<RewardUpdateRewardResponse>> rewardPut({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required RewardUpdateRewardRequest reward,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -228,6 +266,11 @@ class RewardControllerApi {
     final _options = Options(
       method: r'PUT',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -243,9 +286,10 @@ class RewardControllerApi {
     try {
       const _type = FullType(RewardUpdateRewardRequest);
       _bodyData = _serializers.serialize(reward, specifiedType: _type);
-    } catch (error, stackTrace) {
+
+    } catch(error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(
+         requestOptions: _options.compose(
           _dio.options,
           _path,
         ),
@@ -268,12 +312,11 @@ class RewardControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(RewardUpdateRewardResponse),
-            ) as RewardUpdateRewardResponse;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(RewardUpdateRewardResponse),
+      ) as RewardUpdateRewardResponse;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -300,7 +343,12 @@ class RewardControllerApi {
   /// Get rewards based on dynamic filtering
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [query] - Query parameters
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -310,8 +358,13 @@ class RewardControllerApi {
   ///
   /// Returns a [Future] containing a [Response] with a [RewardRewardQueryResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<RewardRewardQueryResponse>> rewardSearchPost({
+  Future<Response<RewardRewardQueryResponse>> rewardSearchPost({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required RewardRewardQueryRequest query,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -323,6 +376,11 @@ class RewardControllerApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -338,9 +396,10 @@ class RewardControllerApi {
     try {
       const _type = FullType(RewardRewardQueryRequest);
       _bodyData = _serializers.serialize(query, specifiedType: _type);
-    } catch (error, stackTrace) {
+
+    } catch(error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(
+         requestOptions: _options.compose(
           _dio.options,
           _path,
         ),
@@ -363,12 +422,11 @@ class RewardControllerApi {
 
     try {
       final rawResponse = _response.data;
-      _responseData = rawResponse == null
-          ? null
-          : _serializers.deserialize(
-              rawResponse,
-              specifiedType: const FullType(RewardRewardQueryResponse),
-            ) as RewardRewardQueryResponse;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(RewardRewardQueryResponse),
+      ) as RewardRewardQueryResponse;
+
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -390,4 +448,5 @@ class RewardControllerApi {
       extra: _response.extra,
     );
   }
+
 }

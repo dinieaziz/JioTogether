@@ -29,7 +29,12 @@ class UserActivityControllerApi {
   /// Delete user activity
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [objectId] - objectId
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -40,7 +45,12 @@ class UserActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ModelsUserActivity] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ModelsUserActivity>> userActivityCancelDelete({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     String? objectId,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -52,6 +62,11 @@ class UserActivityControllerApi {
     final _options = Options(
       method: r'DELETE',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -109,7 +124,12 @@ class UserActivityControllerApi {
   /// Update a user activity for fields that are required
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [userActivity] - User activity data to update
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -120,7 +140,12 @@ class UserActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ActivityUpdateUserActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ActivityUpdateUserActivityResponse>> userActivityPut({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ActivityUpdateUserActivityRequest userActivity,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -132,6 +157,11 @@ class UserActivityControllerApi {
     final _options = Options(
       method: r'PUT',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -204,7 +234,12 @@ class UserActivityControllerApi {
   /// Find user activities and filter dynamically To get all user activities, send an empty JSON object {} To filter dynamically, either send an objectId or filterParams accordingly
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [query] - Query parameters
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -215,7 +250,12 @@ class UserActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ActivityQueryUserActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ActivityQueryUserActivityResponse>> userActivitySearchPost({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ActivityQueryUserActivityRequest query,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -227,6 +267,11 @@ class UserActivityControllerApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -299,7 +344,12 @@ class UserActivityControllerApi {
   /// Sign up a user to an activity based on the option they selected Status accepted are: 1 - RSVPed, 2 - Volunteer, 3 - Registered Only activities that are posted can be signed up
   ///
   /// Parameters:
+  /// * [jtUserId] - User Object ID
+  /// * [jtUserRoles] - ADMIN, USER
+  /// * [jtAgencyId] - Agency Object ID (unimplemented)
+  /// * [jtTokenBypass] - Set to true to bypass access token verification
   /// * [activity] - User activity to upload
+  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -310,7 +360,12 @@ class UserActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ActivityCreateUserActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ActivityCreateUserActivityResponse>> userActivitySignUpPost({ 
+    required String jtUserId,
+    String jtUserRoles = 'ADMIN',
+    required String jtAgencyId,
+    String jtTokenBypass = 'true',
     required ModelsUserActivity activity,
+    String? jtAccessToken,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -322,6 +377,11 @@ class UserActivityControllerApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
+        r'jt-user-id': jtUserId,
+        r'jt-user-roles': jtUserRoles,
+        r'jt-agency-id': jtAgencyId,
+        r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
