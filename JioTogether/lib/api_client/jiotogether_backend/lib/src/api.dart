@@ -4,24 +4,24 @@
 
 import 'package:dio/dio.dart';
 import 'package:built_value/serializer.dart';
-import 'package:openapi/src/serializers.dart';
-import 'package:openapi/src/auth/api_key_auth.dart';
-import 'package:openapi/src/auth/basic_auth.dart';
-import 'package:openapi/src/auth/bearer_auth.dart';
-import 'package:openapi/src/auth/oauth.dart';
-import 'package:openapi/src/api/activity_controller_api.dart';
-import 'package:openapi/src/api/reward_controller_api.dart';
-import 'package:openapi/src/api/user_activity_controller_api.dart';
-import 'package:openapi/src/api/user_controller_api.dart';
-import 'package:openapi/src/api/user_reward_controller_api.dart';
+import 'package:jiotogether_backend/src/serializers.dart';
+import 'package:jiotogether_backend/src/auth/api_key_auth.dart';
+import 'package:jiotogether_backend/src/auth/basic_auth.dart';
+import 'package:jiotogether_backend/src/auth/bearer_auth.dart';
+import 'package:jiotogether_backend/src/auth/oauth.dart';
+import 'package:jiotogether_backend/src/api/activity_controller_api.dart';
+import 'package:jiotogether_backend/src/api/reward_controller_api.dart';
+import 'package:jiotogether_backend/src/api/user_activity_controller_api.dart';
+import 'package:jiotogether_backend/src/api/user_controller_api.dart';
+import 'package:jiotogether_backend/src/api/user_reward_controller_api.dart';
 
-class Openapi {
+class JiotogetherBackend {
   static const String basePath = r'/api/v1';
 
   final Dio dio;
   final Serializers serializers;
 
-  Openapi({
+  JiotogetherBackend({
     Dio? dio,
     Serializers? serializers,
     String? basePathOverride,

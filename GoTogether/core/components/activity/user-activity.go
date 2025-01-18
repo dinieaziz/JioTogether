@@ -31,10 +31,10 @@ func NewUserActivityController() *UserActivityController {
 // @Produce      json
 // @Param        activity body 	models.UserActivity true    "User activity to upload"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      200  {object}  CreateUserActivityResponse  "User activity created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -121,10 +121,10 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 // @Produce      json
 // @Param 		 query  body    QueryUserActivityRequest   true  "Query parameters"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      200  {object}  QueryUserActivityResponse
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -243,10 +243,10 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 // @Produce      json
 // @Param        userActivity  body  UpdateUserActivityRequest true "User activity data to update"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      200  {object}       UpdateUserActivityResponse     "User activity updated successfully"
 // @Failure      400  {object}       httputil.HTTPError
 // @Failure      404  {object}       httputil.HTTPError
@@ -358,10 +358,10 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 // @Produce      json
 // @Param 		 objectId query string false         "objectId"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      200  {object}  models.UserActivity  "User activity deleted successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError

@@ -1,8 +1,8 @@
-# openapi.model.ActivityUpdateActivityRequest
+# jiotogether_backend.model.ActivityUpdateActivityRequest
 
 ## Load the model package
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 ```
 
 ## Properties

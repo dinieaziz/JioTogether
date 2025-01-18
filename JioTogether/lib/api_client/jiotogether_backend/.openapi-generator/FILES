@@ -33,7 +33,7 @@ doc/UserControllerApi.md
 doc/UserCreateUserRequest.md
 doc/UserLoginRequest.md
 doc/UserRewardControllerApi.md
-lib/openapi.dart
+lib/jiotogether_backend.dart
 lib/src/api.dart
 lib/src/api/activity_controller_api.dart
 lib/src/api/reward_controller_api.dart

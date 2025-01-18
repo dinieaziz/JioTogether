@@ -37,6 +37,8 @@ dependencies:
   uuid: ^4.4.2
   dio: ^5.7.0
   json_annotation: ^4.9.0
+  jiotogether_backend:
+    path: lib/api_client/jiotogether_backend
 
 dev_dependencies:
   build_runner: ^2.4.14

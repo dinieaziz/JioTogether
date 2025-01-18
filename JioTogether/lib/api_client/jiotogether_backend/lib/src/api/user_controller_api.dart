@@ -9,9 +9,9 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
-import 'package:openapi/src/api_util.dart';
-import 'package:openapi/src/model/user_create_user_request.dart';
-import 'package:openapi/src/model/user_login_request.dart';
+import 'package:jiotogether_backend/src/api_util.dart';
+import 'package:jiotogether_backend/src/model/user_create_user_request.dart';
+import 'package:jiotogether_backend/src/model/user_login_request.dart';
 
 class UserControllerApi {
 
@@ -120,12 +120,12 @@ class UserControllerApi {
   /// Creates a new user
   ///
   /// Parameters:
+  /// * [user] - User object
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [user] - User object
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -136,12 +136,12 @@ class UserControllerApi {
   /// Returns a [Future] containing a [Response] with a [BuiltMap<String, String>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<BuiltMap<String, String>>> userPost({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required UserCreateUserRequest user,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -154,10 +154,10 @@ class UserControllerApi {
       method: r'POST',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -230,13 +230,13 @@ class UserControllerApi {
   /// Search for a user based on userId and QR
   ///
   /// Parameters:
+  /// * [id] - User id
+  /// * [qrHash] - QR hash
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [id] - User id
-  /// * [qrHash] - QR hash
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -247,13 +247,13 @@ class UserControllerApi {
   /// Returns a [Future] containing a [Response] with a [BuiltMap<String, String>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<BuiltMap<String, String>>> userSearchGet({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     String? id,
     String? qrHash,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -266,10 +266,10 @@ class UserControllerApi {
       method: r'GET',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{

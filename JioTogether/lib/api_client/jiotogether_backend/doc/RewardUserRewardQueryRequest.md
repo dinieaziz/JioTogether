@@ -1,8 +1,8 @@
-# openapi.model.RewardUserRewardQueryRequest
+# jiotogether_backend.model.RewardUserRewardQueryRequest
 
 ## Load the model package
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 ```
 
 ## Properties

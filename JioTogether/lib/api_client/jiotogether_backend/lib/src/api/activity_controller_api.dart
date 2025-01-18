@@ -8,14 +8,14 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:openapi/src/api_util.dart';
-import 'package:openapi/src/model/activity_create_activity_response.dart';
-import 'package:openapi/src/model/activity_query_activity_request.dart';
-import 'package:openapi/src/model/activity_query_activity_response.dart';
-import 'package:openapi/src/model/activity_update_activity_request.dart';
-import 'package:openapi/src/model/activity_update_activity_response.dart';
-import 'package:openapi/src/model/httputil_http_error.dart';
-import 'package:openapi/src/model/models_activity.dart';
+import 'package:jiotogether_backend/src/api_util.dart';
+import 'package:jiotogether_backend/src/model/activity_create_activity_response.dart';
+import 'package:jiotogether_backend/src/model/activity_query_activity_request.dart';
+import 'package:jiotogether_backend/src/model/activity_query_activity_response.dart';
+import 'package:jiotogether_backend/src/model/activity_update_activity_request.dart';
+import 'package:jiotogether_backend/src/model/activity_update_activity_response.dart';
+import 'package:jiotogether_backend/src/model/httputil_http_error.dart';
+import 'package:jiotogether_backend/src/model/models_activity.dart';
 
 class ActivityControllerApi {
 
@@ -29,12 +29,12 @@ class ActivityControllerApi {
   /// Update an activity for fields that are required
   ///
   /// Parameters:
+  /// * [activity] - Activity data to update
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [activity] - Activity data to update
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -45,12 +45,12 @@ class ActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ActivityUpdateActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ActivityUpdateActivityResponse>> activityEditPut({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required ActivityUpdateActivityRequest activity,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -63,10 +63,10 @@ class ActivityControllerApi {
       method: r'PUT',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -139,12 +139,12 @@ class ActivityControllerApi {
   /// Delete an activity
   ///
   /// Parameters:
+  /// * [objectId] - objectId
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [objectId] - objectId
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -155,12 +155,12 @@ class ActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ModelsActivity] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ModelsActivity>> activityRemoveDelete({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     String? objectId,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -173,10 +173,10 @@ class ActivityControllerApi {
       method: r'DELETE',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -234,12 +234,12 @@ class ActivityControllerApi {
   /// Find activities and filter dynamically To get all activities, send an empty JSON object {} To filter dynamically, either send an objectId or filterParams accordingly
   ///
   /// Parameters:
+  /// * [query] - Query parameters
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [query] - Query parameters
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -250,12 +250,12 @@ class ActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ActivityQueryActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ActivityQueryActivityResponse>> activitySearchPost({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required ActivityQueryActivityRequest query,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -268,10 +268,10 @@ class ActivityControllerApi {
       method: r'POST',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -344,12 +344,12 @@ class ActivityControllerApi {
   /// Post an activity Currently only verified organisations are able to post activities
   ///
   /// Parameters:
+  /// * [activity] - Activity to upload
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [activity] - Activity to upload
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -360,12 +360,12 @@ class ActivityControllerApi {
   /// Returns a [Future] containing a [Response] with a [ActivityCreateActivityResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ActivityCreateActivityResponse>> activityUploadPost({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required ModelsActivity activity,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -378,10 +378,10 @@ class ActivityControllerApi {
       method: r'POST',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{

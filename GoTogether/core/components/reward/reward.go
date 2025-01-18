@@ -32,10 +32,10 @@ func NewRewardController() *RewardController {
 // @Produce      json
 // @Param        reward body 	models.Reward true  "Reward to upload"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      201  {object}  models.Reward       "Reward created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -107,10 +107,10 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 // @Produce      json
 // @Param 		 query  body     RewardQueryRequest  true  "Query parameters"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      200   {object}  RewardQueryResponse
 // @Failure      400   {object}  httputil.HTTPError
 // @Failure      404   {object}  httputil.HTTPError
@@ -234,10 +234,10 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 // @Produce      json
 // @Param 		 reward  body   UpdateRewardRequest  true  "Reward data to update"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      200  {object}  UpdateRewardResponse       "Reward updated successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
@@ -327,10 +327,10 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 // @Produce      json
 // @Param 		 objectid query string false "objectid"
 // @Param        jt-access-token header string false "Access Token"
-// @Param        jt-user-id      header string true "User Object ID"
-// @Param        jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param        jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param        jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success      204  {object}  models.Reward
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError

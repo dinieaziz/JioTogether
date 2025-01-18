@@ -1,8 +1,8 @@
-# openapi.api.UserActivityControllerApi
+# jiotogether_backend.api.UserActivityControllerApi
 
 ## Load the API package
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 ```
 
 All URIs are relative to */api/v1*
@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **userActivityCancelDelete**
-> ModelsUserActivity userActivityCancelDelete(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, objectId, jtAccessToken)
+> ModelsUserActivity userActivityCancelDelete(objectId, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Delete user activity
 
@@ -24,18 +24,18 @@ Delete user activity
 
 ### Example
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 
-final api = Openapi().getUserActivityControllerApi();
+final api = JiotogetherBackend().getUserActivityControllerApi();
+final String objectId = objectId_example; // String | objectId
+final String jtAccessToken = jtAccessToken_example; // String | Access Token
 final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
 final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
-final String objectId = objectId_example; // String | objectId
-final String jtAccessToken = jtAccessToken_example; // String | Access Token
 
 try {
-    final response = api.userActivityCancelDelete(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, objectId, jtAccessToken);
+    final response = api.userActivityCancelDelete(objectId, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling UserActivityControllerApi->userActivityCancelDelete: $e\n');
@@ -46,12 +46,12 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jtUserId** | **String**| User Object ID | 
- **jtUserRoles** | **String**| ADMIN, USER | [default to 'ADMIN']
- **jtAgencyId** | **String**| Agency Object ID (unimplemented) | 
- **jtTokenBypass** | **String**| Set to true to bypass access token verification | [default to 'true']
  **objectId** | **String**| objectId | [optional] 
  **jtAccessToken** | **String**| Access Token | [optional] 
+ **jtUserId** | **String**| User Object ID | [optional] 
+ **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
+ **jtAgencyId** | **String**| Agency Object ID (unimplemented) | [optional] 
+ **jtTokenBypass** | **String**| Set to true to bypass access token verification | [optional] [default to 'true']
 
 ### Return type
 
@@ -69,7 +69,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userActivityPut**
-> ActivityUpdateUserActivityResponse userActivityPut(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, userActivity, jtAccessToken)
+> ActivityUpdateUserActivityResponse userActivityPut(userActivity, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Update a user activity
 
@@ -77,18 +77,18 @@ Update a user activity for fields that are required
 
 ### Example
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 
-final api = Openapi().getUserActivityControllerApi();
+final api = JiotogetherBackend().getUserActivityControllerApi();
+final ActivityUpdateUserActivityRequest userActivity = ; // ActivityUpdateUserActivityRequest | User activity data to update
+final String jtAccessToken = jtAccessToken_example; // String | Access Token
 final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
 final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
-final ActivityUpdateUserActivityRequest userActivity = ; // ActivityUpdateUserActivityRequest | User activity data to update
-final String jtAccessToken = jtAccessToken_example; // String | Access Token
 
 try {
-    final response = api.userActivityPut(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, userActivity, jtAccessToken);
+    final response = api.userActivityPut(userActivity, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling UserActivityControllerApi->userActivityPut: $e\n');
@@ -99,12 +99,12 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jtUserId** | **String**| User Object ID | 
- **jtUserRoles** | **String**| ADMIN, USER | [default to 'ADMIN']
- **jtAgencyId** | **String**| Agency Object ID (unimplemented) | 
- **jtTokenBypass** | **String**| Set to true to bypass access token verification | [default to 'true']
  **userActivity** | [**ActivityUpdateUserActivityRequest**](ActivityUpdateUserActivityRequest.md)| User activity data to update | 
  **jtAccessToken** | **String**| Access Token | [optional] 
+ **jtUserId** | **String**| User Object ID | [optional] 
+ **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
+ **jtAgencyId** | **String**| Agency Object ID (unimplemented) | [optional] 
+ **jtTokenBypass** | **String**| Set to true to bypass access token verification | [optional] [default to 'true']
 
 ### Return type
 
@@ -122,7 +122,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userActivitySearchPost**
-> ActivityQueryUserActivityResponse userActivitySearchPost(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, query, jtAccessToken)
+> ActivityQueryUserActivityResponse userActivitySearchPost(query, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Get a user activity/activities
 
@@ -130,18 +130,18 @@ Find user activities and filter dynamically To get all user activities, send an 
 
 ### Example
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 
-final api = Openapi().getUserActivityControllerApi();
+final api = JiotogetherBackend().getUserActivityControllerApi();
+final ActivityQueryUserActivityRequest query = ; // ActivityQueryUserActivityRequest | Query parameters
+final String jtAccessToken = jtAccessToken_example; // String | Access Token
 final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
 final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
-final ActivityQueryUserActivityRequest query = ; // ActivityQueryUserActivityRequest | Query parameters
-final String jtAccessToken = jtAccessToken_example; // String | Access Token
 
 try {
-    final response = api.userActivitySearchPost(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, query, jtAccessToken);
+    final response = api.userActivitySearchPost(query, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling UserActivityControllerApi->userActivitySearchPost: $e\n');
@@ -152,12 +152,12 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jtUserId** | **String**| User Object ID | 
- **jtUserRoles** | **String**| ADMIN, USER | [default to 'ADMIN']
- **jtAgencyId** | **String**| Agency Object ID (unimplemented) | 
- **jtTokenBypass** | **String**| Set to true to bypass access token verification | [default to 'true']
  **query** | [**ActivityQueryUserActivityRequest**](ActivityQueryUserActivityRequest.md)| Query parameters | 
  **jtAccessToken** | **String**| Access Token | [optional] 
+ **jtUserId** | **String**| User Object ID | [optional] 
+ **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
+ **jtAgencyId** | **String**| Agency Object ID (unimplemented) | [optional] 
+ **jtTokenBypass** | **String**| Set to true to bypass access token verification | [optional] [default to 'true']
 
 ### Return type
 
@@ -175,7 +175,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userActivitySignUpPost**
-> ActivityCreateUserActivityResponse userActivitySignUpPost(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, activity, jtAccessToken)
+> ActivityCreateUserActivityResponse userActivitySignUpPost(activity, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Create a user activity
 
@@ -183,18 +183,18 @@ Sign up a user to an activity based on the option they selected Status accepted 
 
 ### Example
 ```dart
-import 'package:openapi/api.dart';
+import 'package:jiotogether_backend/api.dart';
 
-final api = Openapi().getUserActivityControllerApi();
+final api = JiotogetherBackend().getUserActivityControllerApi();
+final ModelsUserActivity activity = ; // ModelsUserActivity | User activity to upload
+final String jtAccessToken = jtAccessToken_example; // String | Access Token
 final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
 final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
-final ModelsUserActivity activity = ; // ModelsUserActivity | User activity to upload
-final String jtAccessToken = jtAccessToken_example; // String | Access Token
 
 try {
-    final response = api.userActivitySignUpPost(jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, activity, jtAccessToken);
+    final response = api.userActivitySignUpPost(activity, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling UserActivityControllerApi->userActivitySignUpPost: $e\n');
@@ -205,12 +205,12 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jtUserId** | **String**| User Object ID | 
- **jtUserRoles** | **String**| ADMIN, USER | [default to 'ADMIN']
- **jtAgencyId** | **String**| Agency Object ID (unimplemented) | 
- **jtTokenBypass** | **String**| Set to true to bypass access token verification | [default to 'true']
  **activity** | [**ModelsUserActivity**](ModelsUserActivity.md)| User activity to upload | 
  **jtAccessToken** | **String**| Access Token | [optional] 
+ **jtUserId** | **String**| User Object ID | [optional] 
+ **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
+ **jtAgencyId** | **String**| Agency Object ID (unimplemented) | [optional] 
+ **jtTokenBypass** | **String**| Set to true to bypass access token verification | [optional] [default to 'true']
 
 ### Return type
 

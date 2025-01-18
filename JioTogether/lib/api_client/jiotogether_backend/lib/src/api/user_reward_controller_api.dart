@@ -9,12 +9,12 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'package:built_collection/built_collection.dart';
-import 'package:openapi/src/api_util.dart';
-import 'package:openapi/src/model/httputil_http_error.dart';
-import 'package:openapi/src/model/models_user_reward.dart';
-import 'package:openapi/src/model/reward_redeem_reward_request.dart';
-import 'package:openapi/src/model/reward_single_user_reward_request.dart';
-import 'package:openapi/src/model/reward_user_reward_query_request.dart';
+import 'package:jiotogether_backend/src/api_util.dart';
+import 'package:jiotogether_backend/src/model/httputil_http_error.dart';
+import 'package:jiotogether_backend/src/model/models_user_reward.dart';
+import 'package:jiotogether_backend/src/model/reward_redeem_reward_request.dart';
+import 'package:jiotogether_backend/src/model/reward_single_user_reward_request.dart';
+import 'package:jiotogether_backend/src/model/reward_user_reward_query_request.dart';
 
 class UserRewardControllerApi {
 
@@ -28,12 +28,12 @@ class UserRewardControllerApi {
   /// Update existing user reward to set their status to &#39;CLAIMED&#39;
   ///
   /// Parameters:
+  /// * [body] - User reward to update
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [body] - User reward to update
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -44,12 +44,12 @@ class UserRewardControllerApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> userRewardCollectPatch({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required RewardSingleUserRewardRequest body,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -62,10 +62,10 @@ class UserRewardControllerApi {
       method: r'PATCH',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -110,12 +110,12 @@ class UserRewardControllerApi {
   /// Delete user reward from the database
   ///
   /// Parameters:
+  /// * [objectId] - objectId
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [objectId] - objectId
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -126,12 +126,12 @@ class UserRewardControllerApi {
   /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
   Future<Response<void>> userRewardDelete({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     String? objectId,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -144,10 +144,10 @@ class UserRewardControllerApi {
       method: r'DELETE',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -177,12 +177,12 @@ class UserRewardControllerApi {
   /// Validate points, deduct or add from user&#39;s account, and store user reward mapping In current use case, user can earn points through rating and participating in activities User can deduct points through redeeming rewards, in such case will need to send in rewardId
   ///
   /// Parameters:
+  /// * [userReward] - User reward request
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [userReward] - User reward request
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -193,12 +193,12 @@ class UserRewardControllerApi {
   /// Returns a [Future] containing a [Response] with a [ModelsUserReward] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ModelsUserReward>> userRewardRedeemPost({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required RewardRedeemRewardRequest userReward,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -211,10 +211,10 @@ class UserRewardControllerApi {
       method: r'POST',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{
@@ -287,12 +287,12 @@ class UserRewardControllerApi {
   /// Search user rewards based on dynamic filtering
   ///
   /// Parameters:
+  /// * [query] - Query parameters
+  /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
   /// * [jtAgencyId] - Agency Object ID (unimplemented)
   /// * [jtTokenBypass] - Set to true to bypass access token verification
-  /// * [query] - Query parameters
-  /// * [jtAccessToken] - Access Token
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -303,12 +303,12 @@ class UserRewardControllerApi {
   /// Returns a [Future] containing a [Response] with a [BuiltList<ModelsUserReward>] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<BuiltList<ModelsUserReward>>> userRewardSearchPost({ 
-    required String jtUserId,
-    String jtUserRoles = 'ADMIN',
-    required String jtAgencyId,
-    String jtTokenBypass = 'true',
     required RewardUserRewardQueryRequest query,
     String? jtAccessToken,
+    String? jtUserId,
+    String? jtUserRoles = 'ADMIN',
+    String? jtAgencyId,
+    String? jtTokenBypass = 'true',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -321,10 +321,10 @@ class UserRewardControllerApi {
       method: r'POST',
       headers: <String, dynamic>{
         if (jtAccessToken != null) r'jt-access-token': jtAccessToken,
-        r'jt-user-id': jtUserId,
-        r'jt-user-roles': jtUserRoles,
-        r'jt-agency-id': jtAgencyId,
-        r'jt-token-bypass': jtTokenBypass,
+        if (jtUserId != null) r'jt-user-id': jtUserId,
+        if (jtUserRoles != null) r'jt-user-roles': jtUserRoles,
+        if (jtAgencyId != null) r'jt-agency-id': jtAgencyId,
+        if (jtTokenBypass != null) r'jt-token-bypass': jtTokenBypass,
         ...?headers,
       },
       extra: <String, dynamic>{

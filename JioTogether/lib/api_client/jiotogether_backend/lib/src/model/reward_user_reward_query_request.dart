@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
-import 'package:openapi/src/model/common_block.dart';
+import 'package:jiotogether_backend/src/model/common_block.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 

@@ -585,24 +585,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -643,24 +639,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -706,24 +698,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -768,24 +756,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -862,24 +846,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -921,24 +901,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -980,24 +956,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1040,24 +1012,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1100,24 +1068,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1162,24 +1126,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1220,24 +1180,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1283,24 +1239,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1346,24 +1298,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1404,24 +1352,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1462,24 +1406,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1523,24 +1463,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1583,24 +1519,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json
@@ -1647,24 +1579,20 @@ paths:
       - description: User Object ID
         in: header
         name: jt-user-id
-        required: true
         type: string
       - default: ADMIN
         description: ADMIN, USER
         in: header
         name: jt-user-roles
-        required: true
         type: string
       - description: Agency Object ID (unimplemented)
         in: header
         name: jt-agency-id
-        required: true
         type: string
       - default: "true"
         description: Set to true to bypass access token verification
         in: header
         name: jt-token-bypass
-        required: true
         type: string
       produces:
       - application/json

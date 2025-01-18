@@ -105,10 +105,10 @@ func (uc *UserController) Login(ctx *gin.Context) {
 // @Produce json
 // @Param   user body CreateUserRequest true "User object"
 // @Param   jt-access-token header string false "Access Token"
-// @Param   jt-user-id      header string true "User Object ID"
-// @Param   jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param   jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param   jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param   jt-user-id      header string false "User Object ID"
+// @Param   jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param   jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param   jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success 200 {object} map[string]string "message"
 // @Failure 400 {object} map[string]string "error"
 // @Failure 500 {object} map[string]string "error"
@@ -186,10 +186,10 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 // @Param   _id query     string false    "User id"
 // @Param   qrHash query  string false    "QR hash"
 // @Param   jt-access-token header string false "Access Token"
-// @Param   jt-user-id      header string true "User Object ID"
-// @Param   jt-user-roles   header string true "ADMIN, USER" default(ADMIN)
-// @Param   jt-agency-id    header string true "Agency Object ID (unimplemented)"
-// @Param   jt-token-bypass header string true "Set to true to bypass access token verification" default(true)
+// @Param   jt-user-id      header string false "User Object ID"
+// @Param   jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param   jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param   jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
 // @Success 200 {object} map[string]string "message"
 // @Failure 400 {object} map[string]string "error"
 // @Failure 500 {object} map[string]string "error"
