@@ -19,7 +19,7 @@ import 'dart:convert';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-const String googleAPIKey = 'AIzaSyDerDwd9Acg8bi-3jp4J9KVKYDxlqll1n4';
+const String googleAPIKey = 'AIzaSyBxE260z-WQwEpaF0DyA8H-CQtAMES0_j4';
 
 class Activity {
   final String id;
@@ -88,7 +88,12 @@ class LatLng {
 }
 
 // Geocode postal code to get coordinates
-Future<LatLng> getCoordinatesFromPostalCode(String postalCode) async {
+Future<LatLng> getCoordinatesFromPostalCode(
+    String postalCode, bool useMockData) async {
+  if (useMockData) {
+    return LatLng(1.3521, 103.8198);
+  }
+
   final response = await http.get(
     Uri.parse(
         'https://maps.googleapis.com/maps/api/geocode/json?address=$postalCode=country:SG&key=$googleAPIKey'),
@@ -446,10 +451,20 @@ class _ActivityListPageState extends State<ActivityListPage> {
       Activities allActivities = await activityService.findAllActivities();
 
       final activitiesList = allActivities.activities;
+      print('Activities fetched: ${activitiesList.length}');
 
       Position currentPosition = await _getCurrentLocation();
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
+        if (activityData.startdate.isEmpty) {
+          // If activity has no start date, skip it
+          // This case only occurs when the activity is from v2 because we are sharing the same mongoDB
+          // For now, we use this to filter out the activities from v2
+          // And v1 and v2 schemas are different
+          // To deprecate and remove this check in the future
+          continue;
+        }
+
         // If activity has passed, skip it
         if (DateFormat('dd-MM-yyyy').parse(activityData.enddate).isBefore(
               DateTime.now().add(
@@ -500,7 +515,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
         // Get the coordinates of the activity based on postal code
         LatLng activityCoordinates =
-            await getCoordinatesFromPostalCode(activity.locationPostal);
+            await getCoordinatesFromPostalCode(activity.locationPostal, true);
 
         // Calculate the distance between the user and the activity location
         double distanceInMeters = Geolocator.distanceBetween(
@@ -680,7 +695,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
         // Coordinates for the centre based on the postal code
 
-        futures.add(getCoordinatesFromPostalCode(postalCode)
+        futures.add(getCoordinatesFromPostalCode(postalCode, true)
             .then((LatLng centreCoordinates) {
           // Calculate the distance
           double distanceInMeters = Geolocator.distanceBetween(

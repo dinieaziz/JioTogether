@@ -85,8 +85,11 @@ jobs:
         run: |
           echo "Running Activity Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/activity-deployment-image:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/activity-deployment-image:latest
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/activity-deployment-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/activity-deployment-image:$VERSION
+
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
@@ -95,7 +98,7 @@ jobs:
           helm upgrade --install activity-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/activity-deployment-image \
-            --set image.tag=latest \
+            --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace
 
       - name: AI Service
@@ -105,17 +108,20 @@ jobs:
         run: |
           echo "Running AI Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/ai-deployment-image:latest $build_folder/old
-          docker push ${{ env.GAR_LOCATION }}/ai-deployment-image:latest
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/ai-deployment-image:$VERSION $build_folder/old
+          docker push ${{ env.GAR_LOCATION }}/ai-deployment-image:$VERSION
+
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
-          #   --set image.tag=latest \
+          #   --set image.tag=$VERSION \
           #   --namespace cyte-app --create-namespace
           helm upgrade --install ai-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/ai-deployment-image \
-            --set image.tag=latest \
+            --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace
 
       - name: Authentication Service
@@ -125,17 +131,20 @@ jobs:
         run: |
           echo "Running Authentication Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/authentication-deployment-image:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/authentication-deployment-image:latest
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/authentication-deployment-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/authentication-deployment-image:$VERSION
+
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
-          #   --set image.tag=latest \
+          #   --set image.tag=$VERSION \
           #   --namespace cyte-app --create-namespace
           helm upgrade --install authentication-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/authentication-deployment-image \
-            --set image.tag=latest \
+            --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace
 
       - name: Points & Rewards Service
@@ -145,17 +154,20 @@ jobs:
         run: |
           echo "Running Points & Rewards Service"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/points-rewards-deployment-image:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/points-rewards-deployment-image:latest
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/points-rewards-deployment-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/points-rewards-deployment-image:$VERSION
+
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-service \
-          #   --set image.tag=latest \
+          #   --set image.tag=$VERSION \
           #   --namespace cyte-app --create-namespace
           helm upgrade --install points-rewards-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/points-rewards-deployment-image \
-            --set image.tag=latest \
+            --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace
 
       - name: User Service
@@ -165,15 +177,18 @@ jobs:
         run: |
           echo "Running User Service Deployment"
           cat ./.github/workflows/buddha.txt
-          docker build -t ${{ env.GAR_LOCATION }}/user-deployment-image:latest $build_folder
-          docker push ${{ env.GAR_LOCATION }}/user-deployment-image:latest
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/user-deployment-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/user-deployment-image:$VERSION
+
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/user-service \
-          #   --set image.tag=latest \
+          #   --set image.tag=$VERSION \
           #   --namespace cyte-app --create-namespace
           helm upgrade --install user-deployment-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
             --set image.repository=${{ env.GAR_LOCATION }}/user-deployment-image \
-            --set image.tag=latest \
+            --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace

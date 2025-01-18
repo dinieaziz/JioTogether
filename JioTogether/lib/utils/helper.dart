@@ -47,62 +47,36 @@ Future<ClientChannel> createLocalActivityChannel() async {
   );
 }
 
+Future<ClientChannel> createAuthChannel() async {
+  return ClientChannel(
+    '34.126.117.250',
+    port: 31000,
+    options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
+  );
+}
+
+
 Future<ClientChannel> createUserChannel() async {
   return ClientChannel(
-    'user-service-sit.apps.hackathon.cnasg.dellcsc.com',
-    port: 443,
-    options: ChannelOptions(
-      credentials: ChannelCredentials.secure(
-        onBadCertificate: (cert, host) {
-          // Print and bypass certificate validation
-          return true;
-        },
-      ),
-    ),
+    '34.126.117.250',
+      port: 31001,
+      options:
+          const ChannelOptions(credentials: ChannelCredentials.insecure())
   );
 }
 
 Future<ClientChannel> createActivityChannel() async {
   return ClientChannel(
-    'activity-service-sit.apps.hackathon.cnasg.dellcsc.com',
-    port: 443,
-    options: ChannelOptions(
-      credentials: ChannelCredentials.secure(
-        onBadCertificate: (cert, host) {
-          // Print and bypass certificate validation
-          return true;
-        },
-      ),
-    ),
-  );
-}
-
-Future<ClientChannel> createAuthChannel() async {
-  return ClientChannel(
-    'authentication-service-sit.apps.hackathon.cnasg.dellcsc.com',
-    port: 443,
-    options: ChannelOptions(
-      credentials: ChannelCredentials.secure(
-        onBadCertificate: (cert, host) {
-          // Print and bypass certificate validation
-          return true;
-        },
-      ),
-    ),
+    '34.126.117.250',
+    port: 31002,
+    options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
   );
 }
 
 Future<ClientChannel> createRewardChannel() async {
   return ClientChannel(
-    'points-rewards-service-sit.apps.hackathon.cnasg.dellcsc.com',
-    port: 443,
-    options: ChannelOptions(
-      credentials: ChannelCredentials.secure(
-        onBadCertificate: (cert, host) {
-          // Print and bypass certificate validation
-          return true;
-        },
-      ),
-    ),
+    '34.126.117.250',
+    port: 31003,
+    options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
   );
 }
