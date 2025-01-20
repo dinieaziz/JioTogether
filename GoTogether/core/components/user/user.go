@@ -257,6 +257,6 @@ func (uc *UserController) GetQR(c *gin.Context) {
 		return
 	}
 
-	// Serve the QR code directly as an image
+	// Serve buffer directly as an image
 	c.Data(http.StatusOK, "image/png", qrBuffer)
 }

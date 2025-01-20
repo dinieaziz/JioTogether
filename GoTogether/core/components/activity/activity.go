@@ -62,7 +62,7 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	}
 
 	if body.Duration == "0" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Duration is cannot be zero"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Duration cannot be zero"})
 		return
 	}
 
@@ -72,9 +72,16 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	if err == nil {
 		// Check if there are files uploaded
 		if files, exists := form.File["media"]; exists && len(files) > 0 {
+			const maxFileSizeMB = 25 // File size limit
+			const maxFileSize = maxFileSizeMB * 1024 * 1024
+
 			// Loop through each file
 			for _, file := range files {
-				fmt.Println(file.Filename)
+				if file.Size > maxFileSize {
+					ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("File %s exceeds the maximum size of %dMB", file.Filename, maxFileSizeMB)})
+					return
+				}
+
 				fileContent, err := file.Open()
 				if err != nil {
 					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to open file: " + err.Error()})
@@ -96,7 +103,6 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 					return
 				}
 
-				// Add filename to array
 				mediaFilenames = append(mediaFilenames, fileName)
 			}
 		}
@@ -420,14 +426,14 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"message": "Activity deleted successfully"})
 }
 
-func (uc *ActivityController) GetMedia(c *gin.Context) {
-	mediaFile := c.Param("mediaFile")
+func (c *ActivityController) GetMedia(ctx *gin.Context) {
+	mediaFile := ctx.Param("mediaFile")
 	mediaBuffer, err := utils.DownloadFileFromGridFS(mediaFile)
 	if err != nil || mediaBuffer == nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve media buffer"})
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve media buffer"})
 		return
 	}
 
-	// Serve the QR code directly as an image
-	c.Data(http.StatusOK, "image/png", mediaBuffer)
+	// Serve buffer directly as an image
+	ctx.Data(http.StatusOK, "image/png", mediaBuffer)
 }
