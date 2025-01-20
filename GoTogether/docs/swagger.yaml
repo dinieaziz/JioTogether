@@ -738,14 +738,15 @@ paths:
   /activity/upload:
     post:
       consumes:
+      - multipart/form-data
       - application/json
       description: |-
         Post an activity
         Currently only verified organisations are able to post activities
       parameters:
-      - description: Activity to upload
+      - description: Activity JSON data
         in: body
-        name: activity
+        name: data
         required: true
         schema:
           $ref: '#/definitions/models.Activity'

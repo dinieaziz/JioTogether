@@ -3,7 +3,6 @@ package user
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"jiotogether/core/utils"
 	"jiotogether/models"
 	"net/http"
@@ -154,7 +153,6 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 	}
 
 	// Upload QR to GridFS directly as a buffer
-	utils.InitGridFS()
 	err = utils.UploadFileToGridFS(qrBytes, qrFile)
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to upload QR code"})
@@ -251,13 +249,14 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"message": "User found successfully", "user": user})
 }
 
-func GetQR(qrFile string) []byte {
-	// Get file from bucket
+func (uc *UserController) GetQR(c *gin.Context) {
+	qrFile := c.Param("qrFile")
 	qrBuffer, err := utils.DownloadFileFromGridFS(qrFile)
-	if err != nil {
-		fmt.Println(http.StatusInternalServerError, gin.H{"error": "Failed to get QR code file", "details": err.Error()})
-		return nil
+	if err != nil || qrBuffer == nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve QR buffer"})
+		return
 	}
 
-	return qrBuffer
+	// Serve the QR code directly as an image
+	c.Data(http.StatusOK, "image/png", qrBuffer)
 }

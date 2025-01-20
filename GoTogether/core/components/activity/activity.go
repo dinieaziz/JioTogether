@@ -2,6 +2,8 @@ package activity
 
 import (
 	"context"
+	"fmt"
+	"io"
 	"jiotogether/core/utils"
 	"jiotogether/models"
 	"net/http"
@@ -26,9 +28,10 @@ func NewActivityController() *ActivityController {
 // @Description  Post an activity
 // @Description  Currently only verified organisations are able to post activities
 // @Tags         Activity Controller
+// @Accept       multipart/form-data
 // @Accept       json
 // @Produce      json
-// @Param        activity body 	models.Activity true    "Activity to upload"
+// @Param        data body  models.Activity true  "Activity JSON data"
 // @Param        jt-access-token header string false "Access Token"
 // @Param        jt-user-id      header string false "User Object ID"
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
@@ -41,7 +44,7 @@ func NewActivityController() *ActivityController {
 // @Router       /activity/upload [post]
 func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	var body models.Activity
-	err := ctx.ShouldBindJSON(&body)
+	err := ctx.ShouldBind(&body)
 
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for activity are missing: " + err.Error()})
@@ -62,6 +65,45 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Duration is cannot be zero"})
 		return
 	}
+
+	// Handle media upload only if files are present
+	var mediaFilenames []string
+	form, err := ctx.MultipartForm()
+	if err == nil {
+		// Check if there are files uploaded
+		if files, exists := form.File["media"]; exists && len(files) > 0 {
+			// Loop through each file
+			for _, file := range files {
+				fmt.Println(file.Filename)
+				fileContent, err := file.Open()
+				if err != nil {
+					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to open file: " + err.Error()})
+					return
+				}
+				defer fileContent.Close()
+
+				fileBytes, err := io.ReadAll(fileContent)
+				if err != nil {
+					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to read file content: " + err.Error()})
+					return
+				}
+
+				fileName := utils.GenerateUniqueFilename()
+
+				err = utils.UploadFileToGridFS(fileBytes, fileName)
+				if err != nil {
+					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to upload file to GridFS: " + err.Error()})
+					return
+				}
+
+				// Add filename to array
+				mediaFilenames = append(mediaFilenames, fileName)
+			}
+		}
+	}
+
+	// Update media field
+	body.Media = mediaFilenames
 
 	// Get collection and connection
 	collection, err := utils.GetCollection(ctx, "activity_collection")
@@ -376,4 +418,16 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 
 	// Respond with success message
 	ctx.JSON(http.StatusOK, gin.H{"message": "Activity deleted successfully"})
+}
+
+func (uc *ActivityController) GetMedia(c *gin.Context) {
+	mediaFile := c.Param("mediaFile")
+	mediaBuffer, err := utils.DownloadFileFromGridFS(mediaFile)
+	if err != nil || mediaBuffer == nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve media buffer"})
+		return
+	}
+
+	// Serve the QR code directly as an image
+	c.Data(http.StatusOK, "image/png", mediaBuffer)
 }

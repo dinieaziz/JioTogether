@@ -268,6 +268,7 @@ const docTemplate = `{
             "post": {
                 "description": "Post an activity\nCurrently only verified organisations are able to post activities",
                 "consumes": [
+                    "multipart/form-data",
                     "application/json"
                 ],
                 "produces": [
@@ -279,8 +280,8 @@ const docTemplate = `{
                 "summary": "Create an activity",
                 "parameters": [
                     {
-                        "description": "Activity to upload",
-                        "name": "activity",
+                        "description": "Activity JSON data",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {

@@ -20,6 +20,7 @@ func CreateRoutes(r *gin.Engine) {
 			activityApi.POST("/search", activityController.FindActivity)
 			activityApi.PUT("/edit", activityController.UpdateActivity)
 			activityApi.DELETE("/remove", activityController.DeleteActivity)
+			activityApi.GET("/media/:mediaFile", activityController.GetMedia)
 		}
 		userActivityApi := v1.Group("/user-activity")
 		{
@@ -55,6 +56,7 @@ func CreateRoutes(r *gin.Engine) {
 			userApi.POST("/login", userController.Login)
 			userApi.POST("", userController.CreateUser)
 			userApi.GET("/search", userController.FindUser)
+			userApi.GET("/qr/:qrFile", userController.GetQR)
 		}
 	}
 }

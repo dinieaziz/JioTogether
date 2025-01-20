@@ -10,6 +10,7 @@ import (
 	"jiotogether/core/components/common"
 
 	"github.com/gin-gonic/gin"
+	"github.com/google/uuid"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -137,4 +138,8 @@ func BuildUpdateData(data interface{}) bson.M {
 	}
 
 	return updateData
+}
+
+func GenerateUniqueFilename() string {
+	return uuid.New().String()
 }
