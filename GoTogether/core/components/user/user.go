@@ -195,13 +195,8 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 // @Failure 500 {object} map[string]string "error"
 // @Router /user/search [get]
 func (uc *UserController) FindUser(ctx *gin.Context) {
-	type RequestParams struct {
-		UserID string `form:"_id"`
-		QrHash string `form:"qrHash"`
-	}
-
 	// Bind incoming query parameters to RequestParams struct
-	var params RequestParams
+	var params FindUserRequest
 	if err := ctx.ShouldBindQuery(&params); err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid query parameters: " + err.Error()})
 		return
@@ -258,11 +253,11 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 
 func GetQR(qrFile string) []byte {
 	// Get file from bucket
-	_, err := utils.DownloadFileFromGridFS(qrFile)
+	qrBuffer, err := utils.DownloadFileFromGridFS(qrFile)
 	if err != nil {
 		fmt.Println(http.StatusInternalServerError, gin.H{"error": "Failed to get QR code file", "details": err.Error()})
 		return nil
 	}
 
-	return nil
+	return qrBuffer
 }

@@ -50,7 +50,7 @@ type CreateUserRequest struct {
 	Description string   `json:"description" bson:"description" binding:"required"`
 }
 
-type FindRequest struct {
-	Username string `json:"username" binding:"required"`
-	Password string `json:"password" binding:"required"`
+type FindUserRequest struct {
+	UserID string `form:"_id"`
+	QrHash string `form:"qrHash"`
 }

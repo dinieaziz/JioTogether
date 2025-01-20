@@ -137,9 +137,8 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	var allowedKeys = map[string]bool{
 		"userId":     true,
 		"activityId": true,
-		// "dateTime":   true,
-		"status": true,
-		"rating": true,
+		"status":     true,
+		"rating":     true,
 	}
 
 	// Bind query parameters to the struct

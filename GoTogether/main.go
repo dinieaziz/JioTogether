@@ -59,6 +59,7 @@ func main() {
 		port = "5002"
 	}
 
+	// Initialize GridFS
 	utils.InitGridFS()
 
 	err := r.Run(":" + port)
