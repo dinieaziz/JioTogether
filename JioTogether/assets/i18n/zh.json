@@ -124,6 +124,16 @@
     "how": "如何赚取积分？",
     "current": "当前积分",
     "qr": "我的二维码",
+    "dialog": {
+      "unavailable": {
+        "title": "没有可用数量",
+        "message": "没有可用的奖励！"
+      },
+      "insufficient": {
+        "title": "积分不足",
+        "message": "您的积分不足，无法兑换此奖励！"
+      }
+    },
     "redeemable": {
       "title": "可兑换奖励",
       "points": "积分",
@@ -195,6 +205,12 @@
       "error": {
         "username": "请输入您的用户名",
         "password": "请输入您的密码"
+      },
+      "dialog": {
+        "fail": {
+          "title": "登录失败 😔",
+          "message": "无法登录。请重试。"
+        }
       }
     }
   },

@@ -127,10 +127,10 @@ class _LoginPageState extends State<LoginPage> {
             context: context,
             builder: (context) => AlertDialog(
               backgroundColor: Theme.of(context).colorScheme.secondary,
-              title: Text('Login Failed 😔',
+              title: Text(translate('login.form.dialog.fail.title'),
                   style: Theme.of(context).textTheme.bodyLarge),
               content: Text(
-                "Unable to login. Please try again.",
+                translate('login.form.dialog.fail.message'),
                 style: Theme.of(context)
                     .textTheme
                     .bodyMedium

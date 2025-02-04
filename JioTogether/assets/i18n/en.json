@@ -124,6 +124,16 @@
     "how": "How to earn points?",
     "current": "Current Points",
     "qr": "My QR",
+    "dialog": {
+      "unavailable": {
+        "title": "No available quantity",
+        "message": "There are no available rewards!"
+      },
+      "insufficient": {
+        "title": "Insufficient points",
+        "message": "You have insufficient points to redeem this reward!"
+      }
+    },
     "redeemable": {
       "title": "Redeemable Rewards",
       "points": "points",
@@ -195,6 +205,12 @@
       "error": {
         "username": "Please enter your username",
         "password": "Please enter your password"
+      },
+      "dialog": {
+        "fail": {
+          "title": "Login Failed 😔",
+          "message": "Unable to login. Please try again."
+        }
       }
     }
   },

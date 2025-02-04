@@ -54,7 +54,8 @@ class ActivityDetailsPage extends StatefulWidget {
       required this.media,
       required this.tags,
       required this.organiserId,
-      required this.description});
+    required this.description,
+  });
 
   @override
   State<ActivityDetailsPage> createState() {

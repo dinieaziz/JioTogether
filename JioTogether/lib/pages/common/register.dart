@@ -27,9 +27,9 @@ class _RegisterPageState extends State<RegisterPage> {
           context,
           MaterialPageRoute(
             builder: (context) => RegisterInterestsPage(
-              fullName: _fullNameController.text,
-              email: _emailController.text,
-              password: _passwordController.text,
+              fullName: _fullNameController.text.trim(),
+              email: _emailController.text.trim(),
+              password: _passwordController.text.trim(),
             ),
           ),
         );
@@ -119,7 +119,8 @@ class _RegisterPageState extends State<RegisterPage> {
                                     textInputAction: TextInputAction.next,
                                     controller: _fullNameController,
                                     validator: (value) {
-                                      if (value == null || value.isEmpty) {
+                                      if (value == null ||
+                                          value.trim().isEmpty) {
                                         return translate(
                                             "register.form.error.fullname");
                                       }
@@ -149,7 +150,8 @@ class _RegisterPageState extends State<RegisterPage> {
                                       });
                                     },
                                     validator: (value) {
-                                      if (value == null || value.isEmpty) {
+                                      if (value == null ||
+                                          value.trim().isEmpty) {
                                         return translate(
                                             "register.form.error.password");
                                       }

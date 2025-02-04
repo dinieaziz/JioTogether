@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
@@ -119,7 +121,7 @@ class _ScannerPageState extends State<ScannerPage> {
 
         await activityService.updateUserActivity(UpdateOneUserActivity(
           id: userActivity.useractivities.first.id,
-          status: isVolunteer ? 2 : 1,
+          status: isVolunteer ? 3 : 4,
         ));
       }
 
@@ -135,8 +137,11 @@ class _ScannerPageState extends State<ScannerPage> {
       String action = isVolunteer ? 'Volunteer' : 'Participant';
 
       final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
+      final activityName =
+          jsonDecode(activity.name)['en']; // FIXME: Hardcoded language for now
+      
       final remarks =
-          '{"action":"$action","date":"$currDate","activity":"${activity.name}"}';
+          '{"action":"$action","date":"$currDate","activity":"$activityName"}';
 
       // Create a new user reward based on the user activity's inital status
       await rewardService.redeemReward(RedeemRequest(

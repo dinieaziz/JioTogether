@@ -158,6 +158,10 @@ class _EditRewardsPageState extends State<EditRewardsPage> {
                             if (value == null || value.isEmpty) {
                               return 'Please enter a quantity';
                             }
+
+                            if (int.parse(value) > widget.qty) {
+                              return 'Quantity more than the total quantity!';
+                            }
                             return null;
                           },
                           hintText: '*Quantity',
