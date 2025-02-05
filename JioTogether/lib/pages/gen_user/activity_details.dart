@@ -172,8 +172,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     final rewardService = RewardService(rewardChannel);
 
     final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
+    final widgetName =
+      jsonDecode(widget.name)['en']; // FIXME: Hardcoded language for now
+    
     final remarks =
-        '{"action":"Review","date":"$currDate","activity":"${widget.name}"}';
+        '{"action":"Review","date":"$currDate","activity":"$widgetName"}';
 
     // Create a new user reward based on the user activity's inital status
 
