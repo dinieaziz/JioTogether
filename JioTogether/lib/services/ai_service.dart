@@ -8,7 +8,7 @@ import 'dart:convert';
 class AiService {
   // ignore: constant_identifier_names
   static const String BASE_URL =
-      'https://ai-service-sit.apps.hackathon.cnasg.dellcsc.com';
+      'http://34.126.117.250:31004';
 
   Future<Map<String, dynamic>?> parseImage(File image) async {
     final Uri uri = Uri.parse("$BASE_URL/parse-activity");

@@ -10,7 +10,7 @@ class TranslationService {
   TranslationService()
       : _metadata = {
           'authorization':
-              'Bearer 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',
+              'Bearer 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',
           'function-id': "647147c1-9c23-496c-8304-2e29e7574510"
         } {
     _channel = ClientChannel(
