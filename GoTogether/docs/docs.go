@@ -15,6 +15,85 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/activity//media/{mediaFile}": {
+            "get": {
+                "description": "Get media file from query param",
+                "produces": [
+                    "image/png"
+                ],
+                "tags": [
+                    "Activity Controller"
+                ],
+                "summary": "Get media file",
+                "operationId": "getMedia",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "mediaFile",
+                        "name": "mediaFile",
+                        "in": "path"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Media buffer",
+                        "schema": {
+                            "type": "file"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
         "/activity/edit": {
             "put": {
                 "description": "Update an activity for fields that are required",
@@ -268,8 +347,7 @@ const docTemplate = `{
             "post": {
                 "description": "Post an activity\nCurrently only verified organisations are able to post activities",
                 "consumes": [
-                    "multipart/form-data",
-                    "application/json"
+                    "multipart/form-data"
                 ],
                 "produces": [
                     "application/json"
@@ -280,13 +358,17 @@ const docTemplate = `{
                 "summary": "Create an activity",
                 "parameters": [
                     {
-                        "description": "Activity JSON data",
+                        "type": "string",
+                        "description": "Activity JSON data (stringified JSON)",
                         "name": "data",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/models.Activity"
-                        }
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "Activity media files (can upload multiple files)",
+                        "name": "media",
+                        "in": "formData"
                     },
                     {
                         "type": "string",
@@ -546,7 +628,7 @@ const docTemplate = `{
                     "201": {
                         "description": "Reward created successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.Reward"
+                            "$ref": "#/definitions/reward.CreateRewardResponse"
                         }
                     },
                     "400": {
@@ -623,10 +705,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "204": {
-                        "description": "No Content",
-                        "schema": {
-                            "$ref": "#/definitions/models.Reward"
-                        }
+                        "description": "No Content"
                     },
                     "400": {
                         "description": "Bad Request",
@@ -753,7 +832,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.CreateUserRequest"
+                            "$ref": "#/definitions/models.User"
                         }
                     },
                     {
@@ -791,12 +870,9 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "message",
+                        "description": "Created user object",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
-                            }
+                            "$ref": "#/definitions/user.CreateUserResponse"
                         }
                     },
                     "400": {
@@ -1372,7 +1448,7 @@ const docTemplate = `{
                     "201": {
                         "description": "User reward created successfully",
                         "schema": {
-                            "$ref": "#/definitions/models.UserReward"
+                            "$ref": "#/definitions/reward.RedeemRewardResponse"
                         }
                     },
                     "400": {
@@ -1458,7 +1534,7 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/models.UserReward"
+                                "$ref": "#/definitions/reward.UserRewardQueryResponse"
                             }
                         }
                     },
@@ -1478,6 +1554,86 @@ const docTemplate = `{
                         "description": "Internal Server Error",
                         "schema": {
                             "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
+        "/user/qr/{qrFile}": {
+            "get": {
+                "description": "Get QR code buffer from query",
+                "produces": [
+                    "image/png"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "Get QR code",
+                "operationId": "getQr",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "QR File",
+                        "name": "qrFile",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "QR buffer",
+                        "schema": {
+                            "type": "file"
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
                         }
                     }
                 }
@@ -1544,12 +1700,9 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "message",
+                        "description": "User object",
                         "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
-                            }
+                            "$ref": "#/definitions/models.User"
                         }
                     },
                     "400": {
@@ -1844,6 +1997,7 @@ const docTemplate = `{
                 "locationPostal",
                 "name",
                 "noParticipants",
+                "noVolunteers",
                 "organiserId",
                 "startDate",
                 "startTime"
@@ -1904,6 +2058,9 @@ const docTemplate = `{
                     "description": "Number of volunteers for the activity, must be zero or more",
                     "type": "integer"
                 },
+                "objectId": {
+                    "type": "string"
+                },
                 "organiserId": {
                     "description": "ID of organiser",
                     "type": "string"
@@ -1952,6 +2109,9 @@ const docTemplate = `{
                 },
                 "name": {
                     "description": "Name of reward",
+                    "type": "string"
+                },
+                "objectId": {
                     "type": "string"
                 },
                 "points": {
@@ -2036,6 +2196,9 @@ const docTemplate = `{
                 "activityId": {
                     "type": "string"
                 },
+                "objectId": {
+                    "type": "string"
+                },
                 "rating": {
                     "type": "integer"
                 },
@@ -2046,6 +2209,73 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "userId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.User": {
+            "type": "object",
+            "required": [
+                "contact",
+                "description",
+                "dob",
+                "email",
+                "firstName",
+                "interests",
+                "lastName",
+                "password",
+                "points",
+                "referralId",
+                "role",
+                "userName"
+            ],
+            "properties": {
+                "contact": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "dob": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "interests": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "objectId": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "points": {
+                    "type": "integer"
+                },
+                "qrFile": {
+                    "type": "string"
+                },
+                "qrHash": {
+                    "type": "string"
+                },
+                "referralId": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "userName": {
                     "type": "string"
                 }
             }
@@ -2063,6 +2293,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
+                    "type": "string"
+                },
+                "objectId": {
                     "type": "string"
                 },
                 "rating": {
@@ -2091,6 +2324,9 @@ const docTemplate = `{
                 "createdAt": {
                     "type": "string"
                 },
+                "objectId": {
+                    "type": "string"
+                },
                 "points": {
                     "type": "string"
                 },
@@ -2107,6 +2343,27 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "userId": {
+                    "type": "string"
+                }
+            }
+        },
+        "reward.CreateRewardResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "description": "Success message",
+                    "type": "string"
+                },
+                "object": {
+                    "description": "Reward object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.Reward"
+                        }
+                    ]
+                },
+                "objectId": {
+                    "description": "Mongo ObjectID of the reward as string",
                     "type": "string"
                 }
             }
@@ -2138,6 +2395,27 @@ const docTemplate = `{
                 },
                 "userId": {
                     "description": "User ID",
+                    "type": "string"
+                }
+            }
+        },
+        "reward.RedeemRewardResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "description": "Success message",
+                    "type": "string"
+                },
+                "object": {
+                    "description": "User reward object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.UserReward"
+                        }
+                    ]
+                },
+                "objectId": {
+                    "description": "Mongo ObjectID of the user reward as string",
                     "type": "string"
                 }
             }
@@ -2288,67 +2566,52 @@ const docTemplate = `{
                 }
             }
         },
-        "user.CreateUserRequest": {
+        "reward.UserRewardQueryResponse": {
             "type": "object",
-            "required": [
-                "contact",
-                "description",
-                "dob",
-                "email",
-                "firstName",
-                "interests",
-                "lastName",
-                "password",
-                "points",
-                "referralId",
-                "role",
-                "userName"
-            ],
             "properties": {
-                "contact": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "dob": {
-                    "type": "string"
-                },
-                "email": {
-                    "type": "string"
-                },
-                "firstName": {
-                    "type": "string"
-                },
-                "interests": {
+                "data": {
+                    "description": "List of user rewards",
                     "type": "array",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/definitions/models.UserReward"
                     }
                 },
-                "lastName": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                },
-                "points": {
+                "limit": {
+                    "description": "Number of items per page",
                     "type": "integer"
                 },
-                "qrFile": {
-                    "type": "string"
-                },
-                "qrHash": {
-                    "type": "string"
-                },
-                "referralId": {
-                    "type": "string"
-                },
-                "role": {
+                "page": {
+                    "description": "Current page",
                     "type": "integer"
                 },
-                "userName": {
+                "totalPages": {
+                    "description": "Total number of pages",
+                    "type": "integer"
+                },
+                "totalRows": {
+                    "description": "Total number of rows",
+                    "type": "integer"
+                }
+            }
+        },
+        "user.CreateUserResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "description": "Success message",
                     "type": "string"
+                },
+                "objectId": {
+                    "description": "ID of created object in MongoDB",
+                    "type": "string"
+                },
+                "user": {
+                    "description": "Updated object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.User"
+                        }
+                    ]
                 }
             }
         },

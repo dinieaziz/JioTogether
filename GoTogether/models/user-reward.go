@@ -3,6 +3,7 @@ package models
 import "time"
 
 type UserReward struct {
+	ObjectId   string   `json:"objectId" bson:"_id,omitempty"`
 	UserID    string    `json:"userId" bson:"userID" binding:"required"`
 	RewardID  string    `json:"rewardId" bson:"rewardID"`
 	Points    string    `json:"points" bson:"points" binding:"required"`

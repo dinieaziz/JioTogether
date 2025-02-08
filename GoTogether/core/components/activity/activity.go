@@ -2,6 +2,7 @@ package activity
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"jiotogether/core/utils"
@@ -29,9 +30,9 @@ func NewActivityController() *ActivityController {
 // @Description  Currently only verified organisations are able to post activities
 // @Tags         Activity Controller
 // @Accept       multipart/form-data
-// @Accept       json
 // @Produce      json
-// @Param        data body  models.Activity true  "Activity JSON data"
+// @Param        data          formData  string  true  "Activity JSON data (stringified JSON)"
+// @Param        media         formData  file    false "Activity media files (can upload multiple files)"
 // @Param        jt-access-token header string false "Access Token"
 // @Param        jt-user-id      header string false "User Object ID"
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
@@ -45,6 +46,13 @@ func NewActivityController() *ActivityController {
 func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	var body models.Activity
 	err := ctx.ShouldBind(&body)
+
+	// Extract JSON from form-data
+	jsonData := ctx.PostForm("data") // Get "data" field as a string
+	if err := json.Unmarshal([]byte(jsonData), &body); err != nil {
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid JSON format"})
+		return
+	}
 
 	if err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for activity are missing: " + err.Error()})
@@ -426,6 +434,23 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"message": "Activity deleted successfully"})
 }
 
+// GetMedia      godoc
+// @Summary      Get media file
+// @Description  Get media file from query param
+// @ID		     getMedia
+// @Tags         Activity Controller
+// @Produce      image/png
+// @Param 		 mediaFile       path   string false "mediaFile"
+// @Param        jt-access-token header string false "Access Token"
+// @Param        jt-user-id      header string false "User Object ID"
+// @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
+// @Success      200  {file}    file    "Media buffer"
+// @Failure      400  {object}  httputil.HTTPError
+// @Failure      404  {object}  httputil.HTTPError
+// @Failure      500  {object}  httputil.HTTPError
+// @Router       /activity//media/{mediaFile} [get]
 func (c *ActivityController) GetMedia(ctx *gin.Context) {
 	mediaFile := ctx.Param("mediaFile")
 	mediaBuffer, err := utils.DownloadFileFromGridFS(mediaFile)

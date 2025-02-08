@@ -5,6 +5,7 @@ import (
 )
 
 type Reward struct {
+	ObjectId          string    `json:"objectId" bson:"_id,omitempty"`
 	Name              string    `json:"name" bson:"name" binding:"required"`               // Name of reward
 	Description       string    `json:"description" bson:"description" binding:"required"` // Description of reward
 	Quantity          int32     `json:"quantity" bson:"quantity" binding:"required"`       // Total quantity of reward

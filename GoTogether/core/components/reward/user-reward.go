@@ -36,7 +36,7 @@ func NewUserRewardController() *UserRewardController {
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
 // @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
 // @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
-// @Success      201  {object}  models.UserReward  "User reward created successfully"
+// @Success      201  {object}  RedeemRewardResponse  "User reward created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
@@ -274,7 +274,7 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
 // @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
 // @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
-// @Success      200  {array}   models.UserReward
+// @Success      200  {array}   UserRewardQueryResponse
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError

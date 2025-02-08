@@ -5,11 +5,12 @@ import (
 )
 
 type Activity struct {
+	ObjectId   string        `json:"objectId" bson:"_id,omitempty"`
 	OrganiserId    string    `json:"organiserId" bson:"organiserId" binding:"required"`       // ID of organiser
 	Name           string    `json:"name" bson:"name" binding:"required"`                     // Name of activity
 	Description    string    `json:"description" bson:"description" binding:"required"`       // Description of activity
 	NoParticipants *int32    `json:"noParticipants" bson:"noParticipants" binding:"required"` // Number of participants for the activity, must be zero or more
-	NoVolunteers   *int32    `json:"noVolunteers" bson:"noVolunteers"`                        // Number of volunteers for the activity, must be zero or more
+	NoVolunteers   *int32    `json:"noVolunteers" bson:"noVolunteers" binding:"required"`     // Number of volunteers for the activity, must be zero or more
 	StartDate      string    `json:"startDate" bson:"startDate" binding:"required"`           // Start date of activity in DD-MM-YYYY format
 	EndDate        string    `json:"endDate" bson:"endDate" binding:"required"`               // End date of activity in DD-MM-YYYY format
 	StartTime      string    `json:"startTime" bson:"startTime" binding:"required"`           // Start time of activity in 24-hour format

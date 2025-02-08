@@ -219,6 +219,8 @@ definitions:
       noVolunteers:
         description: Number of volunteers for the activity, must be zero or more
         type: integer
+      objectId:
+        type: string
       organiserId:
         description: ID of organiser
         type: string
@@ -247,6 +249,7 @@ definitions:
     - locationPostal
     - name
     - noParticipants
+    - noVolunteers
     - organiserId
     - startDate
     - startTime
@@ -264,6 +267,8 @@ definitions:
         type: string
       name:
         description: Name of reward
+        type: string
+      objectId:
         type: string
       points:
         description: Negative points in string to be deducted
@@ -325,6 +330,8 @@ definitions:
     properties:
       activityId:
         type: string
+      objectId:
+        type: string
       rating:
         type: integer
       status:
@@ -334,11 +341,61 @@ definitions:
       userId:
         type: string
     type: object
+  models.User:
+    properties:
+      contact:
+        type: integer
+      description:
+        type: string
+      dob:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      interests:
+        items:
+          type: string
+        type: array
+      lastName:
+        type: string
+      objectId:
+        type: string
+      password:
+        type: string
+      points:
+        type: integer
+      qrFile:
+        type: string
+      qrHash:
+        type: string
+      referralId:
+        type: string
+      role:
+        type: integer
+      userName:
+        type: string
+    required:
+    - contact
+    - description
+    - dob
+    - email
+    - firstName
+    - interests
+    - lastName
+    - password
+    - points
+    - referralId
+    - role
+    - userName
+    type: object
   models.UserActivity:
     properties:
       activityId:
         type: string
       createdAt:
+        type: string
+      objectId:
         type: string
       rating:
         type: integer
@@ -358,6 +415,8 @@ definitions:
     properties:
       createdAt:
         type: string
+      objectId:
+        type: string
       points:
         type: string
       remarks:
@@ -375,6 +434,19 @@ definitions:
     - remarks
     - status
     - userId
+    type: object
+  reward.CreateRewardResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.Reward'
+        description: Reward object
+      objectId:
+        description: Mongo ObjectID of the reward as string
+        type: string
     type: object
   reward.RedeemRewardRequest:
     properties:
@@ -399,6 +471,19 @@ definitions:
     - remarks
     - status
     - userId
+    type: object
+  reward.RedeemRewardResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.UserReward'
+        description: User reward object
+      objectId:
+        description: Mongo ObjectID of the user reward as string
+        type: string
     type: object
   reward.RewardQueryRequest:
     properties:
@@ -503,51 +588,38 @@ definitions:
         description: Page number, minimum 1
         type: integer
     type: object
-  user.CreateUserRequest:
+  reward.UserRewardQueryResponse:
     properties:
-      contact:
-        type: integer
-      description:
-        type: string
-      dob:
-        type: string
-      email:
-        type: string
-      firstName:
-        type: string
-      interests:
+      data:
+        description: List of user rewards
         items:
-          type: string
+          $ref: '#/definitions/models.UserReward'
         type: array
-      lastName:
-        type: string
-      password:
-        type: string
-      points:
+      limit:
+        description: Number of items per page
         type: integer
-      qrFile:
-        type: string
-      qrHash:
-        type: string
-      referralId:
-        type: string
-      role:
+      page:
+        description: Current page
         type: integer
-      userName:
+      totalPages:
+        description: Total number of pages
+        type: integer
+      totalRows:
+        description: Total number of rows
+        type: integer
+    type: object
+  user.CreateUserResponse:
+    properties:
+      message:
+        description: Success message
         type: string
-    required:
-    - contact
-    - description
-    - dob
-    - email
-    - firstName
-    - interests
-    - lastName
-    - password
-    - points
-    - referralId
-    - role
-    - userName
+      objectId:
+        description: ID of created object in MongoDB
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/models.User'
+        description: Updated object
     type: object
   user.LoginRequest:
     properties:
@@ -566,6 +638,59 @@ info:
   title: JioTogether Backend APIs
   version: "1.0"
 paths:
+  /activity//media/{mediaFile}:
+    get:
+      description: Get media file from query param
+      operationId: getMedia
+      parameters:
+      - description: mediaFile
+        in: path
+        name: mediaFile
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - image/png
+      responses:
+        "200":
+          description: Media buffer
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get media file
+      tags:
+      - Activity Controller
   /activity/edit:
     put:
       consumes:
@@ -739,17 +864,19 @@ paths:
     post:
       consumes:
       - multipart/form-data
-      - application/json
       description: |-
         Post an activity
         Currently only verified organisations are able to post activities
       parameters:
-      - description: Activity JSON data
-        in: body
+      - description: Activity JSON data (stringified JSON)
+        in: formData
         name: data
         required: true
-        schema:
-          $ref: '#/definitions/models.Activity'
+        type: string
+      - description: Activity media files (can upload multiple files)
+        in: formData
+        name: media
+        type: file
       - description: Access Token
         in: header
         name: jt-access-token
@@ -867,8 +994,6 @@ paths:
       responses:
         "204":
           description: No Content
-          schema:
-            $ref: '#/definitions/models.Reward'
         "400":
           description: Bad Request
           schema:
@@ -923,7 +1048,7 @@ paths:
         "201":
           description: Reward created successfully
           schema:
-            $ref: '#/definitions/models.Reward'
+            $ref: '#/definitions/reward.CreateRewardResponse'
         "400":
           description: Bad Request
           schema:
@@ -1061,7 +1186,7 @@ paths:
         name: user
         required: true
         schema:
-          $ref: '#/definitions/user.CreateUserRequest'
+          $ref: '#/definitions/models.User'
       - description: Access Token
         in: header
         name: jt-access-token
@@ -1088,11 +1213,9 @@ paths:
       - application/json
       responses:
         "200":
-          description: message
+          description: Created user object
           schema:
-            additionalProperties:
-              type: string
-            type: object
+            $ref: '#/definitions/user.CreateUserResponse'
         "400":
           description: error
           schema:
@@ -1485,7 +1608,7 @@ paths:
         "201":
           description: User reward created successfully
           schema:
-            $ref: '#/definitions/models.UserReward'
+            $ref: '#/definitions/reward.RedeemRewardResponse'
         "400":
           description: Bad Request
           schema:
@@ -1542,7 +1665,7 @@ paths:
           description: OK
           schema:
             items:
-              $ref: '#/definitions/models.UserReward'
+              $ref: '#/definitions/reward.UserRewardQueryResponse'
             type: array
         "400":
           description: Bad Request
@@ -1559,6 +1682,60 @@ paths:
       summary: Search user reward
       tags:
       - User Reward Controller
+  /user/qr/{qrFile}:
+    get:
+      description: Get QR code buffer from query
+      operationId: getQr
+      parameters:
+      - description: QR File
+        in: path
+        name: qrFile
+        required: true
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - image/png
+      responses:
+        "200":
+          description: QR buffer
+          schema:
+            type: file
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get QR code
+      tags:
+      - User Controller
   /user/search:
     get:
       consumes:
@@ -1599,11 +1776,9 @@ paths:
       - application/json
       responses:
         "200":
-          description: message
+          description: User object
           schema:
-            additionalProperties:
-              type: string
-            type: object
+            $ref: '#/definitions/models.User'
         "400":
           description: error
           schema:

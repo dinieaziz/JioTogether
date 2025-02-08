@@ -102,6 +102,8 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 		return
 	}
 
+	body.ObjectId = insertResult.InsertedID.(primitive.ObjectID).Hex()
+
 	response := CreateUserActivityResponse{
 		ObjectId: insertResult.InsertedID.(primitive.ObjectID).Hex(),
 		Message:  "User activity created successfully",

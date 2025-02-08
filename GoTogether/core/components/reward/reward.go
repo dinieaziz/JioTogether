@@ -36,7 +36,7 @@ func NewRewardController() *RewardController {
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
 // @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
 // @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
-// @Success      201  {object}  models.Reward       "Reward created successfully"
+// @Success      201  {object}  CreateRewardResponse       "Reward created successfully"
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError
@@ -331,7 +331,7 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
 // @Param        jt-agency-id    header string false "Agency Object ID (unimplemented)"
 // @Param        jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
-// @Success      204  {object}  models.Reward
+// @Success      204  
 // @Failure      400  {object}  httputil.HTTPError
 // @Failure      404  {object}  httputil.HTTPError
 // @Failure      500  {object}  httputil.HTTPError

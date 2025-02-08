@@ -1,5 +1,7 @@
 package user
 
+import "jiotogether/models"
+
 type UserRoles string
 
 const (
@@ -33,24 +35,13 @@ type AuthHeaders struct {
 	TokenBypass bool      `header:"jt-token-bypass"` // Will not be used in production
 }
 
-type CreateUserRequest struct {
-	UserName    string   `json:"userName" bson:"userName" binding:"required"`
-	FirstName   string   `json:"firstName" bson:"firstName" binding:"required"`
-	LastName    string   `json:"lastName" bson:"lastName" binding:"required"`
-	Dob         string   `json:"dob" bson:"dob" binding:"required"`
-	Email       string   `json:"email" bson:"email" binding:"required"`
-	Contact     int32    `json:"contact" bson:"contact" binding:"required"`
-	Password    string   `json:"password" bson:"password" binding:"required"`
-	Role        int32    `json:"role" bson:"role" binding:"required"`
-	Points      int32    `json:"points" bson:"points" binding:"required"`
-	ReferralId  string   `json:"referralId" bson:"referralId" binding:"required"`
-	Interests   []string `json:"interests" bson:"interests" binding:"required"`
-	QrHash      string   `json:"qrHash" bson:"qrHash"`
-	QrFile      string   `json:"qrFile" bson:"qrFile"`
-	Description string   `json:"description" bson:"description" binding:"required"`
-}
-
 type FindUserRequest struct {
 	UserID string `form:"_id"`
 	QrHash string `form:"qrHash"`
+}
+
+type CreateUserResponse struct {
+	ObjectId string      `json:"objectId"` // ID of created object in MongoDB
+	Message  string      `json:"message"`  // Success message
+	Object   models.User `json:"user"`     // Updated object
 }

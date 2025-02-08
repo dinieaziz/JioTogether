@@ -70,7 +70,7 @@ func (uc *UserController) Login(ctx *gin.Context) {
 	}
 
 	userInfo := UserInfo{
-		UserId:    user.ObjectID.(primitive.ObjectID).Hex(),
+		UserId:    user.ObjectId,
 		UserRoles: userRoles,
 		AgencyId:  "123",
 	}
@@ -102,18 +102,18 @@ func (uc *UserController) Login(ctx *gin.Context) {
 // @Tags User Controller
 // @Accept json
 // @Produce json
-// @Param   user body CreateUserRequest true "User object"
+// @Param   user body models.User true "User object"
 // @Param   jt-access-token header string false "Access Token"
 // @Param   jt-user-id      header string false "User Object ID"
 // @Param   jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
 // @Param   jt-agency-id    header string false "Agency Object ID (unimplemented)"
 // @Param   jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
-// @Success 200 {object} map[string]string "message"
+// @Success 200 {object} CreateUserResponse "Created user object"
 // @Failure 400 {object} map[string]string "error"
 // @Failure 500 {object} map[string]string "error"
 // @Router /user [post]
 func (uc *UserController) CreateUser(ctx *gin.Context) {
-	var user CreateUserRequest
+	var user models.User
 	if err := ctx.ShouldBindJSON(&user); err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -172,7 +172,14 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"message": "User created successfully"})
+	user.ObjectId = insertResult.InsertedID.(primitive.ObjectID).Hex()
+	response := CreateUserResponse{
+		ObjectId: insertResult.InsertedID.(primitive.ObjectID).Hex(),
+		Object:   user,
+		Message:  "User created successfully",
+	}
+
+	ctx.JSON(http.StatusOK, response)
 }
 
 // FindUser godoc
@@ -188,13 +195,18 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 // @Param   jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
 // @Param   jt-agency-id    header string false "Agency Object ID (unimplemented)"
 // @Param   jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
-// @Success 200 {object} map[string]string "message"
+// @Success 200 {object} models.User "User object"
 // @Failure 400 {object} map[string]string "error"
 // @Failure 500 {object} map[string]string "error"
 // @Router /user/search [get]
 func (uc *UserController) FindUser(ctx *gin.Context) {
+	type RequestParams struct {
+		UserID string `form:"_id"`
+		QrHash string `form:"qrHash"`
+	}
+
 	// Bind incoming query parameters to RequestParams struct
-	var params FindUserRequest
+	var params RequestParams
 	if err := ctx.ShouldBindQuery(&params); err != nil {
 		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid query parameters: " + err.Error()})
 		return
@@ -235,7 +247,7 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 	}
 
 	// Attempt to find the user in the collection
-	var user bson.M
+	var user models.User
 	err = collection.FindOne(ctx, filter).Decode(&user)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
@@ -246,9 +258,25 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"message": "User found successfully", "user": user})
+	ctx.JSON(http.StatusOK, user)
 }
 
+// GetQr godoc
+// @Summary Get QR code
+// @Description Get QR code buffer from query
+// @ID      getQr
+// @Tags    User Controller
+// @Produce image/png
+// @Param   qrFile          path   string true    "QR File"
+// @Param   jt-access-token header string false "Access Token"
+// @Param   jt-user-id      header string false "User Object ID"
+// @Param   jt-user-roles   header string false "ADMIN, USER" default(ADMIN)
+// @Param   jt-agency-id    header string false "Agency Object ID (unimplemented)"
+// @Param   jt-token-bypass header string false "Set to true to bypass access token verification" default(true)
+// @Success 200 {file}   file              "QR buffer"
+// @Failure 400 {object} map[string]string "error"
+// @Failure 500 {object} map[string]string "error"
+// @Router /user/qr/{qrFile} [get]
 func (uc *UserController) GetQR(c *gin.Context) {
 	qrFile := c.Param("qrFile")
 	qrBuffer, err := utils.DownloadFileFromGridFS(qrFile)
