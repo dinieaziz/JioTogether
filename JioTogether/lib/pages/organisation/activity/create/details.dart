@@ -296,6 +296,55 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
     return null;
   }
 
+  pickDate(
+      {required BuildContext context,
+      required TextEditingController controller}) async {
+    DateTime? pickedDate = await showDatePicker(
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+                  primary: const Color(0xFFBCF2BA),
+                ),
+            datePickerTheme: const DatePickerThemeData(
+              backgroundColor: Color(0xFFEDF2F6),
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.onPrimary,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+      locale: Localizations.localeOf(context),
+      context: context,
+      initialDatePickerMode: DatePickerMode.year,
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+      firstDate: DateTime.now(),
+      initialDate: DateTime.now(),
+    );
+    if (pickedDate == null) return;
+    controller.text = DateFormat('dd-MM-yyyy').format(pickedDate);
+  }
+
+  pickTime(
+      {required BuildContext context,
+      required TextEditingController controller}) async {
+    TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+      initialEntryMode: TimePickerEntryMode.input,
+    );
+    if (pickedTime == null) return;
+    final now = DateTime.now();
+    final formattedTime = DateFormat('HH:mm').format(DateTime(
+        now.year, now.month, now.day, pickedTime.hour, pickedTime.minute));
+
+    controller.text = formattedTime;
+  }
+
   void showScanPopup({required BuildContext context}) {
     showCupertinoModalPopup<String>(
       context: context,
@@ -400,9 +449,9 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
 
 // Function to add a tag
   void _addTag() {
-    if (widget.tagController.text.isNotEmpty) {
+    if (widget.tagController.text.trim().isNotEmpty) {
       setState(() {
-        widget.tags.add(widget.tagController.text);
+        widget.tags.add(widget.tagController.text.trim());
         widget.tagController.clear();
       });
     }
@@ -609,28 +658,114 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
                       Row(
                         children: [
                           Expanded(
-                            child: TextInput(
-                              controller: widget.startDateController,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please enter the start date';
-                                }
-                                return null;
-                              },
-                              hintText: '*Start Date (DD-MM-YYYY)',
+                            // child: TextInput(
+                            //   controller: widget.startDateController,
+                            //   validator: (value) {
+                            //     if (value == null || value.isEmpty) {
+                            //       return 'Please enter the start date';
+                            //     }
+                            //     return null;
+                            //   },
+                            //   hintText: '*Start Date (DD-MM-YYYY)',
+                            // ),
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: () => pickDate(
+                                  context: context,
+                                  controller: widget.startDateController),
+                              child: IgnorePointer(
+                                child: TextFormField(
+                                  controller: widget.startDateController,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return 'Please enter the start date';
+                                    }
+                                    return null;
+                                  },
+                                  readOnly: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                      ),
+                                  decoration: InputDecoration(
+                                    hintStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                            color: const Color(0xFFAEAEAE)),
+                                    fillColor: const Color(0xFFFFFFFF),
+                                    filled: true,
+                                    hintText: '*Start Date',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(
+                                        width: 0,
+                                        style: BorderStyle.none,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: TextInput(
-                              controller: widget.endDateController,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please enter the end date';
-                                }
-                                return null;
-                              },
-                              hintText: '*End Date (DD-MM-YYYY)',
+                            // child: TextInput(
+                            //   controller: widget.endDateController,
+                            //   validator: (value) {
+                            //     if (value == null || value.isEmpty) {
+                            //       return 'Please enter the end date';
+                            //     }
+                            //     return null;
+                            //   },
+                            //   hintText: '*End Date (DD-MM-YYYY)',
+                            // ),
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: () => pickDate(
+                                  context: context,
+                                  controller: widget.endDateController),
+                              child: IgnorePointer(
+                                child: TextFormField(
+                                  controller: widget.endDateController,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return 'Please enter the end date';
+                                    }
+                                    return null;
+                                  },
+                                  readOnly: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                      ),
+                                  decoration: InputDecoration(
+                                    hintStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                            color: const Color(0xFFAEAEAE)),
+                                    fillColor: const Color(0xFFFFFFFF),
+                                    filled: true,
+                                    hintText: '*End Date (DD-MM-YYYY)',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(
+                                        width: 0,
+                                        style: BorderStyle.none,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -640,28 +775,114 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
                       Row(
                         children: [
                           Expanded(
-                            child: TextInput(
-                              controller: widget.startTimeController,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please enter the start time';
-                                }
-                                return null;
-                              },
-                              hintText: '*Start Time (HH:MM)',
+                            // child: TextInput(
+                            //   controller: widget.startTimeController,
+                            //   validator: (value) {
+                            //     if (value == null || value.isEmpty) {
+                            //       return 'Please enter the start time';
+                            //     }
+                            //     return null;
+                            //   },
+                            //   hintText: '*Start Time (HH:MM)',
+                            // ),
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: () => pickTime(
+                                  context: context,
+                                  controller: widget.startTimeController),
+                              child: IgnorePointer(
+                                child: TextFormField(
+                                  controller: widget.startTimeController,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return 'Please enter the start time';
+                                    }
+                                    return null;
+                                  },
+                                  readOnly: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                      ),
+                                  decoration: InputDecoration(
+                                    hintStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                            color: const Color(0xFFAEAEAE)),
+                                    fillColor: const Color(0xFFFFFFFF),
+                                    filled: true,
+                                    hintText: '*Start Time',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(
+                                        width: 0,
+                                        style: BorderStyle.none,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: TextInput(
-                              controller: widget.endTimeController,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please enter the end time';
-                                }
-                                return null;
-                              },
-                              hintText: '*End Time (HH:MM)',
+                            // child: TextInput(
+                            //   controller: widget.endTimeController,
+                            //   validator: (value) {
+                            //     if (value == null || value.isEmpty) {
+                            //       return 'Please enter the end time';
+                            //     }
+                            //     return null;
+                            //   },
+                            //   hintText: '*End Time (HH:MM)',
+                            // ),
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: () => pickTime(
+                                  context: context,
+                                  controller: widget.endTimeController),
+                              child: IgnorePointer(
+                                child: TextFormField(
+                                  controller: widget.endTimeController,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return 'Please enter the end time';
+                                    }
+                                    return null;
+                                  },
+                                  readOnly: true,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                      ),
+                                  decoration: InputDecoration(
+                                    hintStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                            color: const Color(0xFFAEAEAE)),
+                                    fillColor: const Color(0xFFFFFFFF),
+                                    filled: true,
+                                    hintText: '*End Time',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(
+                                        width: 0,
+                                        style: BorderStyle.none,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ],

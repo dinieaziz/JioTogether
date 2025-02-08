@@ -124,6 +124,16 @@
     "how": "Bagaimana untuk mendapatkan mata?",
     "current": "Mata Semasa",
     "qr": "QR Saya",
+    "dialog": {
+      "unavailable": {
+        "title": "Tiada kuantiti tersedia",
+        "message": "Tiada ganjaran yang tersedia!"
+      },
+      "insufficient": {
+        "title": "Mata tidak mencukupi",
+        "message": "Anda tidak mempunyai mata yang mencukupi untuk menebus ganjaran ini!"
+      }
+    },
     "redeemable": {
       "title": "Ganjaran Yang Boleh Ditebus",
       "points": "mata",
@@ -195,6 +205,12 @@
       "error": {
         "username": "Sila masukkan nama pengguna anda",
         "password": "Sila masukkan kata laluan anda"
+      },
+      "dialog": {
+        "fail": {
+          "title": "Log Masuk Gagal 😔",
+          "message": "Tidak dapat log masuk. Sila cuba lagi."
+        }
       }
     }
   },

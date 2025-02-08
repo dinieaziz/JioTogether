@@ -256,7 +256,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                           padding: const EdgeInsets.only(top: 8.0),
                           keyboardType: TextInputType.number,
                           validator: (value) {
-                            if (value == null || value.isEmpty) {
+                            if (value == null || value.trim().isEmpty) {
                               return translate('interests.form.error.contact');
                             }
                             return null;
@@ -272,7 +272,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                               child: TextFormField(
                                 controller: _dobController,
                                 validator: (value) {
-                                  if (value == null || value.isEmpty) {
+                                  if (value == null || value.trim().isEmpty) {
                                     return translate(
                                         'interests.form.error.dob');
                                   }
@@ -303,7 +303,6 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                     ),
                                   ),
                                 ),
-                                onTap: () => pickDate,
                               ),
                             ),
                           ),
@@ -444,7 +443,8 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                   child: TextInput(
                                       controller: _tagController,
                                       validator: null,
-                                      hintText: "Add interests"),
+                                    hintText: "Add interests",
+                                  ),
                                 ),
                                 const Spacer(),
                                 SizedBox(
@@ -453,7 +453,9 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
                                   height: 50.0,
                                   child: ElevatedButton(
                                     onPressed: !_isRegistering &&
-                                            _tagController.text.isNotEmpty
+                                            _tagController.text
+                                                .trim()
+                                                .isNotEmpty
                                         ? () {
                                             setState(() {
                                               interests[_tagController.text] =

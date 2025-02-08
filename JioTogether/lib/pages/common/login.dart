@@ -122,31 +122,31 @@ class _LoginPageState extends State<LoginPage> {
     } catch (e) {
       // Show general dialog for login failure
 
-      if (mounted) {
-        await showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            backgroundColor: Theme.of(context).colorScheme.secondary,
-            title: Text('Login Failed 😔',
-                style: Theme.of(context).textTheme.bodyLarge),
-            content: Text(
-              "Unable to login. Please try again.",
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
-            ),
-            actions: [
-              TextButton(
-                child: const Text("OK"),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
+        if (mounted) {
+          await showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              backgroundColor: Theme.of(context).colorScheme.secondary,
+              title: Text(translate('login.form.dialog.fail.title'),
+                  style: Theme.of(context).textTheme.bodyLarge),
+              content: Text(
+                translate('login.form.dialog.fail.message'),
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
               ),
-            ],
-          ),
-        );
-      }
+              actions: [
+                TextButton(
+                  child: const Text("OK"),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          );
+        }
 
       print('Login failed: $e');
       // Show error message

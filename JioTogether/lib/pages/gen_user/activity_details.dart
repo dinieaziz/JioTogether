@@ -55,7 +55,8 @@ class ActivityDetailsPage extends StatefulWidget {
     // required this.media,
     // required this.tags,
     // required this.organiserId,
-    // required this.description
+  // required this.description
+  ,
   });
 
   @override
@@ -198,6 +199,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     final rewardService = RewardService();
 
     final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
+    final widgetName =
+      jsonDecode(widget.name)['en']; // FIXME: Hardcoded language for now
+    
     final remarks =
         '{"action":"Review","date":"$currDate","activity":"${widget.activity.name}"}';
 

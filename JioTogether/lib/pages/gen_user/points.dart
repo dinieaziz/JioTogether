@@ -72,17 +72,17 @@ class RedeemableRewardCard extends StatelessWidget {
                     return AlertDialog(
                       title: Text(
                         availableQty == 0
-                            ? translate("No available quantity")
-                            : translate("Insufficient points"),
+                            ? translate("rewards.dialog.unavailable.title")
+                            : translate("rewards.dialog.insufficient.title"),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.onPrimary),
                       ),
                       content: Text(
                         availableQty == 0
-                            ? translate("There are no available rewards!")
+                            ? translate("rewards.dialog.unavailable.message")
                             : translate(
-                                "You have insufficient points to redeem this reward!"),
+                                "rewards.dialog.insufficient.message"),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.onPrimary),

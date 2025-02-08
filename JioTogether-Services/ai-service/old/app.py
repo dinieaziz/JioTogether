@@ -65,11 +65,33 @@ def parse_activity():
       }
       
       # Parse response from OCR model
-      model_response = requests.post(OCR_URL, headers=headers, json=inputs)
-      with open(f"{UPLOAD_FOLDER}/{filename}.zip", "wb") as out:
-          out.write(model_response.content)
-      with zipfile.ZipFile(f"{UPLOAD_FOLDER}/{filename}.zip", "r") as z:
-          z.extractall(f"{UPLOAD_FOLDER}/{filename}")
+      try:
+          model_response = requests.post(OCR_URL, headers=headers, json=inputs, timeout=10)  # Set timeout
+          model_response.raise_for_status()  # Raise error if status is not 2xx
+      except requests.exceptions.RequestException as e:
+          print(f"Error: Failed to fetch response from OCR API - {e}")
+          response['message'] = f"Error: Failed to fetch response from OCR API - {e}"
+          return jsonify(response)
+          
+      # Ensure response contains a valid ZIP file
+      if "application/zip" in model_response.headers.get("Content-Type", ""):
+          zip_path = os.path.join(UPLOAD_FOLDER, f"{filename}.zip")
+          # Write the response content to a ZIP file
+          with open(zip_path, "wb") as out:
+              out.write(model_response.content)
+              
+          # Extract the ZIP file
+          try:
+              with zipfile.ZipFile(zip_path, "r") as z:
+                  z.extractall(os.path.join(UPLOAD_FOLDER, filename))
+          except zipfile.BadZipFile:
+              print("Error: Received file is not a valid ZIP archive.")
+              response['message'] = "Error: Received file is not a valid ZIP archive."
+              return jsonify(response)
+      else:
+          print(f"Error: API did not return a ZIP file. Response: {model_response.text[:500]}")
+          response['message'] = f"Error: API did not return a ZIP file. Response: {model_response.text[:500]}"
+          return jsonify(response)
     
       # Extract data from response
       list_files = os.listdir(f"{UPLOAD_FOLDER}/{filename}")

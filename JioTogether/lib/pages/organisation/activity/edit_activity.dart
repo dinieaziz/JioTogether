@@ -176,9 +176,9 @@ class _EditActivityPageState extends State<EditActivityPage> {
 
 // Function to add a tag
   void _addTag() {
-    if (_tagController.text.isNotEmpty) {
+    if (_tagController.text.trim().isNotEmpty) {
       setState(() {
-        _tags.add(_tagController.text);
+        _tags.add(_tagController.text.trim());
         _tagController.clear();
       });
     }
