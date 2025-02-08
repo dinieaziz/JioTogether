@@ -9,10 +9,64 @@ All URIs are relative to */api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**getQr**](UserControllerApi.md#getqr) | **GET** /user/qr/{qrFile} | Get QR code
 [**loginPost**](UserControllerApi.md#loginpost) | **POST** /login | User login
 [**userPost**](UserControllerApi.md#userpost) | **POST** /user | Create a new user
 [**userSearchGet**](UserControllerApi.md#usersearchget) | **GET** /user/search | Find a user
 
+
+# **getQr**
+> Uint8List getQr(qrFile, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+
+Get QR code
+
+Get QR code buffer from query
+
+### Example
+```dart
+import 'package:jiotogether_backend/api.dart';
+
+final api = JiotogetherBackend().getUserControllerApi();
+final String qrFile = qrFile_example; // String | QR File
+final String jtAccessToken = jtAccessToken_example; // String | Access Token
+final String jtUserId = jtUserId_example; // String | User Object ID
+final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
+final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
+final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
+
+try {
+    final response = api.getQr(qrFile, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
+    print(response);
+} catch on DioException (e) {
+    print('Exception when calling UserControllerApi->getQr: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **qrFile** | **String**| QR File | 
+ **jtAccessToken** | **String**| Access Token | [optional] 
+ **jtUserId** | **String**| User Object ID | [optional] 
+ **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
+ **jtAgencyId** | **String**| Agency Object ID (unimplemented) | [optional] 
+ **jtTokenBypass** | **String**| Set to true to bypass access token verification | [optional] [default to 'true']
+
+### Return type
+
+[**Uint8List**](Uint8List.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: image/png
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **loginPost**
 > BuiltMap<String, String> loginPost(loginRequest)
@@ -58,7 +112,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userPost**
-> BuiltMap<String, String> userPost(user, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> UserCreateUserResponse userPost(user, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Create a new user
 
@@ -69,7 +123,7 @@ Creates a new user
 import 'package:jiotogether_backend/api.dart';
 
 final api = JiotogetherBackend().getUserControllerApi();
-final UserCreateUserRequest user = ; // UserCreateUserRequest | User object
+final ModelsUser user = ; // ModelsUser | User object
 final String jtAccessToken = jtAccessToken_example; // String | Access Token
 final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
@@ -88,7 +142,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **user** | [**UserCreateUserRequest**](UserCreateUserRequest.md)| User object | 
+ **user** | [**ModelsUser**](ModelsUser.md)| User object | 
  **jtAccessToken** | **String**| Access Token | [optional] 
  **jtUserId** | **String**| User Object ID | [optional] 
  **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
@@ -97,7 +151,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**BuiltMap&lt;String, String&gt;**
+[**UserCreateUserResponse**](UserCreateUserResponse.md)
 
 ### Authorization
 
@@ -111,7 +165,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userSearchGet**
-> BuiltMap<String, String> userSearchGet(id, qrHash, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> ModelsUser userSearchGet(id, qrHash, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Find a user
 
@@ -152,7 +206,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**BuiltMap&lt;String, String&gt;**
+[**ModelsUser**](ModelsUser.md)
 
 ### Authorization
 

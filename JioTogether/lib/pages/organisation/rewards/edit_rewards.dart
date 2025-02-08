@@ -3,9 +3,9 @@ import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
-import 'package:jio_together/services/grpc/reward/reward.pb.dart'
+import 'package:jio_together/services-old/grpc/reward/reward.pb.dart'
     as grpc_rewards;
-import 'package:jio_together/services/reward_service.dart';
+import 'package:jio_together/services-old/reward_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';

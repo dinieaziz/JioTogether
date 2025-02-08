@@ -20,7 +20,8 @@ Name | Type | Description | Notes
 **media** | **BuiltList&lt;String&gt;** | Images for the activity | [optional] 
 **name** | **String** | Name of activity | 
 **noParticipants** | **int** | Number of participants for the activity, must be zero or more | 
-**noVolunteers** | **int** | Number of volunteers for the activity, must be zero or more | [optional] 
+**noVolunteers** | **int** | Number of volunteers for the activity, must be zero or more | 
+**objectId** | **String** |  | [optional] 
 **organiserId** | **String** | ID of organiser | 
 **startDate** | **String** | Start date of activity in DD-MM-YYYY format | 
 **startTime** | **String** | Start time of activity in 24-hour format | 

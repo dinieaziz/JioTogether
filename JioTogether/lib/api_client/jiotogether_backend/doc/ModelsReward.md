@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **createdAt** | **String** | Created at time | [optional] 
 **description** | **String** | Description of reward | 
 **name** | **String** | Name of reward | 
+**objectId** | **String** |  | [optional] 
 **points** | **String** | Negative points in string to be deducted | 
 **quantity** | **int** | Total quantity of reward | 
 **updatedAt** | **String** | Updated at time | [optional] 

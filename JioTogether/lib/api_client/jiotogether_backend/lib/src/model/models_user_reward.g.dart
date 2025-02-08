@@ -10,6 +10,8 @@ class _$ModelsUserReward extends ModelsUserReward {
   @override
   final String? createdAt;
   @override
+  final String? objectId;
+  @override
   final String points;
   @override
   final String remarks;
@@ -28,6 +30,7 @@ class _$ModelsUserReward extends ModelsUserReward {
 
   _$ModelsUserReward._(
       {this.createdAt,
+      this.objectId,
       required this.points,
       required this.remarks,
       this.rewardId,
@@ -58,6 +61,7 @@ class _$ModelsUserReward extends ModelsUserReward {
     if (identical(other, this)) return true;
     return other is ModelsUserReward &&
         createdAt == other.createdAt &&
+        objectId == other.objectId &&
         points == other.points &&
         remarks == other.remarks &&
         rewardId == other.rewardId &&
@@ -70,6 +74,7 @@ class _$ModelsUserReward extends ModelsUserReward {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, objectId.hashCode);
     _$hash = $jc(_$hash, points.hashCode);
     _$hash = $jc(_$hash, remarks.hashCode);
     _$hash = $jc(_$hash, rewardId.hashCode);
@@ -84,6 +89,7 @@ class _$ModelsUserReward extends ModelsUserReward {
   String toString() {
     return (newBuiltValueToStringHelper(r'ModelsUserReward')
           ..add('createdAt', createdAt)
+          ..add('objectId', objectId)
           ..add('points', points)
           ..add('remarks', remarks)
           ..add('rewardId', rewardId)
@@ -101,6 +107,10 @@ class ModelsUserRewardBuilder
   String? _createdAt;
   String? get createdAt => _$this._createdAt;
   set createdAt(String? createdAt) => _$this._createdAt = createdAt;
+
+  String? _objectId;
+  String? get objectId => _$this._objectId;
+  set objectId(String? objectId) => _$this._objectId = objectId;
 
   String? _points;
   String? get points => _$this._points;
@@ -134,6 +144,7 @@ class ModelsUserRewardBuilder
     final $v = _$v;
     if ($v != null) {
       _createdAt = $v.createdAt;
+      _objectId = $v.objectId;
       _points = $v.points;
       _remarks = $v.remarks;
       _rewardId = $v.rewardId;
@@ -163,6 +174,7 @@ class ModelsUserRewardBuilder
     final _$result = _$v ??
         new _$ModelsUserReward._(
           createdAt: createdAt,
+          objectId: objectId,
           points: BuiltValueNullFieldError.checkNotNull(
               points, r'ModelsUserReward', 'points'),
           remarks: BuiltValueNullFieldError.checkNotNull(

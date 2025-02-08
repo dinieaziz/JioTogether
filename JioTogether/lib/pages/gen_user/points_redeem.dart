@@ -1,14 +1,13 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:jio_together/services/grpc/reward/index.dart';
-
-import 'dart:math' as math;
 
 class RedemptionPage extends StatefulWidget {
   final String rewardId;
@@ -67,9 +66,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
   }
 
   Future<void> _getRewardDetails() async {
-    ClientChannel channel = await createRewardChannel();
-
-    final rewardService = RewardService(channel);
+    final rewardService = RewardService();
 
     try {
       final rewardDetails = await rewardService.findOneReward(
@@ -97,7 +94,6 @@ class _RedemptionPageState extends State<RedemptionPage> {
     } catch (e) {
       print('Error getting reward details: $e');
     } finally {
-      channel.shutdown();
     }
   }
 

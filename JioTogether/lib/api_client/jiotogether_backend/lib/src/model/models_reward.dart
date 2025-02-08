@@ -15,6 +15,7 @@ part 'models_reward.g.dart';
 /// * [createdAt] - Created at time
 /// * [description] - Description of reward
 /// * [name] - Name of reward
+/// * [objectId] 
 /// * [points] - Negative points in string to be deducted
 /// * [quantity] - Total quantity of reward
 /// * [updatedAt] - Updated at time
@@ -35,6 +36,9 @@ abstract class ModelsReward implements Built<ModelsReward, ModelsRewardBuilder> 
   /// Name of reward
   @BuiltValueField(wireName: r'name')
   String get name;
+
+  @BuiltValueField(wireName: r'objectId')
+  String? get objectId;
 
   /// Negative points in string to be deducted
   @BuiltValueField(wireName: r'points')
@@ -95,6 +99,13 @@ class _$ModelsRewardSerializer implements PrimitiveSerializer<ModelsReward> {
       object.name,
       specifiedType: const FullType(String),
     );
+    if (object.objectId != null) {
+      yield r'objectId';
+      yield serializers.serialize(
+        object.objectId,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'points';
     yield serializers.serialize(
       object.points,
@@ -162,6 +173,13 @@ class _$ModelsRewardSerializer implements PrimitiveSerializer<ModelsReward> {
             specifiedType: const FullType(String),
           ) as String;
           result.name = valueDes;
+          break;
+        case r'objectId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.objectId = valueDes;
           break;
         case r'points':
           final valueDes = serializers.deserialize(

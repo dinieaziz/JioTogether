@@ -32,7 +32,9 @@ class _$ModelsActivity extends ModelsActivity {
   @override
   final int noParticipants;
   @override
-  final int? noVolunteers;
+  final int noVolunteers;
+  @override
+  final String? objectId;
   @override
   final String organiserId;
   @override
@@ -60,7 +62,8 @@ class _$ModelsActivity extends ModelsActivity {
       this.media,
       required this.name,
       required this.noParticipants,
-      this.noVolunteers,
+      required this.noVolunteers,
+      this.objectId,
       required this.organiserId,
       required this.startDate,
       required this.startTime,
@@ -86,6 +89,8 @@ class _$ModelsActivity extends ModelsActivity {
     BuiltValueNullFieldError.checkNotNull(name, r'ModelsActivity', 'name');
     BuiltValueNullFieldError.checkNotNull(
         noParticipants, r'ModelsActivity', 'noParticipants');
+    BuiltValueNullFieldError.checkNotNull(
+        noVolunteers, r'ModelsActivity', 'noVolunteers');
     BuiltValueNullFieldError.checkNotNull(
         organiserId, r'ModelsActivity', 'organiserId');
     BuiltValueNullFieldError.checkNotNull(
@@ -119,6 +124,7 @@ class _$ModelsActivity extends ModelsActivity {
         name == other.name &&
         noParticipants == other.noParticipants &&
         noVolunteers == other.noVolunteers &&
+        objectId == other.objectId &&
         organiserId == other.organiserId &&
         startDate == other.startDate &&
         startTime == other.startTime &&
@@ -142,6 +148,7 @@ class _$ModelsActivity extends ModelsActivity {
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, noParticipants.hashCode);
     _$hash = $jc(_$hash, noVolunteers.hashCode);
+    _$hash = $jc(_$hash, objectId.hashCode);
     _$hash = $jc(_$hash, organiserId.hashCode);
     _$hash = $jc(_$hash, startDate.hashCode);
     _$hash = $jc(_$hash, startTime.hashCode);
@@ -167,6 +174,7 @@ class _$ModelsActivity extends ModelsActivity {
           ..add('name', name)
           ..add('noParticipants', noParticipants)
           ..add('noVolunteers', noVolunteers)
+          ..add('objectId', objectId)
           ..add('organiserId', organiserId)
           ..add('startDate', startDate)
           ..add('startTime', startTime)
@@ -236,6 +244,10 @@ class ModelsActivityBuilder
   int? get noVolunteers => _$this._noVolunteers;
   set noVolunteers(int? noVolunteers) => _$this._noVolunteers = noVolunteers;
 
+  String? _objectId;
+  String? get objectId => _$this._objectId;
+  set objectId(String? objectId) => _$this._objectId = objectId;
+
   String? _organiserId;
   String? get organiserId => _$this._organiserId;
   set organiserId(String? organiserId) => _$this._organiserId = organiserId;
@@ -276,6 +288,7 @@ class ModelsActivityBuilder
       _name = $v.name;
       _noParticipants = $v.noParticipants;
       _noVolunteers = $v.noVolunteers;
+      _objectId = $v.objectId;
       _organiserId = $v.organiserId;
       _startDate = $v.startDate;
       _startTime = $v.startTime;
@@ -327,7 +340,9 @@ class ModelsActivityBuilder
                 name, r'ModelsActivity', 'name'),
             noParticipants: BuiltValueNullFieldError.checkNotNull(
                 noParticipants, r'ModelsActivity', 'noParticipants'),
-            noVolunteers: noVolunteers,
+            noVolunteers: BuiltValueNullFieldError.checkNotNull(
+                noVolunteers, r'ModelsActivity', 'noVolunteers'),
+            objectId: objectId,
             organiserId: BuiltValueNullFieldError.checkNotNull(
                 organiserId, r'ModelsActivity', 'organiserId'),
             startDate: BuiltValueNullFieldError.checkNotNull(

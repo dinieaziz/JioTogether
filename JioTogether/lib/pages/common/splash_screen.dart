@@ -1,11 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
@@ -68,10 +66,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Future<int> _getRole(userId) async {
-    ClientChannel channel = await createUserChannel();
-    final userService = UserService(channel);
+    final userService = UserService();
     try {
-      ProtoUser user = await userService.findOneUser(id: userId);
+      final user = await userService.findOne(userId: userId);
 
       return user.role;
     } catch (e) {

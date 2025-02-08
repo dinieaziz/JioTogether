@@ -11,10 +11,11 @@ import 'package:dio/dio.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:jiotogether_backend/src/api_util.dart';
 import 'package:jiotogether_backend/src/model/httputil_http_error.dart';
-import 'package:jiotogether_backend/src/model/models_user_reward.dart';
 import 'package:jiotogether_backend/src/model/reward_redeem_reward_request.dart';
+import 'package:jiotogether_backend/src/model/reward_redeem_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_single_user_reward_request.dart';
 import 'package:jiotogether_backend/src/model/reward_user_reward_query_request.dart';
+import 'package:jiotogether_backend/src/model/reward_user_reward_query_response.dart';
 
 class UserRewardControllerApi {
 
@@ -190,9 +191,9 @@ class UserRewardControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ModelsUserReward] as data
+  /// Returns a [Future] containing a [Response] with a [RewardRedeemRewardResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ModelsUserReward>> userRewardRedeemPost({ 
+  Future<Response<RewardRedeemRewardResponse>> userRewardRedeemPost({ 
     required RewardRedeemRewardRequest userReward,
     String? jtAccessToken,
     String? jtUserId,
@@ -252,14 +253,14 @@ class UserRewardControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ModelsUserReward? _responseData;
+    RewardRedeemRewardResponse? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ModelsUserReward),
-      ) as ModelsUserReward;
+        specifiedType: const FullType(RewardRedeemRewardResponse),
+      ) as RewardRedeemRewardResponse;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -271,7 +272,7 @@ class UserRewardControllerApi {
       );
     }
 
-    return Response<ModelsUserReward>(
+    return Response<RewardRedeemRewardResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -300,9 +301,9 @@ class UserRewardControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltList<ModelsUserReward>] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltList<RewardUserRewardQueryResponse>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltList<ModelsUserReward>>> userRewardSearchPost({ 
+  Future<Response<BuiltList<RewardUserRewardQueryResponse>>> userRewardSearchPost({ 
     required RewardUserRewardQueryRequest query,
     String? jtAccessToken,
     String? jtUserId,
@@ -362,14 +363,14 @@ class UserRewardControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltList<ModelsUserReward>? _responseData;
+    BuiltList<RewardUserRewardQueryResponse>? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BuiltList, [FullType(ModelsUserReward)]),
-      ) as BuiltList<ModelsUserReward>;
+        specifiedType: const FullType(BuiltList, [FullType(RewardUserRewardQueryResponse)]),
+      ) as BuiltList<RewardUserRewardQueryResponse>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -381,7 +382,7 @@ class UserRewardControllerApi {
       );
     }
 
-    return Response<BuiltList<ModelsUserReward>>(
+    return Response<BuiltList<RewardUserRewardQueryResponse>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

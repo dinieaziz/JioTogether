@@ -5,8 +5,8 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
-import 'package:jio_together/services/user_service.dart';
+import 'package:jio_together/services-old/grpc/user/user.pb.dart';
+import 'package:jio_together/services-old/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
 class ViewQRPage extends StatefulWidget {

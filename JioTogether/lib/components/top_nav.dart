@@ -1,13 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/gen_user/profile.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
@@ -44,8 +42,8 @@ class TopNav extends StatelessWidget {
 
       final userId = await getUserId();
 
-      ClientChannel channel = await createUserChannel();
-      ProtoUser user = await UserService(channel).findOneUser(id: userId);
+      final userService = UserService();
+      final user = await userService.findOne(userId: userId);
 
       nextPage =
           user.role == 2 ? const DashboardPage() : const ActivityListPage();
@@ -66,7 +64,7 @@ class TopNav extends StatelessWidget {
       });
     }
 
-    void _onActionSheetPress(BuildContext context) {
+    void onActionSheetPress(BuildContext context) {
       showLanguageSelector(
         context: context,
         child: CupertinoActionSheet(
@@ -91,9 +89,9 @@ class TopNav extends StatelessWidget {
             ),
           ],
           cancelButton: CupertinoActionSheetAction(
-            child: Text(translate('button.cancel')),
             isDefaultAction: true,
             onPressed: () => Navigator.pop(context, null),
+            child: Text(translate('button.cancel')),
           ),
         ),
       );
@@ -171,7 +169,7 @@ class TopNav extends StatelessWidget {
                       } else if (secondaryAction == "Home") {
                         navigateToHome();
                       } else if (secondaryAction == "Language") {
-                        _onActionSheetPress(context);
+                        onActionSheetPress(context);
                       }
                     },
                   ),

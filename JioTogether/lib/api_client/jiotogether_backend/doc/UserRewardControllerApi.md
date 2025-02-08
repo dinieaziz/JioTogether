@@ -120,7 +120,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userRewardRedeemPost**
-> ModelsUserReward userRewardRedeemPost(userReward, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> RewardRedeemRewardResponse userRewardRedeemPost(userReward, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Redeem user reward
 
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ModelsUserReward**](ModelsUserReward.md)
+[**RewardRedeemRewardResponse**](RewardRedeemRewardResponse.md)
 
 ### Authorization
 
@@ -173,7 +173,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userRewardSearchPost**
-> BuiltList<ModelsUserReward> userRewardSearchPost(query, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> BuiltList<RewardUserRewardQueryResponse> userRewardSearchPost(query, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Search user reward
 
@@ -212,7 +212,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BuiltList&lt;ModelsUserReward&gt;**](ModelsUserReward.md)
+[**BuiltList&lt;RewardUserRewardQueryResponse&gt;**](RewardUserRewardQueryResponse.md)
 
 ### Authorization
 

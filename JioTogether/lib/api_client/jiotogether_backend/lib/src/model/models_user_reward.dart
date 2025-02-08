@@ -12,6 +12,7 @@ part 'models_user_reward.g.dart';
 ///
 /// Properties:
 /// * [createdAt] 
+/// * [objectId] 
 /// * [points] 
 /// * [remarks] 
 /// * [rewardId] 
@@ -22,6 +23,9 @@ part 'models_user_reward.g.dart';
 abstract class ModelsUserReward implements Built<ModelsUserReward, ModelsUserRewardBuilder> {
   @BuiltValueField(wireName: r'createdAt')
   String? get createdAt;
+
+  @BuiltValueField(wireName: r'objectId')
+  String? get objectId;
 
   @BuiltValueField(wireName: r'points')
   String get points;
@@ -68,6 +72,13 @@ class _$ModelsUserRewardSerializer implements PrimitiveSerializer<ModelsUserRewa
       yield r'createdAt';
       yield serializers.serialize(
         object.createdAt,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.objectId != null) {
+      yield r'objectId';
+      yield serializers.serialize(
+        object.objectId,
         specifiedType: const FullType(String),
       );
     }
@@ -134,6 +145,13 @@ class _$ModelsUserRewardSerializer implements PrimitiveSerializer<ModelsUserRewa
             specifiedType: const FullType(String),
           ) as String;
           result.createdAt = valueDes;
+          break;
+        case r'objectId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.objectId = valueDes;
           break;
         case r'points':
           final valueDes = serializers.deserialize(

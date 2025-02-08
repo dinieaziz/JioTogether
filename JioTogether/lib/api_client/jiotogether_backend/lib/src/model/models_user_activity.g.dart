@@ -12,6 +12,8 @@ class _$ModelsUserActivity extends ModelsUserActivity {
   @override
   final String? createdAt;
   @override
+  final String? objectId;
+  @override
   final int rating;
   @override
   final int status;
@@ -27,6 +29,7 @@ class _$ModelsUserActivity extends ModelsUserActivity {
   _$ModelsUserActivity._(
       {required this.activityId,
       this.createdAt,
+      this.objectId,
       required this.rating,
       required this.status,
       this.updatedAt,
@@ -57,6 +60,7 @@ class _$ModelsUserActivity extends ModelsUserActivity {
     return other is ModelsUserActivity &&
         activityId == other.activityId &&
         createdAt == other.createdAt &&
+        objectId == other.objectId &&
         rating == other.rating &&
         status == other.status &&
         updatedAt == other.updatedAt &&
@@ -68,6 +72,7 @@ class _$ModelsUserActivity extends ModelsUserActivity {
     var _$hash = 0;
     _$hash = $jc(_$hash, activityId.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
+    _$hash = $jc(_$hash, objectId.hashCode);
     _$hash = $jc(_$hash, rating.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
     _$hash = $jc(_$hash, updatedAt.hashCode);
@@ -81,6 +86,7 @@ class _$ModelsUserActivity extends ModelsUserActivity {
     return (newBuiltValueToStringHelper(r'ModelsUserActivity')
           ..add('activityId', activityId)
           ..add('createdAt', createdAt)
+          ..add('objectId', objectId)
           ..add('rating', rating)
           ..add('status', status)
           ..add('updatedAt', updatedAt)
@@ -100,6 +106,10 @@ class ModelsUserActivityBuilder
   String? _createdAt;
   String? get createdAt => _$this._createdAt;
   set createdAt(String? createdAt) => _$this._createdAt = createdAt;
+
+  String? _objectId;
+  String? get objectId => _$this._objectId;
+  set objectId(String? objectId) => _$this._objectId = objectId;
 
   int? _rating;
   int? get rating => _$this._rating;
@@ -126,6 +136,7 @@ class ModelsUserActivityBuilder
     if ($v != null) {
       _activityId = $v.activityId;
       _createdAt = $v.createdAt;
+      _objectId = $v.objectId;
       _rating = $v.rating;
       _status = $v.status;
       _updatedAt = $v.updatedAt;
@@ -155,6 +166,7 @@ class ModelsUserActivityBuilder
           activityId: BuiltValueNullFieldError.checkNotNull(
               activityId, r'ModelsUserActivity', 'activityId'),
           createdAt: createdAt,
+          objectId: objectId,
           rating: BuiltValueNullFieldError.checkNotNull(
               rating, r'ModelsUserActivity', 'rating'),
           status: BuiltValueNullFieldError.checkNotNull(

@@ -74,6 +74,7 @@ Class | Method | HTTP request | Description
 [*ActivityControllerApi*](doc/ActivityControllerApi.md) | [**activityRemoveDelete**](doc/ActivityControllerApi.md#activityremovedelete) | **DELETE** /activity/remove | Delete an activity
 [*ActivityControllerApi*](doc/ActivityControllerApi.md) | [**activitySearchPost**](doc/ActivityControllerApi.md#activitysearchpost) | **POST** /activity/search | Search for 1 or more activity
 [*ActivityControllerApi*](doc/ActivityControllerApi.md) | [**activityUploadPost**](doc/ActivityControllerApi.md#activityuploadpost) | **POST** /activity/upload | Create an activity
+[*ActivityControllerApi*](doc/ActivityControllerApi.md) | [**getMedia**](doc/ActivityControllerApi.md#getmedia) | **GET** /activity//media/{mediaFile} | Get media file
 [*RewardControllerApi*](doc/RewardControllerApi.md) | [**rewardDelete**](doc/RewardControllerApi.md#rewarddelete) | **DELETE** /reward | Delete reward
 [*RewardControllerApi*](doc/RewardControllerApi.md) | [**rewardPost**](doc/RewardControllerApi.md#rewardpost) | **POST** /reward | Add reward
 [*RewardControllerApi*](doc/RewardControllerApi.md) | [**rewardPut**](doc/RewardControllerApi.md#rewardput) | **PUT** /reward | Update reward
@@ -82,6 +83,7 @@ Class | Method | HTTP request | Description
 [*UserActivityControllerApi*](doc/UserActivityControllerApi.md) | [**userActivityPut**](doc/UserActivityControllerApi.md#useractivityput) | **PUT** /user-activity | Update a user activity
 [*UserActivityControllerApi*](doc/UserActivityControllerApi.md) | [**userActivitySearchPost**](doc/UserActivityControllerApi.md#useractivitysearchpost) | **POST** /user-activity/search | Get a user activity/activities
 [*UserActivityControllerApi*](doc/UserActivityControllerApi.md) | [**userActivitySignUpPost**](doc/UserActivityControllerApi.md#useractivitysignuppost) | **POST** /user-activity/sign-up | Create a user activity
+[*UserControllerApi*](doc/UserControllerApi.md) | [**getQr**](doc/UserControllerApi.md#getqr) | **GET** /user/qr/{qrFile} | Get QR code
 [*UserControllerApi*](doc/UserControllerApi.md) | [**loginPost**](doc/UserControllerApi.md#loginpost) | **POST** /login | User login
 [*UserControllerApi*](doc/UserControllerApi.md) | [**userPost**](doc/UserControllerApi.md#userpost) | **POST** /user | Create a new user
 [*UserControllerApi*](doc/UserControllerApi.md) | [**userSearchGet**](doc/UserControllerApi.md#usersearchget) | **GET** /user/search | Find a user
@@ -109,16 +111,20 @@ Class | Method | HTTP request | Description
  - [ModelsReward](doc/ModelsReward.md)
  - [ModelsUpdateActivity](doc/ModelsUpdateActivity.md)
  - [ModelsUpdateUserActivity](doc/ModelsUpdateUserActivity.md)
+ - [ModelsUser](doc/ModelsUser.md)
  - [ModelsUserActivity](doc/ModelsUserActivity.md)
  - [ModelsUserReward](doc/ModelsUserReward.md)
+ - [RewardCreateRewardResponse](doc/RewardCreateRewardResponse.md)
  - [RewardRedeemRewardRequest](doc/RewardRedeemRewardRequest.md)
+ - [RewardRedeemRewardResponse](doc/RewardRedeemRewardResponse.md)
  - [RewardRewardQueryRequest](doc/RewardRewardQueryRequest.md)
  - [RewardRewardQueryResponse](doc/RewardRewardQueryResponse.md)
  - [RewardSingleUserRewardRequest](doc/RewardSingleUserRewardRequest.md)
  - [RewardUpdateRewardRequest](doc/RewardUpdateRewardRequest.md)
  - [RewardUpdateRewardResponse](doc/RewardUpdateRewardResponse.md)
  - [RewardUserRewardQueryRequest](doc/RewardUserRewardQueryRequest.md)
- - [UserCreateUserRequest](doc/UserCreateUserRequest.md)
+ - [RewardUserRewardQueryResponse](doc/RewardUserRewardQueryResponse.md)
+ - [UserCreateUserResponse](doc/UserCreateUserResponse.md)
  - [UserLoginRequest](doc/UserLoginRequest.md)
 
 

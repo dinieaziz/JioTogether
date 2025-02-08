@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **rewardDelete**
-> ModelsReward rewardDelete(objectid, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> rewardDelete(objectid, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Delete reward
 
@@ -35,8 +35,7 @@ final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unim
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
 
 try {
-    final response = api.rewardDelete(objectid, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
-    print(response);
+    api.rewardDelete(objectid, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
 } catch on DioException (e) {
     print('Exception when calling RewardControllerApi->rewardDelete: $e\n');
 }
@@ -55,7 +54,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ModelsReward**](ModelsReward.md)
+void (empty response body)
 
 ### Authorization
 
@@ -69,7 +68,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rewardPost**
-> ModelsReward rewardPost(reward, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> RewardCreateRewardResponse rewardPost(reward, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Add reward
 
@@ -108,7 +107,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ModelsReward**](ModelsReward.md)
+[**RewardCreateRewardResponse**](RewardCreateRewardResponse.md)
 
 ### Authorization
 

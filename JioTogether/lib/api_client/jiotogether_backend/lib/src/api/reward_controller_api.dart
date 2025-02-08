@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:jiotogether_backend/src/api_util.dart';
 import 'package:jiotogether_backend/src/model/httputil_http_error.dart';
 import 'package:jiotogether_backend/src/model/models_reward.dart';
+import 'package:jiotogether_backend/src/model/reward_create_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_request.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_response.dart';
 import 'package:jiotogether_backend/src/model/reward_update_reward_request.dart';
@@ -41,9 +42,9 @@ class RewardControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ModelsReward] as data
+  /// Returns a [Future]
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ModelsReward>> rewardDelete({ 
+  Future<Response<void>> rewardDelete({ 
     String? objectid,
     String? jtAccessToken,
     String? jtUserId,
@@ -88,35 +89,7 @@ class RewardControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ModelsReward? _responseData;
-
-    try {
-      final rawResponse = _response.data;
-      _responseData = rawResponse == null ? null : _serializers.deserialize(
-        rawResponse,
-        specifiedType: const FullType(ModelsReward),
-      ) as ModelsReward;
-
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<ModelsReward>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
+    return _response;
   }
 
   /// Add reward
@@ -136,9 +109,9 @@ class RewardControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ModelsReward] as data
+  /// Returns a [Future] containing a [Response] with a [RewardCreateRewardResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ModelsReward>> rewardPost({ 
+  Future<Response<RewardCreateRewardResponse>> rewardPost({ 
     required ModelsReward reward,
     String? jtAccessToken,
     String? jtUserId,
@@ -198,14 +171,14 @@ class RewardControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ModelsReward? _responseData;
+    RewardCreateRewardResponse? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(ModelsReward),
-      ) as ModelsReward;
+        specifiedType: const FullType(RewardCreateRewardResponse),
+      ) as RewardCreateRewardResponse;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -217,7 +190,7 @@ class RewardControllerApi {
       );
     }
 
-    return Response<ModelsReward>(
+    return Response<RewardCreateRewardResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

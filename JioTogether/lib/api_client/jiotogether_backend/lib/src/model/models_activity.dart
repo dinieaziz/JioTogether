@@ -25,6 +25,7 @@ part 'models_activity.g.dart';
 /// * [name] - Name of activity
 /// * [noParticipants] - Number of participants for the activity, must be zero or more
 /// * [noVolunteers] - Number of volunteers for the activity, must be zero or more
+/// * [objectId] 
 /// * [organiserId] - ID of organiser
 /// * [startDate] - Start date of activity in DD-MM-YYYY format
 /// * [startTime] - Start time of activity in 24-hour format
@@ -82,7 +83,10 @@ abstract class ModelsActivity implements Built<ModelsActivity, ModelsActivityBui
 
   /// Number of volunteers for the activity, must be zero or more
   @BuiltValueField(wireName: r'noVolunteers')
-  int? get noVolunteers;
+  int get noVolunteers;
+
+  @BuiltValueField(wireName: r'objectId')
+  String? get objectId;
 
   /// ID of organiser
   @BuiltValueField(wireName: r'organiserId')
@@ -191,11 +195,16 @@ class _$ModelsActivitySerializer implements PrimitiveSerializer<ModelsActivity> 
       object.noParticipants,
       specifiedType: const FullType(int),
     );
-    if (object.noVolunteers != null) {
-      yield r'noVolunteers';
+    yield r'noVolunteers';
+    yield serializers.serialize(
+      object.noVolunteers,
+      specifiedType: const FullType(int),
+    );
+    if (object.objectId != null) {
+      yield r'objectId';
       yield serializers.serialize(
-        object.noVolunteers,
-        specifiedType: const FullType(int),
+        object.objectId,
+        specifiedType: const FullType(String),
       );
     }
     yield r'organiserId';
@@ -340,6 +349,13 @@ class _$ModelsActivitySerializer implements PrimitiveSerializer<ModelsActivity> 
             specifiedType: const FullType(int),
           ) as int;
           result.noVolunteers = valueDes;
+          break;
+        case r'objectId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.objectId = valueDes;
           break;
         case r'organiserId':
           final valueDes = serializers.deserialize(

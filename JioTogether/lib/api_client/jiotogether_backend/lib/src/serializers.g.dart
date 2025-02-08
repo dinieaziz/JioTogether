@@ -23,16 +23,20 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(ModelsReward.serializer)
       ..add(ModelsUpdateActivity.serializer)
       ..add(ModelsUpdateUserActivity.serializer)
+      ..add(ModelsUser.serializer)
       ..add(ModelsUserActivity.serializer)
       ..add(ModelsUserReward.serializer)
+      ..add(RewardCreateRewardResponse.serializer)
       ..add(RewardRedeemRewardRequest.serializer)
+      ..add(RewardRedeemRewardResponse.serializer)
       ..add(RewardRewardQueryRequest.serializer)
       ..add(RewardRewardQueryResponse.serializer)
       ..add(RewardSingleUserRewardRequest.serializer)
       ..add(RewardUpdateRewardRequest.serializer)
       ..add(RewardUpdateRewardResponse.serializer)
       ..add(RewardUserRewardQueryRequest.serializer)
-      ..add(UserCreateUserRequest.serializer)
+      ..add(RewardUserRewardQueryResponse.serializer)
+      ..add(UserCreateUserResponse.serializer)
       ..add(UserLoginRequest.serializer)
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(CommonBlock)]),
@@ -55,6 +59,9 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(ModelsUserActivity)]),
           () => new ListBuilder<ModelsUserActivity>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(ModelsUserReward)]),
+          () => new ListBuilder<ModelsUserReward>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(String)]),
           () => new ListBuilder<String>())

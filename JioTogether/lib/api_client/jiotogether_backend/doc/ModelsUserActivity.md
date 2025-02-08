@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **activityId** | **String** |  | 
 **createdAt** | **String** |  | [optional] 
+**objectId** | **String** |  | [optional] 
 **rating** | **int** |  | 
 **status** | **int** |  | 
 **updatedAt** | **String** |  | [optional] 

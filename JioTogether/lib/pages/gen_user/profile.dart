@@ -10,12 +10,12 @@ import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
-import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/grpc/activity/activity.pb.dart';
-import 'package:jio_together/services/grpc/reward/index.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
-import 'package:jio_together/services/reward_service.dart';
-import 'package:jio_together/services/user_service.dart';
+import 'package:jio_together/services-old/activity_service.dart';
+import 'package:jio_together/services-old/grpc/activity/activity.pb.dart';
+import 'package:jio_together/services-old/grpc/reward/index.dart';
+import 'package:jio_together/services-old/grpc/user/user.pb.dart';
+import 'package:jio_together/services-old/reward_service.dart';
+import 'package:jio_together/services-old/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
 class UserRewardCard extends StatelessWidget {

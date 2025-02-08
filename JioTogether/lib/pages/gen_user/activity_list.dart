@@ -1,6 +1,15 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:built_collection/src/list.dart';
+import 'package:built_value/json_object.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
@@ -8,77 +17,69 @@ import 'package:jio_together/pages/gen_user/contact.dart';
 import 'package:jio_together/pages/gen_user/points.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/grpc/activity/activity.pb.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
-import 'package:intl/intl.dart';
-import 'dart:convert';
-import 'package:geolocator/geolocator.dart';
-import 'package:http/http.dart' as http;
 
 const String googleAPIKey = 'AIzaSyBxE260z-WQwEpaF0DyA8H-CQtAMES0_j4';
 
-class Activity {
-  final String id;
-  final String name;
-  final String description;
-  final int noParticipant;
-  final int noVolunteers;
-  final String startDate;
-  final String endDate;
-  final String startTime;
-  final String endTime;
-  final String locationName;
-  final String locationLine1;
-  final String locationLine2;
-  final String locationPostal;
-  final List<String> media;
-  final List<String> tags;
-  final String organiserid;
+// class Activity {
+//   final String id;
+//   final String name;
+//   final String description;
+//   final int noParticipant;
+//   final int noVolunteers;
+//   final String startDate;
+//   final String endDate;
+//   final String startTime;
+//   final String endTime;
+//   final String locationName;
+//   final String locationLine1;
+//   final String locationLine2;
+//   final String locationPostal;
+//   final List<String> media;
+//   final List<String> tags;
+//   final String organiserid;
 
-  Activity({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.noParticipant,
-    required this.noVolunteers,
-    required this.startDate,
-    required this.endDate,
-    required this.startTime,
-    required this.endTime,
-    required this.locationName,
-    required this.locationLine1,
-    required this.locationLine2,
-    required this.locationPostal,
-    required this.media,
-    required this.tags,
-    required this.organiserid,
-  });
+//   Activity({
+//     required this.id,
+//     required this.name,
+//     required this.description,
+//     required this.noParticipant,
+//     required this.noVolunteers,
+//     required this.startDate,
+//     required this.endDate,
+//     required this.startTime,
+//     required this.endTime,
+//     required this.locationName,
+//     required this.locationLine1,
+//     required this.locationLine2,
+//     required this.locationPostal,
+//     required this.media,
+//     required this.tags,
+//     required this.organiserid,
+//   });
 
-  // Create a factory constructor to convert MongoDB data to Activity
-  factory Activity.fromMap(Map<String, dynamic> data) {
-    return Activity(
-        id: data['_id']['\$oid'],
-        name: data['name'],
-        description: data['description'],
-        noParticipant: data['noParticipant'],
-        noVolunteers: data['noVolunteers'],
-        startDate: data['startDate'],
-        endDate: data['endDate'],
-        startTime: data['startTime'],
-        endTime: data['endTime'],
-        locationName: data['locationName'],
-        locationLine1: data['locationLine1'],
-        locationLine2: data['locationLine2'],
-        locationPostal: data['locationPostal'],
-        media: data['media'] != null ? List<String>.from(data['media']) : [],
-        tags: data['tags'] != null ? List<String>.from(data['tags']) : [],
-        organiserid: data['organiserId']);
-  }
-}
+//   // Create a factory constructor to convert MongoDB data to Activity
+//   factory Activity.fromMap(Map<String, dynamic> data) {
+//     return Activity(
+//         id: data['_id']['\$oid'],
+//         name: data['name'],
+//         description: data['description'],
+//         noParticipant: data['noParticipant'],
+//         noVolunteers: data['noVolunteers'],
+//         startDate: data['startDate'],
+//         endDate: data['endDate'],
+//         startTime: data['startTime'],
+//         endTime: data['endTime'],
+//         locationName: data['locationName'],
+//         locationLine1: data['locationLine1'],
+//         locationLine2: data['locationLine2'],
+//         locationPostal: data['locationPostal'],
+//         media: data['media'] != null ? List<String>.from(data['media']) : [],
+//         tags: data['tags'] != null ? List<String>.from(data['tags']) : [],
+//         organiserid: data['organiserId']);
+//   }
+// }
 
 class LatLng {
   final double lat;
@@ -113,54 +114,14 @@ Future<LatLng> getCoordinatesFromPostalCode(
 }
 
 class ActivityCard extends StatelessWidget {
-  final String id;
-  final String name;
-  final String location;
-  final String postalCode;
-  final int noParticipant;
-  final int noVolunteers;
-  final String startDate;
-  final String endDate;
-  final String startTime;
-  final String endTime;
-  final List<int> media;
-  final List<String> tags;
-  final String organiserId;
-  final String description;
-  final void Function(
-      String id,
-      String name,
-      String location,
-      String postalCode,
-      int noParticipant,
-      int noVolunteers,
-      String startDate,
-      String endDate,
-      String startTime,
-      String endTime,
-      List<int> media,
-      List<String> tags,
-      String organiserId,
-      String description) onClick;
+  final ModelsActivity activity;
+  final void Function(ModelsActivity activity) onClick;
   final double? distance;
 
   const ActivityCard({
     super.key,
-    required this.id,
-    required this.name,
-    required this.location,
-    required this.postalCode,
-    required this.noParticipant,
-    required this.noVolunteers,
-    required this.startDate,
-    required this.endDate,
-    required this.startTime,
-    required this.endTime,
-    this.media = const [],
-    this.tags = const [],
+    required this.activity,
     required this.onClick,
-    required this.organiserId,
-    required this.description,
     this.distance,
   });
 
@@ -188,7 +149,7 @@ class ActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Uint8List? imageBytes;
-    imageBytes = Uint8List.fromList(media);
+    imageBytes = Uint8List.fromList(activity.media as List<int>);
 
     String languageCode = Localizations.localeOf(context).languageCode;
     languageCode == "ms"
@@ -201,22 +162,7 @@ class ActivityCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 20),
       color: const Color(0xFFFFFEFD),
       child: InkWell(
-        onTap: () => onClick(
-          id,
-          name,
-          location,
-          postalCode,
-          noParticipant,
-          noVolunteers,
-          startDate,
-          endDate,
-          startTime,
-          endTime,
-          media,
-          tags,
-          organiserId,
-          description,
-        ),
+        onTap: () => onClick(activity),
         splashColor: const Color(0xFFAEAEAE),
         child: Container(
           width: double.infinity,
@@ -238,7 +184,7 @@ class ActivityCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      jsonDecode(name)[languageCode],
+                      jsonDecode(activity.name)[languageCode],
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: const Color(0xFFFF3F25),
                             fontWeight: FontWeight.w500,
@@ -246,7 +192,7 @@ class ActivityCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      location,
+                      "${activity.locationLine1}, ${activity.locationLine2}",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -257,7 +203,7 @@ class ActivityCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${formatDate(startDate)}\n${formatTime(startTime)} - ${formatTime(endTime)}',
+                      '${formatDate(activity.startDate)}\n${formatTime(activity.startTime)} - ${formatTime(activity.endTime)}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: const Color(0xFF0C1619),
                             fontWeight: FontWeight.w500,
@@ -412,17 +358,17 @@ class _ActivityListPageState extends State<ActivityListPage> {
         desiredAccuracy: LocationAccuracy.high);
   }
 
-  Future<ProtoUser?> _fetchUserData(userId) async {
+  Future<ModelsUser?> _fetchUserData(userId) async {
     // Get user data
     try {
-      ClientChannel channel = await createUserChannel();
+      final userService = UserService();
+      final user = await userService.findOne(userId: userId);
 
-      ProtoUser user = await UserService(channel).findOneUser(id: userId);
       setState(() {
-        _name = user.firstname;
+        _name = user.firstName;
       });
 
-      print('User data fetched: ${user.firstname}');
+      print('User data fetched: ${user.firstName}');
 
       return user;
     } catch (e) {
@@ -432,7 +378,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
     return null;
   }
 
-  Future<Activities?> _fetchActivities() async {
+  Future<List<ModelsActivity>?> _fetchActivities() async {
     if (mounted) {
       setState(() {
         _isActivityLoading = true;
@@ -442,31 +388,26 @@ class _ActivityListPageState extends State<ActivityListPage> {
 
     try {
       userId = await getUserId();
-      ClientChannel channel = await createActivityChannel();
-      ActivityService activityService = ActivityService(channel);
+      ActivityService activityService = ActivityService();
+      UserService userService = UserService();
 
-      ClientChannel userChannel = await createUserChannel();
-      UserService userService = UserService(userChannel);
+      // Fetch all activities
+      // No filter params for now
+      final filterParam = [] as ListBuilder<CommonBlock>?;
 
-      Activities allActivities = await activityService.findAllActivities();
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam);
 
-      final activitiesList = allActivities.activities;
+      final allActivities = await activityService.searchUserActivity(query);
+
+      final activitiesList = allActivities.data as List<ModelsActivity>;
       print('Activities fetched: ${activitiesList.length}');
 
       Position currentPosition = await _getCurrentLocation();
       // Iterating through the activities in the list
       for (var activityData in activitiesList) {
-        if (activityData.startdate.isEmpty) {
-          // If activity has no start date, skip it
-          // This case only occurs when the activity is from v2 because we are sharing the same mongoDB
-          // For now, we use this to filter out the activities from v2
-          // And v1 and v2 schemas are different
-          // To deprecate and remove this check in the future
-          continue;
-        }
-
         // If activity has passed, skip it
-        if (DateFormat('dd-MM-yyyy').parse(activityData.enddate).isBefore(
+        if (DateFormat('dd-MM-yyyy').parse(activityData.endDate).isBefore(
               DateTime.now().add(
                 const Duration(days: -3),
               ),
@@ -474,48 +415,67 @@ class _ActivityListPageState extends State<ActivityListPage> {
           continue;
         }
 
-        final userActivity = await activityService.findAllUserActivities(
-            activityid: activityData.id, userid: userId);
+        final filterParam = [
+          CommonBlock((b) => b
+            ..key = "userId"
+            ..operation = "eq"
+            ..value = JsonObject(userId)),
+          CommonBlock((b) => b
+            ..key = "activityId"
+            ..operation = "eq"
+            ..value = JsonObject(activityData.objectId))
+        ];
+
+        final query = ActivityQueryUserActivityRequest(
+            (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+        final userActivityRecord =
+            await activityService.searchUserActivity(query);
+
+        final userActivityList =
+            userActivityRecord.data as List<ModelsUserActivity>;
+        
 
         String displayStatus = "";
         Color pillColor = Colors.grey;
 
-        if (userActivity.useractivities.isNotEmpty) {
-          displayStatus = userActivity.useractivities.first.status == 1
+        if (userActivityList.isNotEmpty) {
+          displayStatus = userActivityList.first.status == 1
               ? translate("home.activitystatus.rsvp")
-              : userActivity.useractivities.first.status == 2
+              : userActivityList.first.status == 2
                   ? translate("home.activitystatus.volunteer")
                   : translate("home.activitystatus.registered");
 
-          pillColor = userActivity.useractivities.first.status == 1
+          pillColor = userActivityList.first.status == 1
               ? const Color(0xFFBCF2BA)
-              : userActivity.useractivities.first.status == 2
+              : userActivityList.first.status == 2
                   ? const Color(0xFFD9D9D9)
                   : const Color(0xFFFFA6A6);
         }
 
-        Activity activity = Activity(
-          id: activityData.id,
-          name: activityData.name,
-          description: activityData.description,
-          noParticipant: activityData.noparticipants,
-          noVolunteers: activityData.novolunteers,
-          startDate: activityData.startdate,
-          endDate: activityData.enddate,
-          startTime: activityData.starttime,
-          endTime: activityData.endtime,
-          locationName: activityData.locationname,
-          locationLine1: activityData.locationline1,
-          locationLine2: activityData.locationline2,
-          locationPostal: activityData.locationpostal,
-          media: activityData.media.isEmpty ? [] : activityData.media,
-          tags: activityData.tags,
-          organiserid: activityData.organiserid,
-        );
+        // Activity activity = Activity(
+        //   id: activityData.id,
+        //   name: activityData.name,
+        //   description: activityData.description,
+        //   noParticipant: activityData.noparticipants,
+        //   noVolunteers: activityData.novolunteers,
+        //   startDate: activityData.startdate,
+        //   endDate: activityData.enddate,
+        //   startTime: activityData.starttime,
+        //   endTime: activityData.endtime,
+        //   locationName: activityData.locationname,
+        //   locationLine1: activityData.locationline1,
+        //   locationLine2: activityData.locationline2,
+        //   locationPostal: activityData.locationpostal,
+        //   media: activityData.media.isEmpty ? [] : activityData.media,
+        //   tags: activityData.tags,
+        //   organiserid: activityData.organiserid,
+        // );
 
         // Get the coordinates of the activity based on postal code
         LatLng activityCoordinates =
-            await getCoordinatesFromPostalCode(activity.locationPostal, true);
+            await getCoordinatesFromPostalCode(
+            activityData.locationPostal, true);
 
         // Calculate the distance between the user and the activity location
         double distanceInMeters = Geolocator.distanceBetween(
@@ -529,31 +489,30 @@ class _ActivityListPageState extends State<ActivityListPage> {
         List<int> imageBytes = [];
         List<List<int>> images = [[]];
 
-        if (activityData.media.isEmpty) {
+        final media = activityData.media as List<String>;
+        if (media.isEmpty) {
           imageBytes = await rootBundle
               .load('assets/activity_image.png')
               .then((ByteData data) => data.buffer.asUint8List());
 
           images = [imageBytes];
         } else {
-          final imagePaths = activityData.media;
+          // // Fetch the image from the MongoDB GridFS
+          // final singleResponse = await userService
+          //     .getQRCode(QRFileRequest(qrfile: imagePaths.first));
 
-          // Fetch the image from the MongoDB GridFS
-          final singleResponse = await userService
-              .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+          // imageBytes = singleResponse.file;
 
-          imageBytes = singleResponse.file;
+          // images = await Future.wait(
+          //   imagePaths.map(
+          //     (imagePath) async {
+          //       final response = await userService
+          //           .getQRCode(QRFileRequest(qrfile: imagePath));
 
-          images = await Future.wait(
-            imagePaths.map(
-              (imagePath) async {
-                final response = await userService
-                    .getQRCode(QRFileRequest(qrfile: imagePath));
-
-                return response.file;
-              },
-            ),
-          );
+          //       return response.file;
+          //     },
+          //   ),
+          // );
         }
 
         // Create ActivityCard widgets using the fetched data
@@ -561,56 +520,59 @@ class _ActivityListPageState extends State<ActivityListPage> {
           Stack(
             children: [
               ActivityCard(
-                id: activity.id,
-                name: activity.name,
-                location:
-                    "${activity.locationLine1}, ${activity.locationLine2}",
-                postalCode: activity.locationPostal,
-                noParticipant: activity.noParticipant,
-                noVolunteers: activity.noVolunteers,
-                startDate: activity.startDate,
-                endDate: activity.endDate,
-                startTime: activity.startTime,
-                endTime: activity.endTime,
-                media: imageBytes,
-                tags: activity.tags,
+                activity: activityData,
                 distance: distanceInKm,
-                organiserId: activity.organiserid,
-                description: activity.description,
+                // id: activity.id,
+                // name: activity.name,
+                // location:
+                //     "${activity.locationLine1}, ${activity.locationLine2}",
+                // postalCode: activity.locationPostal,
+                // noParticipant: activity.noParticipant,
+                // noVolunteers: activity.noVolunteers,
+                // startDate: activity.startDate,
+                // endDate: activity.endDate,
+                // startTime: activity.startTime,
+                // endTime: activity.endTime,
+                // media: imageBytes,
+                // tags: activity.tags,
+                // organiserId: activity.organiserid,
+                // description: activity.description,
                 onClick: (
-                  id,
-                  name,
-                  location,
-                  postalCode,
-                  noParticipant,
-                  noVolunteers,
-                  startDate,
-                  endDate,
-                  startTime,
-                  endTime,
-                  media,
-                  tags,
-                  organiserid,
-                  description,
+                  activity,
+                  // id,
+                  // name,
+                  // location,
+                  // postalCode,
+                  // noParticipant,
+                  // noVolunteers,
+                  // startDate,
+                  // endDate,
+                  // startTime,
+                  // endTime,
+                  // media,
+                  // tags,
+                  // organiserid,
+                  // description,
                 ) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => ActivityDetailsPage(
-                        id: id,
-                        name: name,
-                        location: location,
-                        postalCode: postalCode,
-                        noParticipant: noParticipant,
-                        noVolunteers: noVolunteers,
-                        startDate: startDate,
-                        endDate: endDate,
-                        startTime: startTime,
-                        endTime: endTime,
-                        media: images,
-                        tags: tags,
-                        organiserId: organiserid,
-                        description: description,
+                        activity: activity,
+                        // id: id,
+                        // name: name,
+                        // location: location,
+                        // postalCode: postalCode,
+                        // noParticipant: noParticipant,
+                        // noVolunteers: noVolunteers,
+                        // startDate: startDate,
+                        // endDate: endDate,
+                        // startTime: startTime,
+                        // endTime: endTime,
+                        // media: images,
+                        // tags: tags,
+                        // organiserId: organiserid,
+                        // description: description,
                       ),
                     ),
                   );
@@ -751,7 +713,7 @@ class _ActivityListPageState extends State<ActivityListPage> {
     }
 
     // User is logged in, retrieve the user's data
-    ProtoUser? currUser = await _fetchUserData(userId);
+    ModelsUser? currUser = await _fetchUserData(userId);
     if (currUser == null) {
       // Navigate to the LoginPage and clear the navigation stack
       Navigator.pushAndRemoveUntil(

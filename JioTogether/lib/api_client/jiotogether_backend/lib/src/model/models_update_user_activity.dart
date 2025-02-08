@@ -12,6 +12,7 @@ part 'models_update_user_activity.g.dart';
 ///
 /// Properties:
 /// * [activityId] 
+/// * [objectId] 
 /// * [rating] 
 /// * [status] 
 /// * [updatedAt] 
@@ -20,6 +21,9 @@ part 'models_update_user_activity.g.dart';
 abstract class ModelsUpdateUserActivity implements Built<ModelsUpdateUserActivity, ModelsUpdateUserActivityBuilder> {
   @BuiltValueField(wireName: r'activityId')
   String? get activityId;
+
+  @BuiltValueField(wireName: r'objectId')
+  String? get objectId;
 
   @BuiltValueField(wireName: r'rating')
   int? get rating;
@@ -60,6 +64,13 @@ class _$ModelsUpdateUserActivitySerializer implements PrimitiveSerializer<Models
       yield r'activityId';
       yield serializers.serialize(
         object.activityId,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.objectId != null) {
+      yield r'objectId';
+      yield serializers.serialize(
+        object.objectId,
         specifiedType: const FullType(String),
       );
     }
@@ -120,6 +131,13 @@ class _$ModelsUpdateUserActivitySerializer implements PrimitiveSerializer<Models
             specifiedType: const FullType(String),
           ) as String;
           result.activityId = valueDes;
+          break;
+        case r'objectId':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.objectId = valueDes;
           break;
         case r'rating':
           final valueDes = serializers.deserialize(

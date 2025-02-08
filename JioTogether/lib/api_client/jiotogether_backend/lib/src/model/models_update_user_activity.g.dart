@@ -10,6 +10,8 @@ class _$ModelsUpdateUserActivity extends ModelsUpdateUserActivity {
   @override
   final String? activityId;
   @override
+  final String? objectId;
+  @override
   final int? rating;
   @override
   final int? status;
@@ -23,7 +25,12 @@ class _$ModelsUpdateUserActivity extends ModelsUpdateUserActivity {
       (new ModelsUpdateUserActivityBuilder()..update(updates))._build();
 
   _$ModelsUpdateUserActivity._(
-      {this.activityId, this.rating, this.status, this.updatedAt, this.userId})
+      {this.activityId,
+      this.objectId,
+      this.rating,
+      this.status,
+      this.updatedAt,
+      this.userId})
       : super._();
 
   @override
@@ -40,6 +47,7 @@ class _$ModelsUpdateUserActivity extends ModelsUpdateUserActivity {
     if (identical(other, this)) return true;
     return other is ModelsUpdateUserActivity &&
         activityId == other.activityId &&
+        objectId == other.objectId &&
         rating == other.rating &&
         status == other.status &&
         updatedAt == other.updatedAt &&
@@ -50,6 +58,7 @@ class _$ModelsUpdateUserActivity extends ModelsUpdateUserActivity {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, activityId.hashCode);
+    _$hash = $jc(_$hash, objectId.hashCode);
     _$hash = $jc(_$hash, rating.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
     _$hash = $jc(_$hash, updatedAt.hashCode);
@@ -62,6 +71,7 @@ class _$ModelsUpdateUserActivity extends ModelsUpdateUserActivity {
   String toString() {
     return (newBuiltValueToStringHelper(r'ModelsUpdateUserActivity')
           ..add('activityId', activityId)
+          ..add('objectId', objectId)
           ..add('rating', rating)
           ..add('status', status)
           ..add('updatedAt', updatedAt)
@@ -78,6 +88,10 @@ class ModelsUpdateUserActivityBuilder
   String? _activityId;
   String? get activityId => _$this._activityId;
   set activityId(String? activityId) => _$this._activityId = activityId;
+
+  String? _objectId;
+  String? get objectId => _$this._objectId;
+  set objectId(String? objectId) => _$this._objectId = objectId;
 
   int? _rating;
   int? get rating => _$this._rating;
@@ -103,6 +117,7 @@ class ModelsUpdateUserActivityBuilder
     final $v = _$v;
     if ($v != null) {
       _activityId = $v.activityId;
+      _objectId = $v.objectId;
       _rating = $v.rating;
       _status = $v.status;
       _updatedAt = $v.updatedAt;
@@ -130,6 +145,7 @@ class ModelsUpdateUserActivityBuilder
     final _$result = _$v ??
         new _$ModelsUpdateUserActivity._(
           activityId: activityId,
+          objectId: objectId,
           rating: rating,
           status: status,
           updatedAt: updatedAt,

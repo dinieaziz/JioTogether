@@ -3,12 +3,12 @@ import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/organisation/rewards/redeem_reward.dart';
-import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/grpc/activity/activity.pbgrpc.dart';
-import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
-import 'package:jio_together/services/reward_service.dart';
-import 'package:jio_together/services/user_service.dart';
+import 'package:jio_together/services-old/activity_service.dart';
+import 'package:jio_together/services-old/grpc/activity/activity.pbgrpc.dart';
+import 'package:jio_together/services-old/grpc/reward/user_reward.pb.dart';
+import 'package:jio_together/services-old/grpc/user/user.pb.dart';
+import 'package:jio_together/services-old/reward_service.dart';
+import 'package:jio_together/services-old/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 

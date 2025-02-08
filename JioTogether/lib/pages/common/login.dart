@@ -1,16 +1,15 @@
+import 'dart:async';
+
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/text_input.dart';
+import 'package:jio_together/pages/common/register.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/organisation/dashboard.dart';
-import 'package:jio_together/pages/common/register.dart';
-import 'package:flutter/material.dart';
-import 'package:jio_together/services/auth_service.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'dart:async';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -39,11 +38,11 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<int> _getRole(userId) async {
-    ClientChannel channel = await createUserChannel();
-    final userService = UserService(channel);
-    try {
-      ProtoUser user = await userService.findOneUser(id: userId);
+    final userService = UserService();
+    
 
+    try {
+      final user = await userService.findOne(userId: userId);
       return user.role;
     } catch (e) {
       print('Fetching user failed: $e');
@@ -83,80 +82,80 @@ class _LoginPageState extends State<LoginPage> {
       _enabledButtons = false;
     });
 
-    createAuthChannel().then((channel) async {
-      final authService = AuthService(channel);
+    final userService = UserService();
+    try {
+      final authToken = await userService.login(UserLoginRequest(
+        (b) => b
+          ..username = _usernameController.text
+          ..password = _passwordController.text,
+      ));
 
-      try {
-        final authToken = await authService.login(
-            _usernameController.text, _passwordController.text);
+      // Store the user ID in the app shared preferences
 
-        // Store the user ID in the app shared preferences
-
-        // Decode the token
-        final jwt = JWT.verify(authToken.token, SecretKey('abangbongba'));
+      // Decode the token
+      // NOTE: relook into this
+      final jwt = JWT.verify(authToken!, SecretKey('abangbongba'));
 
         // Access the userId from the token's payload
-        final userId = jwt.payload['userId'];
+      final userId = jwt.payload['userId'];
 
-        await setUserId(userId);
+      await setUserId(userId);
 
-        // Get the user's role
-        int role = await _getRole(userId);
+      // Get the user's role
+      int role = await _getRole(userId);
 
-        if (mounted) {
-          if (role == 2) {
-            // Only english
-            changeLocale(context, 'en_SG');
-          }
-
-          // Navigate to the home page based on user's role
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-                builder: (context) => role == 1
-                    ? const ActivityListPage()
-                    : const DashboardPage()),
-            (Route<dynamic> route) => false,
-          );
-        }
-      } catch (e) {
-        // Show general dialog for login failure
-
-        if (mounted) {
-          await showDialog<void>(
-            context: context,
-            builder: (context) => AlertDialog(
-              backgroundColor: Theme.of(context).colorScheme.secondary,
-              title: Text('Login Failed 😔',
-                  style: Theme.of(context).textTheme.bodyLarge),
-              content: Text(
-                "Unable to login. Please try again.",
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
-              ),
-              actions: [
-                TextButton(
-                  child: const Text("OK"),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
-                ),
-              ],
-            ),
-          );
+      if (mounted) {
+        if (role == 2) {
+          // Only english
+          changeLocale(context, 'en_SG');
         }
 
-        print('Login failed: $e');
-        // Show error message
-      } finally {
-        // Enable buttons after processing
-        setState(() {
-          _enabledButtons = true;
-        });
+        // Navigate to the home page based on user's role
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  role == 1 ? const ActivityListPage() : const DashboardPage()),
+          (Route<dynamic> route) => false,
+        );
       }
-    });
+    } catch (e) {
+      // Show general dialog for login failure
+
+      if (mounted) {
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            backgroundColor: Theme.of(context).colorScheme.secondary,
+            title: Text('Login Failed 😔',
+                style: Theme.of(context).textTheme.bodyLarge),
+            content: Text(
+              "Unable to login. Please try again.",
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
+            ),
+            actions: [
+              TextButton(
+                child: const Text("OK"),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
+          ),
+        );
+      }
+
+      print('Login failed: $e');
+      // Show error message
+    } finally {
+      // Enable buttons after processing
+      setState(() {
+        _enabledButtons = true;
+      });
+    }
   }
 
   @override

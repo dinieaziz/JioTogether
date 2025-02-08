@@ -1,60 +1,62 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:built_collection/src/list.dart';
+import 'package:built_value/json_object.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating/flutter_rating.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'dart:convert';
-import 'dart:typed_data';
-import 'package:grpc/grpc.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
+import 'package:jio_together/components/top_nav.dart';
+import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/contact.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
-import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
+import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/components/top_nav.dart';
-import 'package:jio_together/pages/common/login.dart';
-
 import 'package:jio_together/utils/helper.dart';
-import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/grpc/activity/activity.pb.dart';
-import 'dart:async';
-import 'package:intl/intl.dart';
-import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:geolocator/geolocator.dart';
 
 class ActivityDetailsPage extends StatefulWidget {
-  final String id;
-  final String name;
-  final String location;
-  final String postalCode;
-  final int noParticipant;
-  final int noVolunteers;
-  final String startDate;
-  final String endDate;
-  final String startTime;
-  final String endTime;
-  final List<List<int>> media;
-  final List<String> tags;
-  final String organiserId;
-  final String description;
+  final ModelsActivity activity;
+  // final String id;
+  // final String name;
+  // final String location;
+  // final String postalCode;
+  // final int noParticipant;
+  // final int noVolunteers;
+  // final String startDate;
+  // final String endDate;
+  // final String startTime;
+  // final String endTime;
+  // final List<List<int>> media;
+  // final List<String> tags;
+  // final String organiserId;
+  // final String description;
 
   const ActivityDetailsPage(
       {super.key,
-      required this.id,
-      required this.name,
-      required this.location,
-      required this.postalCode,
-      required this.noParticipant,
-      required this.noVolunteers,
-      required this.startDate,
-      required this.endDate,
-      required this.startTime,
-      required this.endTime,
-      required this.media,
-      required this.tags,
-      required this.organiserId,
-      required this.description});
+    required this.activity,
+    // required this.id,
+    // required this.name,
+    // required this.location,
+    // required this.postalCode,
+    // required this.noParticipant,
+    // required this.noVolunteers,
+    // required this.startDate,
+    // required this.endDate,
+    // required this.startTime,
+    // required this.endTime,
+    // required this.media,
+    // required this.tags,
+    // required this.organiserId,
+    // required this.description
+  });
 
   @override
   State<ActivityDetailsPage> createState() {
@@ -95,8 +97,10 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     try {
       DateTime now = DateTime.now();
 
-      DateTime startDate = DateFormat('dd-MM-yyyy').parse(widget.startDate);
-      DateTime endDate = DateFormat('dd-MM-yyyy').parse(widget.endDate);
+      DateTime startDate =
+          DateFormat('dd-MM-yyyy').parse(widget.activity.startDate);
+      DateTime endDate =
+          DateFormat('dd-MM-yyyy').parse(widget.activity.endDate);
       DateTime nowDate = DateTime(now.year, now.month, now.day);
 
       setState(() {
@@ -109,12 +113,22 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       });
 
       // Check if activity is full booked
-      ClientChannel activtiyChannel = await createActivityChannel();
-      final activityService = ActivityService(activtiyChannel);
-      final response =
-          await activityService.findAllUserActivities(activityid: widget.id);
+      
+      final activityService = ActivityService();
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "activityId"
+          ..operation = "eq"
+          ..value = JsonObject(widget.activity.objectId))
+      ];
 
-      final userActivities = response.useractivities;
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+      
+      final response =
+          await activityService.searchUserActivity(query);
+
+      final userActivities = response.data!.toList();
 
       int rsvpParticipants =
           userActivities.where((activity) => activity.status == 1).length;
@@ -123,8 +137,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
 
       setState(() {
         // No implementations for now
-        fullyRSVPed = rsvpParticipants >= widget.noParticipant;
-        fullyVolunteered = rsvpVolunteers >= widget.noVolunteers;
+        fullyRSVPed = rsvpParticipants >= widget.activity.noParticipants;
+        fullyVolunteered = rsvpVolunteers >= widget.activity.noVolunteers;
       });
 
       _checkUserActivityStatus();
@@ -147,43 +161,57 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   }
 
   Future<void> _leaveRating() async {
-    final activityChannel = await createActivityChannel();
-    final activityService = ActivityService(activityChannel);
+    final activityService = ActivityService();
 
     try {
-      final userActivityRecord = await activityService.findAllUserActivities(
-        userid: await getUserId(),
-        activityid: widget.id,
-      );
+      final userId = await getUserId();
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(userId)),
+        CommonBlock((b) => b
+          ..key = "activityId"
+          ..operation = "eq"
+          ..value = JsonObject(widget.activity.objectId))
+      ];
 
-      await activityService.updateUserActivity(
-        UpdateOneUserActivity(
-          id: userActivityRecord.useractivities.first.id,
-          rating: _rating.toInt(),
-        ),
-      );
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final userActivityRecord =
+          await activityService.searchUserActivity(query);
+
+      final updatedObject = userActivityRecord.data!.first
+          .rebuild((b) => b..rating = _rating.toInt());
+
+      final updateReq = ActivityUpdateUserActivityRequest((b) => b
+        ..objectId = userActivityRecord.data!.first.objectId
+        ..userActivity = updatedObject as ModelsUpdateUserActivityBuilder?);
+
+      await activityService.updateUserActivity(updateReq);
     } catch (e) {
       print('Error updating user activity: $e');
     }
 
     // Also update the rewards
-    final rewardChannel = await createRewardChannel();
-    final rewardService = RewardService(rewardChannel);
+    final rewardService = RewardService();
 
     final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
     final remarks =
-        '{"action":"Review","date":"$currDate","activity":"${widget.name}"}';
+        '{"action":"Review","date":"$currDate","activity":"${widget.activity.name}"}';
 
     // Create a new user reward based on the user activity's inital status
 
-    final request = RedeemRequest(
-      userid: await getUserId(),
-      rewardid: "",
-      points: "+5",
-      status: "CLAIMED",
-      remarks: remarks,
+    final userId = await getUserId();
+    final request = RewardRedeemRewardRequest((b) => b
+      ..userId = userId
+      ..rewardId = ""
+      ..points = "+5"
+      ..status = "CLAIMED"
+      ..remarks = remarks
     );
-    await rewardService.redeemReward(request);
+    await rewardService.redeemUserReward(request);
 
     setState(() {
       givingRating = false;
@@ -197,21 +225,32 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
       if (userId == null) return;
 
       // Fetch all user activities for the current activity
-      ClientChannel channel = await createActivityChannel();
-      final activityService = ActivityService(channel);
-      final userActivities = await activityService.findAllUserActivities(
-        userid: userId,
-        activityid: widget.id,
-      );
+      final activityService = ActivityService();
 
-      if (userActivities.useractivities.isEmpty) {
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(userId)),
+        CommonBlock((b) => b
+          ..key = "activityId"
+          ..operation = "eq"
+          ..value = JsonObject(widget.activity.objectId))
+      ];
+
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final userActivities = await activityService.searchUserActivity(query);
+
+      if (userActivities.data!.isEmpty) {
         setState(() {
           _isLoading = false;
         });
         return;
       }
 
-      final activity = userActivities.useractivities.first;
+      final activity = userActivities.data!.first;
 
       // Update UI
       setState(() {
@@ -234,16 +273,32 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   }
 
   Future<void> _deleteUserActivity() async {
-    ClientChannel channel = await createActivityChannel();
-    final activityService = ActivityService(channel);
+    final activityService = ActivityService();
     try {
       String? userId = await getUserId();
       if (userId == null) return;
 
-      await activityService.deleteUserActivity(
-        userid: userId,
-        activityid: widget.id,
-      );
+final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(userId)),
+        CommonBlock((b) => b
+          ..key = "activityId"
+          ..operation = "eq"
+          ..value = JsonObject(widget.activity.objectId))
+      ];
+
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final userActivities = await activityService.searchUserActivity(query);
+
+      if (userActivities.data!.isEmpty) {
+        return;
+      }
+      await activityService
+          .deleteUserActivity(userActivities.data!.first.objectId!);
       // Update UI
       setState(() {});
 
@@ -369,14 +424,15 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     }
   }
 
-  //get firstname by organisation id
+  // Get firstname by organisation id
   Future<void> _fetchOrganiserDetails() async {
-    ClientChannel channel = await createUserChannel();
-    final userService = UserService(channel);
+    final userService = UserService();
+
     try {
-      final user = await userService.findOneUser(id: widget.organiserId);
+      final user =
+          await userService.findOne(userId: widget.activity.organiserId);
       setState(() {
-        _organiserFirstName = user.firstname;
+        _organiserFirstName = user.firstName;
       });
     } catch (e) {
       print("Failed to fetch organiser details: $e");
@@ -475,7 +531,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => ContactPage(
-                                organisationId: widget.organiserId,
+                                organisationId: widget.activity.organiserId,
                               ),
                             ),
                           );
@@ -525,17 +581,15 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         return;
       }
 
-      // Establish gRPC connection
-      ClientChannel channel = await createActivityChannel();
-      final activityService = ActivityService(channel);
+      final activityService = ActivityService();
 
       // Create a new gRPC UserActivity instance
-      final newUserActivity = UserActivity(
-        userid: userId,
-        activityid: widget.id,
-        datetime: Timestamp.fromDateTime(DateTime.now()),
-        status: status,
-        rating: 0, // Status passed as a parameter (1 for RSVP, 2 for Volunteer)
+      // Status passed as a parameter (1 for RSVP, 2 for Volunteer)
+      final newUserActivity = ModelsUserActivity((b) => b
+        ..userId = userId
+        ..activityId = widget.activity.objectId
+        ..status = status
+        ..rating = 0 
       );
 
       // Call gRPC to create the UserActivity
@@ -624,6 +678,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         : languageCode; // fallback language
 
     languageCode == "ta" ? languageCode = "en" : languageCode;
+    final media = widget.activity.media as List<List<int>>;
+    final tags = widget.activity.tags as List<String>;
 
     return Scaffold(
       appBar: const PreferredSize(
@@ -659,7 +715,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(12.0),
                             child: Image.memory(
-                                Uint8List.fromList(widget.media.first),
+                                Uint8List.fromList(media.first),
                                 fit: BoxFit.cover,
                                 height: 200,
                                 width: double.infinity),
@@ -668,12 +724,12 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
 
                         const SizedBox(height: 16.0),
                         Text(
-                          formatTitleDate(widget.startDate),
+                          formatTitleDate(widget.activity.startDate),
                           style: const TextStyle(
                               fontSize: 16, color: Colors.black54),
                         ),
                         Text(
-                          jsonDecode(widget.name)[languageCode],
+                          jsonDecode(widget.activity.name)[languageCode],
                           style: const TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
@@ -706,7 +762,8 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => ContactPage(
-                                          organisationId: widget.organiserId,
+                                          organisationId:
+                                              widget.activity.organiserId,
                                         )),
                               );
                             },
@@ -760,7 +817,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          jsonDecode(widget.description)[languageCode],
+                          jsonDecode(widget.activity.description)[languageCode],
                           style: const TextStyle(
                               fontSize: 16, color: Colors.black),
                         ),
@@ -773,12 +830,12 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                               color: Colors.black),
                         ),
                         Text(
-                          formatDate(widget.startDate),
+                          formatDate(widget.activity.startDate),
                           style: const TextStyle(
                               fontSize: 16, color: Colors.black),
                         ),
                         Text(
-                          "${formatTime(widget.startTime)} - ${formatTime(widget.endTime)}",
+                          "${formatTime(widget.activity.startTime)} - ${formatTime(widget.activity.endTime)}",
                           style: const TextStyle(
                               fontSize: 16, color: Colors.black),
                         ),
@@ -791,12 +848,13 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                               color: Colors.black),
                         ),
                         Text(
-                          widget.location,
+                          "${widget.activity.locationLine1}, ${widget.activity.locationLine2}",
                           style: const TextStyle(
                               fontSize: 16, color: Colors.black),
                         ),
                         InkWell(
-                          onTap: () => _openGoogleMaps(widget.postalCode),
+                          onTap: () =>
+                              _openGoogleMaps(widget.activity.locationPostal),
                           child: Row(
                             children: [
                               Text(
@@ -823,7 +881,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                         Wrap(
                           spacing: 8.0,
                           runSpacing: 4.0,
-                          children: widget.tags.map((tag) {
+                          children: tags.map((tag) {
                             return Chip(
                               label: Text(tag),
                               backgroundColor: Colors.grey[200],

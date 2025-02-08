@@ -16,6 +16,8 @@ class _$ModelsReward extends ModelsReward {
   @override
   final String name;
   @override
+  final String? objectId;
+  @override
   final String points;
   @override
   final int quantity;
@@ -30,6 +32,7 @@ class _$ModelsReward extends ModelsReward {
       this.createdAt,
       required this.description,
       required this.name,
+      this.objectId,
       required this.points,
       required this.quantity,
       this.updatedAt})
@@ -57,6 +60,7 @@ class _$ModelsReward extends ModelsReward {
         createdAt == other.createdAt &&
         description == other.description &&
         name == other.name &&
+        objectId == other.objectId &&
         points == other.points &&
         quantity == other.quantity &&
         updatedAt == other.updatedAt;
@@ -69,6 +73,7 @@ class _$ModelsReward extends ModelsReward {
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, description.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, objectId.hashCode);
     _$hash = $jc(_$hash, points.hashCode);
     _$hash = $jc(_$hash, quantity.hashCode);
     _$hash = $jc(_$hash, updatedAt.hashCode);
@@ -83,6 +88,7 @@ class _$ModelsReward extends ModelsReward {
           ..add('createdAt', createdAt)
           ..add('description', description)
           ..add('name', name)
+          ..add('objectId', objectId)
           ..add('points', points)
           ..add('quantity', quantity)
           ..add('updatedAt', updatedAt))
@@ -111,6 +117,10 @@ class ModelsRewardBuilder
   String? get name => _$this._name;
   set name(String? name) => _$this._name = name;
 
+  String? _objectId;
+  String? get objectId => _$this._objectId;
+  set objectId(String? objectId) => _$this._objectId = objectId;
+
   String? _points;
   String? get points => _$this._points;
   set points(String? points) => _$this._points = points;
@@ -134,6 +144,7 @@ class ModelsRewardBuilder
       _createdAt = $v.createdAt;
       _description = $v.description;
       _name = $v.name;
+      _objectId = $v.objectId;
       _points = $v.points;
       _quantity = $v.quantity;
       _updatedAt = $v.updatedAt;
@@ -165,6 +176,7 @@ class ModelsRewardBuilder
               description, r'ModelsReward', 'description'),
           name: BuiltValueNullFieldError.checkNotNull(
               name, r'ModelsReward', 'name'),
+          objectId: objectId,
           points: BuiltValueNullFieldError.checkNotNull(
               points, r'ModelsReward', 'points'),
           quantity: BuiltValueNullFieldError.checkNotNull(

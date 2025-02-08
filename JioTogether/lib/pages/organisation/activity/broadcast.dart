@@ -1,10 +1,9 @@
 import 'dart:convert';
 
-import 'package:grpc/grpc.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/broadcast_service.dart';
-import 'package:jio_together/services/grpc/user/user.pbgrpc.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -125,20 +124,17 @@ class _BroadcastActivityPageState extends State<BroadcastActivityPage> {
     String? userId = await getUserId();
 
     if (userId != null) {
-      ClientChannel userChannel = await createUserChannel();
-      UserServiceClient userClient = UserServiceClient(userChannel);
+      final userService = UserService();
       try {
-        // Make a gRPC call to get the user details
-        final user =
-            await userClient.findOneUser(FindUserRequest(userid: userId));
+        final user = await userService.findOne(userId: userId);
 
         final englishName = jsonDecode(widget.activity.name)['en'];
 
         setState(() {
-          _senderController.text = user.firstname;
+          _senderController.text = user.firstName;
           _subjectController.text = "Activity: $englishName";
           _messageController.text =
-              "Hello from ${user.firstname}!\n\nWe are excited to announce our upcoming activtiy: $englishName\n\n${jsonDecode(widget.activity.description)['en']}\nDate: ${widget.activity.startDate}\nTime: ${widget.activity.startTime}\n\nWe hope to see you there!";
+              "Hello from ${user.firstName}!\n\nWe are excited to announce our upcoming activtiy: $englishName\n\n${jsonDecode(widget.activity.description)['en']}\nDate: ${widget.activity.startDate}\nTime: ${widget.activity.startTime}\n\nWe hope to see you there!";
         });
       } catch (e) {
         print('Failed to get user details');

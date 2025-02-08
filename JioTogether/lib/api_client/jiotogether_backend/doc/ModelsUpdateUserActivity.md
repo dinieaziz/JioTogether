@@ -9,6 +9,7 @@ import 'package:jiotogether_backend/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **activityId** | **String** |  | [optional] 
+**objectId** | **String** |  | [optional] 
 **rating** | **int** |  | [optional] 
 **status** | **int** |  | [optional] 
 **updatedAt** | **String** |  | [optional] 

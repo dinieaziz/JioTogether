@@ -30,16 +30,20 @@ import 'package:jiotogether_backend/src/model/models_activity.dart';
 import 'package:jiotogether_backend/src/model/models_reward.dart';
 import 'package:jiotogether_backend/src/model/models_update_activity.dart';
 import 'package:jiotogether_backend/src/model/models_update_user_activity.dart';
+import 'package:jiotogether_backend/src/model/models_user.dart';
 import 'package:jiotogether_backend/src/model/models_user_activity.dart';
 import 'package:jiotogether_backend/src/model/models_user_reward.dart';
+import 'package:jiotogether_backend/src/model/reward_create_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_redeem_reward_request.dart';
+import 'package:jiotogether_backend/src/model/reward_redeem_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_request.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_response.dart';
 import 'package:jiotogether_backend/src/model/reward_single_user_reward_request.dart';
 import 'package:jiotogether_backend/src/model/reward_update_reward_request.dart';
 import 'package:jiotogether_backend/src/model/reward_update_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_user_reward_query_request.dart';
-import 'package:jiotogether_backend/src/model/user_create_user_request.dart';
+import 'package:jiotogether_backend/src/model/reward_user_reward_query_response.dart';
+import 'package:jiotogether_backend/src/model/user_create_user_response.dart';
 import 'package:jiotogether_backend/src/model/user_login_request.dart';
 
 part 'serializers.g.dart';
@@ -61,26 +65,30 @@ part 'serializers.g.dart';
   ModelsReward,
   ModelsUpdateActivity,
   ModelsUpdateUserActivity,
+  ModelsUser,
   ModelsUserActivity,
   ModelsUserReward,
+  RewardCreateRewardResponse,
   RewardRedeemRewardRequest,
+  RewardRedeemRewardResponse,
   RewardRewardQueryRequest,
   RewardRewardQueryResponse,
   RewardSingleUserRewardRequest,
   RewardUpdateRewardRequest,
   RewardUpdateRewardResponse,
   RewardUserRewardQueryRequest,
-  UserCreateUserRequest,
+  RewardUserRewardQueryResponse,
+  UserCreateUserResponse,
   UserLoginRequest,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(String)]),
-        () => MapBuilder<String, String>(),
+        const FullType(BuiltList, [FullType(RewardUserRewardQueryResponse)]),
+        () => ListBuilder<RewardUserRewardQueryResponse>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ModelsUserReward)]),
-        () => ListBuilder<ModelsUserReward>(),
+        const FullType(BuiltMap, [FullType(String), FullType(String)]),
+        () => MapBuilder<String, String>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())
