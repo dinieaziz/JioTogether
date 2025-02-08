@@ -66,6 +66,10 @@ def parse_activity():
       
       # Parse response from OCR model
       model_response = requests.post(OCR_URL, headers=headers, json=inputs)
+      print(model_response.status_code)  # Ensure it's 200
+      print(model_response.text[:500])
+      print(model_response.headers.get("Content-Type"))
+        
       with open(f"{UPLOAD_FOLDER}/{filename}.zip", "wb") as out:
           out.write(model_response.content)
       with zipfile.ZipFile(f"{UPLOAD_FOLDER}/{filename}.zip", "r") as z:
