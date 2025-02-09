@@ -365,7 +365,11 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "type": "file",
+                        "type": "array",
+                        "items": {
+                            "type": "file"
+                        },
+                        "collectionFormat": "csv",
                         "description": "Activity media files (can upload multiple files)",
                         "name": "media",
                         "in": "formData"
@@ -502,11 +506,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "description": "Reward data to update",
-                        "name": "reward",
+                        "name": "req",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/reward.UpdateRewardRequest"
+                            "$ref": "#/definitions/reward.UpdateRewardApiRequest"
                         }
                     },
                     {
@@ -1532,10 +1536,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/reward.UserRewardQueryResponse"
-                            }
+                            "$ref": "#/definitions/reward.UserRewardQueryResponse"
                         }
                     },
                     "400": {
@@ -2482,6 +2483,27 @@ const docTemplate = `{
                 "userRewardId": {
                     "description": "User reward ID",
                     "type": "string"
+                }
+            }
+        },
+        "reward.UpdateRewardApiRequest": {
+            "type": "object",
+            "required": [
+                "objectId",
+                "reward"
+            ],
+            "properties": {
+                "objectId": {
+                    "description": "Mongo ObjectID of reward as string",
+                    "type": "string"
+                },
+                "reward": {
+                    "description": "Reward object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/reward.UpdateRewardRequest"
+                        }
+                    ]
                 }
             }
         },

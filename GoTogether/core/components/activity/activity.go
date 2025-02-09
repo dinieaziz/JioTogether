@@ -32,7 +32,7 @@ func NewActivityController() *ActivityController {
 // @Accept       multipart/form-data
 // @Produce      json
 // @Param        data          formData  string  true  "Activity JSON data (stringified JSON)"
-// @Param        media         formData  file    false "Activity media files (can upload multiple files)"
+// @Param        media         formData  []file  false  "Activity media files (can upload multiple files)"
 // @Param        jt-access-token header string false "Access Token"
 // @Param        jt-user-id      header string false "User Object ID"
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)

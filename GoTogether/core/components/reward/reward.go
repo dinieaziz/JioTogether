@@ -232,7 +232,7 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 // @Tags         Reward Controller
 // @Accept       json
 // @Produce      json
-// @Param 		 reward  body   UpdateRewardRequest  true  "Reward data to update"
+// @Param 		 req  body   UpdateRewardApiRequest  true  "Reward data to update"
 // @Param        jt-access-token header string false "Access Token"
 // @Param        jt-user-id      header string false "User Object ID"
 // @Param        jt-user-roles   header string false "ADMIN, USER" default(ADMIN)

@@ -531,6 +531,19 @@ definitions:
     required:
     - userRewardId
     type: object
+  reward.UpdateRewardApiRequest:
+    properties:
+      objectId:
+        description: Mongo ObjectID of reward as string
+        type: string
+      reward:
+        allOf:
+        - $ref: '#/definitions/reward.UpdateRewardRequest'
+        description: Reward object
+    required:
+    - objectId
+    - reward
+    type: object
   reward.UpdateRewardRequest:
     properties:
       availableQuantity:
@@ -873,10 +886,13 @@ paths:
         name: data
         required: true
         type: string
-      - description: Activity media files (can upload multiple files)
+      - collectionFormat: csv
+        description: Activity media files (can upload multiple files)
         in: formData
+        items:
+          type: file
         name: media
-        type: file
+        type: array
       - description: Access Token
         in: header
         name: jt-access-token
@@ -1071,10 +1087,10 @@ paths:
       parameters:
       - description: Reward data to update
         in: body
-        name: reward
+        name: req
         required: true
         schema:
-          $ref: '#/definitions/reward.UpdateRewardRequest'
+          $ref: '#/definitions/reward.UpdateRewardApiRequest'
       - description: Access Token
         in: header
         name: jt-access-token
@@ -1664,9 +1680,7 @@ paths:
         "200":
           description: OK
           schema:
-            items:
-              $ref: '#/definitions/reward.UserRewardQueryResponse'
-            type: array
+            $ref: '#/definitions/reward.UserRewardQueryResponse'
         "400":
           description: Bad Request
           schema:
