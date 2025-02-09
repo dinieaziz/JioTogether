@@ -39,6 +39,7 @@ import 'package:jiotogether_backend/src/model/reward_redeem_reward_response.dart
 import 'package:jiotogether_backend/src/model/reward_reward_query_request.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_response.dart';
 import 'package:jiotogether_backend/src/model/reward_single_user_reward_request.dart';
+import 'package:jiotogether_backend/src/model/reward_update_reward_api_request.dart';
 import 'package:jiotogether_backend/src/model/reward_update_reward_request.dart';
 import 'package:jiotogether_backend/src/model/reward_update_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_user_reward_query_request.dart';
@@ -74,6 +75,7 @@ part 'serializers.g.dart';
   RewardRewardQueryRequest,
   RewardRewardQueryResponse,
   RewardSingleUserRewardRequest,
+  RewardUpdateRewardApiRequest,
   RewardUpdateRewardRequest,
   RewardUpdateRewardResponse,
   RewardUserRewardQueryRequest,
@@ -82,10 +84,6 @@ part 'serializers.g.dart';
   UserLoginRequest,
 ])
 Serializers serializers = (_$serializers.toBuilder()
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RewardUserRewardQueryResponse)]),
-        () => ListBuilder<RewardUserRewardQueryResponse>(),
-      )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(String)]),
         () => MapBuilder<String, String>(),

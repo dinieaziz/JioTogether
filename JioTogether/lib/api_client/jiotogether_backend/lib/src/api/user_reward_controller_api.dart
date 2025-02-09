@@ -8,7 +8,6 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:built_collection/built_collection.dart';
 import 'package:jiotogether_backend/src/api_util.dart';
 import 'package:jiotogether_backend/src/model/httputil_http_error.dart';
 import 'package:jiotogether_backend/src/model/reward_redeem_reward_request.dart';
@@ -301,9 +300,9 @@ class UserRewardControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltList<RewardUserRewardQueryResponse>] as data
+  /// Returns a [Future] containing a [Response] with a [RewardUserRewardQueryResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltList<RewardUserRewardQueryResponse>>> userRewardSearchPost({ 
+  Future<Response<RewardUserRewardQueryResponse>> userRewardSearchPost({ 
     required RewardUserRewardQueryRequest query,
     String? jtAccessToken,
     String? jtUserId,
@@ -363,14 +362,14 @@ class UserRewardControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltList<RewardUserRewardQueryResponse>? _responseData;
+    RewardUserRewardQueryResponse? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BuiltList, [FullType(RewardUserRewardQueryResponse)]),
-      ) as BuiltList<RewardUserRewardQueryResponse>;
+        specifiedType: const FullType(RewardUserRewardQueryResponse),
+      ) as RewardUserRewardQueryResponse;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -382,7 +381,7 @@ class UserRewardControllerApi {
       );
     }
 
-    return Response<BuiltList<RewardUserRewardQueryResponse>>(
+    return Response<RewardUserRewardQueryResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

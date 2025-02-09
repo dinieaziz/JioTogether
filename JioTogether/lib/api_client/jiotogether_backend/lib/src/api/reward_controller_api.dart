@@ -14,7 +14,7 @@ import 'package:jiotogether_backend/src/model/models_reward.dart';
 import 'package:jiotogether_backend/src/model/reward_create_reward_response.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_request.dart';
 import 'package:jiotogether_backend/src/model/reward_reward_query_response.dart';
-import 'package:jiotogether_backend/src/model/reward_update_reward_request.dart';
+import 'package:jiotogether_backend/src/model/reward_update_reward_api_request.dart';
 import 'package:jiotogether_backend/src/model/reward_update_reward_response.dart';
 
 class RewardControllerApi {
@@ -206,7 +206,7 @@ class RewardControllerApi {
   /// Update reward in the database
   ///
   /// Parameters:
-  /// * [reward] - Reward data to update
+  /// * [req] - Reward data to update
   /// * [jtAccessToken] - Access Token
   /// * [jtUserId] - User Object ID
   /// * [jtUserRoles] - ADMIN, USER
@@ -222,7 +222,7 @@ class RewardControllerApi {
   /// Returns a [Future] containing a [Response] with a [RewardUpdateRewardResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<RewardUpdateRewardResponse>> rewardPut({ 
-    required RewardUpdateRewardRequest reward,
+    required RewardUpdateRewardApiRequest req,
     String? jtAccessToken,
     String? jtUserId,
     String? jtUserRoles = 'ADMIN',
@@ -257,8 +257,8 @@ class RewardControllerApi {
     dynamic _bodyData;
 
     try {
-      const _type = FullType(RewardUpdateRewardRequest);
-      _bodyData = _serializers.serialize(reward, specifiedType: _type);
+      const _type = FullType(RewardUpdateRewardApiRequest);
+      _bodyData = _serializers.serialize(req, specifiedType: _type);
 
     } catch(error, stackTrace) {
       throw DioException(

@@ -28,6 +28,7 @@ doc/RewardRedeemRewardResponse.md
 doc/RewardRewardQueryRequest.md
 doc/RewardRewardQueryResponse.md
 doc/RewardSingleUserRewardRequest.md
+doc/RewardUpdateRewardApiRequest.md
 doc/RewardUpdateRewardRequest.md
 doc/RewardUpdateRewardResponse.md
 doc/RewardUserRewardQueryRequest.md
@@ -77,6 +78,7 @@ lib/src/model/reward_redeem_reward_response.dart
 lib/src/model/reward_reward_query_request.dart
 lib/src/model/reward_reward_query_response.dart
 lib/src/model/reward_single_user_reward_request.dart
+lib/src/model/reward_update_reward_api_request.dart
 lib/src/model/reward_update_reward_request.dart
 lib/src/model/reward_update_reward_response.dart
 lib/src/model/reward_user_reward_query_request.dart

@@ -16,8 +16,13 @@ class RewardService {
   }
 
   Future<RewardUpdateRewardResponse> editReward(
-      RewardUpdateRewardRequest req) async {
-    final response = await rewardsApi.rewardPut(reward: req);
+      RewardUpdateRewardRequest req, String objectId) async {
+    final response = await rewardsApi.rewardPut(
+        req: RewardUpdateRewardApiRequest(
+      (b) => b
+        ..objectId = objectId
+        ..reward = req.toBuilder(),
+    ));
     return response.data!;
   }
 
@@ -44,16 +49,14 @@ class RewardService {
     return response.data!;
   }
 
-  Future<List<RewardUserRewardQueryResponse>> searchUserReward(
+  Future<RewardUserRewardQueryResponse?> searchUserReward(
       RewardUserRewardQueryRequest query) async {
     try {
       final response = await userRewardsApi.userRewardSearchPost(query: query);
-      if (response.data == null) {
-        return [];
-      }
-      return response.data!.toList();
+      
+      return response.data;
     } catch (e) {
-      return [];
+      return null;
     }
   }
 }

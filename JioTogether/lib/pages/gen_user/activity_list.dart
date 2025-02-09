@@ -22,65 +22,6 @@ import 'package:jio_together/utils/helper.dart';
 
 const String googleAPIKey = 'AIzaSyBxE260z-WQwEpaF0DyA8H-CQtAMES0_j4';
 
-// class Activity {
-//   final String id;
-//   final String name;
-//   final String description;
-//   final int noParticipant;
-//   final int noVolunteers;
-//   final String startDate;
-//   final String endDate;
-//   final String startTime;
-//   final String endTime;
-//   final String locationName;
-//   final String locationLine1;
-//   final String locationLine2;
-//   final String locationPostal;
-//   final List<String> media;
-//   final List<String> tags;
-//   final String organiserid;
-
-//   Activity({
-//     required this.id,
-//     required this.name,
-//     required this.description,
-//     required this.noParticipant,
-//     required this.noVolunteers,
-//     required this.startDate,
-//     required this.endDate,
-//     required this.startTime,
-//     required this.endTime,
-//     required this.locationName,
-//     required this.locationLine1,
-//     required this.locationLine2,
-//     required this.locationPostal,
-//     required this.media,
-//     required this.tags,
-//     required this.organiserid,
-//   });
-
-//   // Create a factory constructor to convert MongoDB data to Activity
-//   factory Activity.fromMap(Map<String, dynamic> data) {
-//     return Activity(
-//         id: data['_id']['\$oid'],
-//         name: data['name'],
-//         description: data['description'],
-//         noParticipant: data['noParticipant'],
-//         noVolunteers: data['noVolunteers'],
-//         startDate: data['startDate'],
-//         endDate: data['endDate'],
-//         startTime: data['startTime'],
-//         endTime: data['endTime'],
-//         locationName: data['locationName'],
-//         locationLine1: data['locationLine1'],
-//         locationLine2: data['locationLine2'],
-//         locationPostal: data['locationPostal'],
-//         media: data['media'] != null ? List<String>.from(data['media']) : [],
-//         tags: data['tags'] != null ? List<String>.from(data['tags']) : [],
-//         organiserid: data['organiserId']);
-//   }
-// }
-
 class LatLng {
   final double lat;
   final double lng;
@@ -453,25 +394,6 @@ class _ActivityListPageState extends State<ActivityListPage> {
                   : const Color(0xFFFFA6A6);
         }
 
-        // Activity activity = Activity(
-        //   id: activityData.id,
-        //   name: activityData.name,
-        //   description: activityData.description,
-        //   noParticipant: activityData.noparticipants,
-        //   noVolunteers: activityData.novolunteers,
-        //   startDate: activityData.startdate,
-        //   endDate: activityData.enddate,
-        //   startTime: activityData.starttime,
-        //   endTime: activityData.endtime,
-        //   locationName: activityData.locationname,
-        //   locationLine1: activityData.locationline1,
-        //   locationLine2: activityData.locationline2,
-        //   locationPostal: activityData.locationpostal,
-        //   media: activityData.media.isEmpty ? [] : activityData.media,
-        //   tags: activityData.tags,
-        //   organiserid: activityData.organiserid,
-        // );
-
         // Get the coordinates of the activity based on postal code
         LatLng activityCoordinates =
             await getCoordinatesFromPostalCode(
@@ -498,21 +420,21 @@ class _ActivityListPageState extends State<ActivityListPage> {
           images = [imageBytes];
         } else {
           // // Fetch the image from the MongoDB GridFS
-          // final singleResponse = await userService
-          //     .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+          final singleResponse =
+              await activityService.getMedia(mediaFile: media.first);
 
-          // imageBytes = singleResponse.file;
+          imageBytes = singleResponse ?? [];
 
-          // images = await Future.wait(
-          //   imagePaths.map(
-          //     (imagePath) async {
-          //       final response = await userService
-          //           .getQRCode(QRFileRequest(qrfile: imagePath));
+          images = await Future.wait(
+            media.map(
+              (imagePath) async {
+                final response =
+                    await activityService.getMedia(mediaFile: imagePath);
 
-          //       return response.file;
-          //     },
-          //   ),
-          // );
+                return response ?? [];
+              },
+            ),
+          );
         }
 
         // Create ActivityCard widgets using the fetched data
@@ -522,57 +444,14 @@ class _ActivityListPageState extends State<ActivityListPage> {
               ActivityCard(
                 activity: activityData,
                 distance: distanceInKm,
-                // id: activity.id,
-                // name: activity.name,
-                // location:
-                //     "${activity.locationLine1}, ${activity.locationLine2}",
-                // postalCode: activity.locationPostal,
-                // noParticipant: activity.noParticipant,
-                // noVolunteers: activity.noVolunteers,
-                // startDate: activity.startDate,
-                // endDate: activity.endDate,
-                // startTime: activity.startTime,
-                // endTime: activity.endTime,
-                // media: imageBytes,
-                // tags: activity.tags,
-                // organiserId: activity.organiserid,
-                // description: activity.description,
                 onClick: (
                   activity,
-                  // id,
-                  // name,
-                  // location,
-                  // postalCode,
-                  // noParticipant,
-                  // noVolunteers,
-                  // startDate,
-                  // endDate,
-                  // startTime,
-                  // endTime,
-                  // media,
-                  // tags,
-                  // organiserid,
-                  // description,
                 ) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => ActivityDetailsPage(
                         activity: activity,
-                        // id: id,
-                        // name: name,
-                        // location: location,
-                        // postalCode: postalCode,
-                        // noParticipant: noParticipant,
-                        // noVolunteers: noVolunteers,
-                        // startDate: startDate,
-                        // endDate: endDate,
-                        // startTime: startTime,
-                        // endTime: endTime,
-                        // media: images,
-                        // tags: tags,
-                        // organiserId: organiserid,
-                        // description: description,
                       ),
                     ),
                   );
@@ -600,7 +479,8 @@ class _ActivityListPageState extends State<ActivityListPage> {
                               ?.copyWith(
                                   fontSize: 12,
                                   color:
-                                      Theme.of(context).colorScheme.onPrimary),
+                                      Theme.of(context).colorScheme.onPrimary,
+                              ),
                         ),
                       ),
                     ),

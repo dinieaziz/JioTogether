@@ -121,7 +121,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rewardPut**
-> RewardUpdateRewardResponse rewardPut(reward, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> RewardUpdateRewardResponse rewardPut(req, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Update reward
 
@@ -132,7 +132,7 @@ Update reward in the database
 import 'package:jiotogether_backend/api.dart';
 
 final api = JiotogetherBackend().getRewardControllerApi();
-final RewardUpdateRewardRequest reward = ; // RewardUpdateRewardRequest | Reward data to update
+final RewardUpdateRewardApiRequest req = ; // RewardUpdateRewardApiRequest | Reward data to update
 final String jtAccessToken = jtAccessToken_example; // String | Access Token
 final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
@@ -140,7 +140,7 @@ final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unim
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
 
 try {
-    final response = api.rewardPut(reward, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
+    final response = api.rewardPut(req, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass);
     print(response);
 } catch on DioException (e) {
     print('Exception when calling RewardControllerApi->rewardPut: $e\n');
@@ -151,7 +151,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **reward** | [**RewardUpdateRewardRequest**](RewardUpdateRewardRequest.md)| Reward data to update | 
+ **req** | [**RewardUpdateRewardApiRequest**](RewardUpdateRewardApiRequest.md)| Reward data to update | 
  **jtAccessToken** | **String**| Access Token | [optional] 
  **jtUserId** | **String**| User Object ID | [optional] 
  **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']

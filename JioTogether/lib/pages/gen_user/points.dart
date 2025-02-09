@@ -1,19 +1,19 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:built_collection/src/list.dart';
+import 'package:built_value/json_object.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/points_info.dart';
 import 'package:jio_together/pages/gen_user/points_redeem.dart';
-import 'package:jio_together/services-old/grpc/reward/index.dart';
-import 'package:jio_together/services-old/grpc/user/user.pb.dart';
-import 'package:jio_together/services-old/reward_service.dart';
-import 'package:jio_together/services-old/user_service.dart';
+import 'package:jio_together/services/reward_service.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
 
 class RedeemableRewardCard extends StatelessWidget {
   final String id;
@@ -301,18 +301,21 @@ class _PointsPageState extends State<PointsPage> {
   Future<void> _getRewards(RewardService rewardService) async {
     try {
       // Find all rewards
-      Rewards rewards = await rewardService.findAllRewards();
+      final res = await rewardService.searchReward(RewardRewardQueryRequest());
+
+      List<ModelsReward> rewards = res.data as List<ModelsReward>;
+
       List<RedeemableRewardCard> cards = [];
 
-      for (int i = rewards.rewards.length - 1; i >= 0; i--) {
-        ProtoReward reward = rewards.rewards[i];
+      for (int i = rewards.length - 1; i >= 0; i--) {
+        ModelsReward reward = rewards[i];
 
         cards.add(
           RedeemableRewardCard(
-            id: reward.id,
+            id: reward.objectId!,
             name: reward.name,
             points: int.parse(reward.points).abs(),
-            availableQty: reward.availableQuantity,
+            availableQty: reward.availableQuantity!,
             qty: reward.quantity,
             availablePoints: _points,
           ),
@@ -342,17 +345,28 @@ class _PointsPageState extends State<PointsPage> {
   Future<void> _getUserRewards(
       RewardService rewardService, String userId) async {
     try {
-      // Make the gRPC call to find all rewards
-      UserRewards userReward = await rewardService
-          .getUserRewards(UserRewardsRequest(userid: userId));
+      // Make the call to find all user rewards
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(userId))
+      ];
+
+      final query = RewardUserRewardQueryRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final res = await rewardService.searchUserReward(query);
+
+      List<ModelsUserReward> userRewards = res?.data as List<ModelsUserReward>;
 
       List<HistoryCard> historyCards = [];
 
-      for (int i = userReward.rewards.length - 1; i >= 0; i--) {
+      for (int i = userRewards.length - 1; i >= 0; i--) {
         historyCards.add(
           HistoryCard(
-            points: userReward.rewards[i].points,
-            remarks: userReward.rewards[i].remarks,
+            points: userRewards[i].points,
+            remarks: userRewards[i].remarks,
           ),
         );
       }
@@ -368,11 +382,10 @@ class _PointsPageState extends State<PointsPage> {
   }
 
   Future<void> _getUser(String userId) async {
-    ClientChannel userChannel = await createUserChannel();
-    UserService userService = UserService(userChannel);
+    UserService userService = UserService();
     try {
-      // Make the gRPC call to user
-      ProtoUser user = await userService.findOneUser(id: userId);
+      // Make the call to get user
+      ModelsUser user = await userService.findOne(userId: userId);
 
       // set state of points
       setState(() {
@@ -396,8 +409,7 @@ class _PointsPageState extends State<PointsPage> {
       return;
     }
 
-    ClientChannel rewardsChannel = await createRewardChannel();
-    RewardService rewardService = RewardService(rewardsChannel);
+    RewardService rewardService = RewardService();
 
     // We wait for this first so that we can get the user's points
     await _getUser(userId);

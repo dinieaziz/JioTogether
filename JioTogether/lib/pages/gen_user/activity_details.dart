@@ -24,39 +24,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 class ActivityDetailsPage extends StatefulWidget {
   final ModelsActivity activity;
-  // final String id;
-  // final String name;
-  // final String location;
-  // final String postalCode;
-  // final int noParticipant;
-  // final int noVolunteers;
-  // final String startDate;
-  // final String endDate;
-  // final String startTime;
-  // final String endTime;
-  // final List<List<int>> media;
-  // final List<String> tags;
-  // final String organiserId;
-  // final String description;
 
   const ActivityDetailsPage(
       {super.key,
     required this.activity,
-    // required this.id,
-    // required this.name,
-    // required this.location,
-    // required this.postalCode,
-    // required this.noParticipant,
-    // required this.noVolunteers,
-    // required this.startDate,
-    // required this.endDate,
-    // required this.startTime,
-    // required this.endTime,
-    // required this.media,
-    // required this.tags,
-    // required this.organiserId,
-  // required this.description
-  ,
   });
 
   @override
@@ -199,8 +170,6 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     final rewardService = RewardService();
 
     final currDate = DateFormat('dd MMM y', 'en_US').format(DateTime.now());
-    final widgetName =
-      jsonDecode(widget.name)['en']; // FIXME: Hardcoded language for now
     
     final remarks =
         '{"action":"Review","date":"$currDate","activity":"${widget.activity.name}"}';
@@ -587,7 +556,6 @@ final filterParam = [
 
       final activityService = ActivityService();
 
-      // Create a new gRPC UserActivity instance
       // Status passed as a parameter (1 for RSVP, 2 for Volunteer)
       final newUserActivity = ModelsUserActivity((b) => b
         ..userId = userId
@@ -596,7 +564,7 @@ final filterParam = [
         ..rating = 0 
       );
 
-      // Call gRPC to create the UserActivity
+      // Create the UserActivity
       await activityService.createUserActivity(newUserActivity);
 
       // Show success dialog

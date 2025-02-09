@@ -1,23 +1,23 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:grpc/grpc.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
 import 'package:jio_together/pages/organisation/view_insights.dart';
-import 'package:jio_together/services-old/activity_service.dart';
-import 'package:jio_together/services-old/ai_service.dart';
-import 'package:jio_together/services-old/grpc/activity/activity.pb.dart';
-import 'package:jio_together/services-old/grpc/user/user.pb.dart';
-import 'package:jio_together/services-old/user_service.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/ai_service.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
 
 class ActionCard extends StatelessWidget {
   final Color color;
@@ -88,7 +88,7 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  ProtoUser? user;
+  ModelsUser? user;
 
   String _organisation = "";
   String _greeting = "";
@@ -99,22 +99,19 @@ class _DashboardPageState extends State<DashboardPage> {
     _checkLoginStatus();
   }
 
-  Future<ProtoUser?> _fetchUserData(userId) async {
+  Future<ModelsUser?> _fetchUserData(userId) async {
     // Get user data
-    ClientChannel channel = await createUserChannel();
     try {
-      user = await UserService(channel).findOneUser(id: userId);
+      user = await UserService().findOne(userId: userId);
 
       if (user != null) {
         setState(() {
-          _organisation = user!.firstname;
+          _organisation = user!.firstName;
         });
       }
       return user;
     } catch (e) {
       print('Fetching user failed: $e');
-    } finally {
-      channel.shutdown();
     }
 
     return null;
@@ -194,7 +191,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
     final popupFormKey = GlobalKey<FormState>();
     final emailController = TextEditingController(text: user?.email);
-    final usernameController = TextEditingController(text: user?.username);
+    final usernameController = TextEditingController(text: user?.userName);
     bool? checkedValue = false;
 
     await showDialog<void>(
@@ -412,25 +409,34 @@ class _DashboardPageState extends State<DashboardPage> {
     }
   }
 
-  Future<List<ProtoActivity>?> _getCurrentActivity(
+  Future<List<ModelsActivity>?> _getCurrentActivity(
       String organisationId) async {
     // Get current activity
     final organisationId = await getUserId();
 
-    ClientChannel channel = await createActivityChannel();
-    ActivityService activityService = ActivityService(channel);
-    final activities =
-        await activityService.findAllActivities(organiserid: organisationId);
+    ActivityService activityService = ActivityService();
+    final filterParam = [
+      CommonBlock((b) => b
+        ..key = "organiserId"
+        ..operation = "eq"
+        ..value = JsonObject(organisationId))
+    ];
 
-    final List<ProtoActivity> activityList = [];
+    final query = ActivityQueryActivityRequest(
+        (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+          
+    final activities =
+        await activityService.searchActivity(query);
+
+    final List<ModelsActivity> activityList = [];
 
     final now = DateTime.now();
     final formatter = DateFormat('dd-MM-yyyy');
     DateTime nowDate = DateTime(now.year, now.month, now.day);
 
-    for (var activity in activities.activities) {
-      final startDate = formatter.parse(activity.startdate);
-      final endDate = formatter.parse(activity.enddate);
+    for (ModelsActivity activity in activities.data ?? []) {
+      final startDate = formatter.parse(activity.startDate);
+      final endDate = formatter.parse(activity.endDate);
 
       // now before start , activity havent start
       // now after end, activity ended
@@ -439,7 +445,7 @@ class _DashboardPageState extends State<DashboardPage> {
       }
 
       // Check if the activity's organiser is the current organisation
-      if (activity.organiserid == organisationId) {
+      if (activity.organiserId == organisationId) {
         activityList.add(activity);
       }
     }
@@ -548,7 +554,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           MaterialPageRoute(
                             builder: (context) => ScannerPage(
                               organisationId: organisationId,
-                              activityId: activities[chosenValue].id,
+                              activityId: activities[chosenValue].objectId,
                               action: "register",
                             ),
                           ),

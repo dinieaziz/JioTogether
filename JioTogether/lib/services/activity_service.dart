@@ -1,6 +1,11 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:built_collection/built_collection.dart';
+import 'package:dio/dio.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:jiotogether_backend/jiotogether_backend.dart';
+import 'package:uuid/uuid.dart';
 
 // TODO: Add headers
 class ActivityService {
@@ -25,9 +30,28 @@ class ActivityService {
   }
 
   Future<ActivityCreateActivityResponse> createActivity(
-      ModelsActivity activity) async {
+      ModelsActivity activity, List<List<int>> mediaBytes) async {
+    var uuid = const Uuid();
+    final mediaId = uuid.v4();
+    List<MultipartFile> multipartFiles = [];
+
+    for (int i = 0; i < mediaBytes.length; i++) {
+      String fileName = '${mediaId}_${i + 1}';
+      String mimeType = 'image/*';
+
+      MultipartFile multipartFile = MultipartFile.fromBytes(
+        mediaBytes[i],
+        filename: fileName,
+        contentType: MediaType.parse(mimeType),
+      );
+
+      multipartFiles.add(multipartFile);
+    }
+
     final response =
-        await activityApi.activityUploadPost(data: jsonEncode(activity));
+        await activityApi.activityUploadPost(
+        data: jsonEncode(activity),
+        media: BuiltList<MultipartFile>(multipartFiles));
     return response.data!;
   }
 
@@ -54,5 +78,11 @@ class ActivityService {
       ActivityUpdateUserActivityRequest req) async {
     final response = await userActivityApi.userActivityPut(userActivity: req);
     return response.data!;
+  }
+
+  Future<Uint8List?> getMedia({required String mediaFile}) async {
+    final response = await activityApi.getMedia(mediaFile: mediaFile);
+
+    return response.data;
   }
 }

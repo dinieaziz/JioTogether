@@ -136,6 +136,8 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
       if (widget.media.isNotEmpty) {
         for (var image in widget.media) {
           File imageFile = File(image.path);
+          // TODO: File validation (e.g., size, type)
+          
           try {
             // Compress image
             List<int>? compressedImage =
@@ -223,7 +225,7 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
 
       try {
         // Call the activity creation service
-        await activityService.createActivity(newActivity);
+        await activityService.createActivity(newActivity, mediaBytes);
 
         // Redirect to the next page (e.g., ManageActivityPage)
         Navigator.pushAndRemoveUntil(

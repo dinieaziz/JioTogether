@@ -1,16 +1,17 @@
-import 'package:grpc/grpc.dart';
+import 'dart:async';
+
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
+import 'package:flutter/material.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/services/grpc/reward/reward.pb.dart';
-import 'package:jio_together/services/grpc/reward/user_reward.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
 
 class UserRedemptionCard extends StatefulWidget {
   final TextEditingController controller;
-  final ProtoReward reward;
+  final ModelsReward reward;
   final int count;
 
   const UserRedemptionCard({
@@ -158,44 +159,52 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
 
   Future<void> _fetchUserRewards() async {
     // Fetch from userRewards
-    ClientChannel channel = await createRewardChannel();
-    final rewardService = RewardService(channel);
+    final rewardService = RewardService();
 
     Map<String, int> rewardCountMap = {};
-    Map<String, ProtoReward> rewardDetailsMap = {};
+    Map<String, ModelsReward> rewardDetailsMap = {};
     Map<String, TextEditingController> rewardControllerMap = {};
     Map<String, List<String>> userRewardids = {};
     List<UserRedemptionCard> userRedemptionCards = [];
 
     try {
-      final userRewards = await rewardService.getUserRewards(UserRewardsRequest(
-        userid: widget.userId,
-      ));
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(widget.userId))
+      ];
 
-      for (var reward in userRewards.rewards) {
+      final query = RewardUserRewardQueryRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final userRewards = await rewardService.searchUserReward(query);
+
+      for (ModelsUserReward reward in userRewards?.data?.toList() ?? []) {
         if (reward.status != "PENDING") {
           continue;
         }
 
         // Check if the rewardId already exists in the map
-        if (rewardCountMap.containsKey(reward.rewardid)) {
+        if (rewardCountMap.containsKey(reward.rewardId)) {
           // Increment the count for the existing rewardId
-          rewardCountMap[reward.rewardid] =
-              rewardCountMap[reward.rewardid]! + 1;
+          rewardCountMap[reward.rewardId!] =
+              rewardCountMap[reward.rewardId]! + 1;
 
-          userRewardids[reward.rewardid]?.add(reward.id);
+          userRewardids[reward.rewardId]?.add(reward.objectId!);
         } else {
           // Add the new rewardId to the map with count 1
-          rewardCountMap[reward.rewardid] = 1;
-          userRewardids[reward.rewardid] = [reward.id];
+          rewardCountMap[reward.rewardId!] = 1;
+          userRewardids[reward.rewardId!] = [reward.objectId!];
 
           // Also find the details
           // Use reward ids to fetch rewards
           final rewardDetails =
-              await rewardService.findOneReward(reward.rewardid);
+              await rewardService.searchReward(
+              RewardRewardQueryRequest((b) => b..objectId = reward.rewardId));
 
-          rewardDetailsMap[reward.rewardid] = rewardDetails;
-          rewardControllerMap[reward.rewardid] = TextEditingController();
+          rewardDetailsMap[reward.rewardId!] = rewardDetails.data!.first;
+          rewardControllerMap[reward.rewardId!] = TextEditingController();
         }
       }
 
@@ -260,8 +269,6 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
       });
     } catch (e) {
       print('Error fetching user rewards: $e');
-    } finally {
-      await channel.shutdown();
     }
   }
 
@@ -319,8 +326,7 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
     });
 
     // Redeem the rewards
-    final rewardChannel = await createRewardChannel();
-    final rewardService = RewardService(rewardChannel);
+    final rewardService = RewardService();
 
     try {
       for (var card in _userRedemptionCards) {
@@ -333,7 +339,7 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
         int count = int.parse(card.controller.text);
 
         // Find the rewardId
-        String rewardId = card.reward.id;
+        String rewardId = card.reward.objectId!;
 
         // Use reward ids to find user rewards ids from the map
         List<String> userRewards = _userRewardids[rewardId]!;
@@ -344,8 +350,9 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
         // Add each reward collection as a future to the list
         for (int i = 0; i < count; i++) {
           rewardFutures.add(
-            rewardService.collectReward(
-              CollectRewardRequest(userrewardid: userRewards[i]),
+            rewardService.collectUserReward(
+              RewardSingleUserRewardRequest(
+                  (b) => b..userRewardId = userRewards[i]),
             ),
           );
         }
@@ -396,7 +403,6 @@ class _RedeemRewardPageState extends State<RedeemRewardPage> {
     } catch (e) {
       print('Error redeeming rewards: $e');
     } finally {
-      await rewardChannel.shutdown();
       setState(() {
         _isRedeeming = false;
       });

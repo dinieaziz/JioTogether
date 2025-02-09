@@ -41,6 +41,7 @@ export 'package:jiotogether_backend/src/model/reward_redeem_reward_response.dart
 export 'package:jiotogether_backend/src/model/reward_reward_query_request.dart';
 export 'package:jiotogether_backend/src/model/reward_reward_query_response.dart';
 export 'package:jiotogether_backend/src/model/reward_single_user_reward_request.dart';
+export 'package:jiotogether_backend/src/model/reward_update_reward_api_request.dart';
 export 'package:jiotogether_backend/src/model/reward_update_reward_request.dart';
 export 'package:jiotogether_backend/src/model/reward_update_reward_response.dart';
 export 'package:jiotogether_backend/src/model/reward_user_reward_query_request.dart';

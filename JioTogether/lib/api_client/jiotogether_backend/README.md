@@ -120,6 +120,7 @@ Class | Method | HTTP request | Description
  - [RewardRewardQueryRequest](doc/RewardRewardQueryRequest.md)
  - [RewardRewardQueryResponse](doc/RewardRewardQueryResponse.md)
  - [RewardSingleUserRewardRequest](doc/RewardSingleUserRewardRequest.md)
+ - [RewardUpdateRewardApiRequest](doc/RewardUpdateRewardApiRequest.md)
  - [RewardUpdateRewardRequest](doc/RewardUpdateRewardRequest.md)
  - [RewardUpdateRewardResponse](doc/RewardUpdateRewardResponse.md)
  - [RewardUserRewardQueryRequest](doc/RewardUserRewardQueryRequest.md)

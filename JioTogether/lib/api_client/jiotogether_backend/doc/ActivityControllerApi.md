@@ -193,7 +193,7 @@ final String jtUserId = jtUserId_example; // String | User Object ID
 final String jtUserRoles = jtUserRoles_example; // String | ADMIN, USER
 final String jtAgencyId = jtAgencyId_example; // String | Agency Object ID (unimplemented)
 final String jtTokenBypass = jtTokenBypass_example; // String | Set to true to bypass access token verification
-final MultipartFile media = BINARY_DATA_HERE; // MultipartFile | Activity media files (can upload multiple files)
+final BuiltList<MultipartFile> media = /path/to/file.txt; // BuiltList<MultipartFile> | Activity media files (can upload multiple files)
 
 try {
     final response = api.activityUploadPost(data, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass, media);
@@ -213,7 +213,7 @@ Name | Type | Description  | Notes
  **jtUserRoles** | **String**| ADMIN, USER | [optional] [default to 'ADMIN']
  **jtAgencyId** | **String**| Agency Object ID (unimplemented) | [optional] 
  **jtTokenBypass** | **String**| Set to true to bypass access token verification | [optional] [default to 'true']
- **media** | **MultipartFile**| Activity media files (can upload multiple files) | [optional] 
+ **media** | [**BuiltList&lt;MultipartFile&gt;**](MultipartFile.md)| Activity media files (can upload multiple files) | [optional] 
 
 ### Return type
 

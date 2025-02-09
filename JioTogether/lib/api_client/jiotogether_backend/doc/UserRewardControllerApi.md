@@ -173,7 +173,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userRewardSearchPost**
-> BuiltList<RewardUserRewardQueryResponse> userRewardSearchPost(query, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
+> RewardUserRewardQueryResponse userRewardSearchPost(query, jtAccessToken, jtUserId, jtUserRoles, jtAgencyId, jtTokenBypass)
 
 Search user reward
 
@@ -212,7 +212,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BuiltList&lt;RewardUserRewardQueryResponse&gt;**](RewardUserRewardQueryResponse.md)
+[**RewardUserRewardQueryResponse**](RewardUserRewardQueryResponse.md)
 
 ### Authorization
 

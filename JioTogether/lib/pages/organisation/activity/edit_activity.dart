@@ -1,23 +1,24 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:built_collection/src/list.dart';
+import 'package:built_value/json_object.dart';
 import 'package:camera/camera.dart';
-import 'package:grpc/grpc.dart';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
+import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/broadcast.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
+import 'package:jio_together/services/activity_service.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:jio_together/services/activity_service.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
-import 'package:jio_together/components/text_input.dart';
-import 'package:jio_together/services/grpc/activity/activity.pb.dart'
-    as grpc_activity;
-import 'package:image_picker/image_picker.dart';
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
-import 'package:intl/intl.dart';
 
 class EditActivityPage extends StatefulWidget {
   final Activity activity;
@@ -286,8 +287,7 @@ class _EditActivityPageState extends State<EditActivityPage> {
       return;
     }
 
-    ClientChannel channel = await createActivityChannel();
-    ActivityService activityService = ActivityService(channel);
+    ActivityService activityService = ActivityService();
 
     if (_formKey.currentState!.validate()) {
       // Convert images to base64
@@ -330,29 +330,32 @@ class _EditActivityPageState extends State<EditActivityPage> {
       // Stringify the description json
       final descriptionJson = jsonEncode(description);
 
-      final newActivity = grpc_activity.UpdateOneActivity(
-        id: widget.activity.id,
-        name: nameJson,
-        description: descriptionJson,
-        noparticipants: int.parse(_noParticipantsController.text),
-        novolunteers: int.parse(_noVolunteersController.text),
-        startdate: _startDateController.text,
-        enddate: _endDateController.text,
-        starttime: _startTimeController.text,
-        endtime: _endTimeController.text,
-        duration: duration,
-        locationname: _locationNameController.text,
-        locationline1: _locationLine1Controller.text,
-        locationline2: _locationLine2Controller.text,
-        locationpostal: _locationPostalController.text,
-        tags: _tags,
-      );
+      ModelsUpdateActivity newActivity = ModelsUpdateActivity((b) => b
+        ..name = nameJson
+        ..description = descriptionJson
+        ..noParticipants = int.parse(_noParticipantsController.text)
+        ..noVolunteers = int.parse(_noVolunteersController.text)
+        ..startDate = _startDateController.text
+        ..endDate = _endDateController.text
+        ..startTime = _startTimeController.text
+        ..endTime = _endTimeController.text
+        ..duration = duration
+        ..locationName = _locationNameController.text
+        ..locationLine1 = _locationLine1Controller.text
+        ..locationLine2 = _locationLine2Controller.text
+        ..locationPostal = _locationPostalController.text
+        ..tags = _tags as ListBuilder<String>);
+
+
 
       try {
-        // Call the activity creation service
-        final createdActivity =
-            await activityService.updateActivity(newActivity);
-        print('Created activity: $createdActivity');
+        // Call the activity update service
+        final response = activityService.editActivity(
+          ActivityUpdateActivityRequest((b) => b
+            ..activity = newActivity.toBuilder()
+            ..objectId = widget.activity.id),
+        );
+        print('Updated activity: $response');
 
         // Redirect to the next page (e.g., ManageActivityPage)
         Navigator.pushAndRemoveUntil(
@@ -369,33 +372,38 @@ class _EditActivityPageState extends State<EditActivityPage> {
   }
 
   Future<void> _getParticipants() async {
-    ClientChannel actvitiyChannel = await createActivityChannel();
-    ActivityService activityService = ActivityService(actvitiyChannel);
-
-    ClientChannel userChannel = await createUserChannel();
-    UserService userService = UserService(userChannel);
+    ActivityService activityService = ActivityService();
+    UserService userService = UserService();
 
     List<Map<String, String>> participants = [];
     List<Map<String, String>> volunteers = [];
 
     try {
-      final userActivities = await activityService.findAllUserActivities(
-        activityid: widget.activity.id,
-      );
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "activityId"
+          ..operation = "eq"
+          ..value = JsonObject(widget.activity.id))
+      ];
 
-      for (var userActivity in userActivities.useractivities) {
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final userActivities = await activityService.searchUserActivity(query);
+
+      for (ModelsUserActivity userActivity in userActivities.data ?? []) {
         final displayStatus =
             userActivity.status == 1 || userActivity.status == 2
                 ? 'Not registered'
                 : 'Registered';
 
-        final user = await userService.findOneUser(
-          id: userActivity.userid,
+        final user = await userService.findOne(
+          userId: userActivity.userId,
         );
         if (userActivity.status == 2) {
-          volunteers.add({user.firstname: displayStatus});
+          volunteers.add({user.firstName: displayStatus});
         } else if (userActivity.status == 1) {
-          participants.add({user.firstname: displayStatus});
+          participants.add({user.firstName: displayStatus});
         }
       }
 

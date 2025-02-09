@@ -1,14 +1,13 @@
-import 'package:grpc/grpc.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/manage_rewards.dart';
-import 'package:jio_together/services-old/grpc/reward/reward.pb.dart'
-    as grpc_rewards;
-import 'package:jio_together/services-old/reward_service.dart';
+import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
 
 class CreateRewardsPage extends StatefulWidget {
   const CreateRewardsPage({super.key});
@@ -36,22 +35,19 @@ class _CreateRewardsPageState extends State<CreateRewardsPage> {
   Future<void> _handleCreateRewards() async {
     if (_formKey.currentState!.validate()) {
       // Create the reward
-      ClientChannel channel = await createRewardChannel();
-      ;
       try {
-        final rewardService = RewardService(channel);
-        await rewardService.createReward(grpc_rewards.Reward(
-          name: _nameController.text,
-          description: _descriptionController.text,
-          quantity: int.parse(_quantityController.text),
-          availableQuantity: int.parse(_quantityController.text),
-          points: "-${_pointsController.text}",
+        final rewardService = RewardService();
+        await rewardService.createReward(ModelsReward(
+          (b) => b
+            ..name = _nameController.text
+            ..description = _descriptionController.text
+            ..quantity = int.parse(_quantityController.text)
+            ..availableQuantity = int.parse(_quantityController.text)
+            ..points = "-${_pointsController.text}",
         ));
       } catch (e) {
         print('Error creating reward: $e');
-      } finally {
-        channel.shutdown();
-      }
+      } 
 
       // Redirect to the next page
       Navigator.pushAndRemoveUntil(

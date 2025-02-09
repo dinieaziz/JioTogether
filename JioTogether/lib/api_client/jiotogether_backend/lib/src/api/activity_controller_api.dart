@@ -9,6 +9,7 @@ import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
+import 'package:built_collection/built_collection.dart';
 import 'package:jiotogether_backend/src/api_util.dart';
 import 'package:jiotogether_backend/src/model/activity_create_activity_response.dart';
 import 'package:jiotogether_backend/src/model/activity_query_activity_request.dart';
@@ -368,7 +369,7 @@ class ActivityControllerApi {
     String? jtUserRoles = 'ADMIN',
     String? jtAgencyId,
     String? jtTokenBypass = 'true',
-    MultipartFile? media,
+    BuiltList<MultipartFile>? media,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -400,7 +401,7 @@ class ActivityControllerApi {
     try {
       _bodyData = FormData.fromMap(<String, dynamic>{
         r'data': encodeFormParameter(_serializers, data, const FullType(String)),
-        if (media != null) r'media': media,
+        if (media != null) r'media': media.toList(),
       });
 
     } catch(error, stackTrace) {

@@ -1,17 +1,15 @@
 import 'dart:convert';
 
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
 import 'package:flutter/material.dart';
-import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
+import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/organisation/rewards/redeem_reward.dart';
-import 'package:jio_together/services-old/activity_service.dart';
-import 'package:jio_together/services-old/grpc/activity/activity.pbgrpc.dart';
-import 'package:jio_together/services-old/grpc/reward/user_reward.pb.dart';
-import 'package:jio_together/services-old/grpc/user/user.pb.dart';
-import 'package:jio_together/services-old/reward_service.dart';
-import 'package:jio_together/services-old/user_service.dart';
-import 'package:jio_together/utils/helper.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/services/reward_service.dart';
+import 'package:jio_together/services/user_service.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScannerPage extends StatefulWidget {
@@ -42,38 +40,50 @@ class _ScannerPageState extends State<ScannerPage> {
     });
 
     /* Update user-activity */
-    ClientChannel channel = await createActivityChannel();
-    ActivityService activityService = ActivityService(channel);
-
-    ClientChannel userChannel = await createUserChannel();
-    UserService userService = UserService(userChannel);
+    ActivityService activityService = ActivityService();
+    UserService userService = UserService();
 
     // First we retrieve the corresponding user activity
     try {
       // Find user based on barcode
-      ProtoUser user = await userService.findOneUser(qrhash: barcode);
+      ModelsUser user = await userService.findOne(qrHash: barcode);
       bool isVolunteer = false;
 
-      UserActivities userActivity = await activityService.findAllUserActivities(
-        userid: user.id,
-        activityid: widget.activityId,
-      );
+      final filterParam = [
+        CommonBlock(
+          (b) => b
+            ..key = "activityId"
+            ..operation = "eq"
+            ..value = JsonObject(widget.activityId),
+        ),
+        CommonBlock(
+          (b) => b
+            ..key = "userId"
+            ..operation = "eq"
+            ..value = JsonObject(user.objectId),
+        ),
+      ];
+
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final userActivities = await activityService.searchUserActivity(query);
 
       // If the user activity does not exist (ie not rsvp'ed), we create a new one
-      if (userActivity.useractivities.isEmpty) {
+      if (userActivities.data != null && userActivities.data!.isEmpty) {
         isVolunteer = false;
-        await activityService.createUserActivity(UserActivity(
-          userid: user.id,
-          activityid: widget.activityId,
-          status: 3, // NOTE: Default to participant
-          rating: -1,
+        await activityService.createUserActivity(ModelsUserActivity((b) => b
+          ..userId = user.objectId
+          ..activityId = widget.activityId
+          ..status = 3 // NOTE: Default to participant
+          ..rating = -1
         ));
       } else {
         // Else we update the existing reserved user activity
 
         // If the user activity is already registered, we display a dialog to avoid double registration
-        if (userActivity.useractivities.first.status == 3 ||
-            userActivity.useractivities.first.status == 4) {
+        final userActivity = userActivities.data!.first;
+        if (userActivity.status == 3 || userActivity.status == 4) {
           showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -87,7 +97,7 @@ class _ScannerPageState extends State<ScannerPage> {
                     style: DefaultTextStyle.of(context).style,
                     children: <TextSpan>[
                       TextSpan(
-                        text: user.firstname,
+                        text: user.firstName,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.tertiary),
@@ -117,21 +127,30 @@ class _ScannerPageState extends State<ScannerPage> {
           return;
         }
         // Else we update the user activity status to registered
-        isVolunteer = userActivity.useractivities.first.status == 2;
+        isVolunteer = userActivity.status == 2;
 
-        await activityService.updateUserActivity(UpdateOneUserActivity(
-          id: userActivity.useractivities.first.id,
-          status: isVolunteer ? 3 : 4,
-        ));
+        await activityService.updateUserActivity(
+          ActivityUpdateUserActivityRequest(
+            (b) => b
+              ..objectId = userActivity.objectId
+              ..userActivity = ModelsUpdateUserActivity((b) => b
+                ..userId = user.objectId
+                ..activityId = widget.activityId
+                ..rating = userActivity.rating
+                ..status = isVolunteer ? 3 : 4).toBuilder(),
+          ),
+        );
       }
 
       /* Update user-reward */
-      ClientChannel rewardChannel = await createRewardChannel();
-      RewardService rewardService = RewardService(rewardChannel);
+      RewardService rewardService = RewardService();
 
       // Retrieve the activity details for description
-      ProtoActivity activity =
-          await activityService.findOneActivity(widget.activityId!);
+      final response = await activityService.searchActivity(
+          ActivityQueryActivityRequest(
+              (b) => b..objectId = widget.activityId!));
+
+      final activity = response.data!.first;
 
       // Form remarks
       String action = isVolunteer ? 'Volunteer' : 'Participant';
@@ -144,12 +163,12 @@ class _ScannerPageState extends State<ScannerPage> {
           '{"action":"$action","date":"$currDate","activity":"$activityName"}';
 
       // Create a new user reward based on the user activity's inital status
-      await rewardService.redeemReward(RedeemRequest(
-        userid: user.id,
-        rewardid: "",
-        points: isVolunteer ? "+20" : "+10",
-        status: "CLAIMED",
-        remarks: remarks,
+      await rewardService.redeemUserReward(RewardRedeemRewardRequest((b) => b
+        ..userId = user.objectId
+        ..rewardId = ""
+        ..points = isVolunteer ? "+20" : "+10"
+        ..status = "CLAIMED"
+        ..remarks = remarks
       ));
 
       await showDialog<void>(
@@ -186,8 +205,6 @@ class _ScannerPageState extends State<ScannerPage> {
       );
     } catch (e) {
       print('Error registering participant: $e');
-    } finally {
-      channel.shutdown();
     }
   }
 
@@ -195,13 +212,12 @@ class _ScannerPageState extends State<ScannerPage> {
     if (_scanned) return; // Prevent multiple registrations
 
     // Find the user based on barcode
-    ClientChannel userChannel = await createUserChannel();
-    UserService userService = UserService(userChannel);
+    UserService userService = UserService();
 
     try {
-      ProtoUser user = await userService.findOneUser(qrhash: barcode);
-      final userid = user.id;
-      final name = user.firstname;
+      ModelsUser user = await userService.findOne(qrHash: barcode);
+      final userid = user.objectId;
+      final name = user.firstName;
 
       if (mounted && Navigator.canPop(context)) {
         setState(() {
@@ -209,14 +225,12 @@ class _ScannerPageState extends State<ScannerPage> {
         });
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => RedeemRewardPage(userId: userid, name: name),
+            builder: (context) => RedeemRewardPage(userId: userid!, name: name),
           ),
         );
       }
     } catch (e) {
       print('Error redeeming reward: $e');
-    } finally {
-      userChannel.shutdown();
     }
   }
 
