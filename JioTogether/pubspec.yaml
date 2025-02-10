@@ -38,7 +38,7 @@ dependencies:
   dio: ^5.7.0
   json_annotation: ^4.9.0
   jiotogether_backend:
-    path: lib/api_client/jiotogether_backend
+    path: api_client/jiotogether_backend
   built_value: ^8.9.3
   http_parser: ^4.1.2
   built_collection: ^5.1.1

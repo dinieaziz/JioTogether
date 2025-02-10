@@ -364,6 +364,7 @@ definitions:
       password:
         type: string
       points:
+        minimum: 0
         type: integer
       qrFile:
         type: string
@@ -377,15 +378,12 @@ definitions:
         type: string
     required:
     - contact
-    - description
     - dob
     - email
     - firstName
     - interests
     - lastName
     - password
-    - points
-    - referralId
     - role
     - userName
     type: object

@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:intl/intl.dart';
-import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/reward_service.dart';

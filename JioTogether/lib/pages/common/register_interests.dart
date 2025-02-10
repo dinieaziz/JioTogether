@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:intl/intl.dart';
-import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/services/user_service.dart';
@@ -174,7 +174,7 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
         ..lastName = lastName
         ..dob = _dobController.text
         ..email = widget.email
-        ..contact = _contactController.text as int?
+        ..contact = int.tryParse(_contactController.text)
         ..password = widget.password
         ..role = 1 // Register should always be a general user
         ..points = 0
@@ -186,12 +186,11 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
       // Call the createUser function
       final newUser = await userService.register(userRequest);
       await setUserId(newUser.objectId!);
-
       completeRegister(true, newUser.user?.userName);
     } catch (e) {
       // Handle the error
-      completeRegister(false, null);
       print('Error creating user: $e');
+      completeRegister(false, null);
     }
   }
 

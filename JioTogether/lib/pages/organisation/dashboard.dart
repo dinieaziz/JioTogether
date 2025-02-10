@@ -7,7 +7,7 @@ import 'package:built_value/json_object.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';

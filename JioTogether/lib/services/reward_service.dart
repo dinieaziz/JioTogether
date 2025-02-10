@@ -1,9 +1,11 @@
 import 'package:jiotogether_backend/jiotogether_backend.dart';
 
+import '../utils/api_service.dart';
+
 // TODO: Add headers
 class RewardService {
-  final rewardsApi = JiotogetherBackend().getRewardControllerApi();
-  final userRewardsApi = JiotogetherBackend().getUserRewardControllerApi();
+  final rewardsApi = ApiService().rewardApi;
+  final userRewardsApi = ApiService().userRewardApi;
 
   Future<void> deleteReward(String objectId) async {
     await rewardsApi.rewardDelete(objectid: objectId);

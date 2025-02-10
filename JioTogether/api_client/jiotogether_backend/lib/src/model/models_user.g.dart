@@ -1,16 +1,16 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'user_create_user_request.dart';
+part of 'models_user.dart';
 
 // **************************************************************************
 // BuiltValueGenerator
 // **************************************************************************
 
-class _$UserCreateUserRequest extends UserCreateUserRequest {
+class _$ModelsUser extends ModelsUser {
   @override
   final int contact;
   @override
-  final String description;
+  final String? description;
   @override
   final String dob;
   @override
@@ -22,78 +22,66 @@ class _$UserCreateUserRequest extends UserCreateUserRequest {
   @override
   final String lastName;
   @override
+  final String? objectId;
+  @override
   final String password;
   @override
-  final int points;
+  final int? points;
   @override
   final String? qrFile;
   @override
   final String? qrHash;
   @override
-  final String referralId;
+  final String? referralId;
   @override
   final int role;
   @override
   final String userName;
 
-  factory _$UserCreateUserRequest(
-          [void Function(UserCreateUserRequestBuilder)? updates]) =>
-      (new UserCreateUserRequestBuilder()..update(updates))._build();
+  factory _$ModelsUser([void Function(ModelsUserBuilder)? updates]) =>
+      (new ModelsUserBuilder()..update(updates))._build();
 
-  _$UserCreateUserRequest._(
+  _$ModelsUser._(
       {required this.contact,
-      required this.description,
+      this.description,
       required this.dob,
       required this.email,
       required this.firstName,
       required this.interests,
       required this.lastName,
+      this.objectId,
       required this.password,
-      required this.points,
+      this.points,
       this.qrFile,
       this.qrHash,
-      required this.referralId,
+      this.referralId,
       required this.role,
       required this.userName})
       : super._() {
+    BuiltValueNullFieldError.checkNotNull(contact, r'ModelsUser', 'contact');
+    BuiltValueNullFieldError.checkNotNull(dob, r'ModelsUser', 'dob');
+    BuiltValueNullFieldError.checkNotNull(email, r'ModelsUser', 'email');
     BuiltValueNullFieldError.checkNotNull(
-        contact, r'UserCreateUserRequest', 'contact');
+        firstName, r'ModelsUser', 'firstName');
     BuiltValueNullFieldError.checkNotNull(
-        description, r'UserCreateUserRequest', 'description');
-    BuiltValueNullFieldError.checkNotNull(dob, r'UserCreateUserRequest', 'dob');
-    BuiltValueNullFieldError.checkNotNull(
-        email, r'UserCreateUserRequest', 'email');
-    BuiltValueNullFieldError.checkNotNull(
-        firstName, r'UserCreateUserRequest', 'firstName');
-    BuiltValueNullFieldError.checkNotNull(
-        interests, r'UserCreateUserRequest', 'interests');
-    BuiltValueNullFieldError.checkNotNull(
-        lastName, r'UserCreateUserRequest', 'lastName');
-    BuiltValueNullFieldError.checkNotNull(
-        password, r'UserCreateUserRequest', 'password');
-    BuiltValueNullFieldError.checkNotNull(
-        points, r'UserCreateUserRequest', 'points');
-    BuiltValueNullFieldError.checkNotNull(
-        referralId, r'UserCreateUserRequest', 'referralId');
-    BuiltValueNullFieldError.checkNotNull(
-        role, r'UserCreateUserRequest', 'role');
-    BuiltValueNullFieldError.checkNotNull(
-        userName, r'UserCreateUserRequest', 'userName');
+        interests, r'ModelsUser', 'interests');
+    BuiltValueNullFieldError.checkNotNull(lastName, r'ModelsUser', 'lastName');
+    BuiltValueNullFieldError.checkNotNull(password, r'ModelsUser', 'password');
+    BuiltValueNullFieldError.checkNotNull(role, r'ModelsUser', 'role');
+    BuiltValueNullFieldError.checkNotNull(userName, r'ModelsUser', 'userName');
   }
 
   @override
-  UserCreateUserRequest rebuild(
-          void Function(UserCreateUserRequestBuilder) updates) =>
+  ModelsUser rebuild(void Function(ModelsUserBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  UserCreateUserRequestBuilder toBuilder() =>
-      new UserCreateUserRequestBuilder()..replace(this);
+  ModelsUserBuilder toBuilder() => new ModelsUserBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is UserCreateUserRequest &&
+    return other is ModelsUser &&
         contact == other.contact &&
         description == other.description &&
         dob == other.dob &&
@@ -101,6 +89,7 @@ class _$UserCreateUserRequest extends UserCreateUserRequest {
         firstName == other.firstName &&
         interests == other.interests &&
         lastName == other.lastName &&
+        objectId == other.objectId &&
         password == other.password &&
         points == other.points &&
         qrFile == other.qrFile &&
@@ -120,6 +109,7 @@ class _$UserCreateUserRequest extends UserCreateUserRequest {
     _$hash = $jc(_$hash, firstName.hashCode);
     _$hash = $jc(_$hash, interests.hashCode);
     _$hash = $jc(_$hash, lastName.hashCode);
+    _$hash = $jc(_$hash, objectId.hashCode);
     _$hash = $jc(_$hash, password.hashCode);
     _$hash = $jc(_$hash, points.hashCode);
     _$hash = $jc(_$hash, qrFile.hashCode);
@@ -133,7 +123,7 @@ class _$UserCreateUserRequest extends UserCreateUserRequest {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'UserCreateUserRequest')
+    return (newBuiltValueToStringHelper(r'ModelsUser')
           ..add('contact', contact)
           ..add('description', description)
           ..add('dob', dob)
@@ -141,6 +131,7 @@ class _$UserCreateUserRequest extends UserCreateUserRequest {
           ..add('firstName', firstName)
           ..add('interests', interests)
           ..add('lastName', lastName)
+          ..add('objectId', objectId)
           ..add('password', password)
           ..add('points', points)
           ..add('qrFile', qrFile)
@@ -152,9 +143,8 @@ class _$UserCreateUserRequest extends UserCreateUserRequest {
   }
 }
 
-class UserCreateUserRequestBuilder
-    implements Builder<UserCreateUserRequest, UserCreateUserRequestBuilder> {
-  _$UserCreateUserRequest? _$v;
+class ModelsUserBuilder implements Builder<ModelsUser, ModelsUserBuilder> {
+  _$ModelsUser? _$v;
 
   int? _contact;
   int? get contact => _$this._contact;
@@ -186,6 +176,10 @@ class UserCreateUserRequestBuilder
   String? get lastName => _$this._lastName;
   set lastName(String? lastName) => _$this._lastName = lastName;
 
+  String? _objectId;
+  String? get objectId => _$this._objectId;
+  set objectId(String? objectId) => _$this._objectId = objectId;
+
   String? _password;
   String? get password => _$this._password;
   set password(String? password) => _$this._password = password;
@@ -214,11 +208,11 @@ class UserCreateUserRequestBuilder
   String? get userName => _$this._userName;
   set userName(String? userName) => _$this._userName = userName;
 
-  UserCreateUserRequestBuilder() {
-    UserCreateUserRequest._defaults(this);
+  ModelsUserBuilder() {
+    ModelsUser._defaults(this);
   }
 
-  UserCreateUserRequestBuilder get _$this {
+  ModelsUserBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
       _contact = $v.contact;
@@ -228,6 +222,7 @@ class UserCreateUserRequestBuilder
       _firstName = $v.firstName;
       _interests = $v.interests.toBuilder();
       _lastName = $v.lastName;
+      _objectId = $v.objectId;
       _password = $v.password;
       _points = $v.points;
       _qrFile = $v.qrFile;
@@ -241,49 +236,47 @@ class UserCreateUserRequestBuilder
   }
 
   @override
-  void replace(UserCreateUserRequest other) {
+  void replace(ModelsUser other) {
     ArgumentError.checkNotNull(other, 'other');
-    _$v = other as _$UserCreateUserRequest;
+    _$v = other as _$ModelsUser;
   }
 
   @override
-  void update(void Function(UserCreateUserRequestBuilder)? updates) {
+  void update(void Function(ModelsUserBuilder)? updates) {
     if (updates != null) updates(this);
   }
 
   @override
-  UserCreateUserRequest build() => _build();
+  ModelsUser build() => _build();
 
-  _$UserCreateUserRequest _build() {
-    _$UserCreateUserRequest _$result;
+  _$ModelsUser _build() {
+    _$ModelsUser _$result;
     try {
       _$result = _$v ??
-          new _$UserCreateUserRequest._(
+          new _$ModelsUser._(
             contact: BuiltValueNullFieldError.checkNotNull(
-                contact, r'UserCreateUserRequest', 'contact'),
-            description: BuiltValueNullFieldError.checkNotNull(
-                description, r'UserCreateUserRequest', 'description'),
+                contact, r'ModelsUser', 'contact'),
+            description: description,
             dob: BuiltValueNullFieldError.checkNotNull(
-                dob, r'UserCreateUserRequest', 'dob'),
+                dob, r'ModelsUser', 'dob'),
             email: BuiltValueNullFieldError.checkNotNull(
-                email, r'UserCreateUserRequest', 'email'),
+                email, r'ModelsUser', 'email'),
             firstName: BuiltValueNullFieldError.checkNotNull(
-                firstName, r'UserCreateUserRequest', 'firstName'),
+                firstName, r'ModelsUser', 'firstName'),
             interests: interests.build(),
             lastName: BuiltValueNullFieldError.checkNotNull(
-                lastName, r'UserCreateUserRequest', 'lastName'),
+                lastName, r'ModelsUser', 'lastName'),
+            objectId: objectId,
             password: BuiltValueNullFieldError.checkNotNull(
-                password, r'UserCreateUserRequest', 'password'),
-            points: BuiltValueNullFieldError.checkNotNull(
-                points, r'UserCreateUserRequest', 'points'),
+                password, r'ModelsUser', 'password'),
+            points: points,
             qrFile: qrFile,
             qrHash: qrHash,
-            referralId: BuiltValueNullFieldError.checkNotNull(
-                referralId, r'UserCreateUserRequest', 'referralId'),
+            referralId: referralId,
             role: BuiltValueNullFieldError.checkNotNull(
-                role, r'UserCreateUserRequest', 'role'),
+                role, r'ModelsUser', 'role'),
             userName: BuiltValueNullFieldError.checkNotNull(
-                userName, r'UserCreateUserRequest', 'userName'),
+                userName, r'ModelsUser', 'userName'),
           );
     } catch (_) {
       late String _$failedField;
@@ -292,7 +285,7 @@ class UserCreateUserRequestBuilder
         interests.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
-            r'UserCreateUserRequest', _$failedField, e.toString());
+            r'ModelsUser', _$failedField, e.toString());
       }
       rethrow;
     }

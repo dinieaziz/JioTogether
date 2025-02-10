@@ -741,7 +741,7 @@ packages:
   jiotogether_backend:
     dependency: "direct main"
     description:
-      path: "lib/api_client/jiotogether_backend"
+      path: "api_client/jiotogether_backend"
       relative: true
     source: path
     version: "1.0.0"

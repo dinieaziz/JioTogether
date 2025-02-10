@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:jio_together/api_client/jiotogether_backend/lib/jiotogether_backend.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/common/register.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';

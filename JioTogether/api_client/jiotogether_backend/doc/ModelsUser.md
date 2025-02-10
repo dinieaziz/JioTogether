@@ -1,4 +1,4 @@
-# jiotogether_backend.model.UserCreateUserRequest
+# jiotogether_backend.model.ModelsUser
 
 ## Load the model package
 ```dart
@@ -9,17 +9,18 @@ import 'package:jiotogether_backend/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **contact** | **int** |  | 
-**description** | **String** |  | 
+**description** | **String** |  | [optional] 
 **dob** | **String** |  | 
 **email** | **String** |  | 
 **firstName** | **String** |  | 
 **interests** | **BuiltList&lt;String&gt;** |  | 
 **lastName** | **String** |  | 
+**objectId** | **String** |  | [optional] 
 **password** | **String** |  | 
-**points** | **int** |  | 
+**points** | **int** |  | [optional] 
 **qrFile** | **String** |  | [optional] 
 **qrHash** | **String** |  | [optional] 
-**referralId** | **String** |  | 
+**referralId** | **String** |  | [optional] 
 **role** | **int** |  | 
 **userName** | **String** |  | 
 

@@ -62,7 +62,7 @@ func main() {
 	// Initialize GridFS
 	utils.InitGridFS()
 
-	err := r.Run(":" + port)
+	err := r.Run("0.0.0.0:" + port)
 	if err != nil {
 		fmt.Println("Error starting server: ", err)
 	}

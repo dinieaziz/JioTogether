@@ -7,10 +7,11 @@ import 'package:http_parser/http_parser.dart';
 import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:uuid/uuid.dart';
 
-// TODO: Add headers
+import '../utils/api_service.dart';
+
 class ActivityService {
-  final activityApi = JiotogetherBackend().getActivityControllerApi();
-  final userActivityApi = JiotogetherBackend().getUserActivityControllerApi();
+  final activityApi = ApiService().activityApi;
+  final userActivityApi = ApiService().userActivityApi;
 
   Future<ActivityUpdateActivityResponse> editActivity(
       ActivityUpdateActivityRequest req) async {

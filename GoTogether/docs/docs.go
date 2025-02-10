@@ -2218,15 +2218,12 @@ const docTemplate = `{
             "type": "object",
             "required": [
                 "contact",
-                "description",
                 "dob",
                 "email",
                 "firstName",
                 "interests",
                 "lastName",
                 "password",
-                "points",
-                "referralId",
                 "role",
                 "userName"
             ],
@@ -2262,7 +2259,8 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "points": {
-                    "type": "integer"
+                    "type": "integer",
+                    "minimum": 0
                 },
                 "qrFile": {
                     "type": "string"

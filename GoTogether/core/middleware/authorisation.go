@@ -2,7 +2,6 @@ package middleware
 
 import (
 	"encoding/json"
-	"fmt"
 	"jiotogether/core/components/user"
 	"jiotogether/core/configuration"
 	"jiotogether/core/utils"
@@ -13,13 +12,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-var bypassRoutes = []string{"/api/v1/user/login", "/swagger/*"}
+var bypassRoutes = []string{"/api/v1/user/login", "/api/v1/user", "/swagger/*"}
 
 // JWEAuthMiddleware validates and decrypts JWE tokens
 func JWEAuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		// Check if the route is in the bypass list
-		fmt.Println(c.Request.URL.Path)
 		for _, route := range bypassRoutes {
 			if matched, _ := path.Match(route, c.Request.URL.Path); matched {
 				c.Next()

@@ -33,7 +33,7 @@ abstract class ModelsUser implements Built<ModelsUser, ModelsUserBuilder> {
   int get contact;
 
   @BuiltValueField(wireName: r'description')
-  String get description;
+  String? get description;
 
   @BuiltValueField(wireName: r'dob')
   String get dob;
@@ -57,7 +57,7 @@ abstract class ModelsUser implements Built<ModelsUser, ModelsUserBuilder> {
   String get password;
 
   @BuiltValueField(wireName: r'points')
-  int get points;
+  int? get points;
 
   @BuiltValueField(wireName: r'qrFile')
   String? get qrFile;
@@ -66,7 +66,7 @@ abstract class ModelsUser implements Built<ModelsUser, ModelsUserBuilder> {
   String? get qrHash;
 
   @BuiltValueField(wireName: r'referralId')
-  String get referralId;
+  String? get referralId;
 
   @BuiltValueField(wireName: r'role')
   int get role;
@@ -102,11 +102,13 @@ class _$ModelsUserSerializer implements PrimitiveSerializer<ModelsUser> {
       object.contact,
       specifiedType: const FullType(int),
     );
-    yield r'description';
-    yield serializers.serialize(
-      object.description,
-      specifiedType: const FullType(String),
-    );
+    if (object.description != null) {
+      yield r'description';
+      yield serializers.serialize(
+        object.description,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'dob';
     yield serializers.serialize(
       object.dob,
@@ -144,11 +146,13 @@ class _$ModelsUserSerializer implements PrimitiveSerializer<ModelsUser> {
       object.password,
       specifiedType: const FullType(String),
     );
-    yield r'points';
-    yield serializers.serialize(
-      object.points,
-      specifiedType: const FullType(int),
-    );
+    if (object.points != null) {
+      yield r'points';
+      yield serializers.serialize(
+        object.points,
+        specifiedType: const FullType(int),
+      );
+    }
     if (object.qrFile != null) {
       yield r'qrFile';
       yield serializers.serialize(
@@ -163,11 +167,13 @@ class _$ModelsUserSerializer implements PrimitiveSerializer<ModelsUser> {
         specifiedType: const FullType(String),
       );
     }
-    yield r'referralId';
-    yield serializers.serialize(
-      object.referralId,
-      specifiedType: const FullType(String),
-    );
+    if (object.referralId != null) {
+      yield r'referralId';
+      yield serializers.serialize(
+        object.referralId,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'role';
     yield serializers.serialize(
       object.role,

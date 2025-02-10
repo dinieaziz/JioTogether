@@ -1,11 +1,11 @@
 
 import 'dart:typed_data';
 
+import 'package:jio_together/utils/api_service.dart';
 import 'package:jiotogether_backend/jiotogether_backend.dart';
 
-// TODO: Add headers
 class UserService {
-  final userApi = JiotogetherBackend().getUserControllerApi();
+  final userApi = ApiService().userApi;
 
   Future<String?> login(UserLoginRequest req) async {
     final res = await userApi.loginPost(loginRequest: req);
