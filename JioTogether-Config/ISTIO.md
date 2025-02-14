@@ -44,6 +44,16 @@ helm install istiod istio/istiod -n istio-system \
     --set values.global.proxy.env.PROXY_XDS_VIA_AGENT="false"
 ```
 
+> **Note:** To enable access logging, you need to edit the values.yaml file before installing Istiod.
+
+1. Locate the meshConfig key in the values.yaml file.
+2. Add the following line under meshConfig to enable access logs:
+
+```
+meshConfig:
+  accessLogFile: /dev/stdout
+```
+
 ### 3️⃣ Install Istio Ingress Gateway (Optional)
 
 If you need an **Ingress Gateway**, install it separately:
