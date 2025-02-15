@@ -1,0 +1,421 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "A user management system that includes login and registering of users.",
+        "title": "JioTogether User Management APIs",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/api/v1",
+    "paths": {
+        "/user": {
+            "post": {
+                "description": "Creates a new user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "Create a new user",
+                "parameters": [
+                    {
+                        "description": "User object",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.User"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Created user object",
+                        "schema": {
+                            "$ref": "#/definitions/user.CreateUserResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/login": {
+            "post": {
+                "description": "Authenticates a user and returns a JWE token upon successful login.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "User login",
+                "parameters": [
+                    {
+                        "description": "Login request payload",
+                        "name": "loginRequest",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/user.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "authToken",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/qr/{qrFile}": {
+            "get": {
+                "description": "Get QR code buffer from query",
+                "produces": [
+                    "image/png"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "Get QR code",
+                "operationId": "getQr",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "QR File",
+                        "name": "qrFile",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "QR buffer",
+                        "schema": {
+                            "type": "file"
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/search": {
+            "get": {
+                "description": "Search for a user based on userId and QR",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User Controller"
+                ],
+                "summary": "Find a user",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "User id",
+                        "name": "_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "QR hash",
+                        "name": "qrHash",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Access Token",
+                        "name": "jt-access-token",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "User Object ID",
+                        "name": "jt-user-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "ADMIN",
+                        "description": "ADMIN, USER",
+                        "name": "jt-user-roles",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Agency Object ID (unimplemented)",
+                        "name": "jt-agency-id",
+                        "in": "header"
+                    },
+                    {
+                        "type": "string",
+                        "default": "true",
+                        "description": "Set to true to bypass access token verification",
+                        "name": "jt-token-bypass",
+                        "in": "header"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User object",
+                        "schema": {
+                            "$ref": "#/definitions/models.User"
+                        }
+                    },
+                    "400": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.User": {
+            "type": "object",
+            "required": [
+                "contact",
+                "dob",
+                "email",
+                "firstName",
+                "interests",
+                "lastName",
+                "password",
+                "role",
+                "username"
+            ],
+            "properties": {
+                "contact": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "dob": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "interests": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "objectId": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "points": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "qrFile": {
+                    "type": "string"
+                },
+                "qrHash": {
+                    "type": "string"
+                },
+                "referralId": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "user.CreateUserResponse": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "description": "Success message",
+                    "type": "string"
+                },
+                "objectId": {
+                    "description": "ID of created object in MongoDB",
+                    "type": "string"
+                },
+                "user": {
+                    "description": "Updated object",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.User"
+                        }
+                    ]
+                }
+            }
+        },
+        "user.LoginRequest": {
+            "type": "object",
+            "required": [
+                "password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
