@@ -74,9 +74,9 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 		return
 	}
 
-	collection, err := utils.GetCollection(ctx, "reward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "reward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -157,15 +157,15 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	skip := (page - 1) * limit
 
 	// Check if query parameters are allowed
-	err = utils.ValidateKeys(query.FilterParams, allowedKeys)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	dbErr := utils.ValidateKeys(query.FilterParams, allowedKeys)
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
-	collection, err := utils.GetCollection(ctx, "reward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "reward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -183,10 +183,10 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	}
 
 	// Build query based on filter parameters
-	queryParams, err := utils.BuildQuery(query.FilterParams)
+	queryParams, dbErr := utils.BuildQuery(query.FilterParams)
 
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -276,9 +276,9 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 		return
 	}
 
-	collection, err := utils.GetCollection(ctx, "reward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "reward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -339,9 +339,9 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 // @Router       /reward [delete]
 func (c *RewardController) DeleteReward(ctx *gin.Context) {
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "reward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "reward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 

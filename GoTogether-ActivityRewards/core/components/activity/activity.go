@@ -120,9 +120,9 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	body.Media = mediaFilenames
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "activity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -208,16 +208,16 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	skip := (page - 1) * limit
 
 	// Check if query parameters are allowed
-	err = utils.ValidateKeys(query.FilterParams, allowedKeys)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	dbErr := utils.ValidateKeys(query.FilterParams, allowedKeys)
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "activity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -235,9 +235,9 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	}
 
 	// Build query based on filter parameters
-	queryParams, err := utils.BuildQuery(query.FilterParams)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	queryParams, dbErr := utils.BuildQuery(query.FilterParams)
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -332,9 +332,9 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	}
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "activity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -404,9 +404,9 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	}
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "activity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 

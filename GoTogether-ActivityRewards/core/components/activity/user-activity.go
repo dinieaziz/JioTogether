@@ -50,9 +50,9 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 	}
 
 	// Get collection and connection
-	activityCollection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	activityCollection, dbErr := utils.GetCollection(ctx, "activity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -86,9 +86,9 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 	}
 
 	// Get collection and connection
-	userActivityCollection, err := utils.GetCollection(ctx, "userActivity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userActivityCollection, dbErr := utils.GetCollection(ctx, "userActivity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -166,16 +166,16 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	skip := (page - 1) * limit
 
 	// Check if query parameters are allowed
-	err = utils.ValidateKeys(query.FilterParams, allowedKeys)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	dbErr := utils.ValidateKeys(query.FilterParams, allowedKeys)
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "userActivity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "userActivity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -193,9 +193,9 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	}
 
 	// Build query based on filter parameters
-	queryParams, err := utils.BuildQuery(query.FilterParams)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	queryParams, dbErr := utils.BuildQuery(query.FilterParams)
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -264,9 +264,9 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 
 	requestBody := body.UserActivity
 	// Get collection and connection
-	activityCollection, err := utils.GetCollection(ctx, "activity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	activityCollection, dbErr := utils.GetCollection(ctx, "activity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -311,9 +311,9 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	}
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "userActivity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "userActivity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -383,9 +383,9 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 	}
 
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "userActivity_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "userActivity_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 

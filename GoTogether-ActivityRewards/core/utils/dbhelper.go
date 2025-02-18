@@ -1,13 +1,14 @@
 package utils
 
 import (
-	"errors"
 	"fmt"
+	"net/http"
 	"reflect"
 	"strings"
 	"time"
 
 	"jiotogether-activity-rewards/core/components/common"
+	"jiotogether-activity-rewards/core/errors"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -15,12 +16,15 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
-func GetCollection(ctx *gin.Context, collectionName string) (*mongo.Collection, error) {
+func GetCollection(ctx *gin.Context, collectionName string) (*mongo.Collection, errors.IErrorObject) {
 	// Get MongoDB client from context
 	client, ok := ctx.MustGet("mongodb").(*mongo.Client)
 	if !ok {
 		fmt.Printf("Failed to create mongo client")
-		return nil, errors.New("Failed to create mongo client")
+		return nil, errors.ErrorObject{
+			ErrorStatus: http.StatusInternalServerError,
+			ErrorResponse: errors.DbClientErr,
+		}
 	}
 
 	// Get database and collection names from context
@@ -32,7 +36,7 @@ func GetCollection(ctx *gin.Context, collectionName string) (*mongo.Collection, 
 	return collection, nil
 }
 
-func BuildQuery(filterParams []common.Block) (bson.M, error) {
+func BuildQuery(filterParams []common.Block) (bson.M, errors.IErrorObject) {
 	query := bson.M{}
 
 	for _, block := range filterParams {
@@ -40,7 +44,10 @@ func BuildQuery(filterParams []common.Block) (bson.M, error) {
 		case int:
 		case float64:
 			if block.Operation == "contains" {
-				return nil, errors.New("contains operation is not supported for numbers")
+				return nil, errors.ErrorObject{
+					ErrorStatus: http.StatusBadRequest,
+					ErrorResponse: errors.ContainsInNumbersErr,
+				}
 			}
 		case string:
 			// Escape special characters
@@ -49,14 +56,20 @@ func BuildQuery(filterParams []common.Block) (bson.M, error) {
 			if block.Operation == "gte" || block.Operation == "lte" || block.Operation == "gt" || block.Operation == "lt" {
 				// Check if value is a time string
 				if _, err := time.Parse(time.RFC3339, block.Value.(string)); err != nil {
-					return nil, errors.New("operation not supported for string values: " + block.Operation)
+					return nil, errors.ErrorObject{
+						ErrorStatus: http.StatusBadRequest,
+						ErrorResponse: errors.InvalidOperationString(block.Operation),
+					}
 				} else {
 					block.Value, _ = time.Parse(time.RFC3339, block.Value.(string))
 				}
 			}
 
 		default:
-			return nil, errors.New("invalid value type: " + fmt.Sprintf("%T", block.Value))
+			return nil, errors.ErrorObject{
+				ErrorStatus: http.StatusBadRequest,
+				ErrorResponse: errors.InvalidValueString(block.Value),
+			}
 		}
 
 		switch block.Operation {
@@ -74,7 +87,10 @@ func BuildQuery(filterParams []common.Block) (bson.M, error) {
 			query[block.Key] = bson.M{"$lt": block.Value}
 		default:
 			// Handle unsupported operations
-			return nil, errors.New("unsupported operation: " + block.Operation + ", allowed operations: equal, contains, gte, lte, gt, lt")
+			return nil, errors.ErrorObject{
+				ErrorStatus: http.StatusBadRequest,
+				ErrorResponse: errors.UnsupportedOperation(block.Operation),
+			}
 		}
 	}
 
@@ -95,14 +111,17 @@ func EscapeRegex(input string) string {
 	return strings.NewReplacer(replacer...).Replace(input)
 }
 
-func ValidateKeys(filterParams []common.Block, allowedKeys map[string]bool) error {
+func ValidateKeys(filterParams []common.Block, allowedKeys map[string]bool) errors.IErrorObject {
 	for _, block := range filterParams {
 		if !allowedKeys[block.Key] {
 			var keys []string
 			for key := range allowedKeys {
 				keys = append(keys, key)
 			}
-			return errors.New("invalid key: " + block.Key + ", allowed keys: " + fmt.Sprintf("%v", keys))
+			return errors.ErrorObject{
+				ErrorStatus: http.StatusBadRequest,
+				ErrorResponse: errors.InvalidKeyString(block.Key, keys),
+			}
 		}
 	}
 	return nil

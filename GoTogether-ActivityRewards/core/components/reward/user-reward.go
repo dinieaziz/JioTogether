@@ -66,9 +66,9 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 		return
 	}
 
-	user_collection, err := utils.GetCollection(ctx, "user_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	user_collection, dbErr := utils.GetCollection(ctx, "user_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -80,9 +80,9 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 			return
 		}
 
-		reward_collection, err := utils.GetCollection(ctx, "reward_collection")
-		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		reward_collection, dbErr := utils.GetCollection(ctx, "reward_collection")
+		if dbErr != nil {
+			ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 			return
 		}
 
@@ -138,9 +138,9 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	}
 
 	// Create user reward
-	userReward_collection, err := utils.GetCollection(ctx, "userReward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userReward_collection, dbErr := utils.GetCollection(ctx, "userReward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -197,9 +197,9 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 		return
 	}
 
-	userReward_collection, err := utils.GetCollection(ctx, "userReward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userReward_collection, dbErr := utils.GetCollection(ctx, "userReward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -315,15 +315,15 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 	skip := (page - 1) * limit
 
 	// Check if query parameters are allowed
-	err = utils.ValidateKeys(query.FilterParams, allowedKeys)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	dbErr := utils.ValidateKeys(query.FilterParams, allowedKeys)
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
-	collection, err := utils.GetCollection(ctx, "userReward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "userReward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -341,10 +341,10 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 	}
 
 	// Build query based on filter parameters
-	queryParams, err := utils.BuildQuery(query.FilterParams)
+	queryParams, dbErr := utils.BuildQuery(query.FilterParams)
 
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -404,9 +404,9 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 // @Router       /user-reward [delete]
 func (c *UserRewardController) DeleteUserReward(ctx *gin.Context) {
 	// Get collection and connection
-	collection, err := utils.GetCollection(ctx, "userReward_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "userReward_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
