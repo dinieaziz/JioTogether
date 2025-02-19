@@ -1,0 +1,60 @@
+name: Deploy Config Yaml to GKE
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'JioTogether-Config/dev/**'
+      
+env:
+  PROJECT_ID: cyte-together
+  REGION: asia-southeast1
+  GAR_LOCATION: asia-southeast1-docker.pkg.dev/cyte-together/cyte-repo
+  CLUSTER_NAME: cyte-dev-cluster
+  
+jobs:
+  build-push-artifact:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - id: "auth"
+        uses: "google-github-actions/auth@v1"
+        with:
+          credentials_json: "${{ secrets.CYTE_DEV_SVC_ACC }}"
+
+      - name: "Set up Cloud SDK"
+        uses: "google-github-actions/setup-gcloud@v1"
+
+      - name: "Use gcloud CLI"
+        run: "gcloud info"
+
+      - name: "Docker auth"
+        run: |-
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - id: 'get-credentials'
+        uses: 'google-github-actions/get-gke-credentials@v2'
+        with:
+          cluster_name: ${{ env.CLUSTER_NAME }}
+          location: ${{ env.REGION }}
+
+      - name: "Config Deployment"
+        env:
+          build_folder: ./JioTogether-Config/dev
+          namespace: cyte-app
+        run: |
+          # Create the namespace if it doesn't exist
+          kubectl get namespace ${namespace} || kubectl create namespace ${namespace}
+          
+          for file in ${build_folder}/*.yaml; do
+            echo "Applying $file..."
+            if kubectl apply -f "$file" -n ${namespace}; then
+              echo "$file applied successfully."
+            else
+              echo "Error applying $file" >&2
+            fi
+          done
