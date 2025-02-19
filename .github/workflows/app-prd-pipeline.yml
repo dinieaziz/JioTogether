@@ -1,0 +1,99 @@
+name: Deploy BE PRD to GKE
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'JioTogether-Services/prd/**'
+      
+env:
+  PROJECT_ID: cyte-together
+  REGION: asia-southeast1
+  GAR_LOCATION: asia-southeast1-docker.pkg.dev/cyte-together/cyte-repo
+  CLUSTER_NAME: cyte-prd-cluster
+  
+jobs:
+  build-push-artifact:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - id: "auth"
+        uses: "google-github-actions/auth@v1"
+        with:
+          credentials_json: "${{ secrets.CYTE_PRD_SVC_ACC }}"
+
+      - name: "Set up Cloud SDK"
+        uses: "google-github-actions/setup-gcloud@v1"
+
+      - name: "Use gcloud CLI"
+        run: "gcloud info"
+
+      - name: "Docker auth"
+        run: |-
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - id: 'get-credentials'
+        uses: 'google-github-actions/get-gke-credentials@v2'
+        with:
+          cluster_name: ${{ env.CLUSTER_NAME }}
+          location: ${{ env.REGION }}
+          
+      - name: Filter Changed Paths
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            activity_reward_service:
+              - './JioTogether-Services/prd/GoTogether-ActivityRewards/**'
+            user_service:
+              - './JioTogether-Services/prd/GoTogether-User/**'
+
+      - name: Activity Rewards Service
+        if: steps.filter.outputs.activity_reward_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/prd/GoTogether-ActivityRewards/
+        run: |
+          echo "Running Activity Rewards Service"
+          cat ./.github/workflows/buddha.txt
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/activity-reward-prd-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/activity-reward-prd-image:$VERSION
+
+          # helm template ./.github/chart-template \
+          #   --values $build_folder/pipeline/values.override.yaml \
+          #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
+          #   --set image.tag=latest \
+          #   --namespace cyte-app --create-namespace
+          helm upgrade --install activity-reward-prd-chart ./.github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/activity-reward-prd-image \
+            --set image.tag=$VERSION \
+            --namespace cyte-app --create-namespace
+
+      - name: User Service
+        if: steps.filter.outputs.user_service == 'true'
+        env:
+          build_folder: ./JioTogether-Services/prd/GoTogether-User/
+        run: |
+          echo "Running User Service"
+          cat ./.github/workflows/buddha.txt
+          VERSION=$(echo "${GITHUB_SHA:0:7}")
+
+          docker build -t ${{ env.GAR_LOCATION }}/user-prd-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/user-prd-image:$VERSION
+
+          # helm template ./.github/chart-template \
+          #   --values $build_folder/pipeline/values.override.yaml \
+          #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
+          #   --set image.tag=$VERSION \
+          #   --namespace cyte-app --create-namespace
+          helm upgrade --install user-prd-chart ./.github/chart-template \
+            --values $build_folder/pipeline/values.override.yaml \
+            --set image.repository=${{ env.GAR_LOCATION }}/user-prd-image \
+            --set image.tag=$VERSION \
+            --namespace cyte-app --create-namespace
