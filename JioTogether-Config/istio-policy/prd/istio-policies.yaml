@@ -26,7 +26,7 @@ spec:
   rules:
   - from:
     - source:
-        notNamespaces: ["istio-system"]
+        notNamespaces: ["istio-system", "cyte-app"]
         notPrincipals: ["cluster.local/ns/istio-ingress/sa/istio-ingressgateway-service-account"]
 ---
 
