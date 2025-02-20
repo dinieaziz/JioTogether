@@ -2,6 +2,7 @@ package reward
 
 import (
 	"context"
+	"jiotogether-activity-rewards/core/errors"
 	"jiotogether-activity-rewards/core/utils"
 	"jiotogether-activity-rewards/models"
 	"log"
@@ -47,30 +48,30 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 	err := ctx.ShouldBindJSON(&body)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for rewards are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.CreateRewardMissingFieldErr(err.Error()))
 		return
 	}
 
 	if body.Quantity <= 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Quantity cannot be negative"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeQuantityValueErr)
 		return
 	}
 
 	pointsInt, convErr := strconv.Atoi(body.Points)
 	if convErr != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Error converting points to integer"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.PointsConversionErr)
 		return
 	}
 
 	if pointsInt >= 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Points cannot be postitive"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.PositivePointsValueErr)
 		return
 	}
 
 	if body.AvailableQuantity == nil {
 		body.AvailableQuantity = &body.Quantity
 	} else if *body.AvailableQuantity > body.Quantity {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Available quantity cannot be greater than quantity"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.QuantityExceedErr)
 		return
 	}
 
@@ -87,7 +88,7 @@ func (c *RewardController) CreateReward(ctx *gin.Context) {
 
 	res, insertErr := collection.InsertOne(context.Background(), body)
 	if insertErr != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": insertErr.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardInsertErr)
 		return
 	}
 
@@ -175,7 +176,7 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	if query.ObjectID != "" {
 		objectID, err := primitive.ObjectIDFromHex(query.ObjectID)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 			return
 		}
 
@@ -205,13 +206,13 @@ func (c *RewardController) FindReward(ctx *gin.Context) {
 	cursor, err := collection.Find(context.Background(), filterQuery, findOptions)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardFindErr)
 		return
 	}
 
 	var rewards []models.Reward
 	if err = cursor.All(ctx, &rewards); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.DbCursorErr)
 		return
 	}
 
@@ -249,30 +250,30 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 	err := ctx.ShouldBindJSON(&body)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for update reward are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UpdateRewardMissingFieldErr(err.Error()))
 		return
 	}
 
 	requestBody := body.Reward
 
 	if requestBody.Quantity <= 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Quantity cannot be negative"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeQuantityValueErr)
 		return
 	}
 
 	pointsInt, convErr := strconv.Atoi(requestBody.Points)
 	if convErr != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Error converting points to integer"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.PointsConversionErr)
 		return
 	}
 
 	if pointsInt >= 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Points cannot be postitive"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.PositivePointsValueErr)
 		return
 	}
 
 	if requestBody.AvailableQuantity > requestBody.Quantity {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Available quantity cannot be greater than quantity"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.QuantityExceedErr)
 		return
 	}
 
@@ -285,7 +286,7 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 	// Get reward from database
 	id, err := primitive.ObjectIDFromHex(body.ObjectID)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -293,9 +294,9 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 	if result.Err() != nil {
 		// Reward not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Reward not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.RewardNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardFindErr)
 		}
 		return
 	}
@@ -307,7 +308,7 @@ func (c *RewardController) UpdateReward(ctx *gin.Context) {
 	// Update the reward
 	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": id}, bson.M{"$set": requestBody})
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardUpdateErr)
 		return
 	}
 
@@ -348,14 +349,14 @@ func (c *RewardController) DeleteReward(ctx *gin.Context) {
 	// Get objectid from the query string
 	objectID := ctx.DefaultQuery("objectid", "")
 	if objectID == "" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "objectid is required"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.MissingObjectIdErr)
 		return
 	}
 
 	// Convert objectid from string to ObjectID
 	objectIDHex, err := primitive.ObjectIDFromHex(objectID)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -365,9 +366,9 @@ func (c *RewardController) DeleteReward(ctx *gin.Context) {
 	if result.Err() != nil {
 		// Reward not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Reward not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.RewardNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardFindErr)
 		}
 		return
 	}
@@ -376,7 +377,7 @@ func (c *RewardController) DeleteReward(ctx *gin.Context) {
 	_, err = collection.UpdateOne(context.Background(), filter, bson.M{"$set": bson.M{"deletedAt": time.Now()}})
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete reward"})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardDeleteErr)
 		return
 	}
 

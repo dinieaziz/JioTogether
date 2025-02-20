@@ -3,8 +3,8 @@ package activity
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"io"
+	"jiotogether-activity-rewards/core/errors"
 	"jiotogether-activity-rewards/core/utils"
 	"jiotogether-activity-rewards/models"
 	"net/http"
@@ -50,27 +50,27 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	// Extract JSON from form-data
 	jsonData := ctx.PostForm("data") // Get "data" field as a string
 	if err := json.Unmarshal([]byte(jsonData), &body); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid JSON format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidJSONErr)
 		return
 	}
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for activity are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.CreateActivityMissingFieldErr(err.Error()))
 		return
 	}
 
 	if *body.NoParticipants < 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Number of participants cannot be negative"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeParticipantsValueErr)
 		return
 	}
 
 	if *body.NoVolunteers < 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Number of volunteers cannot be negative"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeVolunteersValueErr)
 		return
 	}
 
 	if body.Duration == "0" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Duration cannot be zero"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.ZeroValueDurationErr)
 		return
 	}
 
@@ -80,34 +80,34 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 	if err == nil {
 		// Check if there are files uploaded
 		if files, exists := form.File["media"]; exists && len(files) > 0 {
-			const maxFileSizeMB = 25 // File size limit
+			const maxFileSizeMB = 25 // File size limit in MB
 			const maxFileSize = maxFileSizeMB * 1024 * 1024
 
 			// Loop through each file
 			for _, file := range files {
 				if file.Size > maxFileSize {
-					ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("File %s exceeds the maximum size of %dMB", file.Filename, maxFileSizeMB)})
+					ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.FileSizeExceedErr(file.Filename, maxFileSizeMB))
 					return
 				}
 
 				fileContent, err := file.Open()
 				if err != nil {
-					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to open file: " + err.Error()})
+					ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.FileOpenErr(file.Filename))
 					return
 				}
 				defer fileContent.Close()
 
 				fileBytes, err := io.ReadAll(fileContent)
 				if err != nil {
-					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to read file content: " + err.Error()})
+					ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.FileReadErr(file.Filename))
 					return
 				}
 
 				fileName := utils.GenerateUniqueFilename()
 
-				err = utils.UploadFileToGridFS(fileBytes, fileName)
-				if err != nil {
-					ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to upload file to GridFS: " + err.Error()})
+				gridErr := utils.UploadFileToGridFS(fileBytes, fileName)
+				if gridErr != nil {
+					ctx.AbortWithStatusJSON(gridErr.GetErrorStatus(), gridErr.GetErrorResponse())
 					return
 				}
 
@@ -132,7 +132,7 @@ func (c *ActivityController) CreateActivity(ctx *gin.Context) {
 
 	insertResult, err := collection.InsertOne(context.Background(), body)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityInserErr)
 		return
 	}
 
@@ -227,7 +227,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	if query.ObjectId != "" {
 		ObjectId, err := primitive.ObjectIDFromHex(query.ObjectId)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 			return
 		}
 
@@ -256,13 +256,13 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	cursor, err := collection.Find(ctx, filterQuery, findOptions)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityFindErr)
 		return
 	}
 
 	var activities []models.Activity
 	if err = cursor.All(ctx, &activities); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.DbCursorErr)
 		return
 	}
 
@@ -300,34 +300,34 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 
 	// Bind JSON body
 	if err := ctx.ShouldBindJSON(&body); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for update activity are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UpdateActivityMissingFieldErr(err.Error()))
 		return
 	}
 
 	requestBody := body.Activity
 	if requestBody.NoParticipants != nil {
 		if *requestBody.NoParticipants < 0 {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Number of participants cannot be negative"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeParticipantsValueErr)
 			return
 		}
 	}
 
 	if requestBody.NoVolunteers != nil {
 		if *requestBody.NoVolunteers < 0 {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Number of volunteers cannot be negative"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeVolunteersValueErr)
 			return
 		}
 	}
 
 	if requestBody.Duration == "0" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Duration is cannot be zero"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.ZeroValueDurationErr)
 		return
 	}
 
 	// Convert objectId from string to MongoDB objectId format
 	objectId, err := primitive.ObjectIDFromHex(body.ObjectId)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -343,9 +343,9 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	if result.Err() != nil {
 		// Activity not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.ActivityNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityFindErr)
 		}
 		return
 	}
@@ -358,7 +358,7 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 	// Perform update
 	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": objectId}, bson.M{"$set": updateBody})
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityUpdateErr)
 		return
 	}
 
@@ -392,14 +392,14 @@ func (c *ActivityController) UpdateActivity(ctx *gin.Context) {
 func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	objectId := ctx.DefaultQuery("objectId", "")
 	if objectId == "" {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "objectId is required"})
+		ctx.JSON(http.StatusBadRequest, errors.MissingObjectIdErr)
 		return
 	}
 
 	// Convert objectId from string to MongoDB objectId format
 	objectIdHex, err := primitive.ObjectIDFromHex(objectId)
 	if err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
+		ctx.JSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -415,9 +415,9 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	result := collection.FindOne(context.Background(), filter)
 	if result.Err() != nil {
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.JSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+			ctx.JSON(http.StatusNotFound, errors.ActivityNotFoundErr)
 		} else {
-			ctx.JSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.JSON(http.StatusInternalServerError, errors.ActivityFindErr)
 		}
 		return
 	}
@@ -426,7 +426,7 @@ func (c *ActivityController) DeleteActivity(ctx *gin.Context) {
 	_, err = collection.UpdateOne(context.Background(), filter, bson.M{"$set": bson.M{"deletedAt": time.Now()}})
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete activity"})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityDeleteErr)
 		return
 	}
 
@@ -455,7 +455,7 @@ func (c *ActivityController) GetMedia(ctx *gin.Context) {
 	mediaFile := ctx.Param("mediaFile")
 	mediaBuffer, err := utils.DownloadFileFromGridFS(mediaFile)
 	if err != nil || mediaBuffer == nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve media buffer"})
+		ctx.JSON(err.GetErrorStatus(), err.GetErrorResponse())
 		return
 	}
 
