@@ -44,16 +44,5 @@ go run .
 - activity-service: [http://localhost:5002/swagger/index.html](http://localhost:5002/swagger/index.html)
 - point-reward-service: [http://localhost:5003/swagger/index.html](http://localhost:5003/swagger/index.html)
 
-## For Adrian
-API paths:
-- activity-service
-    - activity: `/api/v1/activity`
-    - user-activity: `/api/v1/user-activity`
-- reward-service
-    - point-reward: `/api/v1/reward`
-    - user-point-reward: `/api/v1/user-reward`
-- documentation
-    - `/swagger/index.html` - expose in dev please
-
 
 
