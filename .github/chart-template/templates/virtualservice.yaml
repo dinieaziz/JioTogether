@@ -1,0 +1,21 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{- include "chart-template.name" . }}-virtual-svc
+  labels:
+    {{- include "chart-template.labels" . | nindent 4 }}
+spec:
+  gateways:
+  - "{{ .Release.Namespace }}/{{.Values.gateway.gatewayname}}"
+  http:
+  {{- range .Values.virtualservice.rewrites }}
+  - match:
+    - uri:
+        prefix: {{ .uri }}
+    rewrite:
+      uri: {{ .rewrite }}
+    route:
+    - destination:
+        port:
+          number: {{ .Values.service.port }} 
+  {{- end }}
