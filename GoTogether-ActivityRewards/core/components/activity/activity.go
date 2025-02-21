@@ -189,7 +189,7 @@ func (c *ActivityController) FindActivity(ctx *gin.Context) {
 	err := ctx.ShouldBindJSON(&query)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidJSONErr)
 		return
 	}
 

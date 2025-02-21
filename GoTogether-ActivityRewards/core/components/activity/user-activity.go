@@ -2,6 +2,7 @@ package activity
 
 import (
 	"context"
+	"jiotogether-activity-rewards/core/errors"
 	"jiotogether-activity-rewards/core/utils"
 	"jiotogether-activity-rewards/models"
 	"net/http"
@@ -45,7 +46,7 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 	err := ctx.ShouldBindJSON(&body)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for user activity are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.CreateUserActivityMissingFieldErr(err.Error()))
 		return
 	}
 
@@ -59,7 +60,7 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 	// Convert activityId from string to objectId
 	activityId, err := primitive.ObjectIDFromHex(body.ActivityId)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid activityId"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -68,20 +69,20 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 	if checkResult.Err() != nil {
 		// Activity not found
 		if checkResult.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.ActivityNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": checkResult.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityFindErr)
 		}
 		return
 	}
 
 	if *body.Status < 1 || *body.Status > 3 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Status must be 1, 2, or 3"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UnsupportedValueErr)
 		return
 	}
 
 	if *body.Rating < 0 {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Rating cannot be negative"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeRatingValueErr)
 		return
 	}
 
@@ -98,7 +99,7 @@ func (c *UserActivityController) CreateUserActivity(ctx *gin.Context) {
 
 	insertResult, err := userActivityCollection.InsertOne(context.TODO(), body)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserActivityInsertErr)
 		return
 	}
 
@@ -147,7 +148,7 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	err := ctx.ShouldBindJSON(&query)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidJSONErr)
 		return
 	}
 
@@ -185,7 +186,7 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	if query.ObjectId != "" {
 		ObjectId, err := primitive.ObjectIDFromHex(query.ObjectId)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 			return
 		}
 
@@ -214,13 +215,13 @@ func (c *UserActivityController) FindUserActivity(ctx *gin.Context) {
 	cursor, err := collection.Find(ctx, filterQuery, findOptions)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserActivityFindErr)
 		return
 	}
 
 	var userActivities []models.UserActivity
 	if err = cursor.All(ctx, &userActivities); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.DbCursorErr)
 		return
 	}
 
@@ -258,7 +259,7 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 
 	// Bind JSON body
 	if err := ctx.ShouldBindJSON(&body); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid input, please check the data"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UpdateUserActivityMissingFieldErr(err.Error()))
 		return
 	}
 
@@ -273,7 +274,7 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	// Convert activityId from string to objectId
 	activityId, err := primitive.ObjectIDFromHex(requestBody.ActivityId)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid activityId"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -282,23 +283,23 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	if checkResult.Err() != nil {
 		// Activity not found
 		if checkResult.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Activity not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.ActivityNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": checkResult.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.ActivityFindErr)
 		}
 		return
 	}
 
 	if requestBody.Status != nil {
 		if *requestBody.Status < 1 || *requestBody.Status > 3 {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Status must be 1, 2, or 3"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UnsupportedValueErr)
 			return
 		}
 	}
 
 	if requestBody.Rating != nil {
 		if *requestBody.Rating < 0 {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Rating cannot be negative"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.NegativeRatingValueErr)
 			return
 		}
 	}
@@ -306,7 +307,7 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	// Convert objectId from string to objectId
 	objectId, err := primitive.ObjectIDFromHex(body.ObjectId)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -322,9 +323,9 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	if result.Err() != nil {
 		// User activity not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User activity not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserActivityNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserActivityFindErr)
 		}
 		return
 	}
@@ -337,7 +338,7 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 	// Perform update
 	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": objectId}, bson.M{"$set": updateBody})
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserActivityUpdateErr)
 		return
 	}
 
@@ -371,14 +372,14 @@ func (c *UserActivityController) UpdateUserActivity(ctx *gin.Context) {
 func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 	objectId := ctx.DefaultQuery("objectId", "")
 	if objectId == "" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "objectId is required"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.MissingObjectIdErr)
 		return
 	}
 
 	// Convert objectId from string to MongoDB objectId format
 	objectIdHex, err := primitive.ObjectIDFromHex(objectId)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid objectId"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -394,9 +395,9 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 	result := collection.FindOne(context.Background(), filter)
 	if result.Err() != nil {
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User activity not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserActivityNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserActivityFindErr)
 		}
 		return
 	}
@@ -405,7 +406,7 @@ func (c *UserActivityController) DeleteUserActivity(ctx *gin.Context) {
 	_, err = collection.UpdateOne(context.Background(), filter, bson.M{"$set": bson.M{"deletedAt": time.Now()}})
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete user activity"})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserActivityDeleteErr)
 		return
 	}
 

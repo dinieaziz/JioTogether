@@ -2,6 +2,7 @@ package reward
 
 import (
 	"context"
+	"jiotogether-activity-rewards/core/errors"
 	"jiotogether-activity-rewards/core/utils"
 	"jiotogether-activity-rewards/models"
 	"net/http"
@@ -45,24 +46,24 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	var body RedeemRewardRequest
 	err := ctx.ShouldBindJSON(&body)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for redeem user reward are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.CreateUserRewardMissingFieldErr(err.Error()))
 		return
 	}
 
 	if body.Points == "" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Points cannot be empty"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.MissingPointsErr)
 		return
 	}
 
 	pointsInt, convErr := strconv.Atoi(body.Points)
 	if convErr != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Error converting points to integer"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.PointsConversionErr)
 		return
 	}
 
 	// Status must be either PENDING or CLAIMED
 	if body.Status != "PENDING" && body.Status != "CLAIMED" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Status must be either PENDING or CLAIMED"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UnsupportedStatusErr)
 		return
 	}
 
@@ -76,7 +77,7 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	if body.RewardID != "" {
 		rewardIdObjectId, err := primitive.ObjectIDFromHex(body.RewardID)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 			return
 		}
 
@@ -90,9 +91,9 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 		if result.Err() != nil {
 			// Reward not found
 			if result.Err() == mongo.ErrNoDocuments {
-				ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "Reward not found"})
+				ctx.AbortWithStatusJSON(http.StatusNotFound, errors.RewardNotFoundErr)
 			} else {
-				ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+				ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.RewardFindErr)
 			}
 			return
 		}
@@ -101,7 +102,7 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	// Find user
 	userIdObjectId, err := primitive.ObjectIDFromHex(body.UserID)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -109,9 +110,9 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	if result.Err() != nil {
 		// User not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserFindErr)
 		}
 		return
 	}
@@ -119,13 +120,13 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	user := models.User{}
 	err = result.Decode(&user)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.DbCursorErr)
 		return
 	}
 
 	// Check if user has enough points
 	if int(user.Points) < pointsInt {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "User does not have enough points"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InsufficientPointsErr)
 		return
 	}
 
@@ -133,7 +134,7 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	user.Points += int32(pointsInt)
 	_, err = user_collection.UpdateOne(context.Background(), bson.M{"_id": userIdObjectId}, bson.M{"$set": bson.M{"points": user.Points}})
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserUpdateErr)
 		return
 	}
 
@@ -159,7 +160,7 @@ func (c *UserRewardController) RedeemReward(ctx *gin.Context) {
 	res, err := userReward_collection.InsertOne(context.Background(), userReward)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserRewardInsertErr)
 		return
 	}
 
@@ -193,7 +194,7 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 	var body SingleUserRewardRequest
 	err := ctx.ShouldBindJSON(&body)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "One or more required fields for user reward are missing: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.UpdateUserRewardMissingFieldErr(err.Error()))
 		return
 	}
 
@@ -206,7 +207,7 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 	// Convert object_id from string to ObjectID
 	objectID, err := primitive.ObjectIDFromHex(body.UserRewardID)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectID format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -221,9 +222,9 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 	if result.Err() != nil {
 		// User reward not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User reward not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserRewardNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserRewardFindErr)
 		}
 		return
 	}
@@ -232,12 +233,12 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 	userReward := models.UserReward{}
 	err = result.Decode(&userReward)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.DbCursorErr)
 		return
 	}
 
 	if userReward.Status == "CLAIMED" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "User reward has already been claimed"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.AlreadyClaimedErr)
 		return
 	}
 
@@ -250,12 +251,12 @@ func (c *UserRewardController) CollectReward(ctx *gin.Context) {
 	})
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserRewardUpdateErr)
 		return
 	}
 
 	if updateResult.ModifiedCount == 0 {
-		ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User reward not found"})
+		ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserRewardNotFoundErr)
 		return
 	}
 
@@ -296,7 +297,7 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 	err := ctx.ShouldBindJSON(&query)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidJSONErr)
 		return
 	}
 
@@ -333,7 +334,7 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 	if query.ObjectID != "" {
 		objectID, err := primitive.ObjectIDFromHex(query.ObjectID)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+			ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 			return
 		}
 
@@ -363,13 +364,13 @@ func (c *UserRewardController) SearchUserReward(ctx *gin.Context) {
 	cursor, err := collection.Find(context.Background(), queryParams, findOptions)
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserRewardFindErr)
 		return
 	}
 
 	var userRewards []models.UserReward
 	if err = cursor.All(ctx, &userRewards); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.DbCursorErr)
 		return
 	}
 
@@ -413,14 +414,14 @@ func (c *UserRewardController) DeleteUserReward(ctx *gin.Context) {
 	// Get objectid from the query string
 	objectID := ctx.DefaultQuery("objectId", "")
 	if objectID == "" {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "objectId is required"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.MissingObjectIdErr)
 		return
 	}
 
 	// Convert objectid from string to ObjectID
 	objectIDHex, err := primitive.ObjectIDFromHex(objectID)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid ObjectId format"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidObjectId)
 		return
 	}
 
@@ -430,9 +431,9 @@ func (c *UserRewardController) DeleteUserReward(ctx *gin.Context) {
 	if result.Err() != nil {
 		// Reward not found
 		if result.Err() == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User reward not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserRewardNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": result.Err().Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserRewardFindErr)
 		}
 		return
 	}
@@ -441,7 +442,7 @@ func (c *UserRewardController) DeleteUserReward(ctx *gin.Context) {
 	_, err = collection.UpdateOne(context.Background(), filter, bson.M{"$set": bson.M{"deletedAt": time.Now()}})
 
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to delete user reward"})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserRewardDeleteErr)
 		return
 	}
 
