@@ -3,6 +3,7 @@ package user
 import (
 	"context"
 	"encoding/json"
+	"jiotogether-user/core/errors"
 	"jiotogether-user/core/utils"
 	"jiotogether-user/models"
 	"net/http"
@@ -35,28 +36,28 @@ func NewUserController() *UserController {
 func (uc *UserController) Login(ctx *gin.Context) {
 	var loginRequest LoginRequest
 	if err := ctx.ShouldBindJSON(&loginRequest); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidJSONErr)
 		return
 	}
 
-	collection, err := utils.GetCollection(ctx, "user_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "user_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
 	filter := bson.M{"username": loginRequest.Username}
 
 	var user models.User
-	err = collection.FindOne(context.Background(), filter).Decode(&user)
+	err := collection.FindOne(context.Background(), filter).Decode(&user)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid username"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidUsernameErr)
 		return
 	}
 
 	// Verify password
 	if !utils.VerifyPassword(loginRequest.Password, user.Password) {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid password"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidPasswordErr)
 		return
 	}
 
@@ -83,13 +84,13 @@ func (uc *UserController) Login(ctx *gin.Context) {
 	// Marshal the user info into a byte slice
 	marshalledUserInfo, err := json.Marshal(tokenObj)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to marshal user info: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.MarshalErr(err.Error()))
 		return
 	}
 
-	token, err := utils.EncryptJWE(marshalledUserInfo)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate JWE token: " + err.Error()})
+	token, jweErr := utils.EncryptJWE(marshalledUserInfo)
+	if jweErr != nil {
+		ctx.AbortWithStatusJSON(jweErr.GetErrorStatus(), jweErr.GetErrorResponse())
 		return
 	}
 
@@ -115,21 +116,21 @@ func (uc *UserController) Login(ctx *gin.Context) {
 func (uc *UserController) CreateUser(ctx *gin.Context) {
 	var user models.User
 	if err := ctx.ShouldBindJSON(&user); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidJSONErr)
 		return
 	}
 
 	// Get user collection
-	collection, err := utils.GetCollection(ctx, "user_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "user_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
 	// Hash the password
-	hashedPassword, err := utils.HashPassword(user.Password)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to hash password"})
+	hashedPassword, hashErr := utils.HashPassword(user.Password)
+	if hashErr != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.PasswordHashErr)
 		return
 	}
 
@@ -138,7 +139,7 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 	// Create new user
 	insertResult, err := collection.InsertOne(context.Background(), user)
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserInsertErr)
 		return
 	}
 
@@ -146,29 +147,29 @@ func (uc *UserController) CreateUser(ctx *gin.Context) {
 	userId := insertResult.InsertedID.(primitive.ObjectID).Hex()
 
 	// Create unique QR
-	qrFile, qrBytes, qrHash, err := utils.GenerateQR(userId, user.Username)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	qrFile, qrBytes, qrHash, qrErr := utils.GenerateQR(userId, user.Username)
+	if qrErr != nil {
+		ctx.AbortWithStatusJSON(qrErr.GetErrorStatus(), qrErr.GetErrorResponse())
 		return
 	}
 
 	// Upload QR to GridFS directly as a buffer
-	err = utils.UploadFileToGridFS(qrBytes, qrFile)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Failed to upload QR code"})
+	gridFsErr := utils.UploadFileToGridFS(qrBytes, qrFile)
+	if gridFsErr != nil {
+		ctx.AbortWithStatusJSON(gridFsErr.GetErrorStatus(), gridFsErr.GetErrorResponse())
 		return
 	}
 
-	userIdObjectID, err := primitive.ObjectIDFromHex(userId)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Invalid user ID format"})
+	userIdObjectID, objErr := primitive.ObjectIDFromHex(userId)
+	if objErr != nil {
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.InvalidObjectId)
 		return
 	}
 
 	// Perform update
 	_, err = collection.UpdateOne(context.Background(), bson.M{"_id": userIdObjectID}, bson.M{"$set": bson.M{"qrHash": qrHash, "qrFile": qrFile}})
 	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserUpdateErr)
 		return
 	}
 
@@ -208,7 +209,7 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 	// Bind incoming query parameters to RequestParams struct
 	var params RequestParams
 	if err := ctx.ShouldBindQuery(&params); err != nil {
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Invalid query parameters: " + err.Error()})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidQueryParamsErr(err.Error()))
 		return
 	}
 
@@ -218,15 +219,15 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 	if params.UserID != "" {
 		userIdObjectID, err = primitive.ObjectIDFromHex(params.UserID)
 		if err != nil {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "Invalid user ID format"})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.InvalidObjectId)
 			return
 		}
 	}
 
 	// Get user collection
-	collection, err := utils.GetCollection(ctx, "user_collection")
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	collection, dbErr := utils.GetCollection(ctx, "user_collection")
+	if dbErr != nil {
+		ctx.AbortWithStatusJSON(dbErr.GetErrorStatus(), dbErr.GetErrorResponse())
 		return
 	}
 
@@ -242,7 +243,7 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 		}
 	} else {
 		// If both not provided, return error
-		ctx.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "Either UserID or QRHash must be provided"})
+		ctx.AbortWithStatusJSON(http.StatusBadRequest, errors.InvalidParamsErr)
 		return
 	}
 
@@ -251,9 +252,9 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 	err = collection.FindOne(ctx, filter).Decode(&user)
 	if err != nil {
 		if err == mongo.ErrNoDocuments {
-			ctx.AbortWithStatusJSON(http.StatusNotFound, gin.H{"error": "User not found"})
+			ctx.AbortWithStatusJSON(http.StatusNotFound, errors.UserNotFoundErr)
 		} else {
-			ctx.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.UserFindErr)
 		}
 		return
 	}
@@ -279,9 +280,9 @@ func (uc *UserController) FindUser(ctx *gin.Context) {
 // @Router /user/qr/{qrFile} [get]
 func (uc *UserController) GetQR(c *gin.Context) {
 	qrFile := c.Param("qrFile")
-	qrBuffer, err := utils.DownloadFileFromGridFS(qrFile)
-	if err != nil || qrBuffer == nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve QR buffer"})
+	qrBuffer, qrErr := utils.DownloadFileFromGridFS(qrFile)
+	if qrErr != nil || qrBuffer == nil {
+		c.JSON(qrErr.GetErrorStatus(), qrErr.GetErrorResponse())
 		return
 	}
 

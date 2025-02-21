@@ -2,12 +2,6 @@ package errors
 
 /* Reserved Activity Error Code range: 11001 - 11999 */
 var (
-	/* GridFS errors with arg range: 11001 - 11100 */
-	OpenUploadStreamErr   = NewErrorResponse("11001", "Failed to open upload stream")
-	UploadFileErr         = NewErrorResponse("11002", "Failed to copy file to GridFS")
-	OpenDownloadStreamErr = NewErrorResponse("11003", "Failed to open download stream")
-	DownloadFileErr       = NewErrorResponse("11004", "Failed to copy content from GridFS")
-
 	/* Activity collection errors with arg range: 11101 - 11300 */
 	ActivityNotFoundErr = NewErrorResponse("11101", "Activity not found")
 	ActivityInserErr    = NewErrorResponse("11102", "Failed to insert activity")

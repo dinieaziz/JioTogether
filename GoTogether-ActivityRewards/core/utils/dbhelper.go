@@ -22,7 +22,7 @@ func GetCollection(ctx *gin.Context, collectionName string) (*mongo.Collection, 
 	if !ok {
 		fmt.Printf("Failed to create mongo client")
 		return nil, errors.ErrorObject{
-			ErrorStatus: http.StatusInternalServerError,
+			ErrorStatus:   http.StatusInternalServerError,
 			ErrorResponse: errors.DbClientErr,
 		}
 	}
@@ -45,7 +45,7 @@ func BuildQuery(filterParams []common.Block) (bson.M, errors.IErrorObject) {
 		case float64:
 			if block.Operation == "contains" {
 				return nil, errors.ErrorObject{
-					ErrorStatus: http.StatusBadRequest,
+					ErrorStatus:   http.StatusBadRequest,
 					ErrorResponse: errors.ContainsInNumbersErr,
 				}
 			}
@@ -57,7 +57,7 @@ func BuildQuery(filterParams []common.Block) (bson.M, errors.IErrorObject) {
 				// Check if value is a time string
 				if _, err := time.Parse(time.RFC3339, block.Value.(string)); err != nil {
 					return nil, errors.ErrorObject{
-						ErrorStatus: http.StatusBadRequest,
+						ErrorStatus:   http.StatusBadRequest,
 						ErrorResponse: errors.InvalidOperationString(block.Operation),
 					}
 				} else {
@@ -67,7 +67,7 @@ func BuildQuery(filterParams []common.Block) (bson.M, errors.IErrorObject) {
 
 		default:
 			return nil, errors.ErrorObject{
-				ErrorStatus: http.StatusBadRequest,
+				ErrorStatus:   http.StatusBadRequest,
 				ErrorResponse: errors.InvalidValueString(block.Value),
 			}
 		}
@@ -88,7 +88,7 @@ func BuildQuery(filterParams []common.Block) (bson.M, errors.IErrorObject) {
 		default:
 			// Handle unsupported operations
 			return nil, errors.ErrorObject{
-				ErrorStatus: http.StatusBadRequest,
+				ErrorStatus:   http.StatusBadRequest,
 				ErrorResponse: errors.UnsupportedOperation(block.Operation),
 			}
 		}
@@ -119,7 +119,7 @@ func ValidateKeys(filterParams []common.Block, allowedKeys map[string]bool) erro
 				keys = append(keys, key)
 			}
 			return errors.ErrorObject{
-				ErrorStatus: http.StatusBadRequest,
+				ErrorStatus:   http.StatusBadRequest,
 				ErrorResponse: errors.InvalidKeyString(block.Key, keys),
 			}
 		}

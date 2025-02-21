@@ -6,7 +6,9 @@ import (
 	"io"
 	"jiotogether-user/core/configuration"
 	"jiotogether-user/core/database"
+	"jiotogether-user/core/errors"
 	"log"
+	"net/http"
 
 	"go.mongodb.org/mongo-driver/mongo/gridfs"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -30,7 +32,7 @@ func InitGridFS() {
 	fmt.Println("GridFS bucket initialized successfully")
 }
 
-func UploadFileToGridFS(fileBytes []byte, fileName string) error {
+func UploadFileToGridFS(fileBytes []byte, fileName string) errors.IErrorObject {
 	// Create an in-memory reader from the byte slice
 	fileReader := bytes.NewReader(fileBytes)
 
@@ -40,23 +42,35 @@ func UploadFileToGridFS(fileBytes []byte, fileName string) error {
 	// Upload file to GridFS
 	uploadStream, err := gridFSBucket.OpenUploadStream(fileName, uploadOpts)
 	if err != nil {
-		return fmt.Errorf("failed to open upload stream: %v", err)
+		fmt.Printf("Failed to open upload stream: %v", err)
+		return errors.ErrorObject{
+			ErrorStatus:   http.StatusInternalServerError,
+			ErrorResponse: errors.OpenUploadStreamErr,
+		}
 	}
 	defer uploadStream.Close()
 
 	// Copy file to GridFS
 	_, err = io.Copy(uploadStream, fileReader)
 	if err != nil {
-		return fmt.Errorf("failed to copy file to GridFS: %v", err)
+		fmt.Printf("Failed to copy file to GridFS: %v", err)
+		return errors.ErrorObject{
+			ErrorStatus:   http.StatusInternalServerError,
+			ErrorResponse: errors.UploadFileErr,
+		}
 	}
 
 	return nil
 }
 
-func DownloadFileFromGridFS(fileName string) ([]byte, error) {
+func DownloadFileFromGridFS(fileName string) ([]byte, errors.IErrorObject) {
 	downloadStream, err := gridFSBucket.OpenDownloadStreamByName(fileName)
 	if err != nil {
-		return nil, fmt.Errorf("failed to open download stream: %v", err)
+		fmt.Printf("Failed to open download stream: %v", err)
+		return nil, errors.ErrorObject{
+			ErrorStatus:   http.StatusInternalServerError,
+			ErrorResponse: errors.OpenDownloadStreamErr,
+		}
 	}
 	defer downloadStream.Close()
 
@@ -66,7 +80,11 @@ func DownloadFileFromGridFS(fileName string) ([]byte, error) {
 	// Copy content from GridFS to buffer
 	_, err = io.Copy(&buf, downloadStream)
 	if err != nil {
-		return nil, fmt.Errorf("failed to copy content from GridFS: %v", err)
+		fmt.Printf("Failed to copy content from GridFS: %v", err)
+		return nil, errors.ErrorObject{
+			ErrorStatus:   http.StatusInternalServerError,
+			ErrorResponse: errors.DownloadFileErr,
+		}
 	}
 
 	// Return buffer as byte slice

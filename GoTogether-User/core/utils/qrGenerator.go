@@ -4,11 +4,13 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"jiotogether-user/core/errors"
+	"net/http"
 
 	"github.com/skip2/go-qrcode"
 )
 
-func GenerateQR(userId string, userName string) (string, []byte, string, error) {
+func GenerateQR(userId string, userName string) (string, []byte, string, errors.IErrorObject) {
 	// Create SHA256 hash
 	hash := sha256.New()
 	hash.Write([]byte(userId + userName))
@@ -23,7 +25,10 @@ func GenerateQR(userId string, userName string) (string, []byte, string, error) 
 	buf, err := qrcode.Encode(hashString, qrcode.Medium, 256)
 	if err != nil {
 		// Return error if QR code creation fails
-		return "", nil, "", fmt.Errorf("Error generating QR code: %w", err)
+		return "", nil, "", errors.ErrorObject{
+			ErrorStatus:   http.StatusInternalServerError,
+			ErrorResponse: errors.QRGenerateErr,
+		}
 	}
 
 	// Return hash and file path
