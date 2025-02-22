@@ -16,6 +16,5 @@ spec:
       uri: {{ .rewrite }}
     route:
     - destination:
-        port:
-          number: {{ .Values.service.port }} 
+        host: {{ $.Release.Name }}.{{ $.Release.Namespace }}.svc.cluster.local
   {{- end }}
