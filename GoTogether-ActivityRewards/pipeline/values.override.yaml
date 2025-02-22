@@ -45,3 +45,8 @@ envFrom:
       name: deployment-config
   - secretRef:
       name: deployment-secret
+
+virtualservice:
+  rewrites:
+      - uri:     "/jt-backend/api/v1/activity"
+      rewrite: "/api/v1/activity"
