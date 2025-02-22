@@ -11,7 +11,7 @@ on:
 env:
   PROJECT_ID: cyte-pre-dev
   REGION: asia-southeast1
-  GAR_LOCATION: asia-southeast1-docker.pkg.dev/cyte-together/cyte-predev-repo
+  GAR_LOCATION: asia-southeast1-docker.pkg.dev/cyte-pre-dev/cyte-predev-repo
   CLUSTER_NAME: cyte-predev-cluster
   
 jobs:
@@ -62,17 +62,17 @@ jobs:
           cat ./.github/workflows/buddha.txt
           VERSION=$(echo "${GITHUB_SHA:0:7}")
 
-          docker build -t ${{ env.GAR_LOCATION }}/activity-reward-predev-image:$VERSION $build_folder
-          docker push ${{ env.GAR_LOCATION }}/activity-reward-predev-image:$VERSION
+          docker build -t ${{ env.GAR_LOCATION }}/activity-rewards-predev-image:$VERSION $build_folder
+          docker push ${{ env.GAR_LOCATION }}/activity-rewards-predev-image:$VERSION
 
           # helm template ./.github/chart-template \
           #   --values $build_folder/pipeline/values.override.yaml \
           #   --set image.repository=${{ env.GAR_LOCATION }}/activity-service \
           #   --set image.tag=latest \
           #   --namespace cyte-app --create-namespace
-          helm upgrade --install activity-reward-predev-chart ./.github/chart-template \
+          helm upgrade --install activity-rewards-predev-chart ./.github/chart-template \
             --values $build_folder/pipeline/values.override.yaml \
-            --set image.repository=${{ env.GAR_LOCATION }}/activity-reward-predev-image \
+            --set image.repository=${{ env.GAR_LOCATION }}/activity-rewards-predev-image \
             --set image.tag=$VERSION \
             --namespace cyte-app --create-namespace
 
