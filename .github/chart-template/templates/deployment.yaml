@@ -12,7 +12,7 @@ spec:
   {{- end }}
   selector:
     matchLabels:
-      app: {{- include "chart-template.fullname" . }}
+      app: {{ include "chart-template.fullname" . }}
   template:
     metadata:
       {{- with .Values.podAnnotations }}
@@ -20,8 +20,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        app: {{- include "chart-template.fullname" . }}
-        deployment: {{- include "chart-template.fullname" . }}-deployment
+        app: {{ include "chart-template.fullname" . }}
+        deployment: {{ include "chart-template.fullname" . }}-deployment
         # {{- include "chart-template.labels" . | nindent 8 }}
         # {{- with .Values.podLabels }}
         # {{- toYaml . | nindent 8 }}
@@ -32,7 +32,7 @@ spec:
       #   {{- toYaml . | nindent 8 }}
       # {{- end }}
       containers:
-        - name: {{- include "chart-template.fullname" . }}
+        - name: {{ include "chart-template.fullname" . }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           imagePullPolicy: Always
           ports:
