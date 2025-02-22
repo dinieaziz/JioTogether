@@ -9,10 +9,10 @@ spec:
   ports:
     - port: {{ .Values.service.port }}
       targetPort: {{ .Values.service.targetPort }}
-      {{- if .Values.service.nodePort }}
-      nodePort: {{ .Values.service.nodePort }}
-      {{- end }}
       protocol: TCP
       name: {{ .Values.service.name }}
+      {{- if and (.Values.service.nodePort) (eq .Values.service.type "NodePort") }}
+      nodePort: {{ .Values.service.nodePort }}
+      {{- end }}
   selector:
     {{- include "chart-template.selectorLabels" . | nindent 4 }}
