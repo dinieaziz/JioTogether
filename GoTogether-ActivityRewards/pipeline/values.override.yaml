@@ -1,5 +1,8 @@
 fullnameOverride: activity-rewards
 
+gateway:
+  gatewayname: ingressgateway
+  
 image: 
   repository: asia-southeast1-docker.pkg.dev/cyte-pre-dev/cyte-predev-repo/activity-rewards-predev-image
   tag: latest
