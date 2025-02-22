@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{- include "chart-template.fullname" . }}-deployment
+  name: {{ include "chart-template.fullname" . }}-deployment
   labels:
-    app: {{- include "chart-template.fullname" . }}
+    app: {{ include "chart-template.fullname" . }}
     {{- include "chart-template.labels" . | nindent 4 }}
     {{- include "chart-template.selectorLabels" . | nindent 4 }}
 spec:
