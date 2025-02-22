@@ -13,7 +13,6 @@ import (
 	"jiotogether-user/core/components"
 	"jiotogether-user/core/configuration"
 	"jiotogether-user/core/database"
-	"jiotogether-user/core/middleware"
 	"jiotogether-user/core/utils"
 )
 
@@ -42,7 +41,6 @@ func main() {
 	client := database.InitDB()
 	r.Use(database.MongoDBMiddleWare(client))
 	r.Use(database.DBConfigMiddleWare())
-	r.Use(middleware.JWEAuthMiddleware())
 
 	// #endregion Middleware
 

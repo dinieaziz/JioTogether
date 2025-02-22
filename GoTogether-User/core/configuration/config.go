@@ -12,8 +12,6 @@ type Config struct {
 	DBName      string `mapstructure:"DB_NAME"`
 	AppEnv      string `mapstructure:"APP_ENV"`
 	Port        string `mapstructure:"PORT"`
-	TokenBypass bool   `mapstructure:"ENABLE_TOKEN_BYPASS"`
-	JweAESKey   string `mapstructure:"JWE_AES_KEY"`
 }
 
 var config Config
