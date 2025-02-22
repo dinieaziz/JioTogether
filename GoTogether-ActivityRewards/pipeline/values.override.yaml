@@ -8,7 +8,7 @@ image:
   tag: latest
 
 service:
-  type: ClusterIP
+  type: ClusterIP 
   name: activity-rewards-service
   port: 5002
   targetPort: 5002
