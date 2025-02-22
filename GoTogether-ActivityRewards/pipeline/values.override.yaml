@@ -12,7 +12,7 @@ service:
   name: activity-rewards-service
   port: 5002
   targetPort: 5002
-  
+
 resources: 
   limits:
     cpu: 0.1
