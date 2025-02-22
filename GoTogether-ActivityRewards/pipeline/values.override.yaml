@@ -9,7 +9,7 @@ image:
 
 service:
   type: ClusterIP
-  name: activity-rewards-service 
+  name: activity-rewards-service
   port: 5002
   targetPort: 5002
   
