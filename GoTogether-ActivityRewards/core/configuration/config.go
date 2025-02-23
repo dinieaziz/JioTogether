@@ -19,6 +19,8 @@ var config Config
 func loadConfig() {
 	// viper.SetConfigFile(".env")
 	viper.AutomaticEnv()
+	log.Printf("MongoDB URL: %s", config.MongoUrl)
+	log.Printf("Database Name: %s", config.DBName)
 }
 
 func GetConfig() Config {
@@ -32,7 +34,6 @@ func GetConfig() Config {
 	if err != nil {
 		log.Printf("Unable to construct configuration object with error: , %v", err)
 	}
-	log.Printf("MongoDB URL: %s", config.MongoUrl)
-	log.Printf("Database Name: %s", config.DBName)
+
 	return config
 }
