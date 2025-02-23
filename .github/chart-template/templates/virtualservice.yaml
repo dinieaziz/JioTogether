@@ -18,5 +18,5 @@ spec:
       uri: {{ .rewrite }}
     route:
     - destination:
-        host: {{ include "chart-template.fullname" . }}-service.{{ $.Release.Namespace }}.svc.cluster.local
+        host: {{ include "chart-template.fullname" $ }}-service.{{ $.Release.Namespace }}.svc.cluster.local
   {{- end }}
