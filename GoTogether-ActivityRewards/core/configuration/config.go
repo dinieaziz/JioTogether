@@ -23,10 +23,10 @@ func loadConfig() {
 
 func GetConfig() Config {
 	loadConfig()
-	err := viper.ReadInConfig()
-	if err != nil {
-		log.Printf("Error reading config file: %v", err)
-	}
+	// err := viper.ReadInConfig()
+	// if err != nil {
+	// 	log.Printf("Error reading config file: %v", err)
+	// }
 
 	err = viper.Unmarshal(&config)
 	if err != nil {
