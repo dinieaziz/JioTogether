@@ -3,7 +3,7 @@ name: Deploy Config Yaml to GKE
 on:
   push:
     branches:
-      - main
+      - go-refactor
     paths:
       - 'JioTogether-Config/**'
       
