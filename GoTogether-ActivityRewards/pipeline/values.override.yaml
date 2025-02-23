@@ -38,5 +38,23 @@ envFrom:
 
 virtualservice:
   rewrites:
-    - uri:     "/jt-backend/api/v1/activity"
-      rewrite: "/api/v1/activity"
+    - uri:     "/jt-backend/api/v1/activity/edit"
+      rewrite: "/api/v1/activity/edit"
+      
+    - uri: "/jt-backend/api/v1/activity/media"
+      rewrite: "/api/v1/activity/media"
+      
+    - uri: "/jt-backend/api/v1/activity/remove"
+      rewrite: "/api/v1/activity/remove"
+      
+    - uri: "/jt-backend/api/v1/activity/search"
+      rewrite: "/api/v1/activity/search"
+      
+    - uri: "/jt-backend/api/v1/activity/upload"
+      rewrite: "/api/v1/activity/upload"
+      
+    - uri: "/jt-backend/api/v1/reward"
+      rewrite: "/api/v1/reward"
+      
+    - uri: "/jt-backend/api/v1/reward/search"
+      rewrite: "/api/v1/reward/search"
