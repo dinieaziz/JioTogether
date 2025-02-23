@@ -27,10 +27,12 @@ func GetConfig() Config {
 	// if err != nil {
 	// 	log.Printf("Error reading config file: %v", err)
 	// }
-
+	
 	err := viper.Unmarshal(&config)
 	if err != nil {
 		log.Printf("Unable to construct configuration object with error: , %v", err)
 	}
+	log.Printf("MongoDB URL: %s", config.MongoUrl)
+	log.Printf("Database Name: %s", config.DBName)
 	return config
 }
