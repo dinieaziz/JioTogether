@@ -19,6 +19,19 @@ var config Config
 func loadConfig() {
 	// viper.SetConfigFile(".env")
 	viper.AutomaticEnv()
+	
+	// Explicitly bind environment variables
+	viper.BindEnv("MONGODB_URL")
+	viper.BindEnv("DB_NAME")
+	viper.BindEnv("APP_ENV")
+	viper.BindEnv("ACTIVITY_REWARD_PORT")
+
+	// Debug: Print all environment variables
+	for _, env := range []string{"MONGODB_URL", "DB_NAME", "APP_ENV", "ACTIVITY_REWARD_PORT"} {
+		value := viper.GetString(env)
+		log.Printf("%s: %s", env, value)
+	}
+	
 	log.Printf("MongoDB URL: %s", config.MongoUrl)
 	log.Printf("Database Name: %s", config.DBName)
 }
