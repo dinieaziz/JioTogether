@@ -6,14 +6,14 @@ gateway:
 image: 
   repository: asia-southeast1-docker.pkg.dev/cyte-pre-dev/cyte-predev-repo/activity-rewards-predev-image
   tag: latest
-
+  
 service:
   type: ClusterIP 
   name: activity-rewards-service
   port: 5002
   targetPort: 5002
 
-resources: 
+resources:
   limits:
     cpu: 0.1
     memory: 520Mi
