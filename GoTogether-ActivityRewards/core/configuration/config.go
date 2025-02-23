@@ -17,7 +17,7 @@ type Config struct {
 var config Config
 
 func loadConfig() {
-	viper.SetConfigFile(".env")
+	// viper.SetConfigFile(".env")
 	viper.AutomaticEnv()
 }
 
