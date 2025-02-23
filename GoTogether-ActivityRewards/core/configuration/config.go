@@ -11,7 +11,7 @@ type Config struct {
 	MongoUrl    string `mapstructure:"MONGODB_URL"`
 	DBName      string `mapstructure:"DB_NAME"`
 	AppEnv      string `mapstructure:"APP_ENV"`
-	Port        string `mapstructure:"PORT"`
+	Port        string `mapstructure:"ACTIVITY_REWARD_PORT"`
 }
 
 var config Config
