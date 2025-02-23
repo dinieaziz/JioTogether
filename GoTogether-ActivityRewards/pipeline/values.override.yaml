@@ -58,3 +58,4 @@ virtualservice:
       
     - uri: "/jt-backend/api/v1/reward/search"
       rewrite: "/api/v1/reward/search"
+      
