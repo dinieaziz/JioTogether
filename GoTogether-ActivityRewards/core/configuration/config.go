@@ -28,7 +28,7 @@ func GetConfig() Config {
 	// 	log.Printf("Error reading config file: %v", err)
 	// }
 
-	err = viper.Unmarshal(&config)
+	err := viper.Unmarshal(&config)
 	if err != nil {
 		log.Printf("Unable to construct configuration object with error: , %v", err)
 	}
