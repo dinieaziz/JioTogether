@@ -18,7 +18,7 @@ resources:
     cpu: 0.1
     memory: 520Mi
   requests:
-    cpu: 0.1
+    cpu: 0.12
     memory: 250Mi
 
 autoscaling:
@@ -27,16 +27,6 @@ autoscaling:
   maxReplicas: 3
   targetCPUUtilizationPercentage: 80
   targetMemoryUtilizationPercentage: 80
-
-volumeMounts:
-  - name: tls-secret
-    readOnly: true
-    mountPath: /opt/app-root/src/tls   
-
-volumes:
-  - name: tls-secret
-    secret:
-      secretName: tls-secret
 
 envFrom:
   - configMapRef:
