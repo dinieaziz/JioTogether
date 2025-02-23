@@ -5,7 +5,7 @@ import (
 )
 
 type Activity struct {
-	ObjectId   string        `json:"objectId" bson:"_id,omitempty"`
+	ObjectId       string    `json:"objectId" bson:"_id,omitempty"`
 	OrganiserId    string    `json:"organiserId" bson:"organiserId" binding:"required"`       // ID of organiser
 	Name           string    `json:"name" bson:"name" binding:"required"`                     // Name of activity
 	Description    string    `json:"description" bson:"description" binding:"required"`       // Description of activity

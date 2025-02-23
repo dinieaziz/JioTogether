@@ -9,10 +9,10 @@ fmt:
 
 run:
 	make docs
-	go run main.go
+	go run -tags=viper_bind_struct main.go
 
 build:
-	go build -mod=vendor
+	go build -tags=viper_bind_struct
 
 docs:
 	swag init

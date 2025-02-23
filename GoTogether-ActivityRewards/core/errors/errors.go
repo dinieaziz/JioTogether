@@ -18,8 +18,8 @@ type ErrorResponse struct {
 }
 
 type IErrorObject interface {
-	GetErrorStatus() int 
-	GetErrorResponse() ErrorResponse 
+	GetErrorStatus() int
+	GetErrorResponse() ErrorResponse
 }
 
 type ErrorObject struct {

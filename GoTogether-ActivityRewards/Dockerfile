@@ -16,7 +16,7 @@ RUN go install github.com/swaggo/swag/cmd/swag@latest
 RUN swag init
 
 # Build the Go application
-RUN go build -o activityrewards .
+RUN go build -tags=viper_bind_struct -o activityrewards .
 
 # Stage 2: Create a lightweight container to run the app
 FROM alpine:latest
