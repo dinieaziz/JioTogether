@@ -60,7 +60,7 @@ jobs:
 
           for file in ${build_folder}/istio-policy/predev/*.yaml; do
             echo "Applying $file..."
-            if kubectl apply -f "$file" -n ${namespace}; then
+            if kubectl apply -f "$file"; then
               echo "$file applied successfully."
             else
               echo "Error applying $file" >&2
