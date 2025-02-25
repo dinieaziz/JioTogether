@@ -2,12 +2,10 @@ package user
 
 import (
 	"context"
-	"encoding/json"
 	"jiotogether-user/core/errors"
 	"jiotogether-user/core/utils"
 	"jiotogether-user/models"
 	"net/http"
-	"time"
 
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/bson"
@@ -24,12 +22,12 @@ func NewUserController() *UserController {
 
 // Login godoc
 // @Summary User login
-// @Description Authenticates a user and returns a JWE token upon successful login.
+// @Description Authenticates a user based on username and password
 // @Tags User Controller
 // @Accept json
 // @Produce json
 // @Param loginRequest body LoginRequest true "Login request payload"
-// @Success 200 {object} map[string]string "authToken"
+// @Success 200 {object} map[string]string "Login successful"
 // @Failure 400 {object} map[string]string "error"
 // @Failure 500 {object} map[string]string "error"
 // @Router /user/login [post]
@@ -61,45 +59,13 @@ func (uc *UserController) Login(ctx *gin.Context) {
 		return
 	}
 
-	// Generate JWE token
-	var userRoles UserRoles
-
-	if user.Role == 2 {
-		userRoles = ADMIN
-	} else {
-		userRoles = USER
-	}
-
-	userInfo := UserInfo{
-		UserId:    user.ObjectId,
-		UserRoles: userRoles,
-		AgencyId:  "123",
-	}
-
-	tokenObj := AccessToken{
-		UserInfo: userInfo,
-		Exp:      time.Now().Add(15 * time.Minute).Unix(),
-	}
-
-	// Marshal the user info into a byte slice
-	marshalledUserInfo, err := json.Marshal(tokenObj)
-	if err != nil {
-		ctx.AbortWithStatusJSON(http.StatusInternalServerError, errors.MarshalErr(err.Error()))
-		return
-	}
-
-	token, jweErr := utils.EncryptJWE(marshalledUserInfo)
-	if jweErr != nil {
-		ctx.AbortWithStatusJSON(jweErr.GetErrorStatus(), jweErr.GetErrorResponse())
-		return
-	}
-
-	ctx.JSON(http.StatusOK, gin.H{"authToken": token})
+	ctx.JSON(http.StatusOK, map[string]string{"message": "Login successful"})
 }
 
 // CreateUser godoc
 // @Summary Create a new user
-// @Description Creates a new user
+// @Description Creates a new user. Role 1 = USER, Role 2 = ADMIN
+// @Description objectId, qrHash, qrFile are generated automatically. referralId is unimplemented.
 // @Tags User Controller
 // @Accept json
 // @Produce json

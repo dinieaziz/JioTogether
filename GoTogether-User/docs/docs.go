@@ -17,7 +17,7 @@ const docTemplate = `{
     "paths": {
         "/user": {
             "post": {
-                "description": "Creates a new user",
+                "description": "Creates a new user. Role 1 = USER, Role 2 = ADMIN\nobjectId, qrHash, qrFile are generated automatically. referralId is unimplemented.",
                 "consumes": [
                     "application/json"
                 ],
@@ -101,7 +101,7 @@ const docTemplate = `{
         },
         "/user/login": {
             "post": {
-                "description": "Authenticates a user and returns a JWE token upon successful login.",
+                "description": "Authenticates a user based on username and password",
                 "consumes": [
                     "application/json"
                 ],
@@ -125,7 +125,7 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "authToken",
+                        "description": "Login successful",
                         "schema": {
                             "type": "object",
                             "additionalProperties": {

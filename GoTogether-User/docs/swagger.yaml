@@ -79,7 +79,9 @@ paths:
     post:
       consumes:
       - application/json
-      description: Creates a new user
+      description: |-
+        Creates a new user. Role 1 = USER, Role 2 = ADMIN
+        objectId, qrHash, qrFile are generated automatically. referralId is unimplemented.
       parameters:
       - description: User object
         in: body
@@ -135,7 +137,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Authenticates a user and returns a JWE token upon successful login.
+      description: Authenticates a user based on username and password
       parameters:
       - description: Login request payload
         in: body
@@ -147,7 +149,7 @@ paths:
       - application/json
       responses:
         "200":
-          description: authToken
+          description: Login successful
           schema:
             additionalProperties:
               type: string
