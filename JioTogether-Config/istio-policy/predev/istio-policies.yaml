@@ -1,0 +1,89 @@
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: "default-peer-auth1"
+  namespace: "istio-system"
+spec:
+  mtls:
+    mode: STRICT
+---
+
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: "default-peer-auth2"
+  namespace: "cyte-app"
+spec:
+  mtls:
+    mode: STRICT
+---
+
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: app-ns-isolation-except-ingress
+  namespace: cyte-app
+spec:
+  action: DENY
+  rules:
+  - from:
+    - source:
+        notNamespaces: ["istio-system", "istio-ingress", "cyte-app"]
+        notPrincipals: ["cluster.local/ns/istio-ingress/sa/istio-ingressgateway-service-account"]
+---
+
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-istio-healthprobe
+  namespace: istio-ingress
+spec:
+  selector:
+    matchLabels:
+      app: istio-ingressgateway
+  action: ALLOW
+  rules:
+  - to:
+    - operation:
+        paths: &paths ["/istio-ingress/health"]
+---
+
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-activity-service-api
+  namespace: istio-ingress
+spec:
+  selector:
+    matchLabels:
+      app: istio-ingressgateway
+  action: ALLOW
+  rules:
+  - to:
+    - operation:
+        paths: &paths [
+          "/jt-backend/api/v1/activity/edit",
+          "/jt-backend/api/v1/activity/media/*",
+          "/jt-backend/api/v1/activity/remove",
+          "/jt-backend/api/v1/activity/search",
+          "/jt-backend/api/v1/activity/upload"
+        ]
+---
+
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-rewards-service-api
+  namespace: istio-ingress
+spec:
+  selector:
+    matchLabels:
+      app: istio-ingressgateway
+  action: ALLOW
+  rules:
+  - to:
+    - operation:
+        paths: &paths [
+          "/jt-backend/api/v1/reward",
+          "/jt-backend/api/v1/reward/search"
+        ]

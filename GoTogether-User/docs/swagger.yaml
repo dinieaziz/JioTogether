@@ -1,0 +1,284 @@
+basePath: /api/v1
+definitions:
+  models.User:
+    properties:
+      contact:
+        type: integer
+      description:
+        type: string
+      dob:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      interests:
+        items:
+          type: string
+        type: array
+      lastName:
+        type: string
+      objectId:
+        type: string
+      password:
+        type: string
+      points:
+        minimum: 0
+        type: integer
+      qrFile:
+        type: string
+      qrHash:
+        type: string
+      referralId:
+        type: string
+      role:
+        type: integer
+      username:
+        type: string
+    required:
+    - contact
+    - dob
+    - email
+    - firstName
+    - interests
+    - lastName
+    - password
+    - role
+    - username
+    type: object
+  user.CreateUserResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      objectId:
+        description: ID of created object in MongoDB
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/models.User'
+        description: Updated object
+    type: object
+  user.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+info:
+  contact: {}
+  description: A user management system that includes login and registering of users.
+  title: JioTogether User Management APIs
+  version: "1.0"
+paths:
+  /user:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Creates a new user. Role 1 = USER, Role 2 = ADMIN
+        objectId, qrHash, qrFile are generated automatically. referralId is unimplemented.
+      parameters:
+      - description: User object
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.User'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Created user object
+          schema:
+            $ref: '#/definitions/user.CreateUserResponse'
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new user
+      tags:
+      - User Controller
+  /user/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a user based on username and password
+      parameters:
+      - description: Login request payload
+        in: body
+        name: loginRequest
+        required: true
+        schema:
+          $ref: '#/definitions/user.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login successful
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: User login
+      tags:
+      - User Controller
+  /user/qr/{qrFile}:
+    get:
+      description: Get QR code buffer from query
+      operationId: getQr
+      parameters:
+      - description: QR File
+        in: path
+        name: qrFile
+        required: true
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - image/png
+      responses:
+        "200":
+          description: QR buffer
+          schema:
+            type: file
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get QR code
+      tags:
+      - User Controller
+  /user/search:
+    get:
+      consumes:
+      - application/json
+      description: Search for a user based on userId and QR
+      parameters:
+      - description: User id
+        in: query
+        name: _id
+        type: string
+      - description: QR hash
+        in: query
+        name: qrHash
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User object
+          schema:
+            $ref: '#/definitions/models.User'
+        "400":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Find a user
+      tags:
+      - User Controller
+swagger: "2.0"

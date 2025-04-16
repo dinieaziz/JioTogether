@@ -1,0 +1,23 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: istio-ingressgateway-virtual-svc
+  namespace: istio-ingress
+  labels:
+    istio: ingressgateway-virtualservice
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - "cyte-app/default-gateway" 
+  http:
+  - match:
+    - uri:
+        prefix: /istio-ingress/health
+    rewrite:
+      uri: "/healthz/ready"
+    route:
+    - destination:
+        port:
+          number: 15021
+        host: istio-ingressgateway.istio-ingress.svc.cluster.local

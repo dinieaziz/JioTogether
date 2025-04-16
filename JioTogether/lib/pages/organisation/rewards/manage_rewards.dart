@@ -1,17 +1,16 @@
+import 'dart:async';
 import 'dart:ui';
 
-import 'package:grpc/grpc.dart';
+import 'package:flutter/material.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/rewards/create_rewards.dart';
 import 'package:jio_together/pages/organisation/rewards/edit_rewards.dart';
 import 'package:jio_together/pages/organisation/scanner.dart';
-import 'package:jio_together/services/grpc/reward/reward.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
 
 class RewardCard extends StatelessWidget {
   final String id;
@@ -114,20 +113,26 @@ class _ManageRewardsPageState extends State<ManageRewardsPage> {
     try {
       // Fetch rewards from the database
       List<RewardCard> cards = [];
-      ClientChannel channel = await createRewardChannel();
 
-      final rewardService = RewardService(channel);
-      Rewards rewards = await rewardService.findAllRewards();
+      final rewardService = RewardService();
+      RewardRewardQueryResponse rewards =
+          await rewardService.searchReward(RewardRewardQueryRequest());
 
-      for (int i = rewards.rewards.length - 1; i >= 0; i--) {
+      if (rewards.data == null) {
+        return;
+      }
+
+      for (int i = rewards.data!.length - 1; i >= 0; i--) {
+        final reward = rewards.data![i];
+
         cards.add(
           RewardCard(
-            id: rewards.rewards[i].id,
-            name: rewards.rewards[i].name,
-            description: rewards.rewards[i].description,
-            availableQty: rewards.rewards[i].availableQuantity,
-            qty: rewards.rewards[i].quantity,
-            points: rewards.rewards[i].points,
+            id: reward.objectId!,
+            name: reward.name,
+            description: reward.description,
+            availableQty: reward.availableQuantity ?? 0,
+            qty: reward.quantity,
+            points: reward.points,
           ),
         );
       }

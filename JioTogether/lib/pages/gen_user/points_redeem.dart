@@ -1,14 +1,13 @@
-import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:intl/intl.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:jio_together/services/grpc/reward/index.dart';
-
-import 'dart:math' as math;
 
 class RedemptionPage extends StatefulWidget {
   final String rewardId;
@@ -67,24 +66,24 @@ class _RedemptionPageState extends State<RedemptionPage> {
   }
 
   Future<void> _getRewardDetails() async {
-    ClientChannel channel = await createRewardChannel();
-
-    final rewardService = RewardService(channel);
+    final rewardService = RewardService();
 
     try {
-      final rewardDetails = await rewardService.findOneReward(
-        widget.rewardId,
-      );
+      final res = await rewardService.searchReward(
+          RewardRewardQueryRequest((b) => b..objectId = widget.rewardId));
+
+      final rewardDetails = res.data?.first;
 
       if (mounted) {
         setState(() {
-          _name = rewardDetails.name;
+          _name = rewardDetails!.name;
           _description = rewardDetails.description;
           _qty = rewardDetails.quantity.toString();
           _availableQty = rewardDetails.availableQuantity.toString();
           _points = int.parse(rewardDetails.points);
           _maximumRedeemable = math.min(widget.availablePoints ~/ _points.abs(),
-              rewardDetails.availableQuantity);
+            rewardDetails.availableQuantity!,
+          );
           _amountController.text = '1';
 
           _subtractButtonDisabled = _maximumRedeemable <= 1;
@@ -97,7 +96,6 @@ class _RedemptionPageState extends State<RedemptionPage> {
     } catch (e) {
       print('Error getting reward details: $e');
     } finally {
-      channel.shutdown();
     }
   }
 
@@ -107,9 +105,7 @@ class _RedemptionPageState extends State<RedemptionPage> {
         _isRedeeming = true;
       });
     }
-    ClientChannel channel = await createRewardChannel();
-
-    final rewardService = RewardService(channel);
+    final rewardService = RewardService();
 
     final numberOfRedemptions = int.parse(_amountController.text);
 
@@ -121,15 +117,17 @@ class _RedemptionPageState extends State<RedemptionPage> {
       DateFormat formatter = DateFormat('dd MMM y', 'en_US');
       String formattedDate = formatter.format(now);
 
-      final request = RedeemRequest(
-          userid: userId,
-          rewardid: widget.rewardId,
-          points: "$_points",
-          status: "PENDING",
-          remarks:
-              '{"action":"Redemption","date":"$formattedDate","activity": "$_name"}');
+      final request = RewardRedeemRewardRequest(
+        (b) => b
+          ..userId = userId
+          ..rewardId = widget.rewardId
+          ..points = "$_points"
+          ..status = "PENDING"
+          ..remarks =
+              '{"action":"Redemption","date":"$formattedDate","activity": "$_name"}',
+      );
       for (int i = 0; i < numberOfRedemptions; i++) {
-        await rewardService.redeemReward(request);
+        await rewardService.redeemUserReward(request);
       }
 
       if (mounted) {
@@ -194,7 +192,6 @@ class _RedemptionPageState extends State<RedemptionPage> {
       setState(() {
         _isRedeeming = false;
       });
-      channel.shutdown();
     }
   }
 

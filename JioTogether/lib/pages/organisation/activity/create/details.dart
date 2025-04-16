@@ -1,23 +1,23 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:built_collection/built_collection.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:grpc/grpc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
+import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/utils/helper.dart';
-import 'package:jio_together/services/activity_service.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
-import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart'
     as manage_activity;
-import 'package:jio_together/services/grpc/activity/activity.pb.dart'
-    as grpc_activity;
-import 'package:image_picker/image_picker.dart';
-import 'dart:convert';
-import 'dart:io';
-import 'package:intl/intl.dart';
-import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:jio_together/services/activity_service.dart';
+import 'package:jio_together/utils/helper.dart';
 
 class CreateActivityDetails extends StatefulWidget {
   final Map<String, TextEditingController> nameControllers;
@@ -127,8 +127,7 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
       print('User ID is null');
       return;
     }
-    ClientChannel channel = await createActivityChannel();
-    ActivityService activityService = ActivityService(channel);
+    final activityService = ActivityService();
 
     if (_formKey.currentState!.validate()) {
       // Convert images to bytes
@@ -137,6 +136,8 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
       if (widget.media.isNotEmpty) {
         for (var image in widget.media) {
           File imageFile = File(image.path);
+          // TODO: File validation (e.g., size, type)
+          
           try {
             // Compress image
             List<int>? compressedImage =
@@ -184,28 +185,47 @@ class _CreateActivityDetails extends State<CreateActivityDetails> {
       // Stringify the description json
       final descriptionJson = jsonEncode(description);
 
-      final newActivity = grpc_activity.Activity(
-        organiserid: _userId!,
-        name: nameJson,
-        description: descriptionJson,
-        noparticipants: int.parse(widget.noParticipantsController.text),
-        novolunteers: int.parse(widget.noVolunteersController.text),
-        startdate: widget.startDateController.text,
-        enddate: widget.endDateController.text,
-        starttime: widget.startTimeController.text,
-        endtime: widget.endTimeController.text,
-        duration: duration,
-        locationname: widget.locationNameController.text,
-        locationline1: widget.locationLine1Controller.text,
-        locationline2: widget.locationLine2Controller.text,
-        locationpostal: widget.locationPostalController.text,
-        media: mediaBytes,
-        tags: widget.tags,
+      // final newActivity = ModelsActivity(
+      //   organiserid: _userId!,
+      //   name: nameJson,
+      //   description: descriptionJson,
+      //   noparticipants: int.parse(widget.noParticipantsController.text),
+      //   novolunteers: int.parse(widget.noVolunteersController.text),
+      //   startdate: widget.startDateController.text,
+      //   enddate: widget.endDateController.text,
+      //   starttime: widget.startTimeController.text,
+      //   endtime: widget.endTimeController.text,
+      //   duration: duration,
+      //   locationname: widget.locationNameController.text,
+      //   locationline1: widget.locationLine1Controller.text,
+      //   locationline2: widget.locationLine2Controller.text,
+      //   locationpostal: widget.locationPostalController.text,
+      //   media: mediaBytes,
+      //   tags: widget.tags,
+      // );
+
+      final newActivity = ModelsActivity((b) => b
+        ..organiserId = _userId!
+        ..name = nameJson
+        ..description = descriptionJson
+        ..noParticipants = int.parse(widget.noParticipantsController.text)
+        ..noVolunteers = int.parse(widget.noVolunteersController.text)
+        ..startDate = widget.startDateController.text
+        ..endDate = widget.endDateController.text
+        ..startTime = widget.startTimeController.text
+        ..endTime = widget.endTimeController.text
+        ..duration = duration
+        ..locationName = widget.locationNameController.text
+        ..locationLine1 = widget.locationLine1Controller.text
+        ..locationLine2 = widget.locationLine2Controller.text
+        ..locationPostal = widget.locationPostalController.text
+        ..media = mediaBytes as ListBuilder<String>
+        ..tags = widget.tags as ListBuilder<String>
       );
 
       try {
         // Call the activity creation service
-        await activityService.createActivity(newActivity);
+        await activityService.createActivity(newActivity, mediaBytes);
 
         // Redirect to the next page (e.g., ManageActivityPage)
         Navigator.pushAndRemoveUntil(

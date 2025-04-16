@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "chart-template.fullname" . }}
+  name: {{ include "chart-template.fullname" . }}-deployment
   labels:
     app: {{ include "chart-template.fullname" . }}
     {{- include "chart-template.labels" . | nindent 4 }}
@@ -21,7 +21,7 @@ spec:
       {{- end }}
       labels:
         app: {{ include "chart-template.fullname" . }}
-        deployment: {{ include "chart-template.fullname" . }}
+        deployment: {{ include "chart-template.fullname" . }}-deployment
         # {{- include "chart-template.labels" . | nindent 8 }}
         # {{- with .Values.podLabels }}
         # {{- toYaml . | nindent 8 }}

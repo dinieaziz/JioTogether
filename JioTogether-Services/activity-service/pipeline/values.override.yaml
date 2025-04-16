@@ -1,4 +1,4 @@
-fullnameOverride: activity-deployment
+fullnameOverride: activity
 
 image: 
   repository: asia-southeast1-docker.pkg.dev/jiotogether/jio-repo/activity-deployment-image

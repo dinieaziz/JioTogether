@@ -35,8 +35,17 @@ dependencies:
   flutter_rating: ^2.0.2
   flutter_image_compress: ^1.1.0
   uuid: ^4.4.2
+  dio: ^5.7.0
+  json_annotation: ^4.9.0
+  jiotogether_backend:
+    path: api_client/jiotogether_backend
+  built_value: ^8.9.3
+  http_parser: ^4.1.2
+  built_collection: ^5.1.1
 
 dev_dependencies:
+  build_runner: ^2.4.14
+  json_serializable: ^6.9.2
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0

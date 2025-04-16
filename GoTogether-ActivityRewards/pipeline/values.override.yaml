@@ -1,0 +1,61 @@
+fullnameOverride: activity-rewards
+
+gateway:
+  gatewayname: default-gateway
+  
+image: 
+  repository: asia-southeast1-docker.pkg.dev/cyte-pre-dev/cyte-predev-repo/activity-rewards-predev-image
+  tag: latest
+  
+service:
+  type: ClusterIP 
+  name: activity-rewards-service
+  port: 5002
+  targetPort: 5002
+
+resources:
+  limits:
+    cpu: 0.1
+    memory: 520Mi
+  requests:
+    cpu: 0.12
+    memory: 250Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+envFrom:
+  - configMapRef:
+      name: database-config
+  - configMapRef:
+      name: deployment-config
+  - secretRef:
+      name: deployment-secret
+
+virtualservice:
+  rewrites:
+    - uri:     "/jt-backend/api/v1/activity/edit"
+      rewrite: "/api/v1/activity/edit"
+      
+    - uri: "/jt-backend/api/v1/activity/media"
+      rewrite: "/api/v1/activity/media"
+      
+    - uri: "/jt-backend/api/v1/activity/remove"
+      rewrite: "/api/v1/activity/remove"
+      
+    - uri: "/jt-backend/api/v1/activity/search"
+      rewrite: "/api/v1/activity/search"
+      
+    - uri: "/jt-backend/api/v1/activity/upload"
+      rewrite: "/api/v1/activity/upload"
+      
+    - uri: "/jt-backend/api/v1/reward"
+      rewrite: "/api/v1/reward"
+      
+    - uri: "/jt-backend/api/v1/reward/search"
+      rewrite: "/api/v1/reward/search"
+      

@@ -1,20 +1,18 @@
-import 'dart:typed_data';
+import 'dart:async';
 
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
 import 'package:jio_together/pages/organisation/activity/manage_activity.dart';
 import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/grpc/activity/activity.pb.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
-
 import 'package:url_launcher/url_launcher_string.dart';
 
 // Object to store description: keys are website, address, operating hours
@@ -88,37 +86,63 @@ class _ContactPageState extends State<ContactPage> {
 
   Future<void> _fetchActivities() async {
     try {
-      ClientChannel channel = await createActivityChannel();
-      ActivityService activityService = ActivityService(channel);
+      ActivityService activityService = ActivityService();
+      UserService userService = UserService();
 
-      ClientChannel userChannel = await createUserChannel();
-      UserService userService = UserService(userChannel);
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "organiserid"
+          ..operation = "eq"
+          ..value = JsonObject(widget.organisationId))
+      ];
 
-      Activities activities = await activityService.findAllActivities(
-          organiserid: widget.organisationId);
+      final query = ActivityQueryActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
 
-      final activitiesList = activities.activities;
+      ActivityQueryActivityResponse activities =
+          await activityService.searchActivity(query);
+
+      final activitiesList = activities.data as List<ModelsActivity>;
 
       List<Stack> cards = [];
 
       // Iterating through the activities in the list
+      final userId = await getUserId();
       for (var activityData in activitiesList) {
-        final userActivity = await activityService.findAllUserActivities(
-            activityid: activityData.id, userid: await getUserId());
+
+        final filterParam = [
+          CommonBlock((b) => b
+            ..key = "userId"
+            ..operation = "eq"
+            ..value = JsonObject(userId)),
+          CommonBlock((b) => b
+            ..key = "activityId"
+            ..operation = "eq"
+            ..value = JsonObject(activityData.objectId))
+        ];
+
+        final query = ActivityQueryUserActivityRequest(
+            (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+        final userActivityRecord =
+            await activityService.searchUserActivity(query);
+
+        final userActivityList =
+            userActivityRecord.data as List<ModelsUserActivity>;
 
         String displayStatus = "";
         Color pillColor = Colors.grey;
 
-        if (userActivity.useractivities.isNotEmpty) {
-          displayStatus = userActivity.useractivities.first.status == 1
+        if (userActivityList.isNotEmpty) {
+          displayStatus = userActivityList.first.status == 1
               ? "RSVPed"
-              : userActivity.useractivities.first.status == 2
+              : userActivityList.first.status == 2
                   ? "Volunteer"
                   : "Registered";
 
-          pillColor = userActivity.useractivities.first.status == 1
+          pillColor = userActivityList.first.status == 1
               ? const Color(0xFFBCF2BA)
-              : userActivity.useractivities.first.status == 2
+              : userActivityList.first.status == 2
                   ? const Color(0xFFD9D9D9)
                   : const Color(0xFFFFA6A6);
         }
@@ -126,68 +150,55 @@ class _ContactPageState extends State<ContactPage> {
         List<int> imageBytes = [];
         List<List<int>> images = [[]];
 
-        if (activityData.media.isEmpty) {
+        if ((activityData.media as List<String>).isEmpty) {
           imageBytes = await rootBundle
               .load('assets/activity_image.png')
               .then((ByteData data) => data.buffer.asUint8List());
 
           images = [imageBytes];
         } else {
-          final imagePaths = activityData.media;
+          // final imagePaths = activityData.media;
 
-          // Fetch the image from the MongoDB GridFS
-          final singleResponse = await userService
-              .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+          // // Fetch the image from the MongoDB GridFS
+          // final singleResponse = await userService
+          //     .getQRCode(QRFileRequest(qrfile: imagePaths.first));
 
-          imageBytes = singleResponse.file;
+          // imageBytes = singleResponse.file;
 
-          images = await Future.wait(
-            imagePaths.map(
-              (imagePath) async {
-                final response = await userService
-                    .getQRCode(QRFileRequest(qrfile: imagePath));
+          // images = await Future.wait(
+          //   imagePaths.map(
+          //     (imagePath) async {
+          //       final response = await userService
+          //           .getQRCode(QRFileRequest(qrfile: imagePath));
 
-                return response.file;
-              },
-            ),
-          );
+          //       return response.file;
+          //     },
+          //   ),
+          // );
         }
 
         cards.add(
           Stack(
             children: [
               ActivityCard(
-                id: activityData.id,
+                id: activityData.objectId!,
                 name: activityData.name,
                 location:
-                    "${activityData.locationline1}, ${activityData.locationline2}",
-                postalCode: activityData.locationpostal,
-                noParticipant: activityData.noparticipants,
-                noVolunteers: activityData.novolunteers,
-                startDate: activityData.startdate,
-                endDate: activityData.enddate,
-                startTime: activityData.starttime,
-                endTime: activityData.endtime,
+                    "${activityData.locationLine1}, ${activityData.locationLine2}",
+                postalCode: activityData.locationPostal,
+                noParticipant: activityData.noParticipants,
+                noVolunteers: activityData.noVolunteers,
+                startDate: activityData.startDate,
+                endDate: activityData.endDate,
+                startTime: activityData.startTime,
+                endTime: activityData.endTime,
                 media: imageBytes,
                 onClick: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => ActivityDetailsPage(
-                        id: activityData.id,
-                        name: activityData.name,
-                        location: activityData.locationname,
-                        postalCode: activityData.locationpostal,
-                        noParticipant: activityData.noparticipants,
-                        noVolunteers: activityData.novolunteers,
-                        startDate: activityData.startdate,
-                        endDate: activityData.enddate,
-                        startTime: activityData.starttime,
-                        endTime: activityData.endtime,
-                        media: images,
-                        tags: activityData.tags,
-                        organiserId: widget.organisationId,
-                        description: activityData.description,
+                        activity: activityData,
                       ),
                     ),
                   );
@@ -240,18 +251,20 @@ class _ContactPageState extends State<ContactPage> {
 
   Future<void> _fetchOrganisationData() async {
     try {
-      ClientChannel channel = await createUserChannel();
+      UserService userService = UserService();
 
-      ProtoUser organisation =
-          await UserService(channel).findOneUser(id: widget.organisationId);
+      // Fetch organisation data
+      ModelsUser organisation =
+          await userService.findOne(userId: widget.organisationId);
+          
 
       // Format description
       ContactDescription contactDescription =
-          _formatDescription(organisation.description);
+          _formatDescription(organisation.description ?? '');
 
       setState(() {
-        _name = organisation.firstname;
-        _contact = organisation.contact;
+        _name = organisation.firstName;
+        _contact = organisation.contact.toString();
         _email = organisation.email;
         _contactDescription = contactDescription;
       });

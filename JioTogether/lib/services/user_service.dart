@@ -1,94 +1,34 @@
-import 'package:grpc/grpc.dart';
-import 'grpc/protobuf/empty.pb.dart';
-import 'grpc/user/user.pbgrpc.dart';
+
+import 'dart:typed_data';
+
+import 'package:jio_together/utils/api_service.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 
 class UserService {
-  final ClientChannel channel;
-  final UserServiceClient client;
+  final userApi = ApiService().userApi;
 
-  // Constructor accepts the initialized channel
-  UserService(this.channel) : client = UserServiceClient(channel);
-
-  // Create User
-  Future<ProtoUser> createUser(User request) async {
-    try {
-      return await client.createUser(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to create user');
+  Future<String?> login(UserLoginRequest req) async {
+    final res = await userApi.loginPost(loginRequest: req);
+    if (res.data?["authToken"] != null) {
+      return res.data!["authToken"];
     }
+    return null;
   }
 
-  // Find all users
-  Future<Users> findAllUsers() async {
-    try {
-      return await client.findAllUsers(Empty());
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find all users');
-    }
+  Future<UserCreateUserResponse> register(ModelsUser user) async {
+    final response = await userApi.userPost(user: user);
+    return response.data!;
   }
 
-  // Find one user by ID or QR hash
-  Future<ProtoUser> findOneUser({String? id, String? qrhash}) async {
-    try {
-      // Create a request object and set the optional parameters if provided
-      final request = FindUserRequest();
+  Future<ModelsUser> findOne({String? userId, String? qrHash}) async {
+    final response = await userApi.userSearchGet(id: userId, qrHash: qrHash);
 
-      // Set the activity ID if provided
-      if (id != null) {
-        request.userid = id;
-      }
-
-      // Set the user ID if provided
-      if (qrhash != null) {
-        request.qrhash = qrhash;
-      }
-
-      return await client.findOneUser(request);
-    } catch (e) {
-      throw GrpcError.internal('Failed to find one user: $e');
-    }
+    return response.data!;
   }
 
-  // Update user
-  Future<ProtoUser> updateUser(UpdateOneUser payload) async {
-    try {
-      UpdateOneUser request = UpdateOneUser()
-        ..id = payload.id
-        ..username = payload.username
-        ..firstname = payload.firstname
-        ..lastname = payload.lastname
-        ..dob = payload.dob
-        ..email = payload.email
-        ..contact = payload.contact
-        ..password = payload.password
-        ..role = payload.role
-        ..points = payload.points
-        ..referralid = payload.referralid
-        ..interests.addAll(payload.interests)
-        ..qrhash = payload.qrhash
-        ..qrfile = payload.qrfile
-        ..description = payload.description;
+  Future<Uint8List?> getQr({required String qrHash}) async {
+    final response = await userApi.getQr(qrFile: qrHash);
 
-      return await client.updateUser(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to update user');
-    }
-  }
-
-  // Delete user by ID
-  Future<Empty> deleteUser(String id) async {
-    try {
-      return await client.deleteUser(OneUser()..id = id);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to delete user');
-    }
-  }
-
-  Future<QRFileResponse> getQRCode(QRFileRequest request) async {
-    try {
-      return await client.getQRCode(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to get QR code');
-    }
+    return response.data;
   }
 }

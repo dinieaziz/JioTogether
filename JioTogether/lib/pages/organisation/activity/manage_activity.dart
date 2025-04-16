@@ -1,19 +1,20 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
+
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:grpc/grpc.dart';
+import 'package:intl/intl.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/fab.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/create/name_form.dart';
 import 'package:jio_together/pages/organisation/activity/edit_activity.dart';
-import 'package:jio_together/services/grpc/user/user.pbgrpc.dart';
-import 'package:jio_together/services/user_service.dart';
-import 'package:jio_together/utils/helper.dart';
 import 'package:jio_together/services/activity_service.dart';
-import 'package:flutter/material.dart';
-import 'dart:async';
-import 'package:intl/intl.dart';
+import 'package:jio_together/utils/helper.dart';
 
 class Activity {
   final String id;
@@ -207,27 +208,33 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
   }
 
   void _fetchAllActivitiesEntries() async {
-    ClientChannel channel = await createActivityChannel();
-    ActivityService activityService = ActivityService(channel);
-
-    ClientChannel userChannel = await createUserChannel();
-    UserService userService = UserService(userChannel);
+    ActivityService activityService = ActivityService();
 
     List<ActivityCard> cards = [];
 
     final organiserId = await getUserId();
 
     try {
-      // Call the gRPC method to get activities from MongoDB
-      final allActivities = await activityService.findAllActivities(organiserid: organiserId);
+      // Search for all activities
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "organiserId"
+          ..operation = "eq"
+          ..value = JsonObject(organiserId))
+      ];
 
-      final activitiesList = allActivities.activities;
+      final query = ActivityQueryActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final allActivities = await activityService.searchActivity(query);
+
+      final activitiesList = allActivities.data;
 
       // Iterating through the activities in the list
-      for (var activityData in activitiesList) {
+      for (ModelsActivity activityData in activitiesList ?? []) {
         List<int> imageBytes = [];
 
-        if (activityData.media.isEmpty) {
+        if (activityData.media != null && activityData.media!.isEmpty) {
           imageBytes = await rootBundle
               .load('assets/activity_image.png')
               .then((ByteData data) => data.buffer.asUint8List());
@@ -235,26 +242,26 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
           final imagePaths = activityData.media;
 
           // Fetch the image from the MongoDB GridFS
-          final response = await userService
-              .getQRCode(QRFileRequest(qrfile: imagePaths.first));
+          final response =
+              await activityService.getMedia(mediaFile: imagePaths![0]);
 
-          imageBytes = response.file;
+          imageBytes = response ?? [];
         }
 
         Activity activity = Activity(
-          id: activityData.id,
+          id: activityData.objectId!,
           name: activityData.name,
           description: activityData.description,
-          noParticipant: activityData.noparticipants,
-          noVolunteers: activityData.novolunteers,
-          startDate: activityData.startdate,
-          endDate: activityData.enddate,
-          startTime: activityData.starttime,
-          endTime: activityData.endtime,
-          locationName: activityData.locationname,
-          locationLine1: activityData.locationline1,
-          locationLine2: activityData.locationline2,
-          locationPostal: activityData.locationpostal,
+          noParticipant: activityData.noParticipants,
+          noVolunteers: activityData.noVolunteers,
+          startDate: activityData.startDate,
+          endDate: activityData.endDate,
+          startTime: activityData.startTime,
+          endTime: activityData.endTime,
+          locationName: activityData.locationName,
+          locationLine1: activityData.locationLine1,
+          locationLine2: activityData.locationLine2,
+          locationPostal: activityData.locationPostal,
           media: imageBytes,
         );
         // Create ActivityCard widgets using the fetched data
@@ -277,7 +284,7 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
                 MaterialPageRoute(
                   builder: (context) => EditActivityPage(
                     activity: activity,
-                    tags: activityData.tags,
+                    tags: activityData.tags as List<String>,
                   ),
                 ),
               );
@@ -304,11 +311,10 @@ class _ManageActivityPageState extends State<ManageActivityPage> {
   }
 
   void _deleteActivity(String activityId) async {
-    ClientChannel channel = await createActivityChannel();
-    ActivityService activityService = ActivityService(channel);
+    ActivityService activityService = ActivityService();
 
     try {
-      // Call the gRPC method to delete the activity
+      // Delete the activity
       await activityService.deleteActivity(activityId);
 
       // Remove the activity from the local list

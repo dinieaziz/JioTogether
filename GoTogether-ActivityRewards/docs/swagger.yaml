@@ -1,0 +1,1536 @@
+basePath: /api/v1
+definitions:
+  activity.CreateActivityResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.Activity'
+        description: Updated object
+      objectId:
+        description: ID of created object in MongoDB
+        type: string
+    type: object
+  activity.CreateUserActivityResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.UserActivity'
+        description: Updated object
+      objectId:
+        description: ID of created object in MongoDB
+        type: string
+    type: object
+  activity.QueryActivityRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      objectId:
+        description: ID of object in MongoDB
+        type: string
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
+  activity.QueryActivityResponse:
+    properties:
+      data:
+        description: List of object or objects found
+        items:
+          $ref: '#/definitions/models.Activity'
+        type: array
+      limit:
+        description: Number of rows per page
+        type: integer
+      page:
+        description: Current page number
+        type: integer
+      totalPages:
+        description: Total number of pages
+        type: integer
+      totalRows:
+        description: Total number of rows
+        type: integer
+    type: object
+  activity.QueryUserActivityRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      objectId:
+        description: ID of object in MongoDB
+        type: string
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
+  activity.QueryUserActivityResponse:
+    properties:
+      data:
+        description: List of object or objects found
+        items:
+          $ref: '#/definitions/models.UserActivity'
+        type: array
+      limit:
+        description: Number of rows per page
+        type: integer
+      page:
+        description: Current page number
+        type: integer
+      totalPages:
+        description: Total number of pages
+        type: integer
+      totalRows:
+        description: Total number of rows
+        type: integer
+    type: object
+  activity.UpdateActivityRequest:
+    properties:
+      activity:
+        $ref: '#/definitions/models.UpdateActivity'
+      objectId:
+        description: ID of object in MongoDB
+        type: string
+    required:
+    - activity
+    - objectId
+    type: object
+  activity.UpdateActivityResponse:
+    properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/models.UpdateActivity'
+        description: Updated object
+      message:
+        description: Success message
+        type: string
+      objectId:
+        description: ID of updated object in MongoDB
+        type: string
+    type: object
+  activity.UpdateUserActivityRequest:
+    properties:
+      objectId:
+        description: ID of object in MongoDB
+        type: string
+      userActivity:
+        $ref: '#/definitions/models.UpdateUserActivity'
+    required:
+    - objectId
+    - userActivity
+    type: object
+  activity.UpdateUserActivityResponse:
+    properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/models.UpdateUserActivity'
+        description: Updated object
+      message:
+        description: Success message
+        type: string
+      objectId:
+        description: ID of updated object in MongoDB
+        type: string
+    type: object
+  common.Block:
+    properties:
+      key:
+        description: Key to compare (e.g. "name", "createdAt")
+        type: string
+      operation:
+        description: Operation to perform, list of operations include "equal" and
+          "contains" (for strings); "gte", "lte", "gt", "lt" (for integers or time
+          strings)
+        type: string
+      value:
+        description: Value to compare, can be string, int, or time string
+    required:
+    - key
+    - operation
+    - value
+    type: object
+  httputil.HTTPError:
+    properties:
+      code:
+        example: 400
+        type: integer
+      message:
+        example: status bad request
+        type: string
+    type: object
+  models.Activity:
+    properties:
+      createdAt:
+        description: Created at time
+        type: string
+      description:
+        description: Description of activity
+        type: string
+      duration:
+        description: Duration of activity in hours and minutes
+        type: string
+      endDate:
+        description: End date of activity in DD-MM-YYYY format
+        type: string
+      endTime:
+        description: End time of activity in 24-hour format
+        type: string
+      locationLine1:
+        description: Street address
+        type: string
+      locationLine2:
+        description: Unit number (if any)
+        type: string
+      locationName:
+        description: Name of location
+        type: string
+      locationPostal:
+        description: Postal code of location
+        type: string
+      media:
+        description: Images for the activity
+        items:
+          type: string
+        type: array
+      name:
+        description: Name of activity
+        type: string
+      noParticipants:
+        description: Number of participants for the activity, must be zero or more
+        type: integer
+      noVolunteers:
+        description: Number of volunteers for the activity, must be zero or more
+        type: integer
+      objectId:
+        type: string
+      organiserId:
+        description: ID of organiser
+        type: string
+      startDate:
+        description: Start date of activity in DD-MM-YYYY format
+        type: string
+      startTime:
+        description: Start time of activity in 24-hour format
+        type: string
+      tags:
+        description: Tags to categorise the activity
+        items:
+          type: string
+        type: array
+      updatedAt:
+        description: Updated at time
+        type: string
+    required:
+    - description
+    - duration
+    - endDate
+    - endTime
+    - locationLine1
+    - locationLine2
+    - locationName
+    - locationPostal
+    - name
+    - noParticipants
+    - noVolunteers
+    - organiserId
+    - startDate
+    - startTime
+    type: object
+  models.Reward:
+    properties:
+      availableQuantity:
+        description: Available quantity of reward, must be less than or equal to quantity
+        type: integer
+      createdAt:
+        description: Created at time
+        type: string
+      description:
+        description: Description of reward
+        type: string
+      name:
+        description: Name of reward
+        type: string
+      objectId:
+        type: string
+      points:
+        description: Negative points in string to be deducted
+        type: string
+      quantity:
+        description: Total quantity of reward
+        type: integer
+      updatedAt:
+        description: Updated at time
+        type: string
+    required:
+    - description
+    - name
+    - points
+    - quantity
+    type: object
+  models.UpdateActivity:
+    properties:
+      description:
+        type: string
+      duration:
+        type: string
+      endDate:
+        type: string
+      endTime:
+        type: string
+      locationLine1:
+        type: string
+      locationLine2:
+        type: string
+      locationName:
+        type: string
+      locationPostal:
+        type: string
+      media:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      noParticipants:
+        type: integer
+      noVolunteers:
+        type: integer
+      organiserId:
+        type: string
+      startDate:
+        type: string
+      startTime:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      updatedAt:
+        type: string
+    type: object
+  models.UpdateUserActivity:
+    properties:
+      activityId:
+        type: string
+      objectId:
+        type: string
+      rating:
+        type: integer
+      status:
+        type: integer
+      updatedAt:
+        type: string
+      userId:
+        type: string
+    type: object
+  models.UserActivity:
+    properties:
+      activityId:
+        type: string
+      createdAt:
+        type: string
+      objectId:
+        type: string
+      rating:
+        type: integer
+      status:
+        type: integer
+      updatedAt:
+        type: string
+      userId:
+        type: string
+    required:
+    - activityId
+    - rating
+    - status
+    - userId
+    type: object
+  models.UserReward:
+    properties:
+      createdAt:
+        type: string
+      objectId:
+        type: string
+      points:
+        type: string
+      remarks:
+        type: string
+      rewardId:
+        type: string
+      status:
+        type: string
+      updatedAt:
+        type: string
+      userId:
+        type: string
+    required:
+    - points
+    - remarks
+    - status
+    - userId
+    type: object
+  reward.CreateRewardResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.Reward'
+        description: Reward object
+      objectId:
+        description: Mongo ObjectID of the reward as string
+        type: string
+    type: object
+  reward.RedeemRewardRequest:
+    properties:
+      points:
+        description: Points to redeem, format of string should include either minus
+          or plus sign (e.g. "-10" or "+10")
+        type: string
+      remarks:
+        description: Remarks of user reward in json string
+        type: string
+      rewardId:
+        description: Reward ID if redeeming a reward
+        type: string
+      status:
+        description: Status of user reward, either "PENDING" or "CLAIMED"
+        type: string
+      userId:
+        description: User ID
+        type: string
+    required:
+    - points
+    - remarks
+    - status
+    - userId
+    type: object
+  reward.RedeemRewardResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      object:
+        allOf:
+        - $ref: '#/definitions/models.UserReward'
+        description: User reward object
+      objectId:
+        description: Mongo ObjectID of the user reward as string
+        type: string
+    type: object
+  reward.RewardQueryRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      objectId:
+        description: Mongo ObjectID of reward as string
+        type: string
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
+  reward.RewardQueryResponse:
+    properties:
+      data:
+        description: List of rewards
+        items:
+          $ref: '#/definitions/models.Reward'
+        type: array
+      limit:
+        description: Number of items per page
+        type: integer
+      page:
+        description: Current page
+        type: integer
+      totalPages:
+        description: Total number of pages
+        type: integer
+      totalRows:
+        description: Total number of rows
+        type: integer
+    type: object
+  reward.SingleUserRewardRequest:
+    properties:
+      userRewardId:
+        description: User reward ID
+        type: string
+    required:
+    - userRewardId
+    type: object
+  reward.UpdateRewardApiRequest:
+    properties:
+      objectId:
+        description: Mongo ObjectID of reward as string
+        type: string
+      reward:
+        allOf:
+        - $ref: '#/definitions/reward.UpdateRewardRequest'
+        description: Reward object
+    required:
+    - objectId
+    - reward
+    type: object
+  reward.UpdateRewardRequest:
+    properties:
+      availableQuantity:
+        description: Available quantity of reward, must be less than or equal to quantity
+        type: integer
+      description:
+        description: Description of reward
+        type: string
+      name:
+        description: Name of reward
+        type: string
+      points:
+        description: Negative points in string to be deducted
+        type: string
+      quantity:
+        description: Total quantity of reward
+        type: integer
+      updatedAt:
+        type: string
+    required:
+    - availableQuantity
+    - description
+    - name
+    - points
+    - quantity
+    type: object
+  reward.UpdateRewardResponse:
+    properties:
+      message:
+        description: Success message
+        type: string
+      objectId:
+        description: Mongo ObjectID of reward as string
+        type: string
+      updatedReward:
+        allOf:
+        - $ref: '#/definitions/reward.UpdateRewardRequest'
+        description: Updated reward object
+    type: object
+  reward.UserRewardQueryRequest:
+    properties:
+      filterParams:
+        description: Filter blocks
+        items:
+          $ref: '#/definitions/common.Block'
+        type: array
+      limit:
+        description: Limit the number of records, minimum 1 and maximum 20000
+        maximum: 20000
+        type: integer
+      objectId:
+        description: Mongo ObjectID of user reward as string
+        type: string
+      page:
+        description: Page number, minimum 1
+        type: integer
+    type: object
+  reward.UserRewardQueryResponse:
+    properties:
+      data:
+        description: List of user rewards
+        items:
+          $ref: '#/definitions/models.UserReward'
+        type: array
+      limit:
+        description: Number of items per page
+        type: integer
+      page:
+        description: Current page
+        type: integer
+      totalPages:
+        description: Total number of pages
+        type: integer
+      totalRows:
+        description: Total number of rows
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: An activity and reward management system that includes creating, updating,
+    deleting, and searching activities and rewards.
+  title: JioTogether Activity Reward management APIs
+  version: "1.0"
+paths:
+  /activity/edit:
+    put:
+      consumes:
+      - application/json
+      description: Update an activity for fields that are required
+      parameters:
+      - description: Activity data to update
+        in: body
+        name: activity
+        required: true
+        schema:
+          $ref: '#/definitions/activity.UpdateActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Activity updated successfully
+          schema:
+            $ref: '#/definitions/activity.UpdateActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update an activity
+      tags:
+      - Activity Controller
+  /activity/media/{mediaFile}:
+    get:
+      description: Get media file from query param
+      operationId: getMedia
+      parameters:
+      - description: mediaFile
+        in: path
+        name: mediaFile
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - image/png
+      responses:
+        "200":
+          description: Media buffer
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get media file
+      tags:
+      - Activity Controller
+  /activity/remove:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an activity
+      parameters:
+      - description: objectId
+        in: query
+        name: objectId
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Activity deleted successfully
+          schema:
+            $ref: '#/definitions/models.Activity'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete an activity
+      tags:
+      - Activity Controller
+  /activity/search:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Find activities and filter dynamically
+        To get all activities, send an empty JSON object {}
+        To filter dynamically, either send an objectId or filterParams accordingly
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/activity.QueryActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/activity.QueryActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Search for 1 or more activity
+      tags:
+      - Activity Controller
+  /activity/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: |-
+        Post an activity
+        Currently only verified organisations are able to post activities
+      parameters:
+      - description: Activity JSON data (stringified JSON)
+        in: formData
+        name: data
+        required: true
+        type: string
+      - collectionFormat: csv
+        description: Activity media files (can upload multiple files)
+        in: formData
+        items:
+          type: file
+        name: media
+        type: array
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Activity created successfully
+          schema:
+            $ref: '#/definitions/activity.CreateActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Create an activity
+      tags:
+      - Activity Controller
+  /reward:
+    delete:
+      consumes:
+      - application/json
+      description: Delete reward from the database
+      parameters:
+      - description: objectid
+        in: query
+        name: objectid
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete reward
+      tags:
+      - Reward Controller
+    post:
+      consumes:
+      - application/json
+      description: Add reward to the database
+      parameters:
+      - description: Reward to upload
+        in: body
+        name: reward
+        required: true
+        schema:
+          $ref: '#/definitions/models.Reward'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Reward created successfully
+          schema:
+            $ref: '#/definitions/reward.CreateRewardResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Add reward
+      tags:
+      - Reward Controller
+    put:
+      consumes:
+      - application/json
+      description: Update reward in the database
+      parameters:
+      - description: Reward data to update
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/reward.UpdateRewardApiRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Reward updated successfully
+          schema:
+            $ref: '#/definitions/reward.UpdateRewardResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update reward
+      tags:
+      - Reward Controller
+  /reward/search:
+    post:
+      consumes:
+      - application/json
+      description: Get rewards based on dynamic filtering
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/reward.RewardQueryRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/reward.RewardQueryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get reward/rewards
+      tags:
+      - Reward Controller
+  /user-activity:
+    put:
+      consumes:
+      - application/json
+      description: Update a user activity for fields that are required
+      parameters:
+      - description: User activity data to update
+        in: body
+        name: userActivity
+        required: true
+        schema:
+          $ref: '#/definitions/activity.UpdateUserActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User activity updated successfully
+          schema:
+            $ref: '#/definitions/activity.UpdateUserActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Update a user activity
+      tags:
+      - User Activity Controller
+  /user-activity/cancel:
+    delete:
+      consumes:
+      - application/json
+      description: Delete user activity
+      parameters:
+      - description: objectId
+        in: query
+        name: objectId
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User activity deleted successfully
+          schema:
+            $ref: '#/definitions/models.UserActivity'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete user activity
+      tags:
+      - User Activity Controller
+  /user-activity/search:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Find user activities and filter dynamically
+        To get all user activities, send an empty JSON object {}
+        To filter dynamically, either send an objectId or filterParams accordingly
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/activity.QueryUserActivityRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/activity.QueryUserActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Get a user activity/activities
+      tags:
+      - User Activity Controller
+  /user-activity/sign-up:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Sign up a user to an activity based on the option they selected
+        Status accepted are: 1 - RSVPed, 2 - Volunteer, 3 - Registered
+        Only activities that are posted can be signed up
+      parameters:
+      - description: User activity to upload
+        in: body
+        name: activity
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserActivity'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User activity created successfully
+          schema:
+            $ref: '#/definitions/activity.CreateUserActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Create a user activity
+      tags:
+      - User Activity Controller
+  /user-reward:
+    delete:
+      consumes:
+      - application/json
+      description: Delete user reward from the database
+      parameters:
+      - description: objectId
+        in: query
+        name: objectId
+        type: string
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Delete user reward
+      tags:
+      - User Reward Controller
+  /user-reward/collect:
+    patch:
+      consumes:
+      - application/json
+      description: Update existing user reward to set their status to 'CLAIMED'
+      parameters:
+      - description: User reward to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/reward.SingleUserRewardRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Claim user reward
+      tags:
+      - User Reward Controller
+  /user-reward/redeem:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Validate points, deduct or add from user's account, and store user reward mapping
+        In current use case, user can earn points through rating and participating in activities
+        User can deduct points through redeeming rewards, in such case will need to send in rewardId
+      parameters:
+      - description: User reward request
+        in: body
+        name: user-reward
+        required: true
+        schema:
+          $ref: '#/definitions/reward.RedeemRewardRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User reward created successfully
+          schema:
+            $ref: '#/definitions/reward.RedeemRewardResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Redeem user reward
+      tags:
+      - User Reward Controller
+  /user-reward/search:
+    post:
+      consumes:
+      - application/json
+      description: Search user rewards based on dynamic filtering
+      parameters:
+      - description: Query parameters
+        in: body
+        name: query
+        required: true
+        schema:
+          $ref: '#/definitions/reward.UserRewardQueryRequest'
+      - description: Access Token
+        in: header
+        name: jt-access-token
+        type: string
+      - description: User Object ID
+        in: header
+        name: jt-user-id
+        type: string
+      - default: ADMIN
+        description: ADMIN, USER
+        in: header
+        name: jt-user-roles
+        type: string
+      - description: Agency Object ID (unimplemented)
+        in: header
+        name: jt-agency-id
+        type: string
+      - default: "true"
+        description: Set to true to bypass access token verification
+        in: header
+        name: jt-token-bypass
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/reward.UserRewardQueryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httputil.HTTPError'
+      summary: Search user reward
+      tags:
+      - User Reward Controller
+swagger: "2.0"

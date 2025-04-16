@@ -2,10 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
@@ -29,21 +28,15 @@ class _ViewQRPageState extends State<ViewQRPage> {
   }
 
   Future<void> _retrieveQRCode() async {
-    ClientChannel userChannel = await createUserChannel();
-
-    UserService userService = UserService(userChannel);
+    UserService userService = UserService();
 
     try {
       // Create the request
-      final ProtoUser user =
-          await userService.findOneUser(id: await getUserId());
+      final ModelsUser user =
+          await userService.findOne(userId: await getUserId());
 
-      // Call the RPC method
-      final response =
-          await userService.getQRCode(QRFileRequest(qrfile: user.qrfile));
-
-      // Return the file bytes
-      Uint8List qrCode = Uint8List.fromList(response.file);
+      
+      final qrCode = await userService.getQr(qrHash: user.qrHash!);
 
       if (mounted) {
         setState(() {
@@ -58,7 +51,6 @@ class _ViewQRPageState extends State<ViewQRPage> {
           _isLoading = false;
         });
       }
-      await userChannel.shutdown();
     }
   }
 

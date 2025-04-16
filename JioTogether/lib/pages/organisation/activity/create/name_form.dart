@@ -4,7 +4,6 @@ import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/camera.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/organisation/activity/create/description_form.dart';
-import 'package:jio_together/services/translation_service.dart';
 import 'package:jio_together/utils/helper.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';

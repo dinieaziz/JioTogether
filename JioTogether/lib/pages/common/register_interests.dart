@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/text_input.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
 
@@ -164,33 +163,34 @@ class _RegisterInterestsPageState extends State<RegisterInterestsPage> {
     }
 
     // Initialize the service
-    ClientChannel channel = await createUserChannel();
-    UserService userService = UserService(channel);
+    final userService = UserService();
+
 
     // Create a request object for creating a user
-    User userRequest = User()
-      ..username = username
-      ..firstname = firstName
-      ..lastname = lastName
-      ..dob = _dobController.text.trim()
-      ..email = widget.email.trim()
-      ..contact = _contactController.text.trim()
-      ..password = widget.password.trim()
-      ..role = 1 // Register should always be a general user
-      ..points = 0
-      ..referralid = _referralController.text.trim()
-      ..interests.addAll(selectedInterests)
-      ..description = '';
+    final userRequest = ModelsUser(
+      (b) => b
+        ..userName = username
+        ..firstName = firstName
+        ..lastName = lastName
+        ..dob = _dobController.text
+        ..email = widget.email
+        ..contact = int.tryParse(_contactController.text)
+        ..password = widget.password
+        ..role = 1 // Register should always be a general user
+        ..points = 0
+        ..referralId = _referralController.text
+        ..interests.addAll(selectedInterests)
+        ..description = '',
+    );
     try {
       // Call the createUser function
-      ProtoUser newUser = await userService.createUser(userRequest);
-      await setUserId(newUser.id);
-
-      completeRegister(true, newUser.username);
+      final newUser = await userService.register(userRequest);
+      await setUserId(newUser.objectId!);
+      completeRegister(true, newUser.user?.userName);
     } catch (e) {
       // Handle the error
-      completeRegister(false, null);
       print('Error creating user: $e');
+      completeRegister(false, null);
     }
   }
 

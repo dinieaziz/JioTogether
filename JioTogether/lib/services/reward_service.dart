@@ -1,81 +1,64 @@
-import 'package:grpc/grpc.dart';
-import 'package:jio_together/services/grpc/reward/user_reward.pbgrpc.dart';
-import 'package:jio_together/services/grpc/reward/reward.pbgrpc.dart';
-import 'grpc/protobuf/empty.pb.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 
+import '../utils/api_service.dart';
+
+// TODO: Add headers
 class RewardService {
-  final ClientChannel channel;
-  final RewardServiceClient rewardClient;
-  final userRewardServiceClient _userRewardClient;
+  final rewardsApi = ApiService().rewardApi;
+  final userRewardsApi = ApiService().userRewardApi;
 
-  RewardService(this.channel)
-      : rewardClient = RewardServiceClient(channel),
-        _userRewardClient = userRewardServiceClient(channel);
-
-  /* Reward functions */
-  // Create Reward
-  Future<ProtoReward> createReward(Reward request) async {
-    try {
-      return await rewardClient.createReward(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to create reward');
-    }
+  Future<void> deleteReward(String objectId) async {
+    await rewardsApi.rewardDelete(objectid: objectId);
+    return;
   }
 
-  // Find all activities with optional parameters
-  Future<Rewards> findAllRewards() async {
-    try {
-      // Make the gRPC call with the request object
-      return await rewardClient.findAllRewards(Empty());
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find all rewards');
-    }
+  Future<RewardCreateRewardResponse> createReward(ModelsReward reward) async {
+    final response = await rewardsApi.rewardPost(reward: reward);
+    return response.data!;
   }
 
-  // Find one reward by ID
-  Future<ProtoReward> findOneReward(String id) async {
-    try {
-      return await rewardClient.findOneReward(OneReward()..id = id);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find one reward');
-    }
+  Future<RewardUpdateRewardResponse> editReward(
+      RewardUpdateRewardRequest req, String objectId) async {
+    final response = await rewardsApi.rewardPut(
+        req: RewardUpdateRewardApiRequest(
+      (b) => b
+        ..objectId = objectId
+        ..reward = req.toBuilder(),
+    ));
+    return response.data!;
   }
 
-  // Update reward by ID
-  Future<ProtoReward> updateReward(UpdateOneReward payload) async {
-    try {
-      return await rewardClient.updateReward(payload);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to update reward');
-    }
+  Future<RewardRewardQueryResponse> searchReward(
+      RewardRewardQueryRequest query) async {
+    final response = await rewardsApi.rewardSearchPost(query: query);
+    return response.data!;
   }
 
-  /* UserReward functions */
-  // Redeem a reward
-  Future<RedeemRespond> redeemReward(RedeemRequest request) async {
-    try {
-      return await _userRewardClient.redeemReward(request);
-    } catch (e) {
-      return RedeemRespond();
-    }
+  Future<void> collectUserReward(RewardSingleUserRewardRequest req) async {
+    await userRewardsApi.userRewardCollectPatch(body: req);
+    return;
   }
 
-  // Find one user activity by ID
-  Future<UserRewards> getUserRewards(UserRewardsRequest request) async {
-    try {
-      UserRewards result = await _userRewardClient.getUserRewards(request);
-      return result;
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find one user activity');
-    }
+  Future<void> deleteUserReward(String objectId) async {
+    await userRewardsApi.userRewardDelete(objectId: objectId);
+    return;
   }
 
-  // Update user activity by ID
-  Future<RedeemRespond> collectReward(CollectRewardRequest request) async {
+  Future<RewardRedeemRewardResponse> redeemUserReward(
+      RewardRedeemRewardRequest userReward) async {
+    final response =
+        await userRewardsApi.userRewardRedeemPost(userReward: userReward);
+    return response.data!;
+  }
+
+  Future<RewardUserRewardQueryResponse?> searchUserReward(
+      RewardUserRewardQueryRequest query) async {
     try {
-      return await _userRewardClient.collectReward(request);
+      final response = await userRewardsApi.userRewardSearchPost(query: query);
+      
+      return response.data;
     } catch (e) {
-      throw const GrpcError.internal('Failed to update user activity');
+      return null;
     }
   }
 }

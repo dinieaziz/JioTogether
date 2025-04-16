@@ -1,183 +1,89 @@
-import 'package:grpc/grpc.dart';
-import 'package:jio_together/services/grpc/protobuf/timestamp.pb.dart';
-import 'grpc/protobuf/empty.pb.dart';
-import 'grpc/activity/activity.pbgrpc.dart';
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:built_collection/built_collection.dart';
+import 'package:dio/dio.dart';
+import 'package:http_parser/http_parser.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
+import 'package:uuid/uuid.dart';
+
+import '../utils/api_service.dart';
 
 class ActivityService {
-  final ClientChannel channel;
-  final ActivityServiceClient client;
+  final activityApi = ApiService().activityApi;
+  final userActivityApi = ApiService().userActivityApi;
 
-  // Constructor accepts the initialized channel
-  ActivityService(this.channel) : client = ActivityServiceClient(channel);
-
-  /* Activity functions */
-  // Create Activity
-  Future<ProtoActivity> createActivity(Activity request) async {
-    try {
-      return await client.createActivity(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to create activity');
-    }
+  Future<ActivityUpdateActivityResponse> editActivity(
+      ActivityUpdateActivityRequest req) async {
+    final response = await activityApi.activityEditPut(activity: req);
+    return response.data!;
   }
 
-  // Find all activities with optional parameters
-  Future<Activities> findAllActivities(
-      {String? activityid, String? organiserid}) async {
-    try {
-      // Create a request object and set the optional parameters if provided
-      final request = FindActivitiesRequest();
-
-      // Set the activity ID if provided
-      if (activityid != null) {
-        request.activityid = activityid;
-      }
-
-      // Set the user ID if provided
-      if (organiserid != null) {
-        request.organiserid = organiserid;
-      }
-
-      // Make the gRPC call with the request object
-      return await client.findAllActivities(request);
-    } catch (e) {
-      return Activities();
-    }
+  Future<ModelsActivity> deleteActivity(String objectId) async {
+    final response = await activityApi.activityRemoveDelete(objectId: objectId);
+    return response.data!;
   }
 
-  // Find one activity by ID
-  Future<ProtoActivity> findOneActivity(String id) async {
-    try {
-      return await client.findOneActivity(OneActivity()..id = id);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find one activity');
-    }
+  Future<ActivityQueryActivityResponse> searchActivity(
+      ActivityQueryActivityRequest query) async {
+    final response = await activityApi.activitySearchPost(query: query);
+    return response.data!;
   }
 
-  // Update activity by ID
-  Future<ProtoActivity> updateActivity(UpdateOneActivity payload) async {
-    try {
-      return await client.updateActivity(payload);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to update activity');
-    }
-  }
+  Future<ActivityCreateActivityResponse> createActivity(
+      ModelsActivity activity, List<List<int>> mediaBytes) async {
+    var uuid = const Uuid();
+    final mediaId = uuid.v4();
+    List<MultipartFile> multipartFiles = [];
 
-  // Delete activity by ID
-  Future<Empty> deleteActivity(String id) async {
-    try {
-      return await client.deleteActivity(OneActivity()..id = id);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to delete activity');
-    }
-  }
+    for (int i = 0; i < mediaBytes.length; i++) {
+      String fileName = '${mediaId}_${i + 1}';
+      String mimeType = 'image/*';
 
-  /* UserActivity functions */
-  // Create UserActivity
-  Future<ProtoUserActivity> createUserActivity(UserActivity request) async {
-    try {
-      // Convert DateTime to Timestamp before sending the request
-      request.datetime = Timestamp.fromDateTime(request.datetime.toDateTime());
-
-      return await client.createUserActivity(request);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to create activity');
-    }
-  }
-
-  // Find all user activities with optional parameters
-  Future<UserActivities> findAllUserActivities(
-      {String? activityid, String? userid}) async {
-    try {
-      // Create a request object and set the optional parameters if provided
-      final request = FindUserActivitiesRequest();
-
-      // Set the activity ID if provided
-      if (activityid != null) {
-        request.activityid = activityid;
-      }
-
-      // Set the user ID if provided
-      if (userid != null) {
-        request.userid = userid;
-      }
-
-      // Make the gRPC call with the request object
-      final UserActivities response =
-          await client.findAllUserActivities(request);
-
-      // Convert Timestamp to DateTime for each activity in the response
-      for (var userActivity in response.useractivities) {
-        userActivity.datetime =
-            timestampFromDateTime(dateTimeFromTimestamp(userActivity.datetime));
-      }
-
-      return response;
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find all activities');
-    }
-  }
-
-  // Find one user activity by ID
-  Future<ProtoUserActivity> findOneUserActivity(String id) async {
-    try {
-      ProtoUserActivity response =
-          await client.findOneUserActivity(OneUserActivity()..id = id);
-
-      // Convert Timestamp to DateTime after receiving the response
-      response.datetime =
-          timestampFromDateTime(dateTimeFromTimestamp(response.datetime));
-
-      return response;
-    } catch (e) {
-      throw const GrpcError.internal('Failed to find one user activity');
-    }
-  }
-
-  // Update user activity by ID
-  Future<ProtoUserActivity> updateUserActivity(
-      UpdateOneUserActivity payload) async {
-    try {
-      // Convert DateTime to Timestamp before sending the request
-      payload.datetime = Timestamp.fromDateTime(payload.datetime.toDateTime());
-
-      return await client.updateUserActivity(payload);
-    } catch (e) {
-      throw const GrpcError.internal('Failed to update user activity');
-    }
-  }
-
-  // Delete user activity by activityID and userID
-  Future<Empty> deleteUserActivity(
-      {required String activityid, required String userid}) async {
-    try {
-      return await client.deleteUserActivity(
-        DeleteUserActivityRequest()
-          ..activityid = activityid
-          ..userid = userid,
+      MultipartFile multipartFile = MultipartFile.fromBytes(
+        mediaBytes[i],
+        filename: fileName,
+        contentType: MediaType.parse(mimeType),
       );
-    } catch (e) {
-      throw GrpcError.internal('Failed to delete user activity: $e');
+
+      multipartFiles.add(multipartFile);
     }
+
+    final response =
+        await activityApi.activityUploadPost(
+        data: jsonEncode(activity),
+        media: BuiltList<MultipartFile>(multipartFiles));
+    return response.data!;
   }
 
-  Future<MediaResponse> getActivityMedia(List<String> filenames) async {
-    try {
-      return await client.getActivityMedia(MediaRequest(media: filenames));
-    } catch (e) {
-      throw const GrpcError.internal('Failed to get activity media');
-    }
+  Future<ActivityQueryUserActivityResponse> searchUserActivity(
+      ActivityQueryUserActivityRequest query) async {
+    final response = await userActivityApi.userActivitySearchPost(query: query);
+    return response.data!;
   }
 
-  // Helper function to convert Dart DateTime to gRPC Timestamp
-  Timestamp timestampFromDateTime(DateTime dateTime) {
-    return Timestamp.fromDateTime(dateTime.toUtc());
+  Future<ActivityCreateUserActivityResponse> createUserActivity(
+      ModelsUserActivity userActivity) async {
+    final response =
+        await userActivityApi.userActivitySignUpPost(activity: userActivity);
+    return response.data!;
   }
 
-  // Helper function to convert gRPC Timestamp to Dart DateTime
-  DateTime dateTimeFromTimestamp(Timestamp timestamp) {
-    return DateTime.fromMillisecondsSinceEpoch(
-      timestamp.seconds.toInt() * 1000,
-      isUtc: true,
-    );
+  Future<ModelsUserActivity> deleteUserActivity(String objectId) async {
+    final response =
+        await userActivityApi.userActivityCancelDelete(objectId: objectId);
+    return response.data!;
+  }
+
+  Future<ActivityUpdateUserActivityResponse> updateUserActivity(
+      ActivityUpdateUserActivityRequest req) async {
+    final response = await userActivityApi.userActivityPut(userActivity: req);
+    return response.data!;
+  }
+
+  Future<Uint8List?> getMedia({required String mediaFile}) async {
+    final response = await activityApi.getMedia(mediaFile: mediaFile);
+
+    return response.data;
   }
 }

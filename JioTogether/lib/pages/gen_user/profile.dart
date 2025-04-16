@@ -1,19 +1,18 @@
 import 'dart:convert';
 
+import 'package:built_collection/built_collection.dart';
+import 'package:built_value/json_object.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:grpc/grpc.dart';
 import 'package:intl/intl.dart';
+import 'package:jiotogether_backend/jiotogether_backend.dart';
 import 'package:jio_together/components/top_nav.dart';
 import 'package:jio_together/pages/common/login.dart';
 import 'package:jio_together/pages/gen_user/activity_details.dart';
 import 'package:jio_together/pages/gen_user/activity_list.dart';
 import 'package:jio_together/pages/gen_user/view_qr.dart';
 import 'package:jio_together/services/activity_service.dart';
-import 'package:jio_together/services/grpc/activity/activity.pb.dart';
-import 'package:jio_together/services/grpc/reward/index.dart';
-import 'package:jio_together/services/grpc/user/user.pb.dart';
 import 'package:jio_together/services/reward_service.dart';
 import 'package:jio_together/services/user_service.dart';
 import 'package:jio_together/utils/helper.dart';
@@ -133,34 +132,50 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _getUserRewards(
       RewardService rewardService, String userId) async {
     try {
-      // Make the gRPC call to find all rewards
-      UserRewards userReward = await rewardService
-          .getUserRewards(UserRewardsRequest(userid: userId));
+      // Make the call to find all rewards
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(userId))
+      ];
+
+      final query = RewardUserRewardQueryRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final res = await rewardService.searchUserReward(query);
 
       List<UserRewardCard> userRewardsCards = [];
 
-      // Create a cache for rewards
-      Map<String, ProtoReward> rewardIdCache = {};
+      List<ModelsUserReward> userRewards = res!.data as List<ModelsUserReward>;
 
-      for (int i = userReward.rewards.length - 1; i >= 0; i--) {
+      // Create a cache for rewards
+      Map<String, ModelsReward> rewardIdCache = {};
+
+      for (int i = userRewards.length - 1; i >= 0; i--) {
         // We have the rewards id, now we need to get the reward name
 
         // Get the reward details
-        late ProtoReward rewardDetails;
+        late ModelsReward rewardDetails;
+        final currentUserReward = userRewards[i];
 
         //Check if the reward is in the cache
-        if (userReward.rewards[i].rewardid != "") {
+        if (currentUserReward.rewardId != "") {
           // Vouchers
-          if (!rewardIdCache.containsKey(userReward.rewards[i].rewardid)) {
-            rewardDetails = await rewardService
-                .findOneReward(userReward.rewards[i].rewardid);
-            rewardIdCache[userReward.rewards[i].rewardid] = rewardDetails;
+          if (!rewardIdCache.containsKey(currentUserReward.rewardId)) {
+            final res = await rewardService.searchReward(
+                RewardRewardQueryRequest(
+                    (b) => b..objectId = currentUserReward.rewardId));
+            rewardDetails = res.data!.first;
+
+            rewardIdCache[currentUserReward.rewardId!] = rewardDetails;
           } else {
-            rewardDetails = rewardIdCache[userReward.rewards[i].rewardid]!;
+            rewardDetails = rewardIdCache[currentUserReward.rewardId]!;
           }
 
           // Parse the date string to a DateTime object
-          DateTime dateTime = DateTime.parse(userReward.rewards[i].datetime);
+          // FIXME: Missing expiry date in the reward object
+          DateTime dateTime = DateTime.parse(currentUserReward.updatedAt!);
 
           DateTime expiryDate = DateTime(
             dateTime.year,
@@ -172,16 +187,16 @@ class _ProfilePageState extends State<ProfilePage> {
           DateFormat formatter = DateFormat('dd MMM yyyy');
           String formattedDate = formatter.format(expiryDate);
 
-          userReward.rewards[i].status = expiryDate.isBefore(DateTime.now())
+          final status = expiryDate.isBefore(DateTime.now())
               ? "EXPIRED"
-              : userReward.rewards[i].status;
+              : currentUserReward.status;
 
-          if (jsonDecode(userReward.rewards[i].remarks)["action"] ==
+          if (jsonDecode(currentUserReward.remarks)["action"] ==
               "Redemption") {
             userRewardsCards.add(
               UserRewardCard(
                 name: rewardDetails.name,
-                status: userReward.rewards[i].status,
+                status: status,
                 dateTime: formattedDate,
               ),
             );
@@ -222,9 +237,19 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<void> _getUserActivities(
       ActivityService activityService, String userid) async {
     try {
-      // Make the gRPC call to find all user activities
-      UserActivities activities =
-          await activityService.findAllUserActivities(userid: userid);
+      // Search all user activities belonging to the user
+      final filterParam = [
+        CommonBlock((b) => b
+          ..key = "userId"
+          ..operation = "eq"
+          ..value = JsonObject(userid))
+      ];
+
+      final query = ActivityQueryUserActivityRequest(
+          (b) => b..filterParams = filterParam as ListBuilder<CommonBlock>?);
+
+      final res = await activityService.searchUserActivity(query);
+      final userActivities = res.data!;
 
       Map<String, List<Stack>> userActivityCards = {
         'rsvp': [],
@@ -233,30 +258,31 @@ class _ProfilePageState extends State<ProfilePage> {
       };
 
       // Create a cache for activity
-      Map<String, ProtoActivity> activityIdCache = {};
-
-      ClientChannel userChannel = await createUserChannel();
-      UserService userService = UserService(userChannel);
+      Map<String, ModelsActivity> activityIdCache = {};
 
       DateTime now = DateTime.now();
       DateTime nowDate = DateTime(now.year, now.month, now.day);
 
-      for (int i = activities.useractivities.length - 1; i >= 0; i--) {
+      for (int i = userActivities.length - 1; i >= 0; i--) {
         // Get the activity details
-        late ProtoActivity activityDetails;
+        late ModelsActivity activityDetails;
+        final currentUserActivity = userActivities[i];
 
         //Check if the activity is in the cache
-        if (activities.useractivities[i].activityid != "") {
+        if (currentUserActivity.activityId != "") {
           // Vouchers
           if (!activityIdCache
-              .containsKey(activities.useractivities[i].activityid)) {
-            activityDetails = await activityService
-                .findOneActivity(activities.useractivities[i].activityid);
-            activityIdCache[activities.useractivities[i].activityid] =
+              .containsKey(currentUserActivity.activityId)) {
+            final searchActivityRes = await activityService.searchActivity(
+                ActivityQueryActivityRequest(
+                    (b) => b..objectId = currentUserActivity.activityId));
+
+            activityDetails = searchActivityRes.data!.first;
+            activityIdCache[currentUserActivity.activityId] =
                 activityDetails;
           } else {
             activityDetails =
-                activityIdCache[activities.useractivities[i].activityid]!;
+                activityIdCache[currentUserActivity.activityId]!;
           }
 
           // For user activities, we have 3 statuses
@@ -264,108 +290,38 @@ class _ProfilePageState extends State<ProfilePage> {
           // 2. Volunteer
           // 3. Registered
 
-          Color pillColor = activities.useractivities[i].status == 1
+          Color pillColor = currentUserActivity.status == 1
               ? const Color(0xFFBCF2BA)
-              : activities.useractivities[i].status == 2
+              : currentUserActivity.status == 2
                   ? const Color(0xFFD9D9D9)
                   : const Color(0xFFFFA6A6);
 
-          String status = activities.useractivities[i].status == 1
+          String status = currentUserActivity.status == 1
               ? "rsvp"
-              : activities.useractivities[i].status == 2
+              : currentUserActivity.status == 2
                   ? "volunteer"
                   : "registered";
 
-          List<int> imageBytes = [];
-          List<List<int>> images = [[]];
-
-          if (activityDetails.media.isEmpty) {
-            imageBytes = await rootBundle
-                .load('assets/activity_image.png')
-                .then((ByteData data) => data.buffer.asUint8List());
-
-            images = [imageBytes];
-          } else {
-            final imagePaths = activityDetails.media;
-
-            // Fetch the image from the MongoDB GridFS
-            final singleResponse = await userService
-                .getQRCode(QRFileRequest(qrfile: imagePaths.first));
-
-            imageBytes = singleResponse.file;
-
-            images = await Future.wait(
-              imagePaths.map(
-                (imagePath) async {
-                  final response = await userService
-                      .getQRCode(QRFileRequest(qrfile: imagePath));
-
-                  return response.file;
-                },
-              ),
-            );
-          }
-
-          String key = activities.useractivities[i].status == 1 ||
-                  activities.useractivities[i].status == 3
+          String key =
+              currentUserActivity.status == 1 || currentUserActivity.status == 3
               ? "rsvp"
               : "volunteer";
 
           DateTime endDate =
-              DateFormat('dd-MM-yyyy').parse(activityDetails.enddate);
+              DateFormat('dd-MM-yyyy').parse(activityDetails.endDate);
 
           key = nowDate.isAfter(endDate) ? "ended" : key;
 
           userActivityCards[key]!.add(Stack(
             children: [
               ActivityCard(
-                id: activityDetails.id,
-                name: activityDetails.name,
-                location:
-                    "${activityDetails.locationline1}, ${activityDetails.locationline2}",
-                postalCode: activityDetails.locationpostal,
-                noParticipant: activityDetails.noparticipants,
-                noVolunteers: activityDetails.novolunteers,
-                startDate: activityDetails.startdate,
-                endDate: activityDetails.enddate,
-                startTime: activityDetails.starttime,
-                endTime: activityDetails.endtime,
-                media: imageBytes,
-                tags: activityDetails.tags,
-                organiserId: activityDetails.organiserid,
-                description: activityDetails.description,
-                onClick: (id,
-                    name,
-                    location,
-                    postalCode,
-                    noParticipant,
-                    noVolunteers,
-                    startDate,
-                    endDate,
-                    startTime,
-                    endTime,
-                    media,
-                    tags,
-                    organiserid,
-                    description) {
+                activity: activityDetails,
+                onClick: (activityDetails) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => ActivityDetailsPage(
-                        id: id,
-                        name: name,
-                        location: location,
-                        postalCode: postalCode,
-                        noParticipant: noParticipant,
-                        noVolunteers: noVolunteers,
-                        startDate: startDate,
-                        endDate: endDate,
-                        startTime: startTime,
-                        endTime: endTime,
-                        media: images,
-                        tags: tags,
-                        organiserId: organiserid,
-                        description: description,
+                        activity: activityDetails,
                       ),
                     ),
                   );
@@ -429,19 +385,15 @@ class _ProfilePageState extends State<ProfilePage> {
     }
 
     // Get user id
+    UserService userService = UserService();
+    RewardService rewardService = RewardService();
+    ActivityService activityService = ActivityService();
 
-    ClientChannel channel = await createUserChannel();
-    UserService userService = UserService(channel);
+    ModelsUser user = await userService.findOne(userId: userId);
 
-    RewardService rewardService = RewardService(await createRewardChannel());
-
-    ActivityService activityService =
-        ActivityService(await createActivityChannel());
-
-    ProtoUser user = await userService.findOneUser(id: userId);
     if (mounted) {
       setState(() {
-        _name = user.firstname;
+        _name = user.firstName;
       });
     }
 
